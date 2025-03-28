@@ -17,7 +17,7 @@ export class UsersEntity {
   @Column()
   password: string;
 
-  @Column({ nullable: true })
+  @Column({unique: true})
   dni?: string;
 
   @Column({ nullable: true })
