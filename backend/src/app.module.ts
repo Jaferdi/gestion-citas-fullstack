@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-
+import { CONFIG_DATABASE } from './commons/infrastructure/config';
+import * as dotenv from "dotenv";
+dotenv.config();
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [CONFIG_DATABASE()],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
