@@ -13,16 +13,7 @@ export class CreateDepartmentUseCase {
   ) {}
 
   async execute(createDepartmentDto: CreateDepartamentDto): Promise<DepartmentEntity> {
-    const { name, description, phoneNumber, staffIds  } = createDepartmentDto;
-
-    const staffMembers: StaffEntity[] = await this.staffRepository.findByIds(staffIds );
-
-    // Crear la entidad del departamento
-    const department = new DepartmentEntity();
-    department.name = name;
-    department.description = description;
-    department.phoneNumber = phoneNumber;
-    department.staff = staffMembers; 
-    return await this.departmentRepository.createDepartament(department);
+  
+    return await this.departmentRepository.createDepartament(createDepartmentDto);
   }
 }

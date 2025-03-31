@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsEmail, IsIn, IsArray } from 'class-validator';
+import { IsString, IsNotEmpty, IsEmail, IsIn, IsArray, IsNumberString, IsNumber } from 'class-validator';
 
 export class UpdateStaffDto {
     @IsNotEmpty()
@@ -73,4 +73,9 @@ export class UpdateStaffDto {
         example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     })
     workDays?: string[];
+
+    @IsNumber()
+    @IsNotEmpty()
+    departmentId?: number;
+    
 }

@@ -68,11 +68,11 @@ export class CreateStaffDto {
     })
     workDays: string[];
 
-    @IsNotEmpty()
-    @IsInt()
-    @ApiProperty({
-        description: 'The ID of the department to which the staff member belongs',
-        example: 1,
-    })
-    departmentId: number;
+        @IsNotEmpty()
+        @IsInt()
+        @ApiProperty({
+            description: 'The ID of the department to which the staff member belongs',
+            example: 1,
+        })
+        department: number;
 }

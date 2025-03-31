@@ -15,20 +15,22 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   ) {}
 
   //Create Departament
-  async createDepartament(department: DepartmentEntity): Promise<DepartmentEntity> {
+  async createDepartament(department: CreateDepartamentDto): Promise<DepartmentEntity> {
     await this.departmentRepository.create(department)
     return await this.departmentRepository.save(department);
   }
 
   getAllDepartament(): Promise<DepartmentEntity[]> {
-    return this.departmentRepository.find();
+    return this.departmentRepository.find({
+      relations: ['staff'], 
+    });
   }
 
   async getDepartamentById(id: number): Promise<DepartmentEntity | null> {
-    return this.departmentRepository
-      .createQueryBuilder('departament')
-      .where('departament.id = :id', { id })
-      .getOne();
+    return this.departmentRepository.findOne({
+      where: { id },
+      relations: ['staff'],
+    });
   }
 
   async updateDepartament(

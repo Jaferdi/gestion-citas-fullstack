@@ -51,7 +51,8 @@ export class StaffEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @ManyToOne(() => DepartmentEntity, (department) => department.staff, { eager: true }) 
-  @JoinColumn({ name: 'departmentId' }) 
+  @ManyToOne(() => DepartmentEntity, (department) => department.staff)
+  @JoinColumn({ name: 'departmentId' })  
   department: DepartmentEntity;
+  
 }

@@ -1,16 +1,24 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateStaffDto } from '../domain/dto/create-staff.dto';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
+import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import * as bcrypt from 'bcrypt'; // Importa bcrypt
+import { StaffEntity } from '../domain/entities/staff.entity';
 
 
 @Injectable()
 export class CreateStaffCase {
-  constructor(private readonly staffRepository: StaffRepositoryImpl) {}
+  constructor(private readonly staffRepository: StaffRepositoryImpl, private readonly departmentRepository: DepartamentRepositoryImpl) {}
 
-  async execute(staffDto: CreateStaffDto): Promise<string> {
+  async execute(staffDto: CreateStaffDto): Promise<StaffEntity> {
     
     const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
+    const departamentExist = await this.departmentRepository.getDepartamentById(staffDto.department)
+  
+
+    if (!departamentExist) {
+      throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
+    }
 
     if (staffEmailExist) {
       throw new HttpException('Email already exists', HttpStatus.BAD_REQUEST);
@@ -18,14 +26,12 @@ export class CreateStaffCase {
 
     const hashedPassword = await bcrypt.hash(staffDto.password, 10); 
 
-    const staffWithHashedPassword = {
+    const newStaff  = {
       ...staffDto,
       password: hashedPassword,
+      department: departamentExist.id, 
     };
-    
-    await this.staffRepository.createStaff(staffWithHashedPassword);
-
-    return 'Staff created successfully';
+    return  await this.staffRepository.createStaff(newStaff );
   }
 }
 

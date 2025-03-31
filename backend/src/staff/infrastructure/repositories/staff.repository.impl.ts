@@ -15,8 +15,11 @@ export class StaffRepositoryImpl implements StaffRepository {
 
   //Create Staff
   createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
-    this.staffRepository.create(createStaffDto);
-    return this.staffRepository.save(createStaffDto);
+    const staffEntity = this.staffRepository.create({
+      ...createStaffDto,
+      department: { id: createStaffDto.department }
+    });
+    return this.staffRepository.save(staffEntity);
   }
 
   getAllStaff(): Promise<StaffEntity[]> {

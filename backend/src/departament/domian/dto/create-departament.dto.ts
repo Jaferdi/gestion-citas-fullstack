@@ -27,8 +27,4 @@ export class CreateDepartamentDto {
     })
     phoneNumber: string;
 
-    @IsNumber()
-    @IsNotEmpty()
-    staffIds: number[];
-
 }

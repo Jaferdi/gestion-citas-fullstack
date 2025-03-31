@@ -16,7 +16,7 @@ export class DepartmentEntity {
   @Column({ type: 'varchar', length: 255 })
   name: string;
 
-  @Column({ type: 'text' })
+  @Column({default:""})
   description: string;
 
   @Column({default:" ",nullable:true})
@@ -28,6 +28,6 @@ export class DepartmentEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @OneToMany(() => StaffEntity, (staff) => staff.department) 
+  @OneToMany(() => StaffEntity, (staff) => staff.department, { cascade: true }) 
   staff: StaffEntity[]; 
 }
