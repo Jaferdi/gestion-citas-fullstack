@@ -7,17 +7,20 @@ export class Staff {
   id: number;
 
   @Column()
-  nombre: string;
+  name: string;
 
   @Column()
-  cargo: string;
+  position: string;
 
   @Column()
-  correoElectronico: string;
+  email: string;
 
   @Column()
-  contraseña: string;
+  password: string;
 
+  @Column({ type: 'enum', enum: ['active', 'inactive', 'suspended', 'retired'], default: 'active' })
+  status: 'active' | 'inactive' | 'suspended' | 'retired';
+  
   @Column({ type: 'time' }) 
   startTime: string; 
 
@@ -26,4 +29,5 @@ export class Staff {
 
   @Column({ type: 'simple-array' }) 
   workDays: string[]
+
 }

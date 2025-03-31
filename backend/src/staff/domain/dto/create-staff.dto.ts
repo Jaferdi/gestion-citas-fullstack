@@ -1,1 +1,68 @@
-export class CreateStaffDto {}
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, IsNotEmpty, IsEmail, IsOptional, IsIn, IsArray } from 'class-validator';
+
+export class CreateStaffDto {
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The name of the staff member',
+        example: 'Jose Ferrer',
+    })
+    name: string;
+
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The position or role of the staff member',
+        example: 'Public Service Officer',
+    })
+    position: string;
+
+    @IsEmail()
+    @IsNotEmpty()
+    @ApiProperty({
+        description: 'The email of the staff member',
+        example: 'joseferrer@gmail.com',
+    })
+    email: string;
+
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The password of the staff member',
+        example: 'securepassword123',
+    })
+    password: string;
+
+    @IsIn(['active', 'inactive', 'suspended', 'retired'])
+    @ApiProperty({
+        description: 'The status of the staff member',
+        example: 'active',
+        enum: ['active', 'inactive', 'suspended', 'retired'],
+    })
+    status: 'active' | 'inactive' | 'suspended' | 'retired';
+
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The start time of the staff member\'s workday',
+        example: '09:00',
+    })
+    startTime: string;
+
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The end time of the staff member\'s workday',
+        example: '17:00',
+    })
+    endTime: string;
+
+    @IsArray()
+    @IsNotEmpty()
+    @ApiProperty({
+        description: 'The workdays of the staff member',
+        example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    })
+    workDays: string[];
+}
