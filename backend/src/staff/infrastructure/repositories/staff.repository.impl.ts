@@ -1,0 +1,50 @@
+import { Injectable } from '@nestjs/common';
+import { StaffRepository } from 'src/staff/domain/interfaces/staff.repository';
+import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
+import { UpdateStaffDto } from 'src/staff/domain/dto/update-staff.dto';
+
+@Injectable()
+export class StaffRepositoryImpl implements StaffRepository {
+  constructor(
+    @InjectRepository(StaffEntity)
+    private readonly staffRepository: Repository<StaffEntity>,
+  ) {}
+
+  //Create Staff
+  createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
+    this.staffRepository.create(createStaffDto);
+    return this.staffRepository.save(createStaffDto);
+  }
+
+  getAllStaff(): Promise<StaffEntity[]> {
+    return this.staffRepository.find();
+  }
+
+  async getStaffById(id: number): Promise<StaffEntity | null> {
+    return this.staffRepository
+      .createQueryBuilder('staff')
+      .where('staff.id = :id', { id })
+      .getOne();
+  }
+
+  async updateStaff(
+    id: number,
+    staffUpdateDto: UpdateStaffDto,
+  ): Promise<StaffEntity | null> {
+    await this.staffRepository.update(id, staffUpdateDto);
+    return this.getStaffById(id);
+  }
+  async deleteStaffById(id: number): Promise<void> {
+    await this.staffRepository.delete(id);
+  }
+
+  getStaffByEmail(email: string): Promise<StaffEntity | null> {
+    return this.staffRepository.findOne({ where: { email } });
+  }
+  getStaffByPosition(position: string): Promise<StaffEntity[]> {
+    return this.staffRepository.find({ where: { position } });
+  }
+}
