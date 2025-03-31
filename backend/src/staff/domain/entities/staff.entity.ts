@@ -10,11 +10,14 @@ export class StaffEntity {
   @Column()
   position: string;
 
-  @Column()
+  @Column({ unique: true })
   email: string;
 
   @Column()
   password: string;
+  
+  @Column()
+  phoneNumber: string;
 
   @Column({ type: 'enum', enum: ['active', 'inactive', 'suspended', 'retired'], default: 'active' })
   status: 'active' | 'inactive' | 'suspended' | 'retired';

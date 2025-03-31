@@ -1,34 +1,19 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { StaffService } from '../staff.service';
 import { CreateStaffDto } from '../domain/dto/create-staff.dto';
 import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
+import { StaffRepositoryImpl } from './repositories/staff.repository.impl';
+import { ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @Controller('staff')
 export class StaffController {
-  constructor(private readonly staffService: StaffService) {}
-
+  constructor(private readonly staffRepository: StaffRepositoryImpl ) {}
+  @ApiTags('Staff')
+  @ApiResponse({ status: 200, description: 'Staff created' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  @ApiResponse({ status: 500, description: 'Email exists' })
   @Post()
   create(@Body() createStaffDto: CreateStaffDto) {
-    return this.staffService.create(createStaffDto);
+    return this.staffRepository.createStaff(createStaffDto);
   }
 
-  @Get()
-  findAll() {
-    return this.staffService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.staffService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateStaffDto: UpdateStaffDto) {
-    return this.staffService.update(+id, updateStaffDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.staffService.remove(+id);
-  }
 }
