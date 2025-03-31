@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
-import { StaffService } from './staff.service';
 import { StaffController } from './infrastructure/staff.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { StaffEntity } from './domain/entities/staff.entity';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([StaffEntity])],
   controllers: [StaffController],
-  providers: [StaffService],
+  providers: [],
 })
 export class StaffModule {}
