@@ -24,7 +24,7 @@ export class UsersEntity {
   phoneNumber?: string;
 
   @Column({ default: 'ciudadano' })
-  role: 'ciudadano' | 'empleado' | 'administrador';
+  role: 'ciudadano' | 'administrador';
 
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   createdAt: Date;

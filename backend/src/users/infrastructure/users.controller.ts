@@ -3,10 +3,11 @@ import { CreateuserCase } from '../application/uses-cases/createUserCase.usecase
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
+import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
 
 @Controller('users')
 export class UserController {
-    constructor(private readonly createUserCase : CreateuserCase, private readonly userRepository:UserRepositoryImpl) {}
+    constructor(private readonly createUserCase : CreateuserCase,private readonly updateUserCase: UpdateUserUseCase, private readonly userRepository:UserRepositoryImpl) {}
 @ApiTags('Users')
 @Get()
 async getAllUsers() {
@@ -30,16 +31,20 @@ async createUser(@Body() user: CreateUserDto) {
 @ApiResponse({ status: 200, description: 'User updated' })
 @ApiResponse({ status: 404, description: 'User not found' })
 async updateUser(@Param("id") id: number, @Body() user: CreateUserDto) {
-    return this.userRepository.updateUser(id, user);
+    return this.updateUserCase.execute(id, user);
 }
 
 @Delete("/delete/:id")
 @ApiResponse({ status: 200, description: 'User deleted' })
 @ApiResponse({ status: 404, description: 'User not found' })
 async deleteUser(@Param("id") id: number) {
-    return this.userRepository.deleteUser(id);
+    return this.userRepository.deleteUserById(id);
 }
 
+@Get("/role/:role")
+async getAllUsersByRole(@Param("role") role: 'ciudadano' | 'administrador') {
+    return this.userRepository.getAllUsersByRole(role);
+}
 
 
 

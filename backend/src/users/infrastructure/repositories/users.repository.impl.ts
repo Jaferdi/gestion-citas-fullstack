@@ -22,6 +22,7 @@ export class UserRepositoryImpl implements UserRepository {
   getAllUsers(): Promise<UsersEntity[]> {
     return this.usersRepository.find();
   }
+  
   async getUserById(id: number): Promise<UsersEntity | null> {
     return this.usersRepository
       .createQueryBuilder('users')
@@ -36,15 +37,18 @@ export class UserRepositoryImpl implements UserRepository {
     await this.usersRepository.update(id, userUpdateDto);
     return this.getUserById(id);
   }
-  async deleteUser(id: number): Promise<void> {
-    this.usersRepository.delete(id);
+  async deleteUserById(id: number): Promise<void> {
+   await this.usersRepository.delete(id);
   }
 
-  async getUserByEmail(email: string): Promise<UsersEntity | null> {
+  getUserByEmail(email: string): Promise<UsersEntity | null> {
     return this.usersRepository.findOne({ where: { email } });
   }
 
-  async getUserByDni(dni: string): Promise<UsersEntity | null> {
+  getUserByDni(dni: string): Promise<UsersEntity | null> {
     return this.usersRepository.findOne({ where: { dni } });
+  }
+  getAllUsersByRole(role: 'ciudadano' | 'administrador'): Promise<UsersEntity[] | null> {
+    return this.usersRepository.find({ where: { role } });
   }
 }

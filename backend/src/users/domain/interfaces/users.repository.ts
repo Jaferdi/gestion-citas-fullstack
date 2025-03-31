@@ -7,6 +7,8 @@ export interface UserRepository {
   getAllUsers(): Promise<UsersEntity[]>;
   getUserById(id: number): Promise<UsersEntity |null>;
   updateUser(id: number, user: UpdateUserDto): Promise<UsersEntity|null>;
-  deleteUser(id: number): Promise<void>;
+  deleteUserById(id: number): Promise<void>;
   getUserByEmail(email: string): Promise<UsersEntity | null>;
+  getUserByDni(dni: string): Promise<UsersEntity | null>;
+  getAllUsersByRole(role: 'ciudadano' | 'administrador'): Promise<UsersEntity[] | null>;
 }
