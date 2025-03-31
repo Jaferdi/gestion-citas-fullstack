@@ -1,9 +1,12 @@
+import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
 } from 'typeorm';
 
 @Entity('staff')
@@ -23,7 +26,7 @@ export class StaffEntity {
   @Column()
   password: string;
 
-  @Column({default:""})
+  @Column({default:"" , nullable:true})
   phoneNumber: string;
 
   @Column({
@@ -48,4 +51,7 @@ export class StaffEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
+  @ManyToOne(() => DepartmentEntity, (department) => department.staff, { eager: true }) 
+  @JoinColumn({ name: 'departmentId' }) 
+  department: DepartmentEntity;
 }

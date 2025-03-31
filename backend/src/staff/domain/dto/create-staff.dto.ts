@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsEmail, IsOptional, IsIn, IsArray } from 'class-validator';
+import { IsString, IsNotEmpty, IsEmail, IsOptional, IsArray, IsInt } from 'class-validator';
 
 export class CreateStaffDto {
     @IsNotEmpty()
@@ -43,14 +43,6 @@ export class CreateStaffDto {
     })
     phoneNumber: string;
 
-    @IsIn(['active', 'inactive', 'suspended', 'retired'])
-    @ApiProperty({
-        description: 'The status of the staff member',
-        example: 'active',
-        enum: ['active', 'inactive', 'suspended', 'retired'],
-    })
-    status: 'active' | 'inactive' | 'suspended' | 'retired';
-
     @IsNotEmpty()
     @IsString()
     @ApiProperty({
@@ -75,4 +67,12 @@ export class CreateStaffDto {
         example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     })
     workDays: string[];
+
+    @IsNotEmpty()
+    @IsInt()
+    @ApiProperty({
+        description: 'The ID of the department to which the staff member belongs',
+        example: 1,
+    })
+    departmentId: number;
 }
