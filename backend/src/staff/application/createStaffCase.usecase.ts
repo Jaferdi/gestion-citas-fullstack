@@ -9,6 +9,7 @@ export class CreateStaffCase {
   constructor(private readonly staffRepository: StaffRepositoryImpl) {}
 
   async execute(staffDto: CreateStaffDto): Promise<string> {
+    
     const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
 
     if (staffEmailExist) {

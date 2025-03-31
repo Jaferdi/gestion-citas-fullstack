@@ -1,0 +1,45 @@
+import { Injectable } from '@nestjs/common';
+import { DepartamentRepository } from 'src/departament/domian/interfaces/departament.repository';
+import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
+import { UpdateDepartamentDto } from 'src/departament/domian/dto/update-departament.dto';
+
+
+@Injectable()
+export class DepartamentRepositoryImpl implements DepartamentRepository {
+  constructor(
+    @InjectRepository(DepartmentEntity)
+    private readonly departmentRepository: Repository<DepartmentEntity>,
+  ) {}
+
+  //Create Departament
+  async createDepartament(department: DepartmentEntity): Promise<DepartmentEntity> {
+    await this.departmentRepository.create(department)
+    return await this.departmentRepository.save(department);
+  }
+
+  getAllDepartament(): Promise<DepartmentEntity[]> {
+    return this.departmentRepository.find();
+  }
+
+  async getDepartamentById(id: number): Promise<DepartmentEntity | null> {
+    return this.departmentRepository
+      .createQueryBuilder('departament')
+      .where('departament.id = :id', { id })
+      .getOne();
+  }
+
+  async updateDepartament(
+    id: number,
+    DepartamentUpdateDto: UpdateDepartamentDto,
+  ): Promise<DepartmentEntity | null> {
+    await this.departmentRepository.update(id, DepartamentUpdateDto);
+    return this.getDepartamentById(id);
+  }
+  async deleteDepartamentById(id: number): Promise<void> {
+    await this.departmentRepository.delete(id);
+  }
+
+}
