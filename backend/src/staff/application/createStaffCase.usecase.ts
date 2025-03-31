@@ -7,7 +7,9 @@ import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.reposi
 export class CreateStaffCase {
   constructor(private readonly staffRepository: StaffRepositoryImpl) {}
   async execute(staffDto: CreateStaffDto): Promise<StaffEntity> {
-    const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
+    const staffEmailExist = await this.staffRepository.getStaffByEmail(
+      staffDto.email,
+    );
 
     if (staffEmailExist) {
       throw new HttpException('Email already exists', HttpStatus.BAD_REQUEST);
