@@ -16,4 +16,5 @@ export const CONFIG_DATABASE = () =>
       database: EnvConfig.dbDatabase,
       synchronize: EnvConfig.typeormSynchronize,
       entities: EnvConfig.typeormEntities,
+      logging: EnvConfig.loggin,
     });

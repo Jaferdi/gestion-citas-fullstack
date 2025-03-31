@@ -34,6 +34,14 @@ export class UpdateStaffDto {
     })
     password?: string;
 
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The phone number of the staff member',
+        example: '+1234567890',
+    })
+    phoneNumber?: string;
+
     @IsIn(['active', 'inactive', 'suspended', 'retired'])
     @ApiProperty({
         description: 'The status of the staff member',

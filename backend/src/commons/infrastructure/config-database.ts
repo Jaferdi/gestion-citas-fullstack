@@ -12,6 +12,7 @@ interface Config {
   dbDatabase: string;
   typeormSynchronize: boolean;
   typeormEntities: string[];
+  loggin: boolean;
   appPort: number;
   jwtSecret: string;
   jwtExpirationTime: number;
@@ -27,6 +28,7 @@ interface Config {
   dbDatabase: process.env.DB_DATABASE!,
   typeormSynchronize: process.env.TYPEORM_SYNCHRONIZE === 'true',
   typeormEntities: process.env.TYPEORM_ENTITIES!.split(","),
+  loggin: process.env.LOGGIN === 'true',
   appPort: parseInt(process.env.APP_PORT!, 10),
   jwtSecret: process.env.JWT_SECRET!,
   jwtExpirationTime: parseInt(process.env.JWT_EXPIRATION_TIME!, 10),

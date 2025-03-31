@@ -4,11 +4,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { StaffEntity } from './domain/entities/staff.entity';
 import { StaffRepositoryImpl } from './infrastructure/repositories/staff.repository.impl';
 import { CreateStaffCase } from './application/createStaffCase.usecase';
+import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
+import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
 
 @Module({
   imports: [TypeOrmModule.forFeature([StaffEntity])],
   controllers: [StaffController],
-  providers: [CreateStaffCase, StaffRepositoryImpl],
+  providers: [CreateStaffCase, StaffRepositoryImpl,UpdateStaffUseCase,DeleteStaffCase],
   exports:[StaffRepositoryImpl]
 })
 export class StaffModule {}

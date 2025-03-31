@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class UsersEntity {
@@ -17,7 +23,7 @@ export class UsersEntity {
   @Column()
   password: string;
 
-  @Column({unique: true})
+  @Column({ unique: true })
   dni?: string;
 
   @Column({ nullable: true })
@@ -26,9 +32,9 @@ export class UsersEntity {
   @Column({ default: 'ciudadano' })
   role: 'ciudadano' | 'administrador';
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 }

@@ -34,6 +34,15 @@ export class CreateStaffDto {
     })
     password: string;
 
+
+    @IsNotEmpty()
+    @IsString()
+    @ApiProperty({
+        description: 'The phone number of the staff member',
+        example: '+1234567890',
+    })
+    phoneNumber: string;
+
     @IsIn(['active', 'inactive', 'suspended', 'retired'])
     @ApiProperty({
         description: 'The status of the staff member',
@@ -59,7 +68,8 @@ export class CreateStaffDto {
     endTime: string;
 
     @IsArray()
-    @IsNotEmpty()
+    @IsOptional()
+    @IsString({ each: true })
     @ApiProperty({
         description: 'The workdays of the staff member',
         example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

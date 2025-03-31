@@ -1,14 +1,16 @@
+import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { UpdateStaffDto } from "../domain/dto/update-staff.dto";
 import { StaffRepositoryImpl } from "../infrastructure/repositories/staff.repository.impl";
-export class UpdateUserUseCase {
+@Injectable()
+export class UpdateStaffUseCase {
   constructor(private readonly staffRepository: StaffRepositoryImpl) {}
 
-  async execute(id: number , user: UpdateStaffDto) {
+  async execute(id: number , staff: UpdateStaffDto) {
     const staffUpdate = await this.staffRepository.getStaffById(id);
     if (!staffUpdate) {
-      throw new Error(`User with id ${id} not found`);
+     throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
     }
-        await this.staffRepository.updateStaff(id,user);
-    
+        await this.staffRepository.updateStaff(id,staff);
+    return 'Staff updated successfully';
   }
 }

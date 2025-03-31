@@ -1,5 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
-@Entity()
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+
+@Entity('staff')
 export class StaffEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -10,31 +17,35 @@ export class StaffEntity {
   @Column()
   position: string;
 
-  @Column({ unique: true })
+  @Column()
   email: string;
 
   @Column()
   password: string;
-  
-  @Column()
+
+  @Column({default:""})
   phoneNumber: string;
 
-  @Column({ type: 'enum', enum: ['active', 'inactive', 'suspended', 'retired'], default: 'active' })
+  @Column({
+    type: 'enum',
+    enum: ['active', 'inactive', 'suspended', 'retired'],
+    default: 'active',
+  })
   status: 'active' | 'inactive' | 'suspended' | 'retired';
-  
-  @Column({ type: 'time' }) 
-  startTime: string; 
 
-  @Column({ type: 'time' }) 
+  @Column({ type: 'time' })
+  startTime: string;
+
+  @Column({ type: 'time' })
   endTime: string;
 
-  @Column({ type: 'simple-array' }) 
-  workDays: string[]
-
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  @Column({ type: 'json', nullable: true })
+  workDays: string[]; 
+  
+  @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
 }
