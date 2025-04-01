@@ -26,10 +26,10 @@ export class DepartamentController {
   ) {}
   //Create Staff
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new staff member' }) // Operation description
-  @ApiResponse({ status: 200, description: 'Staff created' })
+  @ApiOperation({ summary: 'Create a new department' }) // Operation description
+  @ApiResponse({ status: 200, description: 'Department created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
-  @ApiResponse({ status: 500, description: 'Email exists' })
+  @ApiResponse({ status: 500, description: 'Internet several Error' })
   create(@Body() departmentDto: CreateDepartamentDto) {
     return this.createDepartmentUseCase.execute(departmentDto);
   }

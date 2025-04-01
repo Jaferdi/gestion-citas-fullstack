@@ -81,4 +81,12 @@ export class CreateStaffDto {
     example: 1,
   })
   department?: number;
+
+  @IsNotEmpty()
+  @IsInt()
+  @ApiProperty({
+    description: 'The ID of the subdepartment to which the staff member belongs',
+    example: 1,
+  })
+  subdepartment?: number;
 }
