@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { StaffRepository } from 'src/staff/domain/interfaces/staff.repository';
 import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
 import { UpdateStaffDto } from 'src/staff/domain/dto/update-staff.dto';
@@ -15,12 +15,15 @@ export class StaffRepositoryImpl implements StaffRepository {
 
   //Create Staff
   createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
-    this.staffRepository.create(createStaffDto);
-    return this.staffRepository.save(createStaffDto);
+    const staffEntity = this.staffRepository.create({
+      ...createStaffDto,
+      department: { id: createStaffDto.department }
+    });
+    return this.staffRepository.save(staffEntity);
   }
 
   getAllStaff(): Promise<StaffEntity[]> {
-    return this.staffRepository.find();
+    return this.staffRepository.find({relations : ["department"]});
   }
 
   async getStaffById(id: number): Promise<StaffEntity | null> {
@@ -34,7 +37,11 @@ export class StaffRepositoryImpl implements StaffRepository {
     id: number,
     staffUpdateDto: UpdateStaffDto,
   ): Promise<StaffEntity | null> {
-    await this.staffRepository.update(id, staffUpdateDto);
+    const updateData = {
+      ...staffUpdateDto,
+      department: staffUpdateDto.department ? { id: staffUpdateDto.department } : undefined,
+    };
+    await this.staffRepository.update(id, updateData);
     return this.getStaffById(id);
   }
   async deleteStaffById(id: number): Promise<void> {
@@ -47,4 +54,5 @@ export class StaffRepositoryImpl implements StaffRepository {
   getStaffByPosition(position: string): Promise<StaffEntity[]> {
     return this.staffRepository.find({ where: { position } });
   }
+  
 }

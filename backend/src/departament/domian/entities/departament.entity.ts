@@ -1,0 +1,36 @@
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  OneToMany,
+} from 'typeorm';
+import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+
+@Entity('departments')
+export class DepartmentEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column()
+  name: string;
+
+  @Column({default:""})
+  description: string;
+
+  @Column({default:" ",nullable:true})
+  phoneNumber: string;
+
+  @Column({unique:true , default:" "})
+  code:string
+
+  @CreateDateColumn({ type: 'timestamp' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedAt: Date;
+
+  @OneToMany(() => StaffEntity, (staff) => staff.department, { cascade: true }) 
+  staff: StaffEntity[]; 
+}

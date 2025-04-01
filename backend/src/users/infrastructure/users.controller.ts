@@ -7,7 +7,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { CreateuserCase } from '../application/uses-cases/createUserCase.usecases';
+import { CreateUserUseCase } from '../application/uses-cases/createUserCase.usecases';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
@@ -16,12 +16,10 @@ import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.uses
 @Controller('users')
 export class UserController {
   constructor(
-    private readonly createUserCase: CreateuserCase,
+    private readonly createUserCase: CreateUserUseCase,
     private readonly updateUserCase: UpdateUserUseCase,
     private readonly userRepository: UserRepositoryImpl,
   ) {}
-
-  @ApiTags('Users')
   @Get()
   @ApiResponse({ status: 200, description: 'Users found' })
   @ApiResponse({ status: 404, description: 'Users not found' })
