@@ -76,6 +76,6 @@ export class UpdateStaffDto {
 
     @IsNumber()
     @IsNotEmpty()
-    departmentId?: number;
+    department?: number;
     
 }

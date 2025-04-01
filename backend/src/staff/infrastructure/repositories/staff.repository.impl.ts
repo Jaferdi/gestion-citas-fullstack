@@ -23,7 +23,7 @@ export class StaffRepositoryImpl implements StaffRepository {
   }
 
   getAllStaff(): Promise<StaffEntity[]> {
-    return this.staffRepository.find();
+    return this.staffRepository.find({relations : ["department"]});
   }
 
   async getStaffById(id: number): Promise<StaffEntity | null> {
@@ -37,7 +37,11 @@ export class StaffRepositoryImpl implements StaffRepository {
     id: number,
     staffUpdateDto: UpdateStaffDto,
   ): Promise<StaffEntity | null> {
-    await this.staffRepository.update(id, staffUpdateDto);
+    const updateData = {
+      ...staffUpdateDto,
+      department: staffUpdateDto.department ? { id: staffUpdateDto.department } : undefined,
+    };
+    await this.staffRepository.update(id, updateData);
     return this.getStaffById(id);
   }
   async deleteStaffById(id: number): Promise<void> {
@@ -49,10 +53,6 @@ export class StaffRepositoryImpl implements StaffRepository {
   }
   getStaffByPosition(position: string): Promise<StaffEntity[]> {
     return this.staffRepository.find({ where: { position } });
-  }
-
-  async findByIds(ids: number[]): Promise<StaffEntity[]> {
-    return this.staffRepository.findBy({ id: In(ids) });
   }
   
 }

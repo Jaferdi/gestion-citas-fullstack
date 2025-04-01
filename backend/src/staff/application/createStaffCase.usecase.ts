@@ -13,7 +13,7 @@ export class CreateStaffCase {
   async execute(staffDto: CreateStaffDto): Promise<StaffEntity> {
     
     const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
-    const departamentExist = await this.departmentRepository.getDepartamentById(staffDto.department)
+    const departamentExist = staffDto.department ? await this.departmentRepository.getDepartamentById(staffDto.department) : undefined;
   
 
     if (!departamentExist) {
@@ -30,8 +30,9 @@ export class CreateStaffCase {
       ...staffDto,
       password: hashedPassword,
       department: departamentExist.id, 
+
     };
-    return  await this.staffRepository.createStaff(newStaff );
+    return  await this.staffRepository.createStaff(newStaff);
   }
 }
 
