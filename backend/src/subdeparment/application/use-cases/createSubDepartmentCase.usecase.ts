@@ -14,7 +14,7 @@ export class CreateSubDepartmentCase {
     createSubDepartmentDto: CreateSubDepartmentDto,
   ): Promise<SubDepartmentEntity> {
     const department = await this.departmentRepository.getDepartmentById(
-      createSubDepartmentDto.departmentId,
+      createSubDepartmentDto.department,
     );
 
     if (!department) {
@@ -23,7 +23,7 @@ export class CreateSubDepartmentCase {
 
     const subDepartment = await this.subDepartmentRepository.createSubDepartment({
       ...createSubDepartmentDto,
-      departmentId: department.id,
+      department: department.id,
     });
 
     if (!subDepartment) {

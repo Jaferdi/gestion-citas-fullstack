@@ -4,7 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { SubDepartmentRepository } from 'src/departament copy/domian/interfaces/subDepartment.repository';
 import { SubDepartmentEntity } from 'src/departament copy/domian/entities/subdepartament.entity';
 import { CreateSubDepartmentDto } from 'src/departament copy/domian/dto/create-subdepartment.dto';
-import { UpdateDepartamentDto } from 'src/departament/domian/dto/update-departament.dto';
+import { UpdateSubDepartmentDto } from 'src/departament copy/domian/dto/update-subdepartment.dto';
 @Injectable()
 export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   constructor(
@@ -16,11 +16,11 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   async createSubDepartment(
     subdepartment: CreateSubDepartmentDto,
   ): Promise<SubDepartmentEntity> {
-    const departament = this.subDepartmentRepository.create({
+    const subdepartament = this.subDepartmentRepository.create({
       ...subdepartment,
-      department: { id: subdepartment.departmentId },
+      department: { id: subdepartment.department },
     });
-    return await this.subDepartmentRepository.save(departament);
+    return await this.subDepartmentRepository.save(subdepartament);
   }
   //Get all Departments
   getAllSubDepartment(): Promise<SubDepartmentEntity[]> {
@@ -38,9 +38,15 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   //Update department
   async updateSubDepartment(
     id: number,
-    DepartamentUpdateDto: UpdateDepartamentDto,
+    subDepartamentUpdateDto: UpdateSubDepartmentDto,
   ): Promise<SubDepartmentEntity | null> {
-    await this.subDepartmentRepository.update(id, DepartamentUpdateDto);
+    const updateData={
+      ...subDepartamentUpdateDto,
+      department: subDepartamentUpdateDto.department
+      ? { id: subDepartamentUpdateDto.department }
+      : undefined,
+    }
+    await this.subDepartmentRepository.update(id, updateData);
     return this.getSubDepartmentById(id);
   }
   //Delete department

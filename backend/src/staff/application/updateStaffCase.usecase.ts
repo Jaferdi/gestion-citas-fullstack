@@ -17,48 +17,39 @@ export class UpdateStaffUseCase {
   async execute(id: number, staffDto: UpdateStaffDto): Promise<StaffEntity> {
     const staff = await this.staffRepository.getStaffById(id);
     if (!staff) {
-      throw new HttpException(
-        `Staff with id ${id} not found`,
-        HttpStatus.NOT_FOUND,
-      );
+      throw new HttpException(`Staff with id ${id} not found`, HttpStatus.NOT_FOUND);
     }
 
-    const departamentExist = staffDto.department
-      ? await this.departmentRepository.getDepartmentById(staffDto.department)
-      : undefined;
-    if (!departamentExist) {
-      throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
+    let departmentId = staff.department?.id;
+    if (staffDto.department) {
+      const department = await this.departmentRepository.getDepartmentById(staffDto.department);
+      if (!department) {
+        throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
+      }
+      departmentId = department.id;
     }
-    const subdepartmentExist = staffDto.subdepartment
-      ? await this.subdepartmentRepository.getSubDepartmentById(
-          staffDto.subdepartment,
-        )
-      : undefined;
 
-    if (!subdepartmentExist) {
-      throw new HttpException('SubDepartment not found', HttpStatus.NOT_FOUND);
+    let subdepartmentId = staff.subdepartment?.id;
+    if (staffDto.subdepartment) {
+      const subdepartment = await this.subdepartmentRepository.getSubDepartmentById(staffDto.subdepartment);
+      if (!subdepartment) {
+        throw new HttpException('SubDepartment not found', HttpStatus.NOT_FOUND);
+      }
+      subdepartmentId = subdepartment.id;
     }
-    let password = staff.password;
-    if (staffDto.password) {
-      password = await bcrypt.hash(staffDto.password, 10);
-    }
+
+    const password = staffDto.password ? await bcrypt.hash(staffDto.password, 10) : staff.password;
 
     const updatedData = {
       ...staffDto,
       password,
-      department: departamentExist.id,
-      subdepartment : subdepartmentExist.id
+      department: departmentId,
+      subdepartment: subdepartmentId,
     };
 
-    const updatedStaff = await this.staffRepository.updateStaff(
-      id,
-      updatedData,
-    );
+    const updatedStaff = await this.staffRepository.updateStaff(id, updatedData);
     if (!updatedStaff) {
-      throw new HttpException(
-        `Failed to update staff with id ${id}`,
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw new HttpException(`Failed to update staff with id ${id}`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     return updatedStaff;

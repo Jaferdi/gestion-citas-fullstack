@@ -43,5 +43,5 @@ export class CreateSubDepartmentDto {
     example: 1,
   })
   @IsNotEmpty()
-  departmentId: number;
+  department: number;
 }

@@ -57,8 +57,8 @@ export class StaffEntity {
   @JoinColumn({ name: 'departmentId' })  
   department: DepartmentEntity;
 
-  @ManyToOne(() => SubDepartmentEntity, (subdepartment) => subdepartment.staff)
+  @ManyToOne(() => SubDepartmentEntity, (subdepartment) => subdepartment.staff,{
+    onDelete: 'CASCADE',})
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
-  
 }

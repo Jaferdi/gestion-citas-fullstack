@@ -42,5 +42,5 @@ export class UpdateSubDepartmentDto {
     example: 1,
   })
   @IsOptional()
-  departmentId?: number;
+  department?: number;
 }
