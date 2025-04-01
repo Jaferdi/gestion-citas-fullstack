@@ -1,19 +1,18 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
-import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 
 @Injectable()
-export class CreateDepartmentCase {
+export class DeleteDepartmentCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}
 
-  async execute(createDepartmentDto: CreateDepartamentDto): Promise<DepartmentEntity> {
-    const codeExist = createDepartmentDto.code ? await this.departmentRepository.getDepartmentBycode(createDepartmentDto.code):null;
-    if (codeExist) {
-      throw new HttpException('Department code already exists', HttpStatus.BAD_REQUEST);
+  async execute(departmentId:number):Promise<string> {
+    const departamentExists = await this.departmentRepository.getDepartmentById(departmentId);
+    if (!departamentExists) {
+      throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
-    return await this.departmentRepository.createDepartament(createDepartmentDto);
-  }
+    await this.departmentRepository.deleteDepartmentById(departmentId);
+    return "Department deleted successfully"
+    }
 }

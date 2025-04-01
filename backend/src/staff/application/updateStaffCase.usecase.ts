@@ -22,7 +22,7 @@ export class UpdateStaffUseCase {
     }
 
     const departamentExist = staffDto.department
-      ? await this.departmentRepository.getDepartamentById(
+      ? await this.departmentRepository.getDepartmentById(
           staffDto.department,
         )
       : undefined;

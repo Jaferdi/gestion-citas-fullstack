@@ -14,6 +14,6 @@ export class CreateDepartmentCase {
     if (codeExist) {
       throw new HttpException('Department code already exists', HttpStatus.BAD_REQUEST);
     }
-    return await this.departmentRepository.createDepartament(createDepartmentDto);
+    return await this.departmentRepository.createDepartment(createDepartmentDto);
   }
 }

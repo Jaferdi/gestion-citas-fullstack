@@ -6,7 +6,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
 import { UpdateDepartamentDto } from 'src/departament/domian/dto/update-departament.dto';
 
-
 @Injectable()
 export class DepartamentRepositoryImpl implements DepartamentRepository {
   constructor(
@@ -15,37 +14,39 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   ) {}
 
   //Create Departament
-  async createDepartament(department: CreateDepartamentDto): Promise<DepartmentEntity> {
-    const departament= this.departmentRepository.create(department)
+  async createDepartment(
+    department: CreateDepartamentDto,
+  ): Promise<DepartmentEntity> {
+    const departament = this.departmentRepository.create(department);
     return await this.departmentRepository.save(departament);
   }
-
-  getAllDepartament(): Promise<DepartmentEntity[]> {
+  //Get all Departments
+  getAllDepartment(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
-      relations: ['staff'], 
+      relations: ['staff'],
     });
   }
-
-  getDepartamentById(id: number): Promise<DepartmentEntity | null> {
+  //Get Department by Id
+  getDepartmentById(id: number): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne({
       where: { id },
       relations: ['staff'],
     });
   }
-
-  async updateDepartament(
+  //Update department
+  async updateDepartment(
     id: number,
     DepartamentUpdateDto: UpdateDepartamentDto,
   ): Promise<DepartmentEntity | null> {
     await this.departmentRepository.update(id, DepartamentUpdateDto);
-    return this.getDepartamentById(id);
+    return this.getDepartmentById(id);
   }
-  async deleteDepartamentById(id: number): Promise<void> {
+  //Delete department
+  async deleteDepartmentById(id: number): Promise<void> {
     await this.departmentRepository.delete(id);
   }
-
-  getDepartmentBycode(code:string):Promise<DepartmentEntity | null>{
-    return this.departmentRepository.findOne({where: {code}})
+  //Get Deparment by Code
+  getDepartmentBycode(code: string): Promise<DepartmentEntity | null> {
+    return this.departmentRepository.findOne({ where: { code } });
   }
-
 }

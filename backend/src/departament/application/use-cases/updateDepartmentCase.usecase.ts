@@ -10,12 +10,12 @@ export class UpdateDepartmentCase {
   ) {}
 
   async execute(id:number, updataDepartmentDto: UpdateDepartamentDto): Promise<DepartmentEntity | null> {
-    const departament = await this.departmentRepository.getDepartamentById(id)
+    const departament = await this.departmentRepository.getDepartmentById(id)
 
     if(!departament){
       throw new HttpException(`Deparment with id ${id} not found`, HttpStatus.NOT_FOUND);
     }
 
-    return await this.departmentRepository.updateDepartament(id,updataDepartmentDto);
+    return await this.departmentRepository.updateDepartment(id,updataDepartmentDto);
   }
 }

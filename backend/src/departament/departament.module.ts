@@ -6,10 +6,11 @@ import { DepartamentRepositoryImpl } from './infrastructure/repositories/departa
 import { CreateDepartmentCase } from './application/use-cases/createDepartmentCase.usecase';
 import { StaffModule } from 'src/staff/staff.module';
 import { UpdateDepartmentCase } from './application/use-cases/updateDepartmentCase.usecase';
+import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCase.usecase';
 @Module({
   imports: [TypeOrmModule.forFeature([DepartmentEntity]),forwardRef(() => StaffModule)],
   controllers: [DepartamentController],
-  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase],
+  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase,DeleteDepartmentCase],
   exports:[DepartamentRepositoryImpl]
 })
 export class DepartamentModule {}

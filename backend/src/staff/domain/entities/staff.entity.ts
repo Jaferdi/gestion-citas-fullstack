@@ -51,7 +51,9 @@ export class StaffEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @ManyToOne(() => DepartmentEntity, (department) => department.staff)
+  @ManyToOne(() => DepartmentEntity, (department) => department.staff, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'departmentId' })  
   department: DepartmentEntity;
   

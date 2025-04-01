@@ -14,6 +14,7 @@ import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/reposi
 import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { UpdateDepartamentDto } from '../domian/dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
+import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
 
 @Controller('department')
 export class DepartamentController {
@@ -21,6 +22,7 @@ export class DepartamentController {
     private readonly createDepartmentUseCase: CreateDepartmentCase,
     private readonly departamentRepository: DepartamentRepositoryImpl,
     private readonly updateDepartmentCase: UpdateDepartmentCase,
+    private readonly deleteDepartmentCase: DeleteDepartmentCase,
   ) {}
   //Create Staff
   @Post('/create')
@@ -37,7 +39,7 @@ export class DepartamentController {
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllStaff() {
-    return this.departamentRepository.getAllDepartament();
+    return this.departamentRepository.getAllDepartment();
   }
 
   //Get staff By Id
@@ -47,7 +49,7 @@ export class DepartamentController {
   @ApiResponse({ status: 200, description: 'Department found' })
   @ApiResponse({ status: 404, description: 'Department not found' })
   getStaffById(@Param('id') id: number) {
-    return this.departamentRepository.getDepartamentById(id);
+    return this.departamentRepository.getDepartmentById(id);
   }
 
   @Put('/update/:id')
@@ -61,5 +63,18 @@ export class DepartamentController {
   @ApiResponse({ status: 404, description: 'Department not found' })
   updateDepartment(@Param('id') id: number, @Body() updatedepartment: UpdateDepartamentDto) {
     return this.updateDepartmentCase.execute(id, updatedepartment);
+  }
+
+  @Delete('/delete/:id')
+  @ApiOperation({ summary: 'Delete a Department' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the Department to delete',
+    type: Number,
+  })
+  @ApiResponse({ status: 200, description: 'Department deleted' })
+  @ApiResponse({ status: 404, description: 'Department not found' })
+  deleteDepartment(@Param('id') id: number) {
+    return this.deleteDepartmentCase.execute(id);
   }
 }

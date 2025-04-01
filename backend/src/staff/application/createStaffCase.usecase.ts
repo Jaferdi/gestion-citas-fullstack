@@ -13,7 +13,7 @@ export class CreateStaffCase {
   async execute(staffDto: CreateStaffDto): Promise<StaffEntity> {
     
     const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
-    const departamentExist = staffDto.department ? await this.departmentRepository.getDepartamentById(staffDto.department) : undefined;
+    const departamentExist = staffDto.department ? await this.departmentRepository.getDepartmentById(staffDto.department) : undefined;
   
 
     if (!departamentExist) {
