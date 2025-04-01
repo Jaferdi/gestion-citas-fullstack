@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SubDepartmentRepository } from 'src/departament copy/domian/interfaces/subDepartment.repository';
-import { SubDepartmentEntity } from 'src/departament copy/domian/entities/subdepartament.entity';
-import { CreateSubDepartmentDto } from 'src/departament copy/domian/dto/create-subdepartment.dto';
-import { UpdateSubDepartmentDto } from 'src/departament copy/domian/dto/update-subdepartment.dto';
+import { SubDepartmentRepository } from 'src/subdepartment/domian/interfaces/subDepartment.repository';
+import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
+import { CreateSubDepartmentDto } from 'src/subdepartment/domian/dto/create-subdepartment.dto';
+import { UpdateSubDepartmentDto } from 'src/subdepartment/domian/dto/update-subdepartment.dto';
 @Injectable()
 export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   constructor(

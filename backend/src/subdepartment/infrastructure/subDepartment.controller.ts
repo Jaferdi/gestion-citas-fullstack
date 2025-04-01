@@ -11,7 +11,7 @@ import {
 import { CreateSubDepartmentCase } from '../application/use-cases/createSubDepartmentCase.usecase';
 import { SubDepartmentRepositoryImpl } from './repositories/subDepartment.repository.impl';
 import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
-import { CreateSubDepartmentDto } from 'src/departament copy/domian/dto/create-subdepartment.dto';
+import { CreateSubDepartmentDto } from '../domian/dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from '../domian/dto/update-subdepartment.dto';
 import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
