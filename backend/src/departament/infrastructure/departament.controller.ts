@@ -6,12 +6,12 @@ import {
   Param,
   Patch,
   Delete,
+  Put,
 } from '@nestjs/common';
 import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
 import { CreateDepartmentUseCase } from 'src/departament/application/use-cases/createDepartamentUseCase.usecase';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { NotFoundException } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 
 @Controller('department')
@@ -20,7 +20,7 @@ export class DepartamentController {
     private readonly createDepartmentUseCase: CreateDepartmentUseCase,
     private readonly departamentRepository: DepartamentRepositoryImpl,
   ) {}
-
+  //Create Staff
   @Post('/create')
   @ApiOperation({ summary: 'Create a new staff member' }) // Operation description
   @ApiResponse({ status: 200, description: 'Staff created' })
@@ -38,7 +38,7 @@ export class DepartamentController {
      return this.departamentRepository.getAllDepartament();
    }
 
-
+   //Get staff By Id
    @Get('/:id')
      @ApiOperation({ summary: 'Get department by ID' })
      @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
@@ -47,5 +47,7 @@ export class DepartamentController {
      getStaffById(@Param('id') id: number) {
        return this.departamentRepository.getDepartamentById(id);
      }
+
+
 
 }

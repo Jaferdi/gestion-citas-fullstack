@@ -16,8 +16,8 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
 
   //Create Departament
   async createDepartament(department: CreateDepartamentDto): Promise<DepartmentEntity> {
-    await this.departmentRepository.create(department)
-    return await this.departmentRepository.save(department);
+    const departament= this.departmentRepository.create(department)
+    return await this.departmentRepository.save(departament);
   }
 
   getAllDepartament(): Promise<DepartmentEntity[]> {
@@ -26,7 +26,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     });
   }
 
-  async getDepartamentById(id: number): Promise<DepartmentEntity | null> {
+  getDepartamentById(id: number): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne({
       where: { id },
       relations: ['staff'],
@@ -42,6 +42,10 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   }
   async deleteDepartamentById(id: number): Promise<void> {
     await this.departmentRepository.delete(id);
+  }
+
+  getDepartmentBycode(code:string):Promise<DepartmentEntity | null>{
+    return this.departmentRepository.findOne({where: {code}})
   }
 
 }

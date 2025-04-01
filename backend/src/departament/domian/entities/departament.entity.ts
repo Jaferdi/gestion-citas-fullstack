@@ -13,7 +13,7 @@ export class DepartmentEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar', length: 255 })
+  @Column()
   name: string;
 
   @Column({default:""})
@@ -21,6 +21,9 @@ export class DepartmentEntity {
 
   @Column({default:" ",nullable:true})
   phoneNumber: string;
+
+  @Column({unique:true , default:" "})
+  code:string
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
