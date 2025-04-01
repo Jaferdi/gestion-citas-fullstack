@@ -3,12 +3,13 @@ import { DepartamentController } from './infrastructure/departament.controller';
 import { DepartmentEntity } from './domian/entities/departament.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DepartamentRepositoryImpl } from './infrastructure/repositories/departament.repository.impl';
-import { CreateDepartmentUseCase } from './application/use-cases/createDepartamentUseCase.usecase';
+import { CreateDepartmentCase } from './application/use-cases/createDepartmentCase.usecase';
 import { StaffModule } from 'src/staff/staff.module';
+import { UpdateDepartmentCase } from './application/use-cases/updateDepartmentCase.usecase';
 @Module({
   imports: [TypeOrmModule.forFeature([DepartmentEntity]),forwardRef(() => StaffModule)],
   controllers: [DepartamentController],
-  providers: [DepartamentRepositoryImpl,CreateDepartmentUseCase],
+  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase],
   exports:[DepartamentRepositoryImpl]
 })
 export class DepartamentModule {}

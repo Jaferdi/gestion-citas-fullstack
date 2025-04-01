@@ -4,7 +4,7 @@ import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departam
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 
 @Injectable()
-export class CreateDepartmentUseCase {
+export class CreateDepartmentCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}

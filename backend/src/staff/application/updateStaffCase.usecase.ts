@@ -17,7 +17,7 @@ export class UpdateStaffUseCase {
     if (!staff) {
       throw new HttpException(
         `Staff with id ${id} not found`,
-        HttpStatus.NOT_FOUND,
+        HttpStatus.NOT_FOUND
       );
     }
 
