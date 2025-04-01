@@ -24,31 +24,31 @@ export class DepartamentController {
     private readonly updateDepartmentCase: UpdateDepartmentCase,
     private readonly deleteDepartmentCase: DeleteDepartmentCase,
   ) {}
-  //Create Staff
+  //Create Department
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new staff member' }) // Operation description
-  @ApiResponse({ status: 200, description: 'Staff created' })
+  @ApiOperation({ summary: 'Create a new department' }) // Operation description
+  @ApiResponse({ status: 200, description: 'Department created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
-  @ApiResponse({ status: 500, description: 'Email exists' })
+  @ApiResponse({ status: 500, description: 'Internet several Error' })
   create(@Body() departmentDto: CreateDepartamentDto) {
     return this.createDepartmentUseCase.execute(departmentDto);
   }
 
-  // Get all staff members
+  // Get all Department 
   @Get()
-  @ApiOperation({ summary: 'Get all department members' })
+  @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
-  getAllStaff() {
+  getAllDepartments() {
     return this.departamentRepository.getAllDepartment();
   }
 
-  //Get staff By Id
+  //Get Department By Id
   @Get('/:id')
   @ApiOperation({ summary: 'Get department by ID' })
   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
   @ApiResponse({ status: 200, description: 'Department found' })
   @ApiResponse({ status: 404, description: 'Department not found' })
-  getStaffById(@Param('id') id: number) {
+  getDepartmentById(@Param('id') id: number) {
     return this.departamentRepository.getDepartmentById(id);
   }
 

@@ -1,3 +1,4 @@
+import { SubDepartmentEntity } from 'src/departament copy/domian/entities/subdepartament.entity';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import {
   Entity,
@@ -52,9 +53,12 @@ export class StaffEntity {
   updatedAt: Date;
 
   @ManyToOne(() => DepartmentEntity, (department) => department.staff, {
-    onDelete: 'CASCADE',
-  })
+    onDelete: 'CASCADE',})
   @JoinColumn({ name: 'departmentId' })  
   department: DepartmentEntity;
-  
+
+  @ManyToOne(() => SubDepartmentEntity, (subdepartment) => subdepartment.staff,{
+    onDelete: 'CASCADE',})
+  @JoinColumn({ name: 'subdepartmentId' })
+  subdepartment: SubDepartmentEntity;
 }
