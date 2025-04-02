@@ -38,7 +38,7 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   getProcedureByIdWithAllRelations(id: number): Promise<ProceduresEntity | null> {
     return this.proceduresRepository.findOne({
       where:{id},
-      relations: ['department','subdeparment','user','staff']
+      relations: ['department','subdepartment','user','staff']
     })
   }
   async updateProcedures(id: number, procedureDto: UpdateProcedureDto): Promise<ProceduresEntity | null> {
@@ -61,8 +61,8 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
     };
     
-    await this.proceduresRepository.update(id, updatedData);
-    return this.getProcedureById(id)
+    await this.proceduresRepository.save(updatedData);
+    return this.getProcedureByIdWithAllRelations(id)
     
   }
   

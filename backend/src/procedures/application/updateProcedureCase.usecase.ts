@@ -58,11 +58,8 @@ export class UpdateProcedureUseCase {
       }
     }
 
-   
     if (procedureDto.staff) {
-      const staff = await this.staffRepository.getStaffById(
-        procedureDto.staff,
-      );
+      const staff = await this.staffRepository.getStaffById(procedureDto.staff);
       if (!staff) {
         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
       }
@@ -79,7 +76,7 @@ export class UpdateProcedureUseCase {
       user: procedureDto.user ?? procedure.user?.id,
       staff: procedureDto.staff ?? procedure.staff?.id,
     };
-    
+
     const updatedProcedure = await this.procedureRepository.updateProcedures(
       id,
       updatedData,
