@@ -1,0 +1,76 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Put,
+} from '@nestjs/common';
+import { CreateProcedureDto } from '../domain/dto/create-procedures.dto';
+import { ProceduresRepositoryImpl } from './repositories/procedures.repository.impl';
+import { CreateProcedureCase } from '../application/createProceduresCase.usecase';
+import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+
+@ApiTags('Procedures')
+@Controller('procedure')
+export class ProcedureController {
+  constructor(
+    private readonly createProcedureCase: CreateProcedureCase,
+    private readonly procedureRepository: ProceduresRepositoryImpl,
+  ) {}
+
+  // Create a new procedure
+  @Post('/create')
+  @ApiOperation({ summary: 'Create a new procedure' }) // Operation description
+  @ApiResponse({ status: 200, description: 'Procedure created' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  @ApiResponse({ status: 500, description: 'Procedure already exists' })
+  create(@Body() createProcedureDto: CreateProcedureDto) {
+    return this.createProcedureCase.execute(createProcedureDto);
+  }
+
+  // Get all procedures
+  @Get()
+  @ApiOperation({ summary: 'Get all procedures' })
+  @ApiResponse({ status: 200, description: 'List of all procedures' })
+  getAllStaff() {
+    return this.procedureRepository.getAllProcedures();
+  }
+
+  // Get all procedures with all relations
+  @Get('/with-relations')
+  @ApiOperation({ summary: 'Get all procedures with all related data' })
+  @ApiResponse({ status: 200, description: 'List of all procedures with relations' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  getAllProceduresWithAllRelations() {
+    return this.procedureRepository.getAllProceduresWithAllRelations();
+  }
+
+  // Get procedure by ID
+  @Get('/:id')
+  @ApiOperation({ summary: 'Get procedure by ID' })
+  @ApiParam({ name: 'id', description: 'ID of the procedure', type: Number })
+  @ApiResponse({ status: 200, description: 'Procedure found' })
+  @ApiResponse({ status: 404, description: 'Procedure not found' })
+  getProcedureById(@Param('id') id: number) {
+    return this.procedureRepository.getProceduresById(id);
+  }
+
+  // Update staff member
+ 
+  // Delete procedure
+  @Delete('/delete/:id')
+  @ApiOperation({ summary: 'Delete a procedure' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the procedure to delete',
+    type: Number,
+  })
+  @ApiResponse({ status: 200, description: 'Procedure deleted' })
+  @ApiResponse({ status: 404, description: 'Procedure not found' })
+  deleteProcedure(@Param('id') id: number) {
+    return this.procedureRepository.deleteProceduresById(id);
+  }
+}

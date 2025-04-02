@@ -14,7 +14,7 @@ export class CreateProcedureDto {
   })
   @IsOptional()
   @IsString()
-  title?: string;
+  title: string;
 
   @ApiProperty({
     example: 'New description of the procedure',
@@ -50,18 +50,18 @@ export class CreateProcedureDto {
   @IsString({ each: true })
   uploadedFiles: string[];
 
-  @ApiProperty({ example: 2, description: 'Updated department ID' })
+  @ApiProperty({ example: 1, description: 'Updated department ID' })
   @IsOptional()
   @IsNumber()
   departmentId: number;
 
-  @ApiProperty({ example: 3, description: 'Updated sub-department ID' })
+  @ApiProperty({ example: 1, description: 'Updated sub-department ID' })
   @IsOptional()
   @IsNumber()
   subdepartmentId: number;
 
   @ApiProperty({
-    example: 10,
+    example: 1,
     description: 'Updated user ID requesting the procedure',
   })
   @IsOptional()
@@ -69,7 +69,7 @@ export class CreateProcedureDto {
   userId: number;
 
   @ApiProperty({
-    example: 6,
+    example: 1,
     description: 'Updated staff ID managing the procedure',
   })
   @IsOptional()

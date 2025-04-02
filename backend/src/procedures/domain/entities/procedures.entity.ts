@@ -5,6 +5,7 @@ import {
   ManyToOne,
   CreateDateColumn,
   JoinColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
@@ -22,31 +23,34 @@ export class ProceduresEntity {
   @Column({ type: 'text' })
   description: string;
 
-  @Column({ default: 'pendiente' }) // Ejemplo de valores: pendiente, en proceso, finalizado
+  @Column({ default: 'pending' })
   status: string;
 
-  @Column('simple-array', { nullable: true }) // Guardará los nombres de archivos requeridos separados por comas
-  archivosRequeridos?: string[];
+  @Column({ type: 'json', nullable: true })
+  requiredFiles?: string[];
 
-  @Column('simple-array', { nullable: true }) // Guardará los archivos subidos por el usuario
-  archivosSubidos?: string[];
+  @Column({ type: 'json', nullable: true })
+  uploadedFiles?: string[];
 
   @ManyToOne(() => DepartmentEntity, (department) => department.procedures)
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
 
-  @ManyToOne(() => SubDepartmentEntity, (subdepartment) => subdepartment.procedures, { nullable: true })
+  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures, { nullable: true })
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment?: SubDepartmentEntity;
-  
+
   @ManyToOne(() => UsersEntity, (user) => user.procedures)
   @JoinColumn({ name: 'user_id' })
   user: UsersEntity;
-  
+
   @ManyToOne(() => StaffEntity, (staff) => staff.procedures)
   @JoinColumn({ name: 'staff_id' })
   staff: StaffEntity;
-  
-  @CreateDateColumn()
+
+  @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
+
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedAt: Date;
 }

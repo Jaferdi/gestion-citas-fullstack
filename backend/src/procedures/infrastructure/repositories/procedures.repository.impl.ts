@@ -27,7 +27,7 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   }
   getAllProceduresWithAllRelations(): Promise<ProceduresEntity[]> {
     return this.proceduresRepository.find({
-      relations: ['department','subdeparment','user','staff']
+      relations: ['department','subdepartment','user','staff']
     });
   }
   getProceduresById(id: number): Promise<ProceduresEntity | null> {

@@ -1,0 +1,18 @@
+import { Module } from '@nestjs/common';
+import { ProcedureController } from './infrastructure/procedures.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProceduresEntity } from './domain/entities/procedures.entity';
+import { ProceduresRepositoryImpl } from './infrastructure/repositories/procedures.repository.impl';
+import { CreateProcedureCase } from './application/createProceduresCase.usecase';
+import { DepartamentModule } from 'src/departament/departament.module';
+import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
+import { UsersModule } from 'src/users/users.module';
+import { StaffModule } from 'src/staff/staff.module';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([ProceduresEntity]),DepartamentModule,SubDeparmentModule,UsersModule,StaffModule],
+  controllers: [ProcedureController],
+  providers: [CreateProcedureCase, ProceduresRepositoryImpl,],
+  exports:[ProceduresRepositoryImpl]
+})
+export class ProcedureModule {}
