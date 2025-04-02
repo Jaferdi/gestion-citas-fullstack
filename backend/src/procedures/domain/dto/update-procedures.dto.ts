@@ -1,4 +1,4 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import {
   IsString,
   IsOptional,
@@ -8,7 +8,7 @@ import {
 } from 'class-validator';
 
 export class UpdateProcedureDto {
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: 'Name Change',
     description: 'Updated title of the procedure',
   })
@@ -16,7 +16,7 @@ export class UpdateProcedureDto {
   @IsString()
   title?: string;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: 'New description of the procedure',
     description: 'Updated procedure details',
   })
@@ -24,7 +24,7 @@ export class UpdateProcedureDto {
   @IsString()
   description?: string;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: 'in progress',
     description: 'Updated procedure status (pending, in progress, completed)',
   })
@@ -32,7 +32,7 @@ export class UpdateProcedureDto {
   @IsEnum(['pending', 'in progress', 'completed'])
   status?: string;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: ['Passport', 'Residence Permit'],
     description: 'Updated list of required files for the procedure',
   })
@@ -41,7 +41,7 @@ export class UpdateProcedureDto {
   @IsString({ each: true })
   requiredFiles?: string[];
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: ['new_document.pdf'],
     description: 'Updated list of files uploaded by the user',
   })
@@ -50,17 +50,17 @@ export class UpdateProcedureDto {
   @IsString({ each: true })
   uploadedFiles?: string[];
 
-  @ApiPropertyOptional({ example: 2, description: 'Updated department ID' })
+  @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()
   @IsNumber()
   departmentId?: number;
 
-  @ApiPropertyOptional({ example: 3, description: 'Updated sub-department ID' })
+  @ApiProperty({ example: 3, description: 'Updated sub-department ID' })
   @IsOptional()
   @IsNumber()
   subdepartmentId?: number;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: 10,
     description: 'Updated user ID requesting the procedure',
   })
@@ -68,7 +68,7 @@ export class UpdateProcedureDto {
   @IsNumber()
   userId?: number;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: 6,
     description: 'Updated staff ID managing the procedure',
   })

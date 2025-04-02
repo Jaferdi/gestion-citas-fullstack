@@ -7,7 +7,7 @@ import {
   IsEnum,
 } from 'class-validator';
 
-export class UpdateProcedureDto {
+export class CreateProcedureDto {
   @ApiProperty({
     example: 'Name Change',
     description: 'Updated title of the procedure',
