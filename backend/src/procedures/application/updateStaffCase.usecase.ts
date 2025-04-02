@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
-import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
+import { UpdateStaffDto } from '../domain/dto/update-procedures.dto';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { StaffEntity } from '../domain/entities/procedures.entity';
 import { SubDepartmentRepositoryImpl } from 'src/departament copy/infrastructure/repositories/subDepartment.repository.impl';

@@ -8,8 +8,8 @@ import {
   Delete,
   Put,
 } from '@nestjs/common';
-import { CreateStaffDto } from '../domain/dto/create-staff.dto';
-import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
+import { CreateStaffDto } from '../domain/dto/create-procedures.dto';
+import { UpdateStaffDto } from '../domain/dto/update-procedures.dto';
 import { StaffRepositoryImpl } from './repositories/staff.repository.impl';
 import { CreateStaffCase } from '../application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from '../application/updateStaffCase.usecase';

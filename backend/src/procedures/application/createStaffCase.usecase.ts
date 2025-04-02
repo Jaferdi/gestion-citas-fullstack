@@ -1,5 +1,5 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateStaffDto } from '../domain/dto/create-staff.dto';
+import { CreateStaffDto } from '../domain/dto/create-procedures.dto';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/departament copy/infrastructure/repositories/subDepartment.repository.impl';

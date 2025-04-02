@@ -1,5 +1,5 @@
-import { CreateStaffDto } from "../dto/create-staff.dto";
-import { UpdateStaffDto } from "../dto/update-staff.dto";
+import { CreateStaffDto } from "../dto/create-procedures.dto";
+import { UpdateStaffDto } from "../dto/update-procedures.dto";
 import { StaffEntity } from "../entities/procedures.entity";
 
 export interface StaffRepository {
