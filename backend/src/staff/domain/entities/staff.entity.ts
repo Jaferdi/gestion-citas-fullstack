@@ -1,4 +1,4 @@
-import { SubDepartmentEntity } from 'src/departament copy/domian/entities/subdepartament.entity';
+import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import {
   Entity,
@@ -8,7 +8,9 @@ import {
   UpdateDateColumn,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
+import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 
 @Entity('staff')
 export class StaffEntity {
@@ -61,4 +63,7 @@ export class StaffEntity {
     onDelete: 'CASCADE',})
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
+
+  @OneToMany(() => ProceduresEntity, (procedures) => procedures.staff)
+  procedures: ProceduresEntity[];
 }

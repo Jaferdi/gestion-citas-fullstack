@@ -1,9 +1,11 @@
+import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
 
 @Entity('users')
@@ -37,4 +39,8 @@ export class UsersEntity {
 
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
+ 
+  @OneToMany(() => ProceduresEntity, (procedures) => procedures.user)
+  procedures: ProceduresEntity[];
+
 }

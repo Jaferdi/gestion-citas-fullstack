@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
+import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 
 @Entity('subdepartments')
 export class SubDepartmentEntity {
@@ -42,4 +43,7 @@ export class SubDepartmentEntity {
 
   @OneToMany(() => StaffEntity, (staff) => staff.subdepartment, { cascade: true })
   staff: StaffEntity[];
+
+  @OneToMany(() => ProceduresEntity, (procedures) => procedures.subdepartment)
+  procedures: ProceduresEntity[];
 }
