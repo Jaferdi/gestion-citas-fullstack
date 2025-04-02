@@ -13,32 +13,32 @@ export class CreateProcedureCase {
   constructor( private readonly procedureRepository :  ProceduresRepositoryImpl,private readonly userRepository : UserRepositoryImpl,private readonly staffRepository: StaffRepositoryImpl, private readonly departmentRepository: DepartamentRepositoryImpl , private readonly subDepartmentRepository : SubDepartmentRepositoryImpl) {}
 
   async execute(procedureDto: CreateProcedureDto): Promise<ProceduresEntity> {
-    const department = await this.departmentRepository.getDepartmentById(procedureDto.departmentId);
+    const department = await this.departmentRepository.getDepartmentById(procedureDto.department);
     if (!department) {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
-    const user = await this.userRepository.getUserById(procedureDto.userId);
+    const user = await this.userRepository.getUserById(procedureDto.user);
     if (!user) {
       throw new HttpException('User not found', HttpStatus.NOT_FOUND);
     }
 
-    const staff= await this.staffRepository.getStaffById(procedureDto.staffId)
+    const staff= await this.staffRepository.getStaffById(procedureDto.staff)
     if (!staff) {
       throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
     }
 
-    const subdepartment = await this.subDepartmentRepository.getSubDepartmentById(procedureDto.subdepartmentId)
+    const subdepartment = await this.subDepartmentRepository.getSubDepartmentById(procedureDto.subdepartment)
     if (!subdepartment) {
       throw new HttpException('Subdeparment not found', HttpStatus.NOT_FOUND);
     }
 
     const procedure = await this.procedureRepository.createProcedures({
       ...procedureDto,
-      departmentId: department.id,
-      userId: user?.id,
-      staffId:staff.id,
-      subdepartmentId:subdepartment.id
+      department: department.id,
+      user: user?.id,
+      staff:staff.id,
+      subdepartment:subdepartment.id
     })
 
     if(!procedure){

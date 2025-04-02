@@ -53,12 +53,12 @@ export class UpdateProcedureDto {
   @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()
   @IsNumber()
-  departmentId?: number;
+  department?: number;
 
   @ApiProperty({ example: 3, description: 'Updated sub-department ID' })
   @IsOptional()
   @IsNumber()
-  subdepartmentId?: number;
+  subdepartment?: number;
 
   @ApiProperty({
     example: 10,
@@ -66,7 +66,7 @@ export class UpdateProcedureDto {
   })
   @IsOptional()
   @IsNumber()
-  userId?: number;
+  user?: number;
 
   @ApiProperty({
     example: 6,
@@ -74,5 +74,5 @@ export class UpdateProcedureDto {
   })
   @IsOptional()
   @IsNumber()
-  staffId?: number;
+  staff?: number;
 }

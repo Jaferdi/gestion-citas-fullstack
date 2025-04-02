@@ -29,22 +29,19 @@ export class UpdateProcedureUseCase {
       );
     }
 
-    let departmentId = procedure.department?.id;
-    if (procedureDto.departmentId) {
+    if (procedureDto.department) {
       const department = await this.departmentRepository.getDepartmentById(
-        procedureDto.departmentId,
+        procedureDto.department,
       );
       if (!department) {
         throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
       }
-      departmentId = department.id;
     }
 
-    let subdepartmentId = procedure.subdepartment?.id;
-    if (procedureDto.subdepartmentId) {
+    if (procedureDto.subdepartment) {
       const subdepartment =
         await this.subDepartmentRepository.getSubDepartmentById(
-          procedureDto.subdepartmentId,
+          procedureDto.subdepartment,
         );
       if (!subdepartment) {
         throw new HttpException(
@@ -52,41 +49,42 @@ export class UpdateProcedureUseCase {
           HttpStatus.NOT_FOUND,
         );
       }
-      subdepartmentId = subdepartment.id;
     }
 
-    let userId = procedure.user?.id;
-    if (procedureDto.userId) {
-      const user = await this.userRepository.getUserById(procedureDto.userId);
+    if (procedureDto.user) {
+      const user = await this.userRepository.getUserById(procedureDto.user);
       if (!user) {
         throw new HttpException('User not found', HttpStatus.NOT_FOUND);
       }
-      userId = user.id;
     }
 
-    let staffId = procedure.staff?.id;
-    if (procedureDto.staffId) {
+   
+    if (procedureDto.staff) {
       const staff = await this.staffRepository.getStaffById(
-        procedureDto.staffId,
+        procedureDto.staff,
       );
       if (!staff) {
         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
       }
-      staffId = staff.id;
     }
 
     const updatedData = {
-      ...procedureDto,
-      department: departmentId,
-      subdepartment: subdepartmentId,
-      user: userId,
-      staff: staffId,
+      title: procedureDto.title ?? procedure.title,
+      description: procedureDto.description ?? procedure.description,
+      status: procedureDto.status ?? procedure.status,
+      requiredFiles: procedureDto.requiredFiles ?? procedure.requiredFiles,
+      uploadedFiles: procedureDto.uploadedFiles ?? procedure.uploadedFiles,
+      department: procedureDto.department ?? procedure.department?.id,
+      subdepartment: procedureDto.subdepartment ?? procedure.subdepartment?.id,
+      user: procedureDto.user ?? procedure.user?.id,
+      staff: procedureDto.staff ?? procedure.staff?.id,
     };
-
+    
     const updatedProcedure = await this.procedureRepository.updateProcedures(
       id,
       updatedData,
     );
+
     if (!updatedProcedure) {
       throw new HttpException(
         `Failed to update Procedure with id ${id}`,

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -15,10 +15,10 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   async createProcedures(procedures: CreateProcedureDto): Promise<ProceduresEntity> {
     const prodecuresEntity= this.proceduresRepository.create({
       ...procedures,
-      department: {id: procedures.departmentId},
-      subdepartment : {id:procedures.subdepartmentId},
-      user: {id:procedures.userId},
-      staff: {id:procedures.staffId},
+      department: {id: procedures.department},
+      subdepartment : {id:procedures.subdepartment},
+      user: {id:procedures.user},
+      staff: {id:procedures.staff},
     })
     return this.proceduresRepository.save(prodecuresEntity)
   }
@@ -42,24 +42,30 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
     })
   }
   async updateProcedures(id: number, procedureDto: UpdateProcedureDto): Promise<ProceduresEntity | null> {
-    const updateData = {
-      ...procedureDto,
-      department: procedureDto.departmentId
-        ? { id: procedureDto.departmentId }
-        : undefined,
-      subdepartment: procedureDto.subdepartmentId
-        ? { id: procedureDto.subdepartmentId }
-        : undefined,
-      user: procedureDto.userId
-        ? { id: procedureDto.userId }
-        : undefined,
-      staff: procedureDto.staffId
-        ? { id: procedureDto.staffId }
-        : undefined,
-      };
-      await this.proceduresRepository.update(id, updateData);
-      return this.getProcedureById(id);
+    const procedure = await this.getProcedureById(id);
+    if (!procedure) {
+      throw new HttpException(
+        `Procedure with id ${id} not found`,
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    const updatedData = {
+      title: procedureDto.title ?? procedure.title,
+      description: procedureDto.description ?? procedure.description,
+      status: procedureDto.status ?? procedure.status,
+      requiredFiles: procedureDto.requiredFiles ?? procedure.requiredFiles ?? undefined,
+      uploadedFiles: procedureDto.uploadedFiles ?? procedure.uploadedFiles ?? undefined,
+      department: procedureDto.department ? { id: procedureDto.department } : procedure.department,
+      subdepartment: procedureDto.subdepartment ? { id: procedureDto.subdepartment } : procedure.subdepartment,
+      user: procedureDto.user ? { id: procedureDto.user } : procedure.user,
+      staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
+    };
+    
+    await this.proceduresRepository.update(id, updatedData);
+    return this.getProcedureById(id)
+    
   }
+  
 
   async deleteProceduresById(id: number): Promise<void> {
     await this.proceduresRepository.delete(id);

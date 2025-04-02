@@ -8,11 +8,13 @@ import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
+import { DeleteProcedureCase } from './application/deleteProcedureCase.usecase';
+import { UpdateProcedureUseCase } from './application/updateProcedureCase.usecase';
 
 @Module({
   imports: [TypeOrmModule.forFeature([ProceduresEntity]),DepartamentModule,SubDeparmentModule,UsersModule,StaffModule],
   controllers: [ProcedureController],
-  providers: [CreateProcedureCase, ProceduresRepositoryImpl,],
+  providers: [CreateProcedureCase, ProceduresRepositoryImpl,DeleteProcedureCase,UpdateProcedureUseCase],
   exports:[ProceduresRepositoryImpl]
 })
 export class ProcedureModule {}

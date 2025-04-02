@@ -20,7 +20,7 @@ export class ProceduresEntity {
   @Column()
   title: string;
 
-  @Column({ type: 'text' })
+  @Column({ default:""})
   description: string;
 
   @Column({ default: 'pending' })
