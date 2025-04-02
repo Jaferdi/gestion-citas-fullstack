@@ -5,7 +5,9 @@ import { ProceduresEntity } from "../entities/procedures.entity";
 export interface ProceduresRepository {
   createProcedures(procedures: CreateProcedureDto): Promise<ProceduresEntity>;
   getAllProcedures(): Promise<ProceduresEntity[]>;
+  getAllProceduresWithAllRelations():Promise<ProceduresEntity[]>;
   getProceduresById(id: number): Promise<ProceduresEntity |null>;
+  getProceduresByIdWithAllRelations(id: number): Promise<ProceduresEntity |null>;
   updateProcedures(id: number, Procedures: UpdateProcedureDto): Promise<ProceduresEntity|null>;
-  deleteStaffById(id: number): Promise<void>;
+  deleteProceduresById(id: number): Promise<void>;
 }

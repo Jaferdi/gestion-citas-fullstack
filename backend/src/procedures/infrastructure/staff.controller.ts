@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { CreateStaffDto } from '../domain/dto/create-procedures.dto';
 import { UpdateStaffDto } from '../domain/dto/update-procedures.dto';
-import { StaffRepositoryImpl } from './repositories/staff.repository.impl';
+import { StaffRepositoryImpl } from './repositories/procedures.repository.impl';
 import { CreateStaffCase } from '../application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from '../application/updateStaffCase.usecase';
 import { DeleteStaffCase } from '../application/deleteStaffCase.usecase';

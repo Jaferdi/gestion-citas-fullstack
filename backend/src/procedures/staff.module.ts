@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { StaffController } from './infrastructure/staff.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { StaffEntity } from './domain/entities/procedures.entity';
-import { StaffRepositoryImpl } from './infrastructure/repositories/staff.repository.impl';
+import { StaffRepositoryImpl } from './infrastructure/repositories/procedures.repository.impl';
 import { CreateStaffCase } from './application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
 import { DeleteStaffCase } from './application/deleteStaffCase.usecase';

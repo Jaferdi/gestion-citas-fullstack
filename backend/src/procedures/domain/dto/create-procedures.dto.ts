@@ -22,7 +22,7 @@ export class CreateProcedureDto {
   })
   @IsOptional()
   @IsString()
-  description?: string;
+  description: string;
 
   @ApiProperty({
     example: 'in progress',
@@ -30,7 +30,7 @@ export class CreateProcedureDto {
   })
   @IsOptional()
   @IsEnum(['pending', 'in progress', 'completed'])
-  status?: string;
+  status: string;
 
   @ApiProperty({
     example: ['Passport'],
@@ -39,7 +39,7 @@ export class CreateProcedureDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  requiredFiles?: string[];
+  requiredFiles: string[];
 
   @ApiProperty({
     example: ['new_document.pdf'],
@@ -48,17 +48,17 @@ export class CreateProcedureDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  uploadedFiles?: string[];
+  uploadedFiles: string[];
 
   @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()
   @IsNumber()
-  departmentId?: number;
+  departmentId: number;
 
   @ApiProperty({ example: 3, description: 'Updated sub-department ID' })
   @IsOptional()
   @IsNumber()
-  subdepartmentId?: number;
+  subdepartmentId: number;
 
   @ApiProperty({
     example: 10,
@@ -66,7 +66,7 @@ export class CreateProcedureDto {
   })
   @IsOptional()
   @IsNumber()
-  userId?: number;
+  userId: number;
 
   @ApiProperty({
     example: 6,
@@ -74,5 +74,5 @@ export class CreateProcedureDto {
   })
   @IsOptional()
   @IsNumber()
-  staffId?: number;
+  staffId: number;
 }
