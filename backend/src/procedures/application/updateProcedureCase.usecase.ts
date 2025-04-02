@@ -21,7 +21,7 @@ export class UpdateProcedureUseCase {
     id: number,
     procedureDto: UpdateProcedureDto,
   ): Promise<ProceduresEntity> {
-    const procedure = await this.procedureRepository.getProceduresById(id);
+    const procedure = await this.procedureRepository.getProcedureById(id);
     if (!procedure) {
       throw new HttpException(
         `Procedure with id ${id} not found`,

@@ -30,62 +30,38 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       relations: ['department','subdepartment','user','staff']
     });
   }
-  getProceduresById(id: number): Promise<ProceduresEntity | null> {
+  getProcedureById(id: number): Promise<ProceduresEntity | null> {
     return this.proceduresRepository.findOne({
       where:{id}
     })
   }
-  getProceduresByIdWithAllRelations(id: number): Promise<ProceduresEntity | null> {
+  getProcedureByIdWithAllRelations(id: number): Promise<ProceduresEntity | null> {
     return this.proceduresRepository.findOne({
       where:{id},
       relations: ['department','subdeparment','user','staff']
     })
   }
-  async updateProcedures(id: number, Procedures: UpdateProcedureDto): Promise<ProceduresEntity | null> {
-    throw new Error('Method not implemented.');
+  async updateProcedures(id: number, procedureDto: UpdateProcedureDto): Promise<ProceduresEntity | null> {
+    const updateData = {
+      ...procedureDto,
+      department: procedureDto.departmentId
+        ? { id: procedureDto.departmentId }
+        : undefined,
+      subdepartment: procedureDto.subdepartmentId
+        ? { id: procedureDto.subdepartmentId }
+        : undefined,
+      user: procedureDto.userId
+        ? { id: procedureDto.userId }
+        : undefined,
+      staff: procedureDto.staffId
+        ? { id: procedureDto.staffId }
+        : undefined,
+      };
+      await this.proceduresRepository.update(id, updateData);
+      return this.getProcedureById(id);
   }
+
   async deleteProceduresById(id: number): Promise<void> {
     await this.proceduresRepository.delete(id);
   }
-
-  // getAllStaff(): Promise<StaffEntity[]> {
-  //   return this.staffRepository.find({
-  //     relations: ['department', 'subdepartment'],
-  //   });
-  // }
-
-  // async getStaffById(id: number): Promise<StaffEntity | null> {
-  //   return this.staffRepository.findOne({
-  //     where: { id },
-  //     relations: ['department', 'subdepartment'], 
-  //   });
-  // }
-  
-
-  // async updateStaff(
-  //   id: number,
-  //   staffUpdateDto: UpdateStaffDto,
-  // ): Promise<StaffEntity | null> {
-  //   const updateData = {
-  //     ...staffUpdateDto,
-  //     department: staffUpdateDto.department
-  //       ? { id: staffUpdateDto.department }
-  //       : undefined,
-  //     subdepartment: staffUpdateDto.subdepartment
-  //       ? { id: staffUpdateDto.subdepartment }
-  //       : undefined,
-  //   };
-  //   await this.staffRepository.update(id, updateData);
-  //   return this.getStaffById(id);
-  // }
-  // async deleteStaffById(id: number): Promise<void> {
-  //   await this.staffRepository.delete(id);
-  // }
-
-  // getStaffByEmail(email: string): Promise<StaffEntity | null> {
-  //   return this.staffRepository.findOne({ where: { email } });
-  // }
-  // getStaffByPosition(position: string): Promise<StaffEntity[]> {
-  //   return this.staffRepository.find({ where: { position } });
-  // }
 }

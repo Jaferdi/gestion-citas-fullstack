@@ -13,6 +13,8 @@ import { ProceduresRepositoryImpl } from './repositories/procedures.repository.i
 import { CreateProcedureCase } from '../application/createProceduresCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { DeleteProcedureCase } from '../application/deleteProcedureCase.usecase';
+import { UpdateProcedureUseCase } from '../application/updateProcedureCase.usecase';
+import { UpdateProcedureDto } from '../domain/dto/update-procedures.dto';
 
 @ApiTags('Procedures')
 @Controller('procedure')
@@ -21,6 +23,7 @@ export class ProcedureController {
     private readonly createProcedureCase: CreateProcedureCase,
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly deleteProcedureCase: DeleteProcedureCase,
+    private readonly updateProcedureCase:  UpdateProcedureUseCase
   ) {}
 
   // Create a new procedure
@@ -57,7 +60,20 @@ export class ProcedureController {
   @ApiResponse({ status: 200, description: 'Procedure found' })
   @ApiResponse({ status: 404, description: 'Procedure not found' })
   getProcedureById(@Param('id') id: number) {
-    return this.procedureRepository.getProceduresById(id);
+    return this.procedureRepository.getProcedureById(id);
+  }
+  // Update procedure
+  @Patch('/update/:id')
+  @ApiOperation({ summary: 'Update a procedure' })
+  @ApiParam({ name: 'id', description: 'ID of the procedure to update', type: Number })
+  @ApiResponse({ status: 200, description: 'Procedure updated' })
+  @ApiResponse({ status: 404, description: 'Procedure not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  updateProcedure(
+    @Param('id') id: number,
+    @Body() updateProcedureDto: UpdateProcedureDto,
+  ) {
+    return this.updateProcedureCase.execute(id, updateProcedureDto);
   }
  
   // Delete procedure

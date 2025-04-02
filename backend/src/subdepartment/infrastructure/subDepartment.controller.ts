@@ -61,8 +61,8 @@ export class SubDepartamentController {
   })
   @ApiResponse({ status: 200, description: 'Subdepartment updated' })
   @ApiResponse({ status: 404, description: 'Subdepartment not found' })
-  updateSubDepartment(@Param('id') id: number, @Body() updatedepartment: UpdateSubDepartmentDto) {
-    return this.updateSubDepartmentCase.execute(id, updatedepartment);
+  updateSubDepartment(@Param('id') id: number, @Body() updatesubdepartment: UpdateSubDepartmentDto) {
+    return this.updateSubDepartmentCase.execute(id, updatesubdepartment);
   }
 
   @Delete('/delete/:id')
