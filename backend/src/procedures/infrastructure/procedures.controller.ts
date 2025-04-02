@@ -12,6 +12,7 @@ import { CreateProcedureDto } from '../domain/dto/create-procedures.dto';
 import { ProceduresRepositoryImpl } from './repositories/procedures.repository.impl';
 import { CreateProcedureCase } from '../application/createProceduresCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { DeleteProcedureCase } from '../application/deleteProcedureCase.usecase';
 
 @ApiTags('Procedures')
 @Controller('procedure')
@@ -19,11 +20,12 @@ export class ProcedureController {
   constructor(
     private readonly createProcedureCase: CreateProcedureCase,
     private readonly procedureRepository: ProceduresRepositoryImpl,
+    private readonly deleteProcedureCase: DeleteProcedureCase,
   ) {}
 
   // Create a new procedure
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new procedure' }) // Operation description
+  @ApiOperation({ summary: 'Create a new procedure' }) 
   @ApiResponse({ status: 200, description: 'Procedure created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Procedure already exists' })
@@ -57,8 +59,6 @@ export class ProcedureController {
   getProcedureById(@Param('id') id: number) {
     return this.procedureRepository.getProceduresById(id);
   }
-
-  // Update staff member
  
   // Delete procedure
   @Delete('/delete/:id')
@@ -70,7 +70,7 @@ export class ProcedureController {
   })
   @ApiResponse({ status: 200, description: 'Procedure deleted' })
   @ApiResponse({ status: 404, description: 'Procedure not found' })
-  deleteProcedure(@Param('id') id: number) {
-    return this.procedureRepository.deleteProceduresById(id);
+  deleteProcedureById(@Param('id') id: number) {
+    return this.deleteProcedureCase.execute(id);
   }
 }
