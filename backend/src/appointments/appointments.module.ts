@@ -8,14 +8,14 @@ import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
-// import { DeleteProcedureCase } from './application/deleteProcedureCase.usecase';
-// import { UpdateProcedureUseCase } from './application/updateProcedureCase.usecase';
+import { DeleteAppointmentCase } from './application/deleteAppointmentCase.usecase';
+import { UpdateAppointmentUseCase } from './application/updateAppointmentCase.usecase';
 import { ProcedureModule } from 'src/procedures/procedures.module';
 
 @Module({
   imports: [TypeOrmModule.forFeature([AppointmentEntity]),DepartamentModule,SubDeparmentModule,UsersModule,StaffModule,ProcedureModule],
   controllers: [AppointmentsController],
-  providers: [CreateAppointmentCase, AppointmentRepositoryImpl],
+  providers: [CreateAppointmentCase, AppointmentRepositoryImpl,DeleteAppointmentCase,UpdateAppointmentUseCase],
   exports:[AppointmentRepositoryImpl]
 })
 export class AppointmentsModule {}

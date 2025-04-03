@@ -34,10 +34,6 @@ export class UpdateAppointmentDto {
   @IsEnum(['pending', 'in_progress', 'completed', 'declined'])
   status?: 'pending' | 'in_progress' | 'completed' | 'declined';
 
-  @ApiProperty({
-    description: 'Unique appointment code',
-    example: 'APPT12345',
-  })
   @IsOptional()
   @IsString()
   code?: string;
@@ -50,27 +46,27 @@ export class UpdateAppointmentDto {
   @IsBoolean()
   isCita?: boolean;
 
-  @ApiProperty({ description: 'User ID', example: 1, required: false })
+  @ApiProperty({ description: 'User ID', example: 1 })
   @IsOptional()
   @IsNumber()
   user?: number;
 
-  @ApiProperty({ description: 'Staff ID', example: 2, required: false })
+  @ApiProperty({ description: 'Staff ID', example: 2 })
   @IsOptional()
   @IsNumber()
   staff?: number;
 
-  @ApiProperty({ description: 'Procedure ID', example: 3, required: false })
+  @ApiProperty({ description: 'Procedure ID', example: 3 })
   @IsOptional()
   @IsNumber()
   procedure?: number;
 
-  @ApiProperty({ description: 'Department ID', example: 4, required: false })
+  @ApiProperty({ description: 'Department ID', example: 4 })
   @IsOptional()
   @IsNumber()
   department?: number;
 
-  @ApiProperty({ description: 'Subdepartment ID', example: 5, required: false })
+  @ApiProperty({ description: 'Subdepartment ID', example: 5 })
   @IsOptional()
   @IsNumber()
   subdepartment?: number;

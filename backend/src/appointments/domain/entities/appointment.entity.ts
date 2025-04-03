@@ -16,40 +16,43 @@ export class AppointmentEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({nullable: false })
+  @Column({ nullable: false })
   description: string;
 
   @Column({ type: 'timestamp', nullable: false })
   date: Date;
 
-  @Column({ type: 'enum', enum: ['pending', 'in_progress', 'completed', 'declined'], default: 'pending', nullable: false })
+  @Column({
+    type: 'enum',
+    enum: ['pending', 'in_progress', 'completed', 'declined'],
+    default: 'pending',
+    nullable: false,
+  })
   status: 'pending' | 'in_progress' | 'completed' | 'declined';
 
-  @Column({ type: 'varchar', length: 5, unique: true, nullable: false })
+  @Column({length: 5, unique: true, default:""} )
   code: string;
 
   @Column({ type: 'boolean', default: false })
   isCita: boolean;
 
-  @ManyToOne(() => UsersEntity, { nullable: false })
+  @ManyToOne(() => UsersEntity)
   @JoinColumn({ name: 'user_id' })
   user: UsersEntity;
 
-  @ManyToOne(() => StaffEntity, { nullable: false })
+  @ManyToOne(() => StaffEntity)
   @JoinColumn({ name: 'staff_id' })
   staff: StaffEntity;
 
-  @ManyToOne(() => ProceduresEntity, { nullable: false })
+  @ManyToOne(() => ProceduresEntity)
   @JoinColumn({ name: 'procedure_id' })
   procedure: ProceduresEntity;
 
-  @ManyToOne(() => DepartmentEntity, { nullable: false })
+  @ManyToOne(() => DepartmentEntity)
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
 
-  @ManyToOne(() => SubDepartmentEntity, { nullable: false })
+  @ManyToOne(() => SubDepartmentEntity)
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment: SubDepartmentEntity;
-
 }
-

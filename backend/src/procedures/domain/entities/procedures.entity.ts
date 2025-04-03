@@ -38,7 +38,7 @@ export class ProceduresEntity {
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
 
-  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures, { nullable: true })
+  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures)
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment?: SubDepartmentEntity;
 

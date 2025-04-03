@@ -1,6 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { AppointmentRepositoryImpl, ProceduresRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
+import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { AppointmentEntity } from '../domain/entities/appointment.entity';
@@ -66,19 +67,27 @@ async execute(
       }
     }
 
+    if(appointmentDto.procedure){
+        const procedure = await this.procedureRepository.getProcedureById(appointmentDto.procedure)
+        if(!procedure){
+            throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND)
+        }
+    }
+    if (!appointment) {
+      throw new Error(`Appointment with id ${id} not found`);
+    }
     const updatedData = {
-      title: appointmentDto.title ?? appointment.title,
       description: appointmentDto.description ?? appointment.description,
       status: appointmentDto.status ?? appointment.status,
-      requiredFiles: appointmentDto.requiredFiles ?? appointment.requiredFiles,
-      uploadedFiles: appointmentDto.uploadedFiles ?? appointment.uploadedFiles,
+      code:appointment.code, 
+      date: appointmentDto.date ??  appointment.date,   
       department: appointmentDto.department ?? appointment.department?.id,
       subdepartment: appointmentDto.subdepartment ?? appointment.subdepartment?.id,
       user: appointmentDto.user ?? appointment.user?.id,
       staff: appointmentDto.staff ?? appointment.staff?.id,
     };
 
-    const updatedappointment = await this.appointmentRepository.updateappointments(
+    const updatedappointment = await this.appointmentRepository.updateAppointment(
       id,
       updatedData,
     );
