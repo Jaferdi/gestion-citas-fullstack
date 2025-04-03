@@ -12,12 +12,14 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
 import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
+import { DeleteUserCase } from '../application/uses-cases/deleteUserCase.usecase';
 
 @Controller('users')
 export class UserController {
   constructor(
     private readonly createUserCase: CreateUserUseCase,
     private readonly updateUserCase: UpdateUserUseCase,
+    private readonly deleteUserCase:DeleteUserCase,
     private readonly userRepository: UserRepositoryImpl,
   ) {}
   //Get all users
@@ -60,7 +62,7 @@ export class UserController {
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Delete user by ID' })
   async deleteUser(@Param('id') id: number) {
-    return this.userRepository.deleteUserById(id);
+    return this.deleteUserCase.execute(id);
   }
   //Get user by role
   @Get('/role/:role')

@@ -11,4 +11,5 @@ export interface AppointmentRepository {
   updateAppointment(id: number, appointment: UpdateAppointmentDto): Promise<AppointmentEntity|null>;
   deleteAppointmentById(id: number): Promise<void>;
   getAppointmentByCode(code:string): Promise<AppointmentEntity |null>
+  findOne(options:object): Promise<AppointmentEntity | null> 
 }

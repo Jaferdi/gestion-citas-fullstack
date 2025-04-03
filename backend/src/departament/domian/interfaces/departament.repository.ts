@@ -8,4 +8,6 @@ export interface DepartamentRepository {
   getDepartmentById(id: number): Promise<DepartmentEntity |null>;
   updateDepartment(id: number, Departament: UpdateDepartamentDto): Promise<DepartmentEntity|null>;
   deleteDepartmentById(id: number): Promise<void>;
+  getDepartmentBycode(code: string): Promise<DepartmentEntity | null> 
+  findOne(options: object): Promise<DepartmentEntity | null>
 }
