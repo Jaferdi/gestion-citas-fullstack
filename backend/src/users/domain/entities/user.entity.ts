@@ -1,3 +1,4 @@
+import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import {
   Entity,
@@ -42,5 +43,8 @@ export class UsersEntity {
  
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.user)
   procedures: ProceduresEntity[];
+
+  @OneToMany(() => AppointmentEntity, (appointment) => appointment.user)
+  appointments: AppointmentEntity[];
 
 }

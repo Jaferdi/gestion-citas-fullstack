@@ -11,6 +11,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 
 @Entity('staff')
 export class StaffEntity {
@@ -66,4 +67,8 @@ export class StaffEntity {
 
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.staff)
   procedures: ProceduresEntity[];
+  
+  @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
+  appointments: AppointmentEntity[];
+
 }

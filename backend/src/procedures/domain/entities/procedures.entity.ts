@@ -6,11 +6,13 @@ import {
   CreateDateColumn,
   JoinColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
 import { UsersEntity } from 'src/users/domain/entities/user.entity';
 import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 
 @Entity('procedures')
 export class ProceduresEntity {
@@ -36,9 +38,12 @@ export class ProceduresEntity {
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
 
-  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures, { nullable: true })
+  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures)
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment?: SubDepartmentEntity;
+
+  @OneToMany(() => AppointmentEntity, (appointment) => appointment.procedure)
+  appointments: AppointmentEntity[];
 
   @ManyToOne(() => UsersEntity, (user) => user.procedures)
   @JoinColumn({ name: 'user_id' })

@@ -8,7 +8,7 @@ import { UsersEntity } from 'src/users/domain/entities/user.entity';
 export class CreateUserUseCase {
   constructor(private readonly userRepository: UserRepositoryImpl) {}
 
-  async execute(userDto: CreateUserDto): Promise<string> {
+  async execute(userDto: CreateUserDto): Promise<UsersEntity> {
     const staffEmailExist = await this.userRepository.getUserByEmail(
       userDto.email,
     );
@@ -23,9 +23,7 @@ export class CreateUserUseCase {
       ...userDto,
       password: hashedPassword,
     };
-
-    await this.userRepository.createUser(staffWithHashedPassword);
-
-    return 'Staff created successfully';
+    
+    return await this.userRepository.createUser(staffWithHashedPassword);;
   }
 }

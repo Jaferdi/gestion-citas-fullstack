@@ -11,6 +11,7 @@ import {
 import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 
 @Entity('subdepartments')
 export class SubDepartmentEntity {
@@ -46,4 +47,8 @@ export class SubDepartmentEntity {
 
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.subdepartment)
   procedures: ProceduresEntity[];
+
+  @OneToMany(() => AppointmentEntity, (appointment) => appointment.subdepartment)
+  appointments: AppointmentEntity[];
+
 }

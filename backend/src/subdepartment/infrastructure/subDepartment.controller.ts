@@ -24,17 +24,17 @@ export class SubDepartamentController {
     private readonly updateSubDepartmentCase: UpdateSubDepartmentCase,
     private readonly deleteSubDepartmentCase: DeleteSubDepartmentCase,
   ) {}
-  //Create Staff
+  //Create Subdepartment
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new staff member' })
-  @ApiResponse({ status: 200, description: 'Staff created' })
+  @ApiOperation({ summary: 'Create a new Subdepartment member' })
+  @ApiResponse({ status: 200, description: 'Subdepartment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Email exists' })
   createSubDepartment(@Body() subdepartmentDto: CreateSubDepartmentDto) {
     return this.createSubDepartmentUseCase.execute(subdepartmentDto);
   }
 
-  // Get all staff members
+  // Get all Subdepartment members
   @Get()
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
@@ -42,7 +42,7 @@ export class SubDepartamentController {
     return this.subDepartamentRepository.getAllSubDepartment();
   }
 
-  //Get staff By Id
+  //Get Subdepartment By Id
   @Get('/:id')
   @ApiOperation({ summary: 'Get Subdepartment by ID' })
   @ApiParam({ name: 'id', description: 'ID of the Subdepartment', type: Number })

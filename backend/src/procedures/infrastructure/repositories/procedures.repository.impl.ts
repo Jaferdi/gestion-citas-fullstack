@@ -53,19 +53,18 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       title: procedureDto.title ?? procedure.title,
       description: procedureDto.description ?? procedure.description,
       status: procedureDto.status ?? procedure.status,
-      requiredFiles: procedureDto.requiredFiles ?? procedure.requiredFiles ?? undefined,
-      uploadedFiles: procedureDto.uploadedFiles ?? procedure.uploadedFiles ?? undefined,
+      requiredFiles: procedureDto.requiredFiles ?? procedure?.requiredFiles,
+      uploadedFiles: procedureDto.uploadedFiles ?? procedure?.uploadedFiles,
       department: procedureDto.department ? { id: procedureDto.department } : procedure.department,
       subdepartment: procedureDto.subdepartment ? { id: procedureDto.subdepartment } : procedure.subdepartment,
       user: procedureDto.user ? { id: procedureDto.user } : procedure.user,
       staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
     };
     
-    await this.proceduresRepository.save(updatedData);
+    await this.proceduresRepository.update(id,updatedData);
     return this.getProcedureByIdWithAllRelations(id)
     
   }
-  
 
   async deleteProceduresById(id: number): Promise<void> {
     await this.proceduresRepository.delete(id);
