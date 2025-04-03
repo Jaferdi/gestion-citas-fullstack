@@ -11,7 +11,7 @@ import { StaffModule } from 'src/staff/staff.module';
 import { DeleteAppointmentCase } from './application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from './application/updateAppointmentCase.usecase';
 import { ProcedureModule } from 'src/procedures/procedures.module';
-import { CodeGenerationService } from 'src/commons/services/code-geneartion.service';
+import { CodeGenerationService } from 'src/commons/services/code-generation.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([AppointmentEntity]),forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => ProcedureModule)],

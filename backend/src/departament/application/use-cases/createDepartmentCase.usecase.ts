@@ -1,8 +1,8 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
-import { CodeGenerationService } from 'src/commons/services/code-geneartion.service';
+import { CodeGenerationService } from 'src/commons/services/code-generation.service';
 
 @Injectable()
 export class CreateDepartmentCase {
