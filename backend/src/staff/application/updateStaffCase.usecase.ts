@@ -4,7 +4,7 @@ import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.reposi
 import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { StaffEntity } from '../domain/entities/staff.entity';
-import { SubDepartmentRepositoryImpl } from 'src/departament copy/infrastructure/repositories/subDepartment.repository.impl';
+import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 
 @Injectable()
 export class UpdateStaffUseCase {

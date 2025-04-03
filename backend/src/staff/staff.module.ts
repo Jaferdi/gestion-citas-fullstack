@@ -7,7 +7,7 @@ import { CreateStaffCase } from './application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
 import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
-import { SubDeparmentModule } from 'src/departament copy/subDepartment.module';
+import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 
 @Module({
   imports: [TypeOrmModule.forFeature([StaffEntity]),DepartamentModule,SubDeparmentModule],
