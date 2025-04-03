@@ -6,9 +6,10 @@ import { DepartamentModule } from './departament/departament.module';
 import * as dotenv from "dotenv";
 import { SubDeparmentModule } from './subdepartment/subDepartment.module';
 import { ProcedureModule } from './procedures/procedures.module';
+import { AppointmentsModule } from './appointments/appointments.module';
 dotenv.config();
 @Module({
-  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule],
+  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule],
   controllers: [],
   providers: [],
 })

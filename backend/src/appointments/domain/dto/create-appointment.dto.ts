@@ -33,8 +33,7 @@ export class CreateAppointmentDto {
   @IsNotEmpty()
   @IsEnum(['pending', 'in_progress', 'completed', 'declined'])
   status: 'pending' | 'in_progress' | 'completed' | 'declined';
-
-  @ApiProperty({ description: 'Unique appointment code', example: 'APPT12345' })
+  
   @IsNotEmpty()
   @IsString()
   code: string;

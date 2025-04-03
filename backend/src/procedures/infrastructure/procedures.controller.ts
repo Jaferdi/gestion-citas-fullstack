@@ -40,7 +40,7 @@ export class ProcedureController {
   @Get()
   @ApiOperation({ summary: 'Get all procedures' })
   @ApiResponse({ status: 200, description: 'List of all procedures' })
-  getAllStaff() {
+  getAllProcedures() {
     return this.procedureRepository.getAllProcedures();
   }
 

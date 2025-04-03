@@ -25,7 +25,7 @@ export class AppointmentEntity {
   @Column({ type: 'enum', enum: ['pending', 'in_progress', 'completed', 'declined'], default: 'pending', nullable: false })
   status: 'pending' | 'in_progress' | 'completed' | 'declined';
 
-  @Column({ type: 'varchar', length: 10, unique: true, nullable: false })
+  @Column({ type: 'varchar', length: 5, unique: true, nullable: false })
   code: string;
 
   @Column({ type: 'boolean', default: false })

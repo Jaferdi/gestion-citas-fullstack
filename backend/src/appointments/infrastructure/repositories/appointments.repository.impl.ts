@@ -11,14 +11,27 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     @InjectRepository(AppointmentEntity)
     private readonly appointmentRepository: Repository<AppointmentEntity>,
   ) {}
-  createAppointment(appointment: CreateAppointmentDto): Promise<AppointmentEntity> {
-    throw new Error('Method not implemented.');
+  
+  async createAppointment(appointment: CreateAppointmentDto): Promise<AppointmentEntity> {
+    const appointmentEntity = this.appointmentRepository.create({
+      ...appointment,
+      department: { id: appointment.department },  
+      subdepartment: { id: appointment.subdepartment },
+      user: { id: appointment.user },
+      staff: { id: appointment.staff },
+      procedure: { id: appointment.procedure },
+    });
+  
+    return this.appointmentRepository.save(appointmentEntity);
   }
-  getAllAppointment(): Promise<AppointmentEntity[]> {
-    throw new Error('Method not implemented.');
+  
+ async getAllAppointment(): Promise<AppointmentEntity[]> {
+    return this.appointmentRepository.find();
   }
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
-    throw new Error('Method not implemented.');
+    return this.appointmentRepository.find({
+      relations :['department','subdepartment','staff', 'user', 'procedure']
+    })
   }
   getAppointmentById(id: number): Promise<AppointmentEntity | null> {
     throw new Error('Method not implemented.');
@@ -31,6 +44,9 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   }
   deleteAppointmentById(id: number): Promise<void> {
     throw new Error('Method not implemented.');
+  }
+  async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
+    return this.appointmentRepository.findOne({ where: { code } });
   }
   
   // async createProcedures(procedures: CreateProcedureDto): Promise<ProceduresEntity> {
