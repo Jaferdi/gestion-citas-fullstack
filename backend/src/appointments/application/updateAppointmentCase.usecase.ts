@@ -68,7 +68,6 @@ export class UpdateAppointmentUseCase {
         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
       }
     }
-
     if (appointmentDto.procedure) {
       const procedure = await this.procedureRepository.getProcedureById(
         appointmentDto.procedure,

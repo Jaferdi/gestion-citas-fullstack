@@ -18,7 +18,6 @@ export class UpdateSubDepartmentCase {
       throw new HttpException(`SubDepartment with id ${id} not found`, HttpStatus.NOT_FOUND);
     }
 
-    let departmentId = subdepartment.department?.id; 
 
     if (updateSubDepartmentDto.department) {
       const departmentExists = await this.departmentRepository.getDepartmentById(updateSubDepartmentDto.department);
@@ -29,12 +28,11 @@ export class UpdateSubDepartmentCase {
           HttpStatus.BAD_REQUEST,
         );
       }
-      departmentId = departmentExists.id; 
     }
 
     const updatedSubDepartment = await this.subDepartmentRepository.updateSubDepartment(id, {
       ...updateSubDepartmentDto,  
-      department: departmentId,   
+      department:updateSubDepartmentDto.department ?? subdepartment.department?.id,  
     });
 
     if (!updatedSubDepartment) {

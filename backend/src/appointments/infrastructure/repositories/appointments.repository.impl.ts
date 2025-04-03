@@ -77,26 +77,6 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
   async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });
   }
-
-  generateRandomCode(length = 5): string {
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let code = '';
-
-    for (let i = 0; i < length; i++) {
-      code += characters.charAt(Math.floor(Math.random() * characters.length));
-    }
-    return code;
-  }
-  async generateUniqueCode(repository: Repository<any>): Promise<string> {
-    let code: string;
-    while (true) {
-      code = this.generateRandomCode();
-      const exists = await this.getAppointmentByCode(code);
-      if (!exists) break;
-    }
-    return code;
-  }
-
   async findOne(options: object): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne(options);
   }
