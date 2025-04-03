@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ProcedureController } from './infrastructure/procedures.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ProceduresEntity } from './domain/entities/procedures.entity';
+import { ProceduresEntity } from './domain/entities/appointment.entity';
 import { ProceduresRepositoryImpl } from './infrastructure/repositories/procedures.repository.impl';
 import { CreateProcedureCase } from './application/createProceduresCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
