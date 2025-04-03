@@ -5,7 +5,7 @@ import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/re
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { ProceduresEntity } from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
-import { UpdateProcedureDto } from '../domain/dto/update-procedures.dto';
+import { UpdateProcedureDto } from '../domain/dto/update-appointment.dto';
 
 @Injectable()
 export class UpdateProcedureUseCase {

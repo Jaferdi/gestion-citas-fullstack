@@ -16,14 +16,14 @@ export class AppointmentEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'text', nullable: false })
+  @Column({nullable: false })
   description: string;
 
   @Column({ type: 'timestamp', nullable: false })
   date: Date;
 
-  @Column({ type: 'varchar', length: 20, nullable: false })
-  status: string;
+  @Column({ type: 'enum', enum: ['pending', 'in_progress', 'completed', 'declined'], default: 'pending', nullable: false })
+  status: 'pending' | 'in_progress' | 'completed' | 'declined';
 
   @Column({ type: 'varchar', length: 10, unique: true, nullable: false })
   code: string;

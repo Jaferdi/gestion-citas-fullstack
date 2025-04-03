@@ -1,5 +1,5 @@
-import { CreateProcedureDto } from "../dto/create-procedures.dto";
-import { UpdateProcedureDto } from "../dto/update-procedures.dto";
+import { CreateProcedureDto } from "../dto/create-appointment.dto";
+import { UpdateProcedureDto } from "../dto/update-appointment.dto";
 import { ProceduresEntity } from "../entities/appointment.entity";
 
 export interface ProceduresRepository {
