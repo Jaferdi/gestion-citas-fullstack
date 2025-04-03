@@ -51,7 +51,7 @@ export class DepartamentController {
   getDepartmentById(@Param('id') id: number) {
     return this.departamentRepository.getDepartmentById(id);
   }
-
+  //Update Department by Id
   @Put('/update/:id')
   @ApiOperation({ summary: 'Update an existing department ' })
   @ApiParam({
@@ -64,7 +64,7 @@ export class DepartamentController {
   updateDepartment(@Param('id') id: number, @Body() updatedepartment: UpdateDepartamentDto) {
     return this.updateDepartmentCase.execute(id, updatedepartment);
   }
-
+  // Delete Department By Id
   @Delete('/delete/:id')
   @ApiOperation({ summary: 'Delete a Department' })
   @ApiParam({

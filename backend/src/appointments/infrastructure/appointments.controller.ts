@@ -62,7 +62,7 @@ export class AppointmentsController {
     return this.appointmentRepository.getAppointmentById(id);
   }
 
-  @Patch('/update/:id')
+  @Put('/update/:id')
   @ApiOperation({ summary: 'Update a procedure' })
   @ApiParam({ name: 'id', description: 'ID of the procedure to update', type: Number })
   @ApiResponse({ status: 200, description: 'Procedure updated' })

@@ -12,7 +12,7 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     private readonly subDepartmentRepository: Repository<SubDepartmentEntity>,
   ) {}
 
-  //Create Departament
+  //Create subDepartament
   async createSubDepartment(
     subdepartment: CreateSubDepartmentDto,
   ): Promise<SubDepartmentEntity> {
@@ -22,20 +22,20 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     });
     return await this.subDepartmentRepository.save(subdepartament);
   }
-  //Get all Departments
+  //Get all subDepartament
   getAllSubDepartment(): Promise<SubDepartmentEntity[]> {
     return this.subDepartmentRepository.find({
       relations: ['department','staff'],
     });
   }
-  //Get Department by Id
+  //Get subDepartament by Id
   getSubDepartmentById(id: number): Promise<SubDepartmentEntity | null> {
     return this.subDepartmentRepository.findOne({
       where: { id },
       relations: ['staff', 'department'],
     });
   }
-  //Update department
+  //Update subDepartament
   async updateSubDepartment(
     id: number,
     subDepartamentUpdateDto: UpdateSubDepartmentDto,
@@ -49,7 +49,7 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     await this.subDepartmentRepository.update(id, updateData);
     return this.getSubDepartmentById(id);
   }
-  //Delete department
+  //Delete subDepartament
   async deleteSubDepartmentById(id: number): Promise<void> {
     await this.subDepartmentRepository.delete(id);
   }
