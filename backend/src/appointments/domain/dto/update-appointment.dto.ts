@@ -53,25 +53,25 @@ export class UpdateAppointmentDto {
   @ApiProperty({ description: 'User ID', example: 1, required: false })
   @IsOptional()
   @IsNumber()
-  userId?: number;
+  user?: number;
 
   @ApiProperty({ description: 'Staff ID', example: 2, required: false })
   @IsOptional()
   @IsNumber()
-  staffId?: number;
+  staff?: number;
 
   @ApiProperty({ description: 'Procedure ID', example: 3, required: false })
   @IsOptional()
   @IsNumber()
-  procedureId?: number;
+  procedure?: number;
 
   @ApiProperty({ description: 'Department ID', example: 4, required: false })
   @IsOptional()
   @IsNumber()
-  departmentId?: number;
+  department?: number;
 
   @ApiProperty({ description: 'Subdepartment ID', example: 5, required: false })
   @IsOptional()
   @IsNumber()
-  subdepartmentId?: number;
+  subdepartment?: number;
 }

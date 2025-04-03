@@ -1,94 +1,95 @@
-// import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-// import { ProceduresRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
-// import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-// import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
-// import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
-// import { ProceduresEntity } from '../domain/entities/appointment.entity';
-// import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
-// import { UpdateProcedureDto } from '../domain/dto/update-appointment.dto';
+import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import { AppointmentRepositoryImpl, ProceduresRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
+import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
+import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
+import { AppointmentEntity } from '../domain/entities/appointment.entity';
+import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
+import { UpdateAppointmentDto } from '../domain/dto/update-appointment.dto';
 
-// @Injectable()
-// export class UpdateProcedureUseCase {
-//   constructor(
-//     private readonly procedureRepository: ProceduresRepositoryImpl,
-//     private readonly userRepository: UserRepositoryImpl,
-//     private readonly staffRepository: StaffRepositoryImpl,
-//     private readonly departmentRepository: DepartamentRepositoryImpl,
-//     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
-//   ) {}
+@Injectable()
+export class UpdateAppointmentUseCase {
+  constructor(
+    private readonly procedureRepository: ProceduresRepositoryImpl,
+    private readonly userRepository: UserRepositoryImpl,
+    private readonly staffRepository: StaffRepositoryImpl,
+    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
+    private readonly appointmentRepository: AppointmentRepositoryImpl
+  ) {}
 
-//   async execute(
-//     id: number,
-//     procedureDto: UpdateProcedureDto,
-//   ): Promise<ProceduresEntity> {
-//     const procedure = await this.procedureRepository.getProcedureById(id);
-//     if (!procedure) {
-//       throw new HttpException(
-//         `Procedure with id ${id} not found`,
-//         HttpStatus.NOT_FOUND,
-//       );
-//     }
+async execute(
+  id: number,
+  appointmentDto: UpdateAppointmentDto,
+): Promise<AppointmentEntity> {
+  const appointment = await this.appointmentRepository.getAppointmentById(id);
+  if (!appointment) {
+    throw new HttpException(
+      `appointment with id ${id} not found`,
+      HttpStatus.NOT_FOUND,
+    );
+  }
 
-//     if (procedureDto.department) {
-//       const department = await this.departmentRepository.getDepartmentById(
-//         procedureDto.department,
-//       );
-//       if (!department) {
-//         throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
-//       }
-//     }
+    if (appointmentDto.department) {
+      const department = await this.departmentRepository.getDepartmentById(
+        appointmentDto.department,
+      );
+      if (!department) {
+        throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
+      }
+    }
 
-//     if (procedureDto.subdepartment) {
-//       const subdepartment =
-//         await this.subDepartmentRepository.getSubDepartmentById(
-//           procedureDto.subdepartment,
-//         );
-//       if (!subdepartment) {
-//         throw new HttpException(
-//           'SubDepartment not found',
-//           HttpStatus.NOT_FOUND,
-//         );
-//       }
-//     }
+    if (appointmentDto.subdepartment) {
+      const subdepartment =
+        await this.subDepartmentRepository.getSubDepartmentById(
+          appointmentDto.subdepartment,
+        );
+      if (!subdepartment) {
+        throw new HttpException(
+          'SubDepartment not found',
+          HttpStatus.NOT_FOUND,
+        );
+      }
+    }
 
-//     if (procedureDto.user) {
-//       const user = await this.userRepository.getUserById(procedureDto.user);
-//       if (!user) {
-//         throw new HttpException('User not found', HttpStatus.NOT_FOUND);
-//       }
-//     }
+    if (appointmentDto.user) {
+      const user = await this.userRepository.getUserById(appointmentDto.user);
+      if (!user) {
+        throw new HttpException('User not found', HttpStatus.NOT_FOUND);
+      }
+    }
 
-//     if (procedureDto.staff) {
-//       const staff = await this.staffRepository.getStaffById(procedureDto.staff);
-//       if (!staff) {
-//         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
-//       }
-//     }
+    if (appointmentDto.staff) {
+      const staff = await this.staffRepository.getStaffById(appointmentDto.staff);
+      if (!staff) {
+        throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
+      }
+    }
 
-//     const updatedData = {
-//       title: procedureDto.title ?? procedure.title,
-//       description: procedureDto.description ?? procedure.description,
-//       status: procedureDto.status ?? procedure.status,
-//       requiredFiles: procedureDto.requiredFiles ?? procedure.requiredFiles,
-//       uploadedFiles: procedureDto.uploadedFiles ?? procedure.uploadedFiles,
-//       department: procedureDto.department ?? procedure.department?.id,
-//       subdepartment: procedureDto.subdepartment ?? procedure.subdepartment?.id,
-//       user: procedureDto.user ?? procedure.user?.id,
-//       staff: procedureDto.staff ?? procedure.staff?.id,
-//     };
+    const updatedData = {
+      title: appointmentDto.title ?? appointment.title,
+      description: appointmentDto.description ?? appointment.description,
+      status: appointmentDto.status ?? appointment.status,
+      requiredFiles: appointmentDto.requiredFiles ?? appointment.requiredFiles,
+      uploadedFiles: appointmentDto.uploadedFiles ?? appointment.uploadedFiles,
+      department: appointmentDto.department ?? appointment.department?.id,
+      subdepartment: appointmentDto.subdepartment ?? appointment.subdepartment?.id,
+      user: appointmentDto.user ?? appointment.user?.id,
+      staff: appointmentDto.staff ?? appointment.staff?.id,
+    };
 
-//     const updatedProcedure = await this.procedureRepository.updateProcedures(
-//       id,
-//       updatedData,
-//     );
+    const updatedappointment = await this.appointmentRepository.updateappointments(
+      id,
+      updatedData,
+    );
 
-//     if (!updatedProcedure) {
-//       throw new HttpException(
-//         `Failed to update Procedure with id ${id}`,
-//         HttpStatus.INTERNAL_SERVER_ERROR,
-//       );
-//     }
+    if (!updatedappointment) {
+      throw new HttpException(
+        `Failed to update appointment with id ${id}`,
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
 
-//     return updatedProcedure;
-//   }
-// }
+    return updatedappointment;
+  }
+}

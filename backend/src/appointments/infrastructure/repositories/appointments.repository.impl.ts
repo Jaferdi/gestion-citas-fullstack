@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import {Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -34,16 +34,18 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     })
   }
   getAppointmentById(id: number): Promise<AppointmentEntity | null> {
-    throw new Error('Method not implemented.');
+    return this.appointmentRepository.findOne({where: {id}})
   }
   getAppointmentByIdWithAllRelations(id: number): Promise<AppointmentEntity | null> {
-    throw new Error('Method not implemented.');
+    return this.appointmentRepository.findOne({where: {id},
+      relations: ['department','subdepartment','staff', 'user', 'procedure']
+    })
   }
   updateAppointment(id: number, appointment: UpdateAppointmentDto): Promise<AppointmentEntity | null> {
     throw new Error('Method not implemented.');
   }
-  deleteAppointmentById(id: number): Promise<void> {
-    throw new Error('Method not implemented.');
+  async deleteAppointmentById(id: number): Promise<void> {
+   await this.appointmentRepository.delete(id)
   }
   async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });

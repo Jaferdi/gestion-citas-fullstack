@@ -1,18 +1,17 @@
-// import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-// import { ProceduresRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
+import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
 
-// @Injectable()
-// export class DeleteProcedureCase {
-//   constructor(private readonly procedureRepository: ProceduresRepositoryImpl) {}
+@Injectable()
+export class DeleteProcedureCase {
+  constructor(private readonly appointmentRepository: AppointmentRepositoryImpl) {}
 
-//   async execute(procedureId: number): Promise<string> {
-//     const procedure = await this.procedureRepository.getProcedureById(procedureId);
+  async execute(appointmentId: number): Promise<string> {
+    const appointment = await this.appointmentRepository.getAppointmentById(appointmentId);
     
-//     if (!procedure) {
-//       throw new HttpException('procedure not found', HttpStatus.NOT_FOUND);
-//     }
-
-//     await this.procedureRepository.deleteProceduresById(procedureId);
-//     return 'Procedure deleted successfully';
-//   }
-// }
+    if (!appointment) {
+      throw new HttpException('appointment not found', HttpStatus.NOT_FOUND);
+    }
+    await this.appointmentRepository.deleteAppointmentById(appointmentId);
+    return 'Appointment deleted successfully';
+  }
+}
