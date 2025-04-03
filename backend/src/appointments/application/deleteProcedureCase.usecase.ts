@@ -1,5 +1,5 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { ProceduresRepositoryImpl } from '../infrastructure/repositories/procedures.repository.impl';
+import { ProceduresRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
 
 @Injectable()
 export class DeleteProcedureCase {

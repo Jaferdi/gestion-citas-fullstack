@@ -2,7 +2,7 @@ import { CreateAppointmentDto } from "../dto/create-appointment.dto";
 import { UpdateAppointmentDto } from "../dto/update-appointment.dto";
 import { AppointmentEntity } from "../entities/appointment.entity";
 
-export interface ProceduresRepository {
+export interface AppointmentRepository {
   createAppointment(appointment: CreateAppointmentDto): Promise<AppointmentEntity>;
   getAllAppointment(): Promise<AppointmentEntity[]>;
   getAllAppointmentWithAllRelations():Promise<AppointmentEntity[]>;

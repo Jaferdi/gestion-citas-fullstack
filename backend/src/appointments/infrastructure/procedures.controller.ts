@@ -9,7 +9,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { CreateProcedureDto } from '../domain/dto/create-appointment.dto';
-import { ProceduresRepositoryImpl } from './repositories/procedures.repository.impl';
+import { ProceduresRepositoryImpl } from './repositories/appointments.repository.impl';
 import { CreateProcedureCase } from '../application/createProceduresCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { DeleteProcedureCase } from '../application/deleteProcedureCase.usecase';
