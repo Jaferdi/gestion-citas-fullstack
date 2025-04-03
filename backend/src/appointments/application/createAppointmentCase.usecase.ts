@@ -7,6 +7,7 @@ import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.
 import { AppointmentEntity} from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
+import { CodeGenerationService } from 'src/commons/services/code-geneartion.service';
 
 @Injectable()
 export class CreateAppointmentCase {
@@ -16,29 +17,10 @@ export class CreateAppointmentCase {
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
-    private readonly appointmentRepository: AppointmentRepositoryImpl
+    private readonly appointmentRepository: AppointmentRepositoryImpl,
+    private readonly codeGenerationService : CodeGenerationService
   ) {}
 
-  private generateRandomCode(length = 5): string {
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let code = '';
-
-    for (let i = 0; i < length; i++) {
-      code += characters.charAt(Math.floor(Math.random() * characters.length));
-    }
-
-    return code;
-  }
-  private async generateUniqueCode(): Promise<string> {
-    let code: string;
-    while (true) {
-      code = this.generateRandomCode();
-      const exists = await this.appointmentRepository.getAppointmentByCode(code);
-      if (!exists) break; 
-    }
-  
-    return code;
-  }
   async execute(appointmentDto: CreateAppointmentDto): Promise<AppointmentEntity> {
     const department = await this.departmentRepository.getDepartmentById(
       appointmentDto.department,
@@ -86,8 +68,8 @@ export class CreateAppointmentCase {
         HttpStatus.BAD_REQUEST,
       );
     }
-
-    const code = await this.generateUniqueCode();
+    
+    const code = await this.codeGenerationService.generateUniqueCode('appointment');
 
     const appointment = await this.appointmentRepository.createAppointment({
       ...appointmentDto,

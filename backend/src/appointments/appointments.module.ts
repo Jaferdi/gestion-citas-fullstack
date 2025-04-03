@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { AppointmentsController } from './infrastructure/appointments.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentEntity } from './domain/entities/appointment.entity';
@@ -11,11 +11,12 @@ import { StaffModule } from 'src/staff/staff.module';
 import { DeleteAppointmentCase } from './application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from './application/updateAppointmentCase.usecase';
 import { ProcedureModule } from 'src/procedures/procedures.module';
+import { CodeGenerationService } from 'src/commons/services/code-geneartion.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([AppointmentEntity]),DepartamentModule,SubDeparmentModule,UsersModule,StaffModule,ProcedureModule],
+  imports: [TypeOrmModule.forFeature([AppointmentEntity]),forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => ProcedureModule)],
   controllers: [AppointmentsController],
-  providers: [CreateAppointmentCase, AppointmentRepositoryImpl,DeleteAppointmentCase,UpdateAppointmentUseCase],
+  providers: [CreateAppointmentCase, AppointmentRepositoryImpl,DeleteAppointmentCase,UpdateAppointmentUseCase,CodeGenerationService],
   exports:[AppointmentRepositoryImpl]
 })
 export class AppointmentsModule {}

@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { ProcedureController } from './infrastructure/procedures.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProceduresEntity } from './domain/entities/procedures.entity';
@@ -10,9 +10,10 @@ import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
 import { DeleteProcedureCase } from './application/deleteProcedureCase.usecase';
 import { UpdateProcedureUseCase } from './application/updateProcedureCase.usecase';
+import { AppointmentsModule } from 'src/appointments/appointments.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ProceduresEntity]),DepartamentModule,SubDeparmentModule,UsersModule,StaffModule],
+  imports: [TypeOrmModule.forFeature([ProceduresEntity]), forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => AppointmentsModule)],
   controllers: [ProcedureController],
   providers: [CreateProcedureCase, ProceduresRepositoryImpl,DeleteProcedureCase,UpdateProcedureUseCase],
   exports:[ProceduresRepositoryImpl]

@@ -16,20 +16,20 @@ export class UpdateAppointmentUseCase {
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
-    private readonly appointmentRepository: AppointmentRepositoryImpl
+    private readonly appointmentRepository: AppointmentRepositoryImpl,
   ) {}
 
-async execute(
-  id: number,
-  appointmentDto: UpdateAppointmentDto,
-): Promise<AppointmentEntity> {
-  const appointment = await this.appointmentRepository.getAppointmentById(id);
-  if (!appointment) {
-    throw new HttpException(
-      `appointment with id ${id} not found`,
-      HttpStatus.NOT_FOUND,
-    );
-  }
+  async execute(
+    id: number,
+    appointmentDto: UpdateAppointmentDto,
+  ): Promise<AppointmentEntity> {
+    const appointment = await this.appointmentRepository.getAppointmentById(id);
+    if (!appointment) {
+      throw new HttpException(
+        `appointment with id ${id} not found`,
+        HttpStatus.NOT_FOUND,
+      );
+    }
 
     if (appointmentDto.department) {
       const department = await this.departmentRepository.getDepartmentById(
@@ -61,36 +61,36 @@ async execute(
     }
 
     if (appointmentDto.staff) {
-      const staff = await this.staffRepository.getStaffById(appointmentDto.staff);
+      const staff = await this.staffRepository.getStaffById(
+        appointmentDto.staff,
+      );
       if (!staff) {
         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
       }
     }
 
-    if(appointmentDto.procedure){
-        const procedure = await this.procedureRepository.getProcedureById(appointmentDto.procedure)
-        if(!procedure){
-            throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND)
-        }
-    }
-    if (!appointment) {
-      throw new Error(`Appointment with id ${id} not found`);
+    if (appointmentDto.procedure) {
+      const procedure = await this.procedureRepository.getProcedureById(
+        appointmentDto.procedure,
+      );
+      if (!procedure) {
+        throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
+      }
     }
     const updatedData = {
       description: appointmentDto.description ?? appointment.description,
       status: appointmentDto.status ?? appointment.status,
-      code:appointment.code, 
-      date: appointmentDto.date ??  appointment.date,   
+      code: appointment.code,
+      date: appointmentDto.date ?? appointment.date,
       department: appointmentDto.department ?? appointment.department?.id,
-      subdepartment: appointmentDto.subdepartment ?? appointment.subdepartment?.id,
+      subdepartment:
+        appointmentDto.subdepartment ?? appointment.subdepartment?.id,
       user: appointmentDto.user ?? appointment.user?.id,
       staff: appointmentDto.staff ?? appointment.staff?.id,
     };
 
-    const updatedappointment = await this.appointmentRepository.updateAppointment(
-      id,
-      updatedData,
-    );
+    const updatedappointment =
+      await this.appointmentRepository.updateAppointment(id, updatedData);
 
     if (!updatedappointment) {
       throw new HttpException(

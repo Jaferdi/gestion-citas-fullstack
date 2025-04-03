@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { SubDepartamentController } from './infrastructure/subDepartment.controller';
 import { SubDepartmentEntity } from './domian/entities/subdepartament.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -8,7 +8,7 @@ import { UpdateSubDepartmentCase } from './application/use-cases/updateSubDepart
 import { DeleteSubDepartmentCase } from './application/use-cases/deleteSubDepartmentCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 @Module({
-  imports: [TypeOrmModule.forFeature([SubDepartmentEntity]),DepartamentModule],
+  imports: [TypeOrmModule.forFeature([SubDepartmentEntity]), forwardRef(() => DepartamentModule)],
   controllers: [SubDepartamentController],
   providers: [SubDepartmentRepositoryImpl,CreateSubDepartmentCase,UpdateSubDepartmentCase,DeleteSubDepartmentCase],
   exports:[SubDepartmentRepositoryImpl]

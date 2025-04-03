@@ -49,4 +49,8 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne({ where: { code } });
   }
+  //Get One for CodeGenerationServices
+  async findOne(options: object): Promise<DepartmentEntity | null> {
+      return this.departmentRepository.findOne(options);
+  }
 }

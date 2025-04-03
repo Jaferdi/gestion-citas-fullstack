@@ -7,10 +7,12 @@ import { CreateDepartmentCase } from './application/use-cases/createDepartmentCa
 import { StaffModule } from 'src/staff/staff.module';
 import { UpdateDepartmentCase } from './application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCase.usecase';
+import { CodeGenerationService } from 'src/commons/services/code-geneartion.service';
+import { AppointmentsModule } from 'src/appointments/appointments.module';
 @Module({
-  imports: [TypeOrmModule.forFeature([DepartmentEntity]),forwardRef(() => StaffModule)],
+  imports: [TypeOrmModule.forFeature([DepartmentEntity]),forwardRef(() => StaffModule),AppointmentsModule],
   controllers: [DepartamentController],
-  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase,DeleteDepartmentCase],
-  exports:[DepartamentRepositoryImpl]
+  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase,DeleteDepartmentCase,CodeGenerationService],
+  exports:[DepartamentRepositoryImpl,CodeGenerationService]
 })
 export class DepartamentModule {}

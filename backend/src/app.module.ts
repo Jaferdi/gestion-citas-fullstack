@@ -7,10 +7,11 @@ import * as dotenv from "dotenv";
 import { SubDeparmentModule } from './subdepartment/subDepartment.module';
 import { ProcedureModule } from './procedures/procedures.module';
 import { AppointmentsModule } from './appointments/appointments.module';
+import { CodeGenerationService } from './commons/services/code-geneartion.service';
 dotenv.config();
 @Module({
   imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule],
   controllers: [],
-  providers: [],
+  providers: [CodeGenerationService],
 })
 export class AppModule {}

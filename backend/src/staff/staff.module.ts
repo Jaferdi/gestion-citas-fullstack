@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { StaffController } from './infrastructure/staff.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { StaffEntity } from './domain/entities/staff.entity';
@@ -10,7 +10,7 @@ import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([StaffEntity]),DepartamentModule,SubDeparmentModule],
+  imports: [TypeOrmModule.forFeature([StaffEntity]), forwardRef(() => DepartamentModule),SubDeparmentModule],
   controllers: [StaffController],
   providers: [CreateStaffCase, StaffRepositoryImpl,UpdateStaffUseCase,DeleteStaffCase],
   exports:[StaffRepositoryImpl]

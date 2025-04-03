@@ -61,11 +61,10 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
     };
     
-    await this.proceduresRepository.save(updatedData);
+    await this.proceduresRepository.update(id,updatedData);
     return this.getProcedureByIdWithAllRelations(id)
     
   }
-  
 
   async deleteProceduresById(id: number): Promise<void> {
     await this.proceduresRepository.delete(id);
