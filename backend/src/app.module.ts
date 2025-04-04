@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { CONFIG_DATABASE } from './commons/infrastructure/config';
+import { CONFIG_DATABASE } from './commons/infrastructure/config-database';
 import { StaffModule } from './staff/staff.module';
 import { UsersModule } from './users/users.module';
 import { DepartamentModule } from './departament/departament.module';

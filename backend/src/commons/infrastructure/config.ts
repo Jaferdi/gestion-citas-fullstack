@@ -1,20 +1,38 @@
-// src/config/typeorm.config.ts
-import { TypeOrmModule} from '@nestjs/typeorm';
+
 import * as dotenv from 'dotenv';
-import EnvConfig from './config-database';
 
 dotenv.config(); 
 
+interface Config {
+  dbType: "mysql";
+  dbHost: string;
+  dbPort: number;
+  dbUsername: string;
+  dbPassword: string;
+  dbDatabase: string;
+  typeormSynchronize: boolean;
+  typeormEntities: string[];
+  loggin: boolean;
+  appPort: number;
+  jwtSecret: string;
+  jwtExpirationTime: number;
+  cors: string;
+}
 
-export const CONFIG_DATABASE = () =>
-  TypeOrmModule.forRoot({
-      type: EnvConfig.dbType,
-      host: EnvConfig.dbHost,
-      port: EnvConfig.dbPort,
-      username: EnvConfig.dbUsername,
-      password: EnvConfig.dbPassword,
-      database: EnvConfig.dbDatabase,
-      synchronize: EnvConfig.typeormSynchronize,
-      entities: EnvConfig.typeormEntities,
-      logging: EnvConfig.loggin,
-    });
+ const EnvConfig: Config = {
+  dbType: "mysql",
+  dbHost: process.env.DB_HOST!,
+  dbPort: parseInt(process.env.DB_PORT!, 10),
+  dbUsername: process.env.DB_USERNAME!,
+  dbPassword: process.env.DB_PASSWORD!,
+  dbDatabase: process.env.DB_DATABASE!,
+  typeormSynchronize: process.env.TYPEORM_SYNCHRONIZE === 'true',
+  typeormEntities: process.env.TYPEORM_ENTITIES!.split(","),
+  loggin: process.env.LOGGIN === 'true',
+  appPort: parseInt(process.env.APP_PORT!, 10),
+  jwtSecret: process.env.JWT_SECRET!,
+  jwtExpirationTime: parseInt(process.env.JWT_EXPIRATION_TIME!, 10),
+  cors: process.env.CORS!,
+};
+
+export default EnvConfig;

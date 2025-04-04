@@ -18,5 +18,5 @@ export class RegisterDto {
   @Transform(({ value }) => value.trim())
   @IsString()
   @IsNotEmpty()
-  passwprd: string;
+  password: string;
 }
