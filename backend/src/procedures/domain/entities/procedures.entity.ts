@@ -30,9 +30,9 @@ export class ProceduresEntity {
 
   @Column({ type: 'json', nullable: true })
   requiredFiles?: string[];
-
+  
   @Column({ type: 'json', nullable: true })
-  uploadedFiles?: string[];
+  uploadedFiles: string[];
 
   @ManyToOne(() => DepartmentEntity, (department) => department.procedures)
   @JoinColumn({ name: 'department_id' })

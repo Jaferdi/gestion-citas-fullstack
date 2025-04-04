@@ -42,13 +42,12 @@ export class UpdateProcedureDto {
   requiredFiles?: string[];
 
   @ApiProperty({
-    example: ['new_document.pdf'],
     description: 'Updated list of files uploaded by the user',
   })
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  uploadedFiles?: string[];
+  uploadedFiles?: Express.Multer.File[];
 
   @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()

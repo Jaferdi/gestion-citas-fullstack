@@ -42,7 +42,6 @@ export class CreateProcedureDto {
   requiredFiles: string[];
 
   @ApiProperty({
-    example: ['new_document.pdf'],
     description: 'Updated list of files uploaded by the user',
   })
   @IsOptional()

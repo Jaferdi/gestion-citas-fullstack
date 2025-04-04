@@ -10,9 +10,29 @@ import { AppointmentsModule } from './appointments/appointments.module';
 import { CodeGenerationService } from './commons/infrastructure/services/code-generation.service';
 import { AuthModule } from './auth/auth.module';
 import { MulterModule } from '@nestjs/platform-express';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 dotenv.config();
 @Module({
-  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule , MulterModule],
+  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule , MulterModule.register({
+    dest: './uploads',
+    limits: {
+      fileSize: 5 * 1024 * 1024, 
+    },
+    fileFilter: (req, file, callback) => {
+      const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+      if (allowedTypes.includes(file.mimetype)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Invalid file type. Only JPEG, PNG, and PDF are allowed.'), false);
+      }
+    },
+  }),
+  ServeStaticModule.forRoot({
+    rootPath: join(__dirname, '..', 'uploads'),
+    serveRoot: '/uploads',
+  }),
+  ],
   controllers: [],
   providers: [CodeGenerationService],
 })
