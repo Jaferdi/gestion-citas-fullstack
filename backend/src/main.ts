@@ -10,6 +10,7 @@ async function bootstrap() {
   .setTitle('API Gestión de Citas - Javier Ferrer')
   .setDescription('Documentación de la API usada para mi proyecto de prácticas')
   .setVersion('1.0')
+  .addBearerAuth()
   .build();
   
   const documentFactory = () => SwaggerModule.createDocument(app, config);
