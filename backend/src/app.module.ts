@@ -8,9 +8,10 @@ import { SubDeparmentModule } from './subdepartment/subDepartment.module';
 import { ProcedureModule } from './procedures/procedures.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { CodeGenerationService } from './commons/infrastructure/services/code-generation.service';
+import { AuthModule } from './auth/auth.module';
 dotenv.config();
 @Module({
-  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule],
+  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule],
   controllers: [],
   providers: [CodeGenerationService],
 })
