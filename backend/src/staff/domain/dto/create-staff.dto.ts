@@ -16,7 +16,7 @@ export class CreateStaffDto {
     example: 'Jose Ferrer',
   })
   name: string;
-
+                
   @IsNotEmpty()
   @IsString()
   @ApiProperty({

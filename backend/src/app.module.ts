@@ -9,9 +9,10 @@ import { ProcedureModule } from './procedures/procedures.module';
 import { AppointmentsModule } from './appointments/appointments.module';
 import { CodeGenerationService } from './commons/infrastructure/services/code-generation.service';
 import { AuthModule } from './auth/auth.module';
+import { MulterModule } from '@nestjs/platform-express';
 dotenv.config();
 @Module({
-  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule],
+  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule , MulterModule],
   controllers: [],
   providers: [CodeGenerationService],
 })

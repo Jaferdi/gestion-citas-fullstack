@@ -13,14 +13,14 @@ export class AuthController {
 
 @HttpCode(HttpStatus.OK)
   @Post("login")
-  @ApiOperation({ summary: "Iniciar sesión del personal" })
-  @ApiResponse({ status: 200, description: "Inicio de sesión exitoso" })
-  @ApiUnauthorizedResponse({ description: "Credenciales incorrectas" })
+  @ApiOperation({ summary: "Staff Login " })
+  @ApiResponse({ status: 200, description: "Login successfully " })
+  @ApiUnauthorizedResponse({ description: "Incorrect credentials" })
   async login(@Body() loginStaffDto: LoginStaffDto) {
     const token = await this.authService.login(loginStaffDto);
 
     if (!token) {
-      throw new UnauthorizedException("Credenciales incorrectas");
+      throw new UnauthorizedException("Incorrect credentials");
     }
 
     return {
@@ -29,10 +29,10 @@ export class AuthController {
     };
   }
   @Post("register")
-  @ApiOperation({ summary: "Crear nuevo personal" })
-  @ApiResponse({ status: 201, description: "Personal creado exitosamente" })
+  @ApiOperation({ summary: "Create new Staff" })
+  @ApiResponse({ status: 201, description: "Staff create successfully" })
   @ApiConflictResponse({
-    description: "El nombre de usuario o correo electrónico ya están en uso",
+    description: "The email address or staff name is already in use.",
   })
   async register(@Body() registerDto: RegisterDto) {
     try {
