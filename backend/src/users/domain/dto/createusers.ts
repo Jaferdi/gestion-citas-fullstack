@@ -8,7 +8,7 @@ export class CreateUserDto {
         description: 'The first name of the user',
         example: 'Jose',
     })
-    firstname: string;
+    firstname?: string;
 
     @IsNotEmpty()
     @IsString()
@@ -16,7 +16,7 @@ export class CreateUserDto {
         description: 'The last name of the user',
         example: 'Ferrer',
     })
-    lastname: string;
+    lastname?: string;
 
     @IsEmail()
     @IsNotEmpty()
@@ -56,6 +56,6 @@ export class CreateUserDto {
         example: 'ciudadano',
         enum: ['ciudadano', 'administrador'],
     })
-    role: 'ciudadano' | 'administrador';
+    role?: 'ciudadano' | 'administrador';
 }
 

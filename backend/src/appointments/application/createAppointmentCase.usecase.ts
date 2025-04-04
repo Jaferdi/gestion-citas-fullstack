@@ -7,7 +7,7 @@ import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.
 import { AppointmentEntity} from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
-import { CodeGenerationService } from 'src/commons/services/code-generation.service';
+import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 
 @Injectable()
 export class CreateAppointmentCase {
