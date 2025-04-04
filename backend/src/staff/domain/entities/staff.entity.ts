@@ -40,10 +40,10 @@ export class StaffEntity {
   })
   status: 'active' | 'inactive' | 'suspended' | 'retired';
 
-  @Column({ type: 'time' })
+  @Column({ type: 'time' , default: '00:00:00'})
   startTime: string;
 
-  @Column({ type: 'time' })
+  @Column({ type: 'time' , default: '00:00:00'})
   endTime: string;
 
   @Column({ type: 'json', nullable: true })
