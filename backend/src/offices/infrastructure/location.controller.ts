@@ -12,7 +12,7 @@ import { CreateLocationDto } from '../domain/dto/create-office.dto';
 import { UpdateLocationDto } from '../domain/dto/update-office.dto';
 import { LocationRepositoryImpl } from './repositories/office.repository.impl';
 import { CreateLocationCase } from '../application/createOfficeCase.usecase';
-import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';
+import { UpdateLocationUseCase } from '../application/updateOfficeCase.usecase';
 import { DeleteLocationCase } from '../application/deleteOfficeCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 

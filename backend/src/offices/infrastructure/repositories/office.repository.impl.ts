@@ -26,7 +26,7 @@ export class officeRepositoryImpl implements officeRepository {
   getOfficeById(id: number): Promise<OfficeEntity | null> {
     return this.officeRepository.findOne({ where: { id } });
   }
-  updateLocation(id: number, Location: UpdateOfficeDto): Promise<OfficeEntity | null> {
+  updateOffice(id: number, Location: UpdateOfficeDto): Promise<OfficeEntity | null> {
     return this.officeRepository.save({ ...Location, id });
   }
 

@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { LocationEntity } from './domain/entities/office.entity';
 import { LocationRepositoryImpl } from './infrastructure/repositories/office.repository.impl';
 import { CreateLocationCase } from './application/createOfficeCase.usecase';
-import { UpdateLocationUseCase } from './application/updateLocationCase.usecase';
+import { UpdateLocationUseCase } from './application/updateOfficeCase.usecase';
 import { DeleteLocationCase } from './application/deleteOfficeCase.usecase';
 
 @Module({
