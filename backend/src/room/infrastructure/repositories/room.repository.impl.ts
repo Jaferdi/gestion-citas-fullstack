@@ -12,8 +12,18 @@ export class RoomRepositoryImpl implements RoomRepository {
     @InjectRepository(RoomEntity)
     private readonly roomRepository: Repository<RoomEntity>,
   ) {}
-  createRoom(room: CreateRoomDto): Promise<RoomEntity> {
-    throw new Error('Method not implemented.');
+  async createRoom(room: CreateRoomDto): Promise<RoomEntity> {
+    const existingLocation = await this.roomRepository.findOne({
+      where: { id: room.location }
+    });
+    if (!existingLocation) {
+      throw new Error('Location not found');
+    }
+    const roomEntity = this.roomRepository.create({
+      ...room,
+      location: existingLocation,
+    });
+    return this.roomRepository.save(roomEntity);
   }
    getAllRoom(): Promise<RoomEntity[]> {
    return this.roomRepository.find();

@@ -14,12 +14,4 @@ export class CreateRoomDto {
   @IsNotEmpty()
   location: number;
 
-  @IsArray()
-  @IsInt({ each: true })
-  @IsNotEmpty()
-  staff: number[]; 
-  @IsArray()
-  @IsNotEmpty()
-  @IsInt({ each: true })
-  appointments: number[]; 
 }

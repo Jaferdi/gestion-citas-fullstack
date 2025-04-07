@@ -5,6 +5,7 @@ import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { StaffEntity } from '../domain/entities/staff.entity';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
+import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 
 @Injectable()
 export class UpdateStaffUseCase {
@@ -12,6 +13,7 @@ export class UpdateStaffUseCase {
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subdepartmentRepository: SubDepartmentRepositoryImpl,
+    private readonly roomRepository: RoomRepositoryImpl,
   ) {}
 
   async execute(id: number, staffDto: UpdateStaffDto): Promise<StaffEntity> {
@@ -45,6 +47,15 @@ export class UpdateStaffUseCase {
       }
     }
 
+    if (staffDto.room) {
+      const room = await this.roomRepository.getRoomById(
+        staffDto.room,
+      );
+      if (!room) {
+        throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
+      }
+    }
+
     const password = staffDto.password
       ? await bcrypt.hash(staffDto.password, 10)
       : staff.password;
@@ -53,7 +64,8 @@ export class UpdateStaffUseCase {
       ...staffDto,
       password,
       department: staffDto.department ?? staff.department?.id,
-      subdepartment: staffDto.subdepartment ?? staff.department.id,
+      subdepartment: staffDto.subdepartment ?? staff.subdepartment.id,
+      room: staffDto.room ?? staff.room.id,
     };
 
     const updatedStaff = await this.staffRepository.updateStaff(

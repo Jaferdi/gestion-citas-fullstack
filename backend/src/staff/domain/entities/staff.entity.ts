@@ -74,6 +74,7 @@ export class StaffEntity {
   appointments: AppointmentEntity[];
 
   @ManyToMany(() => RoomEntity, (room) => room.staff)
-  rooms: RoomEntity[];
+  @JoinColumn({ name: 'room_id' })
+  room: RoomEntity;
 
 }

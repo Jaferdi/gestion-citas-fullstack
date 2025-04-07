@@ -13,14 +13,14 @@ export class RoomEntity {
   name: string; 
 
   @Column()
-  location: string; 
+  address: string; 
 
   @ManyToOne(() => LocationEntity, (location) => location.rooms) 
-  locationEntity: LocationEntity;
+  location: LocationEntity;
 
-  @ManyToMany(() => StaffEntity, (staff) => staff.rooms) 
-  staff: StaffEntity[];
+  @ManyToMany(() => StaffEntity, (staff) => staff.room) 
+  staff?: StaffEntity[];
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.room) 
-  appointments: AppointmentEntity[];
+  appointments?: AppointmentEntity[];
 }

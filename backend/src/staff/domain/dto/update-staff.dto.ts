@@ -100,4 +100,12 @@ export class UpdateStaffDto {
     example: 1,
   })
   subdepartment?: number;
+
+  @IsNotEmpty()
+  @IsInt()
+  @ApiProperty({
+    description: 'The ID of the subdepartment to which the staff member belongs',
+    example: 1,
+  })
+  room?: number;
 }

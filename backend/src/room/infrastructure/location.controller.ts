@@ -11,9 +11,9 @@ import {
 import { CreateLocationDto } from '../domain/dto/create-room.dto';
 import { UpdateLocationDto } from '../domain/dto/update-room.dto';
 import { LocationRepositoryImpl } from './repositories/room.repository.impl';
-import { CreateLocationCase } from '../application/createLocationCase.usecase';
+import { CreateLocationCase } from '../application/createRoomCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';
-import { DeleteLocationCase } from '../application/deleteLocationCase.usecase';
+import { DeleteLocationCase } from '../application/deleteRoomCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 
 @ApiTags('location')

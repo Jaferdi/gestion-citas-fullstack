@@ -14,25 +14,26 @@ export class StaffRepositoryImpl implements StaffRepository {
   ) {}
 
   //Create Staff
-  createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
+  async createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
     const staffEntity = this.staffRepository.create({
       ...createStaffDto,
-      department: { id: createStaffDto.department },
-      subdepartment: { id: createStaffDto.subdepartment },
+      department: createStaffDto.department ? { id: createStaffDto.department } : undefined,
+      subdepartment: createStaffDto.subdepartment ? { id: createStaffDto.subdepartment } : undefined,
+      room: createStaffDto.room ? { id: createStaffDto.room } : undefined,
     });
     return this.staffRepository.save(staffEntity);
   }
 
   getAllStaff(): Promise<StaffEntity[]> {
     return this.staffRepository.find({
-      relations: ['department', 'subdepartment'],
+      relations: ['department', 'subdepartment', 'room'],
     });
   }
 
   async getStaffById(id: number): Promise<StaffEntity | null> {
     return this.staffRepository.findOne({
       where: { id },
-      relations: ['department', 'subdepartment'], 
+      relations: ['department', 'subdepartment', 'room'], 
     });
   }
   
@@ -48,6 +49,9 @@ export class StaffRepositoryImpl implements StaffRepository {
         : undefined,
       subdepartment: staffUpdateDto.subdepartment
         ? { id: staffUpdateDto.subdepartment }
+        : undefined,
+        room: staffUpdateDto.room
+        ? { id: staffUpdateDto.room }
         : undefined,
     };
     await this.staffRepository.update(id, updateData);
