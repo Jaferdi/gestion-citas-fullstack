@@ -31,7 +31,7 @@ export class LocationEntity {
   offices: OfficeEntity[];
 
   @OneToMany(() => RoomEntity, (room) => room.location) // Relación con Room
-  rooms: RoomEntity[];
+  room: RoomEntity[];
 
 }
 

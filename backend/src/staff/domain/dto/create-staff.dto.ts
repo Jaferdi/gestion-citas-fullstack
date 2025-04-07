@@ -7,6 +7,8 @@ import {
   IsArray,
   IsInt,
 } from 'class-validator';
+import { CreateRoomDto } from 'src/room/domain/dto/create-room.dto';
+import { RoomEntity } from 'src/room/domain/entities/room.entity';
 
 export class CreateStaffDto {
   @IsNotEmpty()
@@ -90,11 +92,12 @@ export class CreateStaffDto {
   })
   subdepartment?: number;
 
-  @IsNotEmpty()
-  @IsInt()
-  @ApiProperty({
-    description: 'The ID of the room to which the staff member belongs',
-    example: 1,
+  @IsArray()
+  @IsInt({ each: true })
+  @ApiProperty({ 
+    description: 'List of room IDs the staff is assigned to',
+    example: [1, 2, 3], 
+    type: [Number] 
   })
-  room?: number;
+  rooms: number[]; 
 }

@@ -107,5 +107,5 @@ export class UpdateStaffDto {
     description: 'The ID of the subdepartment to which the staff member belongs',
     example: 1,
   })
-  room?: number;
+  rooms?: number[];
 }

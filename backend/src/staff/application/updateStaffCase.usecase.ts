@@ -6,6 +6,7 @@ import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/reposi
 import { StaffEntity } from '../domain/entities/staff.entity';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
+import { RoomEntity } from 'src/room/domain/entities/room.entity';
 
 @Injectable()
 export class UpdateStaffUseCase {
@@ -47,11 +48,9 @@ export class UpdateStaffUseCase {
       }
     }
 
-    if (staffDto.room) {
-      const room = await this.roomRepository.getRoomById(
-        staffDto.room,
-      );
-      if (!room) {
+    if (staffDto.rooms) {
+      const rooms: RoomEntity[] = await this.roomRepository.findByIds(staffDto.rooms);
+      if (!rooms) {
         throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
       }
     }
@@ -64,8 +63,8 @@ export class UpdateStaffUseCase {
       ...staffDto,
       password,
       department: staffDto.department ?? staff.department?.id,
-      subdepartment: staffDto.subdepartment ?? staff.subdepartment.id,
-      room: staffDto.room ?? staff.room.id,
+      subdepartment: staffDto.subdepartment ?? staff.subdepartment?.id,
+      rooms: staffDto.rooms ?? staff.room?.map((room) => room.id),
     };
 
     const updatedStaff = await this.staffRepository.updateStaff(

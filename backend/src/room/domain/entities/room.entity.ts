@@ -15,7 +15,7 @@ export class RoomEntity {
   @Column()
   address: string; 
 
-  @ManyToOne(() => LocationEntity, (location) => location.rooms) 
+  @ManyToOne(() => LocationEntity, (location) => location.room) 
   @JoinColumn({ name: 'location_id' })
   location: LocationEntity;
 

@@ -5,24 +5,30 @@ import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
 import { UpdateStaffDto } from 'src/staff/domain/dto/update-staff.dto';
+import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 
 @Injectable()
 export class StaffRepositoryImpl implements StaffRepository {
   constructor(
     @InjectRepository(StaffEntity)
     private readonly staffRepository: Repository<StaffEntity>,
-  ) {}
+    private readonly roomRepository: RoomRepositoryImpl,
+    ) {}
 
   //Create Staff
   async createStaff(createStaffDto: CreateStaffDto): Promise<StaffEntity> {
+    const rooms = createStaffDto.rooms ? await this.roomRepository.findByIds(createStaffDto.rooms) : [];
+  
     const staffEntity = this.staffRepository.create({
       ...createStaffDto,
       department: createStaffDto.department ? { id: createStaffDto.department } : undefined,
       subdepartment: createStaffDto.subdepartment ? { id: createStaffDto.subdepartment } : undefined,
-      room: createStaffDto.room ? { id: createStaffDto.room } : undefined,
+      room: rooms,
     });
+  
     return this.staffRepository.save(staffEntity);
   }
+  
 
   getAllStaff(): Promise<StaffEntity[]> {
     return this.staffRepository.find({
@@ -42,17 +48,19 @@ export class StaffRepositoryImpl implements StaffRepository {
     id: number,
     staffUpdateDto: UpdateStaffDto,
   ): Promise<StaffEntity | null> {
+    const rooms = staffUpdateDto.rooms
+      ? await this.roomRepository.findByIds(staffUpdateDto.rooms)
+      : [];
+
     const updateData = {
       ...staffUpdateDto,
       department: staffUpdateDto.department
-        ? { id: staffUpdateDto.department }
-        : undefined,
+      ? { id: staffUpdateDto.department }
+      : undefined,
       subdepartment: staffUpdateDto.subdepartment
-        ? { id: staffUpdateDto.subdepartment }
-        : undefined,
-        room: staffUpdateDto.room
-        ? { id: staffUpdateDto.room }
-        : undefined,
+      ? { id: staffUpdateDto.subdepartment }
+      : undefined,
+      room: rooms,
     };
     await this.staffRepository.update(id, updateData);
     return this.getStaffById(id);

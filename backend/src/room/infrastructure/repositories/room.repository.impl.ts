@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { RoomRepository } from 'src/room/domain/interfaces/room.repository';
 import { CreateRoomDto } from 'src/room/domain/dto/create-room.dto';
@@ -12,24 +12,20 @@ export class RoomRepositoryImpl implements RoomRepository {
   constructor(
     @InjectRepository(RoomEntity)
     private readonly roomRepository: Repository<RoomEntity>,
-    private readonly locationRepository: Repository<LocationEntity>,
   ) {}
-  async createRoom(room: CreateRoomDto): Promise<RoomEntity> {
-    const existingLocation = await this.locationRepository.findOne({
-      where: { id: room.location }
-    });
-    if (!existingLocation) {
-      throw new Error('Location not found');
-    }
+  async createRoom(roomDto: CreateRoomDto): Promise<RoomEntity> {
     const roomEntity = this.roomRepository.create({
-      ...room,
-      location: existingLocation,
+      ...roomDto,
+      location: roomDto.location ? { id: roomDto.location } : undefined,
     });
     return this.roomRepository.save(roomEntity);
   }
    getAllRoom(): Promise<RoomEntity[]> {
    return this.roomRepository.find();
     
+  }
+  getRoomByIds(ids: number[]): Promise<RoomEntity[]> {
+    return this.roomRepository.findBy({ id: In(ids) });
   }
   getRoomById(id: number): Promise<RoomEntity | null> {
     return this.roomRepository.findOne({ where: { id } });
@@ -83,6 +79,10 @@ export class RoomRepositoryImpl implements RoomRepository {
     return this.roomRepository.find({
       relations: ['appointments'],
     });
+  }
+
+  async findByIds(ids: number[]): Promise<RoomEntity[]> {
+    return await this.roomRepository.findByIds(ids); 
   }
  
 

@@ -10,6 +10,7 @@ import {
   JoinColumn,
   OneToMany,
   ManyToMany,
+  JoinTable,
 } from 'typeorm';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
@@ -74,7 +75,7 @@ export class StaffEntity {
   appointments: AppointmentEntity[];
 
   @ManyToMany(() => RoomEntity, (room) => room.staff)
-  @JoinColumn({ name: 'room_id' })
-  room: RoomEntity;
+  @JoinTable({ name: 'staff_rooms' })
+  room: RoomEntity[];
 
 }
