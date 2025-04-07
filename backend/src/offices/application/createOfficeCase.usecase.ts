@@ -2,7 +2,6 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateOfficeDto } from '../domain/dto/create-office.dto';
 import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
 import { OfficeEntity } from '../domain/entities/office.entity';
-import { officeRepository } from '../domain/interfaces/office.repository';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 

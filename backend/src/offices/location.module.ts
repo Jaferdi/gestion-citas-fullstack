@@ -3,9 +3,9 @@ import { LocationController } from './infrastructure/location.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { LocationEntity } from './domain/entities/office.entity';
 import { LocationRepositoryImpl } from './infrastructure/repositories/office.repository.impl';
-import { CreateLocationCase } from './application/createLocationCase.usecase';
+import { CreateLocationCase } from './application/createOfficeCase.usecase';
 import { UpdateLocationUseCase } from './application/updateLocationCase.usecase';
-import { DeleteLocationCase } from './application/deleteLocationCase.usecase';
+import { DeleteLocationCase } from './application/deleteOfficeCase.usecase';
 
 @Module({
   imports: [TypeOrmModule.forFeature([LocationEntity])],
