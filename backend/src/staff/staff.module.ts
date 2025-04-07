@@ -8,9 +8,10 @@ import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
 import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
+import { RoomModule } from 'src/room/room.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([StaffEntity]), forwardRef(() => DepartamentModule),SubDeparmentModule],
+  imports: [TypeOrmModule.forFeature([StaffEntity]), forwardRef(() => DepartamentModule),SubDeparmentModule,RoomModule],
   controllers: [StaffController],
   providers: [CreateStaffCase, StaffRepositoryImpl,UpdateStaffUseCase,DeleteStaffCase],
   exports:[StaffRepositoryImpl]

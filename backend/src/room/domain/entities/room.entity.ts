@@ -1,5 +1,5 @@
 // domain/entities/room.entity.ts
-import { Column, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
 import { LocationEntity } from 'src/location/domain/entities/location.entity';
@@ -16,6 +16,7 @@ export class RoomEntity {
   address: string; 
 
   @ManyToOne(() => LocationEntity, (location) => location.rooms) 
+  @JoinColumn({ name: 'location_id' })
   location: LocationEntity;
 
   @ManyToMany(() => StaffEntity, (staff) => staff.room) 

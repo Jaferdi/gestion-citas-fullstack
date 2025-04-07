@@ -5,15 +5,17 @@ import { RoomRepository } from 'src/room/domain/interfaces/room.repository';
 import { CreateRoomDto } from 'src/room/domain/dto/create-room.dto';
 import { RoomEntity } from 'src/room/domain/entities/room.entity';
 import { UpdateRoomDto } from 'src/room/domain/dto/update-room.dto';
+import { LocationEntity } from 'src/location/domain/entities/location.entity';
 
 @Injectable()
 export class RoomRepositoryImpl implements RoomRepository {
   constructor(
     @InjectRepository(RoomEntity)
     private readonly roomRepository: Repository<RoomEntity>,
+    private readonly locationRepository: Repository<LocationEntity>,
   ) {}
   async createRoom(room: CreateRoomDto): Promise<RoomEntity> {
-    const existingLocation = await this.roomRepository.findOne({
+    const existingLocation = await this.locationRepository.findOne({
       where: { id: room.location }
     });
     if (!existingLocation) {
