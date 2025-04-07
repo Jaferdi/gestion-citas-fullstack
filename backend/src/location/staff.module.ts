@@ -4,8 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { StaffEntity } from './domain/entities/location.entity';
 import { StaffRepositoryImpl } from './infrastructure/repositories/location.repository.impl';
 import { CreateStaffCase } from './application/createLocationCase.usecase';
-import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
-import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
+import { UpdateStaffUseCase } from './application/updateLocationCase.usecase';
+import { DeleteStaffCase } from './application/deleteLocationCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 

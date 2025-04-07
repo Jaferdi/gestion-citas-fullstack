@@ -12,8 +12,8 @@ import { CreateStaffDto } from '../domain/dto/create-location.dto';
 import { UpdateStaffDto } from '../domain/dto/update-location.dto';
 import { StaffRepositoryImpl } from './repositories/location.repository.impl';
 import { CreateStaffCase } from '../application/createLocationCase.usecase';
-import { UpdateStaffUseCase } from '../application/updateStaffCase.usecase';
-import { DeleteStaffCase } from '../application/deleteStaffCase.usecase';
+import { UpdateStaffUseCase } from '../application/updateLocationCase.usecase';
+import { DeleteStaffCase } from '../application/deleteLocationCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 
 @ApiTags('Staff')
