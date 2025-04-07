@@ -12,7 +12,7 @@ export class officeRepositoryImpl implements officeRepository {
     @InjectRepository(OfficeEntity)
     private readonly officeRepository: Repository<OfficeEntity>,
   ) {}
-  createLocation(createOfficeDto: CreateOfficeDto): Promise<OfficeEntity> {
+  createOffice(createOfficeDto: CreateOfficeDto): Promise<OfficeEntity> {
     const officeEntity = this.officeRepository.create({
       ...createOfficeDto,
       department: { id: createOfficeDto.department },
@@ -20,16 +20,17 @@ export class officeRepositoryImpl implements officeRepository {
     });
     return this.officeRepository.save(officeEntity);
   }
-  getAllLocation(): Promise<LocationEntity[]> {
+  getAllOffice(): Promise<OfficeEntity[]> {
     return this.officeRepository.find();
   }
-  getLocationById(id: number): Promise<LocationEntity | null> {
+  getOfficeById(id: number): Promise<OfficeEntity | null> {
     return this.officeRepository.findOne({ where: { id } });
   }
-  updateLocation(id: number, Location: UpdateLocationDto): Promise<LocationEntity | null> {
+  updateLocation(id: number, Location: UpdateOfficeDto): Promise<OfficeEntity | null> {
     return this.officeRepository.save({ ...Location, id });
   }
-  async deleteLocationById(id: number): Promise<void> {
+
+  async deleteOfficeById(id: number): Promise<void> {
     await this.officeRepository.delete(id);
   }
 

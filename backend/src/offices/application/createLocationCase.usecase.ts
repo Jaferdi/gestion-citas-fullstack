@@ -1,24 +1,45 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateLocationDto } from '../domain/dto/create-office.dto';
-import { LocationRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
-import { LocationEntity } from '../domain/entities/office.entity';
-
+import { CreateOfficeDto } from '../domain/dto/create-office.dto';
+import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
+import { OfficeEntity } from '../domain/entities/office.entity';
+import { officeRepository } from '../domain/interfaces/office.repository';
+import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
+import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 
 @Injectable()
-export class CreateLocationCase {
-  constructor(private readonly locationRepository: LocationRepositoryImpl) {}
+export class CreateOfficeCase {
+  constructor(
+    private readonly locationRepository: LocationRepositoryImpl,
+    private readonly officeRepository: officeRepositoryImpl,
+    private readonly departmentRepository: DepartamentRepositoryImpl,
+  ) {}
 
-  async execute(locationDto: CreateLocationDto): Promise<LocationEntity> {
-    const { name, postalCode } = locationDto;
-    const existingLocation = await this.locationRepository.getLocationBypostalCode(postalCode);
-    if (existingLocation) {
-      throw new HttpException('Location already exists', HttpStatus.BAD_REQUEST);
+  async execute(officeDto: CreateOfficeDto): Promise<OfficeEntity> {
+    const locationExist = await this.locationRepository.getLocationById(
+      officeDto.location
+    );
+    if (!locationExist) {
+      throw new HttpException(
+        'Location does not exist',
+        HttpStatus.BAD_REQUEST,
+      );
     }
-    const newLocation = new LocationEntity();
-    newLocation.name = name;
-    newLocation.postalCode = postalCode;
+    const departmentExist = await this.departmentRepository.getDepartmentById(
+      officeDto.department,
+    );
+    if (!departmentExist) {
+      throw new HttpException(
+        'Location does not exist',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
 
-    return  await this.locationRepository.createLocation(newLocation);
+    const newOffice  = {
+      ...officeDto,
+      deparment: departmentExist?.id,
+      location: locationExist?.id,
+    };
+
+    return await this.officeRepository.createOffice(newOffice);
   }
 }
-
