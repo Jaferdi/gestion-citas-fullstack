@@ -10,9 +10,18 @@ import { DepartamentModule } from 'src/departament/departament.module';
 import { LocationModule } from 'src/location/location.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([OfficeEntity]),DepartamentModule, LocationModule],
+  imports: [
+    TypeOrmModule.forFeature([OfficeEntity]),
+    DepartamentModule,
+    LocationModule,
+  ],
   controllers: [OfficeController],
-  providers: [CreateOfficeCase, officeRepositoryImpl,UpdateOfficeUseCase,DeleteOfficeCase],
-  exports:[officeRepositoryImpl]
+  providers: [
+    CreateOfficeCase,
+    officeRepositoryImpl,
+    UpdateOfficeUseCase,
+    DeleteOfficeCase,
+  ],
+  exports: [officeRepositoryImpl],
 })
 export class OfficeModule {}

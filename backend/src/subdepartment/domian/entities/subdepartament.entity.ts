@@ -21,14 +21,14 @@ export class SubDepartmentEntity {
   @Column()
   name: string;
 
-  @Column({default:""})
+  @Column({ default: '' })
   description: string;
 
-  @Column({default:" ",nullable:true})
+  @Column({ default: ' ', nullable: true })
   phoneNumber: string;
 
-  @Column({unique:true , default:" "})
-  code:string
+  @Column({ unique: true, default: ' ' })
+  code: string;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
@@ -36,19 +36,27 @@ export class SubDepartmentEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @ManyToOne(() => DepartmentEntity, (department) => department.subdepartments, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => DepartmentEntity,
+    (department) => department.subdepartments,
+    {
+      onDelete: 'CASCADE',
+    },
+  )
   @JoinColumn({ name: 'departmentId' })
-  department: DepartmentEntity; 
+  department: DepartmentEntity;
 
-  @OneToMany(() => StaffEntity, (staff) => staff.subdepartment, { cascade: true })
+  @OneToMany(() => StaffEntity, (staff) => staff.subdepartment, {
+    cascade: true,
+  })
   staff: StaffEntity[];
 
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.subdepartment)
   procedures: ProceduresEntity[];
 
-  @OneToMany(() => AppointmentEntity, (appointment) => appointment.subdepartment)
+  @OneToMany(
+    () => AppointmentEntity,
+    (appointment) => appointment.subdepartment,
+  )
   appointments: AppointmentEntity[];
-
 }

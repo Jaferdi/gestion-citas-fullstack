@@ -11,7 +11,7 @@ export class DeleteUserCase {
     if (!user) {
       throw new HttpException('user not found', HttpStatus.NOT_FOUND);
     }
-    
+
     await this.userRepository.deleteUserById(userId);
     return 'User deleted successfully';
   }

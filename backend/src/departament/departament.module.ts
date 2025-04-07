@@ -10,9 +10,19 @@ import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCa
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 @Module({
-  imports: [TypeOrmModule.forFeature([DepartmentEntity]),forwardRef(() => StaffModule),AppointmentsModule],
+  imports: [
+    TypeOrmModule.forFeature([DepartmentEntity]),
+    forwardRef(() => StaffModule),
+    AppointmentsModule,
+  ],
   controllers: [DepartamentController],
-  providers: [DepartamentRepositoryImpl,CreateDepartmentCase,UpdateDepartmentCase,DeleteDepartmentCase,CodeGenerationService],
-  exports:[DepartamentRepositoryImpl,CodeGenerationService]
+  providers: [
+    DepartamentRepositoryImpl,
+    CreateDepartmentCase,
+    UpdateDepartmentCase,
+    DeleteDepartmentCase,
+    CodeGenerationService,
+  ],
+  exports: [DepartamentRepositoryImpl, CodeGenerationService],
 })
 export class DepartamentModule {}

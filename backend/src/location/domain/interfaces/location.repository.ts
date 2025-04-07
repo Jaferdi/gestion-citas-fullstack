@@ -1,12 +1,15 @@
-import { CreateLocationDto } from "../dto/create-location.dto";
-import { UpdateLocationDto } from "../dto/update-location.dto";
-import { LocationEntity } from "../entities/location.entity";
+import { CreateLocationDto } from '../dto/create-location.dto';
+import { UpdateLocationDto } from '../dto/update-location.dto';
+import { LocationEntity } from '../entities/location.entity';
 
 export interface LocationRepository {
   createLocation(location: CreateLocationDto): Promise<LocationEntity>;
   getAllLocation(): Promise<LocationEntity[]>;
-  getLocationById(id: number): Promise<LocationEntity |null>;
-  updateLocation(id: number, location: UpdateLocationDto): Promise<LocationEntity|null>;
+  getLocationById(id: number): Promise<LocationEntity | null>;
+  updateLocation(
+    id: number,
+    location: UpdateLocationDto,
+  ): Promise<LocationEntity | null>;
   deleteLocationById(id: number): Promise<void>;
   getLocationBypostalCode(postalCode: string): Promise<LocationEntity | null>;
 }

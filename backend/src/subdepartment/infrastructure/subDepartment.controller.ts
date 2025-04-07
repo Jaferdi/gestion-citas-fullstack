@@ -45,7 +45,11 @@ export class SubDepartamentController {
   //Get Subdepartment By Id
   @Get('/:id')
   @ApiOperation({ summary: 'Get Subdepartment by ID' })
-  @ApiParam({ name: 'id', description: 'ID of the Subdepartment', type: Number })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the Subdepartment',
+    type: Number,
+  })
   @ApiResponse({ status: 200, description: 'Subdepartment found' })
   @ApiResponse({ status: 404, description: 'Subdepartment not found' })
   getSubDepartmentById(@Param('id') id: number) {
@@ -61,7 +65,10 @@ export class SubDepartamentController {
   })
   @ApiResponse({ status: 200, description: 'Subdepartment updated' })
   @ApiResponse({ status: 404, description: 'Subdepartment not found' })
-  updateSubDepartment(@Param('id') id: number, @Body() updatesubdepartment: UpdateSubDepartmentDto) {
+  updateSubDepartment(
+    @Param('id') id: number,
+    @Body() updatesubdepartment: UpdateSubDepartmentDto,
+  ) {
     return this.updateSubDepartmentCase.execute(id, updatesubdepartment);
   }
 

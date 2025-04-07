@@ -20,14 +20,14 @@ export class DepartmentEntity {
   @Column()
   name: string;
 
-  @Column({default:""})
+  @Column({ default: '' })
   description: string;
 
-  @Column({default:" ",nullable:true})
+  @Column({ default: ' ', nullable: true })
   phoneNumber: string;
 
-  @Column({unique:true , default:" "})
-  code:string
+  @Column({ unique: true, default: ' ' })
+  code: string;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
@@ -35,12 +35,16 @@ export class DepartmentEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @OneToMany(() => StaffEntity, (staff) => staff.department, { cascade: true }) 
-  staff: StaffEntity[]; 
+  @OneToMany(() => StaffEntity, (staff) => staff.department, { cascade: true })
+  staff: StaffEntity[];
 
-  @OneToMany(() => SubDepartmentEntity, (subdepartment) => subdepartment.department, {
-    cascade: true,
-  })
+  @OneToMany(
+    () => SubDepartmentEntity,
+    (subdepartment) => subdepartment.department,
+    {
+      cascade: true,
+    },
+  )
   subdepartments: SubDepartmentEntity[];
 
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.department)
@@ -49,7 +53,6 @@ export class DepartmentEntity {
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.department)
   appointments: AppointmentEntity[];
 
-  @OneToMany(() => OfficeEntity, office => office.department)
+  @OneToMany(() => OfficeEntity, (office) => office.department)
   offices: OfficeEntity[];
-
 }

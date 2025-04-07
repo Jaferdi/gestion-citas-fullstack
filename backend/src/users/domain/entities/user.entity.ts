@@ -40,11 +40,10 @@ export class UsersEntity {
 
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
- 
+
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.user)
   procedures: ProceduresEntity[];
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.user)
   appointments: AppointmentEntity[];
-
 }

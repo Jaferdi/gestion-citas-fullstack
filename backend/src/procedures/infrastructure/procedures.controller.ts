@@ -23,12 +23,12 @@ export class ProcedureController {
     private readonly createProcedureCase: CreateProcedureCase,
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly deleteProcedureCase: DeleteProcedureCase,
-    private readonly updateProcedureCase:  UpdateProcedureUseCase
+    private readonly updateProcedureCase: UpdateProcedureUseCase,
   ) {}
 
   // Create a new procedure
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new procedure' }) 
+  @ApiOperation({ summary: 'Create a new procedure' })
   @ApiResponse({ status: 200, description: 'Procedure created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Procedure already exists' })
@@ -47,7 +47,10 @@ export class ProcedureController {
   // Get all procedures with all relations
   @Get('/with-relations')
   @ApiOperation({ summary: 'Get all procedures with all related data' })
-  @ApiResponse({ status: 200, description: 'List of all procedures with relations' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all procedures with relations',
+  })
   @ApiResponse({ status: 500, description: 'Internal server error' })
   getAllProceduresWithAllRelations() {
     return this.procedureRepository.getAllProceduresWithAllRelations();
@@ -65,7 +68,11 @@ export class ProcedureController {
   // Update procedure
   @Put('/update/:id')
   @ApiOperation({ summary: 'Update a procedure' })
-  @ApiParam({ name: 'id', description: 'ID of the procedure to update', type: Number })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the procedure to update',
+    type: Number,
+  })
   @ApiResponse({ status: 200, description: 'Procedure updated' })
   @ApiResponse({ status: 404, description: 'Procedure not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -75,7 +82,7 @@ export class ProcedureController {
   ) {
     return this.updateProcedureCase.execute(id, updateProcedureDto);
   }
- 
+
   // Delete procedure
   @Delete('/delete/:id')
   @ApiOperation({ summary: 'Delete a procedure' })

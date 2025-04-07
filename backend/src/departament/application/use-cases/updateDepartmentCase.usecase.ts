@@ -9,13 +9,22 @@ export class UpdateDepartmentCase {
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}
 
-  async execute(id:number, updataDepartmentDto: UpdateDepartamentDto): Promise<DepartmentEntity | null> {
-    const departament = await this.departmentRepository.getDepartmentById(id)
+  async execute(
+    id: number,
+    updataDepartmentDto: UpdateDepartamentDto,
+  ): Promise<DepartmentEntity | null> {
+    const departament = await this.departmentRepository.getDepartmentById(id);
 
-    if(!departament){
-      throw new HttpException(`Deparment with id ${id} not found`, HttpStatus.NOT_FOUND);
+    if (!departament) {
+      throw new HttpException(
+        `Deparment with id ${id} not found`,
+        HttpStatus.NOT_FOUND,
+      );
     }
 
-    return await this.departmentRepository.updateDepartment(id,updataDepartmentDto);
+    return await this.departmentRepository.updateDepartment(
+      id,
+      updataDepartmentDto,
+    );
   }
 }

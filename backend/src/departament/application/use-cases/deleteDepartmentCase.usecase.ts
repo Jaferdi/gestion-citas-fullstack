@@ -7,12 +7,13 @@ export class DeleteDepartmentCase {
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}
 
-  async execute(departmentId:number):Promise<string> {
-    const departamentExists = await this.departmentRepository.getDepartmentById(departmentId);
+  async execute(departmentId: number): Promise<string> {
+    const departamentExists =
+      await this.departmentRepository.getDepartmentById(departmentId);
     if (!departamentExists) {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
     await this.departmentRepository.deleteDepartmentById(departmentId);
-    return "Department deleted successfully"
-    }
+    return 'Department deleted successfully';
+  }
 }

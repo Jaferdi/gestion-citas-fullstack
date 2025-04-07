@@ -4,7 +4,7 @@ import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appoin
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
-import { AppointmentEntity} from '../domain/entities/appointment.entity';
+import { AppointmentEntity } from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
@@ -20,10 +20,12 @@ export class CreateAppointmentCase {
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly roomRepositoryImpl: RoomRepositoryImpl,
-    private readonly codeGenerationService : CodeGenerationService
+    private readonly codeGenerationService: CodeGenerationService,
   ) {}
 
-  async execute(appointmentDto: CreateAppointmentDto): Promise<AppointmentEntity> {
+  async execute(
+    appointmentDto: CreateAppointmentDto,
+  ): Promise<AppointmentEntity> {
     const department = await this.departmentRepository.getDepartmentById(
       appointmentDto.department,
     );
@@ -49,13 +51,15 @@ export class CreateAppointmentCase {
       throw new HttpException('Subdeparment not found', HttpStatus.NOT_FOUND);
     }
 
-    const procedure = await this.procedureRepository.getProcedureById(appointmentDto.procedure)
-    if(!procedure){
+    const procedure = await this.procedureRepository.getProcedureById(
+      appointmentDto.procedure,
+    );
+    if (!procedure) {
       throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
     }
 
-    const room = await this.roomRepositoryImpl.getRoomById(appointmentDto.room)
-    if(!room){
+    const room = await this.roomRepositoryImpl.getRoomById(appointmentDto.room);
+    if (!room) {
       throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
     }
 
@@ -66,7 +70,6 @@ export class CreateAppointmentCase {
       );
     }
 
-
     if (
       staff.department?.id !== department.id ||
       staff.subdepartment?.id !== subdepartment.id
@@ -76,8 +79,9 @@ export class CreateAppointmentCase {
         HttpStatus.BAD_REQUEST,
       );
     }
-    
-    const code = await this.codeGenerationService.generateUniqueCode('appointment');
+
+    const code =
+      await this.codeGenerationService.generateUniqueCode('appointment');
 
     const appointment = await this.appointmentRepository.createAppointment({
       ...appointmentDto,
@@ -86,7 +90,7 @@ export class CreateAppointmentCase {
       user: user?.id,
       staff: staff.id,
       subdepartment: subdepartment.id,
-      procedure:procedure.id,
+      procedure: procedure.id,
       room: room.id,
     });
 

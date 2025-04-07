@@ -13,9 +13,21 @@ import { UpdateProcedureUseCase } from './application/updateProcedureCase.usecas
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ProceduresEntity]), forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => AppointmentsModule)],
+  imports: [
+    TypeOrmModule.forFeature([ProceduresEntity]),
+    forwardRef(() => DepartamentModule),
+    forwardRef(() => SubDeparmentModule),
+    forwardRef(() => UsersModule),
+    forwardRef(() => StaffModule),
+    forwardRef(() => AppointmentsModule),
+  ],
   controllers: [ProcedureController],
-  providers: [CreateProcedureCase, ProceduresRepositoryImpl,DeleteProcedureCase,UpdateProcedureUseCase],
-  exports:[ProceduresRepositoryImpl]
+  providers: [
+    CreateProcedureCase,
+    ProceduresRepositoryImpl,
+    DeleteProcedureCase,
+    UpdateProcedureUseCase,
+  ],
+  exports: [ProceduresRepositoryImpl],
 })
 export class ProcedureModule {}

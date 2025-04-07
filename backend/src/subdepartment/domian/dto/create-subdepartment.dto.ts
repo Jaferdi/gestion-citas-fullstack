@@ -1,7 +1,12 @@
 // src/subdepartments/dto/create-subdepartment.dto.ts
 
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsOptional, IsPhoneNumber } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsPhoneNumber,
+} from 'class-validator';
 
 export class CreateSubDepartmentDto {
   @ApiProperty({
@@ -39,7 +44,8 @@ export class CreateSubDepartmentDto {
   code: string;
 
   @ApiProperty({
-    description: 'ID of the parent department to which this subdepartment belongs',
+    description:
+      'ID of the parent department to which this subdepartment belongs',
     example: 1,
   })
   @IsNotEmpty()

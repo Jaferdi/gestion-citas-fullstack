@@ -6,7 +6,7 @@ import { CreateAppointmentDto } from 'src/appointments/domain/dto/create-appoint
 import { UpdateAppointmentDto } from 'src/appointments/domain/dto/update-appointment.dto';
 import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
 @Injectable()
-export class AppointmentRepositoryImpl implements AppointmentRepository  {
+export class AppointmentRepositoryImpl implements AppointmentRepository {
   constructor(
     @InjectRepository(AppointmentEntity)
     private readonly appointmentRepository: Repository<AppointmentEntity>,
@@ -33,7 +33,14 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
   }
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
-      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure', 'room'],
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
     });
   }
   getAppointmentById(id: number): Promise<AppointmentEntity | null> {
@@ -44,7 +51,14 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
   ): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({
       where: { id },
-      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure', 'room'],
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
     });
   }
   async updateAppointment(
@@ -68,7 +82,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
       staff: appointmentDto.staff
         ? { id: appointmentDto.staff }
         : appointment?.staff,
-        room: appointmentDto.room
+      room: appointmentDto.room
         ? { id: appointmentDto.room }
         : appointment?.room,
     };

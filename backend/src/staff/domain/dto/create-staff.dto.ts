@@ -18,7 +18,7 @@ export class CreateStaffDto {
     example: 'Jose Ferrer',
   })
   name: string;
-                
+
   @IsNotEmpty()
   @IsString()
   @ApiProperty({
@@ -87,17 +87,18 @@ export class CreateStaffDto {
   @IsNotEmpty()
   @IsInt()
   @ApiProperty({
-    description: 'The ID of the subdepartment to which the staff member belongs',
+    description:
+      'The ID of the subdepartment to which the staff member belongs',
     example: 1,
   })
   subdepartment?: number;
 
   @IsArray()
   @IsInt({ each: true })
-  @ApiProperty({ 
+  @ApiProperty({
     description: 'List of room IDs the staff is assigned to',
-    example: [1, 2, 3], 
-    type: [Number] 
+    example: [1, 2, 3],
+    type: [Number],
   })
-  rooms: number[]; 
+  rooms: number[];
 }

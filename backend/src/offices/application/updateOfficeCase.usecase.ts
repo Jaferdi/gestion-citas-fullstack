@@ -7,14 +7,13 @@ import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories
 
 @Injectable()
 export class UpdateOfficeUseCase {
-  constructor(private readonly locationRepository: LocationRepositoryImpl,
-      private readonly officeRepository: officeRepositoryImpl,
-      private readonly departmentRepository: DepartamentRepositoryImpl) {}
+  constructor(
+    private readonly locationRepository: LocationRepositoryImpl,
+    private readonly officeRepository: officeRepositoryImpl,
+    private readonly departmentRepository: DepartamentRepositoryImpl,
+  ) {}
 
-  async execute(
-    id: number,
-    officeDto: UpdateOfficeDto,
-  ): Promise<OfficeEntity> {
+  async execute(id: number, officeDto: UpdateOfficeDto): Promise<OfficeEntity> {
     const office = await this.officeRepository.getOfficeById(id);
     if (!office) {
       throw new HttpException(
@@ -33,15 +32,11 @@ export class UpdateOfficeUseCase {
     }
 
     if (officeDto.location) {
-      const location =
-        await this.locationRepository.getLocationById(
-          officeDto.location,
-        );
+      const location = await this.locationRepository.getLocationById(
+        officeDto.location,
+      );
       if (!location) {
-        throw new HttpException(
-          'Location not found',
-          HttpStatus.NOT_FOUND,
-        );
+        throw new HttpException('Location not found', HttpStatus.NOT_FOUND);
       }
     }
 

@@ -1,10 +1,9 @@
-
 import * as dotenv from 'dotenv';
 
-dotenv.config(); 
+dotenv.config();
 
 interface Config {
-  dbType: "mysql";
+  dbType: 'mysql';
   dbHost: string;
   dbPort: number;
   dbUsername: string;
@@ -19,15 +18,15 @@ interface Config {
   cors: string;
 }
 
- const EnvConfig: Config = {
-  dbType: "mysql",
+const EnvConfig: Config = {
+  dbType: 'mysql',
   dbHost: process.env.DB_HOST!,
   dbPort: parseInt(process.env.DB_PORT!, 10),
   dbUsername: process.env.DB_USERNAME!,
   dbPassword: process.env.DB_PASSWORD!,
   dbDatabase: process.env.DB_DATABASE!,
   typeormSynchronize: process.env.TYPEORM_SYNCHRONIZE === 'true',
-  typeormEntities: process.env.TYPEORM_ENTITIES!.split(","),
+  typeormEntities: process.env.TYPEORM_ENTITIES!.split(','),
   loggin: process.env.LOGGIN === 'true',
   appPort: parseInt(process.env.APP_PORT!, 10),
   jwtSecret: process.env.JWT_SECRET!,

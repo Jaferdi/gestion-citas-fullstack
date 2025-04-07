@@ -49,7 +49,9 @@ export class UpdateStaffUseCase {
     }
 
     if (staffDto.rooms) {
-      const rooms: RoomEntity[] = await this.roomRepository.findByIds(staffDto.rooms);
+      const rooms: RoomEntity[] = await this.roomRepository.findByIds(
+        staffDto.rooms,
+      );
       if (!rooms) {
         throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
       }

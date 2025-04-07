@@ -35,7 +35,7 @@ export class OfficeController {
     return this.createOfficeCase.execute(createOfficeDto);
   }
 
-  // Get all Office 
+  // Get all Office
   @Get()
   @ApiOperation({ summary: 'Get all Office' })
   @ApiResponse({ status: 200, description: 'List of all Office' })
@@ -51,19 +51,19 @@ export class OfficeController {
     return this.officeRepository.getAllOfficeWithAllRelations();
   }
 
-   // Get Office with relations by ID
-   @Get('/-with-relationS/:id')
-   @ApiOperation({ summary: 'Get Office with relations' })
-   @ApiResponse({ status: 200, description: 'Office with Relations' })
-   @ApiParam({
+  // Get Office with relations by ID
+  @Get('/-with-relationS/:id')
+  @ApiOperation({ summary: 'Get Office with relations' })
+  @ApiResponse({ status: 200, description: 'Office with Relations' })
+  @ApiParam({
     name: 'id',
     description: 'ID of the Office to search',
     example: 1,
     type: Number,
   })
-   getOfficeByWithAllRelationsBydId(@Param('id') id: number) {
-     return this.officeRepository.getOfficeByIdWithAllRelations(id);
-   }
+  getOfficeByWithAllRelationsBydId(@Param('id') id: number) {
+    return this.officeRepository.getOfficeByIdWithAllRelations(id);
+  }
 
   // Get Office by ID
   @Get('/:id')

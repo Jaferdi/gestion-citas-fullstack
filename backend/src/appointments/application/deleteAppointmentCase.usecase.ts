@@ -3,11 +3,14 @@ import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appoin
 
 @Injectable()
 export class DeleteAppointmentCase {
-  constructor(private readonly appointmentRepository: AppointmentRepositoryImpl) {}
+  constructor(
+    private readonly appointmentRepository: AppointmentRepositoryImpl,
+  ) {}
 
   async execute(appointmentId: number): Promise<string> {
-    const appointment = await this.appointmentRepository.getAppointmentById(appointmentId);
-    
+    const appointment =
+      await this.appointmentRepository.getAppointmentById(appointmentId);
+
     if (!appointment) {
       throw new HttpException('appointment not found', HttpStatus.NOT_FOUND);
     }

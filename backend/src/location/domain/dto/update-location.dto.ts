@@ -1,8 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsString,
-  IsNotEmpty,
-} from 'class-validator';
+import { IsString, IsNotEmpty } from 'class-validator';
 
 export class UpdateLocationDto {
   @IsNotEmpty()
@@ -12,7 +9,7 @@ export class UpdateLocationDto {
     example: 'Granada',
   })
   name?: string;
-                
+
   @IsNotEmpty()
   @IsString()
   @ApiProperty({
@@ -21,11 +18,11 @@ export class UpdateLocationDto {
   })
   postalCode?: string;
 
- // @IsNotEmpty()
+  // @IsNotEmpty()
   //@IsInt()
   //@ApiProperty({
-    //description: 'The ID of the subdepartment to which the staff member belongs',
-    //example: 1,
- // })
+  //description: 'The ID of the subdepartment to which the staff member belongs',
+  //example: 1,
+  // })
   //office?: number;
 }

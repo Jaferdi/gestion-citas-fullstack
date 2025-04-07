@@ -8,9 +8,17 @@ import { UpdateSubDepartmentCase } from './application/use-cases/updateSubDepart
 import { DeleteSubDepartmentCase } from './application/use-cases/deleteSubDepartmentCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 @Module({
-  imports: [TypeOrmModule.forFeature([SubDepartmentEntity]), forwardRef(() => DepartamentModule)],
+  imports: [
+    TypeOrmModule.forFeature([SubDepartmentEntity]),
+    forwardRef(() => DepartamentModule),
+  ],
   controllers: [SubDepartamentController],
-  providers: [SubDepartmentRepositoryImpl,CreateSubDepartmentCase,UpdateSubDepartmentCase,DeleteSubDepartmentCase],
-  exports:[SubDepartmentRepositoryImpl]
+  providers: [
+    SubDepartmentRepositoryImpl,
+    CreateSubDepartmentCase,
+    UpdateSubDepartmentCase,
+    DeleteSubDepartmentCase,
+  ],
+  exports: [SubDepartmentRepositoryImpl],
 })
 export class SubDeparmentModule {}

@@ -25,7 +25,7 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   //Get all subDepartament
   getAllSubDepartment(): Promise<SubDepartmentEntity[]> {
     return this.subDepartmentRepository.find({
-      relations: ['department','staff'],
+      relations: ['department', 'staff'],
     });
   }
   //Get subDepartament by Id
@@ -40,12 +40,12 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     id: number,
     subDepartamentUpdateDto: UpdateSubDepartmentDto,
   ): Promise<SubDepartmentEntity | null> {
-    const updateData={
+    const updateData = {
       ...subDepartamentUpdateDto,
       department: subDepartamentUpdateDto.department
-      ? { id: subDepartamentUpdateDto.department }
-      : undefined,
-    }
+        ? { id: subDepartamentUpdateDto.department }
+        : undefined,
+    };
     await this.subDepartmentRepository.update(id, updateData);
     return this.getSubDepartmentById(id);
   }

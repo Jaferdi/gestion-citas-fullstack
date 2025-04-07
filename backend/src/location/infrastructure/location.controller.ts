@@ -35,7 +35,7 @@ export class LocationController {
     return this.createLocationCase.execute(createlocationDto);
   }
 
-  // Get all location 
+  // Get all location
   @Get()
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })

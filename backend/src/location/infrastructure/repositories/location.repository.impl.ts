@@ -22,15 +22,18 @@ export class LocationRepositoryImpl implements LocationRepository {
   getLocationById(id: number): Promise<LocationEntity | null> {
     return this.locationRepository.findOne({ where: { id } });
   }
-  updateLocation(id: number, Location: UpdateLocationDto): Promise<LocationEntity | null> {
+  updateLocation(
+    id: number,
+    Location: UpdateLocationDto,
+  ): Promise<LocationEntity | null> {
     return this.locationRepository.save({ ...Location, id });
   }
   async deleteLocationById(id: number): Promise<void> {
     await this.locationRepository.delete(id);
   }
   getLocationBypostalCode(postalCode: string): Promise<LocationEntity | null> {
-    return this.locationRepository.findOne({ where: { postalCode: postalCode } });
+    return this.locationRepository.findOne({
+      where: { postalCode: postalCode },
+    });
   }
-
-  
 }

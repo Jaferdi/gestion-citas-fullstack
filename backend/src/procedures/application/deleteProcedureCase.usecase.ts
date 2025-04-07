@@ -6,8 +6,9 @@ export class DeleteProcedureCase {
   constructor(private readonly procedureRepository: ProceduresRepositoryImpl) {}
 
   async execute(procedureId: number): Promise<string> {
-    const procedure = await this.procedureRepository.getProcedureById(procedureId);
-    
+    const procedure =
+      await this.procedureRepository.getProcedureById(procedureId);
+
     if (!procedure) {
       throw new HttpException('procedure not found', HttpStatus.NOT_FOUND);
     }

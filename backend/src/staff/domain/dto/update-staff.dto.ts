@@ -103,10 +103,10 @@ export class UpdateStaffDto {
 
   @IsArray()
   @IsInt({ each: true })
-  @ApiProperty({ 
+  @ApiProperty({
     description: 'List of room IDs the staff is assigned to',
-    example: [1, 2, 3], 
-    type: [Number] 
+    example: [1, 2, 3],
+    type: [Number],
   })
-  rooms: number[]; 
+  rooms: number[];
 }

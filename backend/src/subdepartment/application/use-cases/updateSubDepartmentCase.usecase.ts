@@ -11,17 +11,26 @@ export class UpdateSubDepartmentCase {
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}
 
-  async execute(id: number, updateSubDepartmentDto: UpdateSubDepartmentDto): Promise<SubDepartmentEntity> {
-    const subdepartment = await this.subDepartmentRepository.getSubDepartmentById(id);
-    
+  async execute(
+    id: number,
+    updateSubDepartmentDto: UpdateSubDepartmentDto,
+  ): Promise<SubDepartmentEntity> {
+    const subdepartment =
+      await this.subDepartmentRepository.getSubDepartmentById(id);
+
     if (!subdepartment) {
-      throw new HttpException(`SubDepartment with id ${id} not found`, HttpStatus.NOT_FOUND);
+      throw new HttpException(
+        `SubDepartment with id ${id} not found`,
+        HttpStatus.NOT_FOUND,
+      );
     }
 
-
     if (updateSubDepartmentDto.department) {
-      const departmentExists = await this.departmentRepository.getDepartmentById(updateSubDepartmentDto.department);
-      
+      const departmentExists =
+        await this.departmentRepository.getDepartmentById(
+          updateSubDepartmentDto.department,
+        );
+
       if (!departmentExists) {
         throw new HttpException(
           `Department with id ${updateSubDepartmentDto.department} not found`,
@@ -30,10 +39,12 @@ export class UpdateSubDepartmentCase {
       }
     }
 
-    const updatedSubDepartment = await this.subDepartmentRepository.updateSubDepartment(id, {
-      ...updateSubDepartmentDto,  
-      department:updateSubDepartmentDto.department ?? subdepartment.department?.id,  
-    });
+    const updatedSubDepartment =
+      await this.subDepartmentRepository.updateSubDepartment(id, {
+        ...updateSubDepartmentDto,
+        department:
+          updateSubDepartmentDto.department ?? subdepartment.department?.id,
+      });
 
     if (!updatedSubDepartment) {
       throw new HttpException(

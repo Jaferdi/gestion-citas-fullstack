@@ -28,10 +28,9 @@ export class OfficeEntity {
   @Max(8)
   phone: string;
 
-  @ManyToOne(() => LocationEntity, location => location.offices)
+  @ManyToOne(() => LocationEntity, (location) => location.offices)
   location: LocationEntity;
 
-  @ManyToOne(() => DepartmentEntity, department => department.offices)
+  @ManyToOne(() => DepartmentEntity, (department) => department.offices)
   department: DepartmentEntity;
-
 }

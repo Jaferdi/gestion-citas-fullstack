@@ -7,7 +7,7 @@ export class DeleteOfficeCase {
 
   async execute(officeId: number): Promise<string> {
     const office = await this.officeRepository.getOfficeById(officeId);
-    
+
     if (!office) {
       throw new HttpException('Office not found', HttpStatus.NOT_FOUND);
     }

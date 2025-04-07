@@ -23,12 +23,12 @@ export class AppointmentsController {
     private readonly createAppointmentCase: CreateAppointmentCase,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
-     private readonly updateAppointmentCase:  UpdateAppointmentUseCase
+    private readonly updateAppointmentCase: UpdateAppointmentUseCase,
   ) {}
 
   // Create a new appointment
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new Appointment' }) 
+  @ApiOperation({ summary: 'Create a new Appointment' })
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Appointment already exists' })
@@ -64,7 +64,11 @@ export class AppointmentsController {
 
   @Put('/update/:id')
   @ApiOperation({ summary: 'Update a procedure' })
-  @ApiParam({ name: 'id', description: 'ID of the procedure to update', type: Number })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the procedure to update',
+    type: Number,
+  })
   @ApiResponse({ status: 200, description: 'Procedure updated' })
   @ApiResponse({ status: 404, description: 'Procedure not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -72,9 +76,9 @@ export class AppointmentsController {
     @Param('id') id: number,
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
-  return this.updateAppointmentCase.execute(id, updateAppointmentDto);
-}
- 
+    return this.updateAppointmentCase.execute(id, updateAppointmentDto);
+  }
+
   //Delete appointment
   @Delete('/delete/:id')
   @ApiOperation({ summary: 'Delete a procedure' })

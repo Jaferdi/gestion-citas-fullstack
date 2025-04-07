@@ -22,9 +22,8 @@ export class UpdateRoomDto {
   @IsInt()
   @IsOptional()
   @ApiProperty({
-      description: 'The location ID of the room',
-      example: 1,
-    })
-  location?: number; 
-
+    description: 'The location ID of the room',
+    example: 1,
+  })
+  location?: number;
 }

@@ -26,7 +26,10 @@ export class officeRepositoryImpl implements officeRepository {
   getOfficeById(id: number): Promise<OfficeEntity | null> {
     return this.officeRepository.findOne({ where: { id } });
   }
-  async updateOffice(id: number, officeDto: UpdateOfficeDto): Promise<OfficeEntity | null> {
+  async updateOffice(
+    id: number,
+    officeDto: UpdateOfficeDto,
+  ): Promise<OfficeEntity | null> {
     const office = await this.getOfficeById(id);
     const updatedData = {
       ...officeDto,
@@ -45,9 +48,7 @@ export class officeRepositoryImpl implements officeRepository {
     await this.officeRepository.delete(id);
   }
 
-  getOfficeByIdWithAllRelations(
-    id: number,
-  ): Promise<OfficeEntity | null> {
+  getOfficeByIdWithAllRelations(id: number): Promise<OfficeEntity | null> {
     return this.officeRepository.findOne({
       where: { id },
       relations: ['department', 'location'],
@@ -58,6 +59,4 @@ export class officeRepositoryImpl implements officeRepository {
       relations: ['department', 'location'],
     });
   }
-
-  
 }

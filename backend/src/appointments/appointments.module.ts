@@ -15,9 +15,23 @@ import { CodeGenerationService } from 'src/commons/infrastructure/services/code-
 import { RoomModule } from 'src/room/room.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([AppointmentEntity]),forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => ProcedureModule) ,RoomModule],
+  imports: [
+    TypeOrmModule.forFeature([AppointmentEntity]),
+    forwardRef(() => DepartamentModule),
+    forwardRef(() => SubDeparmentModule),
+    forwardRef(() => UsersModule),
+    forwardRef(() => StaffModule),
+    forwardRef(() => ProcedureModule),
+    RoomModule,
+  ],
   controllers: [AppointmentsController],
-  providers: [CreateAppointmentCase, AppointmentRepositoryImpl,DeleteAppointmentCase,UpdateAppointmentUseCase,CodeGenerationService],
-  exports:[AppointmentRepositoryImpl]
+  providers: [
+    CreateAppointmentCase,
+    AppointmentRepositoryImpl,
+    DeleteAppointmentCase,
+    UpdateAppointmentUseCase,
+    CodeGenerationService,
+  ],
+  exports: [AppointmentRepositoryImpl],
 })
 export class AppointmentsModule {}

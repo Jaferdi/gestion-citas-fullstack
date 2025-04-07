@@ -22,7 +22,7 @@ export class ProceduresEntity {
   @Column()
   title: string;
 
-  @Column({ default:""})
+  @Column({ default: '' })
   description: string;
 
   @Column({ default: 'pending' })
@@ -30,7 +30,7 @@ export class ProceduresEntity {
 
   @Column({ type: 'json', nullable: true })
   requiredFiles?: string[];
-  
+
   @Column({ type: 'json', nullable: true })
   uploadedFiles: string[];
 
@@ -38,7 +38,10 @@ export class ProceduresEntity {
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
 
-  @ManyToOne( () => SubDepartmentEntity, (subdepartment) => subdepartment.procedures)
+  @ManyToOne(
+    () => SubDepartmentEntity,
+    (subdepartment) => subdepartment.procedures,
+  )
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment?: SubDepartmentEntity;
 

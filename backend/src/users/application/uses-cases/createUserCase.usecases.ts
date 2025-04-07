@@ -23,7 +23,7 @@ export class CreateUserUseCase {
       ...userDto,
       password: hashedPassword,
     };
-    
-    return await this.userRepository.createUser(staffWithHashedPassword);;
+
+    return await this.userRepository.createUser(staffWithHashedPassword);
   }
 }

@@ -8,13 +8,17 @@ import { CodeGenerationService } from 'src/commons/infrastructure/services/code-
 export class CreateDepartmentCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
-    private readonly codeGenerationService : CodeGenerationService
+    private readonly codeGenerationService: CodeGenerationService,
   ) {}
 
-  async execute(createDepartmentDto: CreateDepartamentDto): Promise<DepartmentEntity> {
-    const code = await this.codeGenerationService.generateUniqueCode('department')
+  async execute(
+    createDepartmentDto: CreateDepartamentDto,
+  ): Promise<DepartmentEntity> {
+    const code =
+      await this.codeGenerationService.generateUniqueCode('department');
     return await this.departmentRepository.createDepartment({
-      ...createDepartmentDto,code
+      ...createDepartmentDto,
+      code,
     });
   }
 }

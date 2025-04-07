@@ -70,7 +70,7 @@ export class UpdateAppointmentDto {
   @IsOptional()
   @IsNumber()
   subdepartment?: number;
-  @ApiProperty({ description: 'Room ID', example: 1})
+  @ApiProperty({ description: 'Room ID', example: 1 })
   @IsOptional()
   @IsNumber()
   room?: number;

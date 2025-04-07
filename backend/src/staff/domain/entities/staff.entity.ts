@@ -33,7 +33,7 @@ export class StaffEntity {
   @Column()
   password: string;
 
-  @Column({default:"" , nullable:true})
+  @Column({ default: '', nullable: true })
   phoneNumber: string;
 
   @Column({
@@ -43,15 +43,15 @@ export class StaffEntity {
   })
   status: 'active' | 'inactive' | 'suspended' | 'retired';
 
-  @Column({ type: 'time' , default: '00:00:00'})
+  @Column({ type: 'time', default: '00:00:00' })
   startTime: string;
 
-  @Column({ type: 'time' , default: '00:00:00'})
+  @Column({ type: 'time', default: '00:00:00' })
   endTime: string;
 
   @Column({ type: 'json', nullable: true })
-  workDays: string[]; 
-  
+  workDays: string[];
+
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
 
@@ -59,23 +59,28 @@ export class StaffEntity {
   updatedAt: Date;
 
   @ManyToOne(() => DepartmentEntity, (department) => department.staff, {
-    onDelete: 'CASCADE',})
-  @JoinColumn({ name: 'departmentId' })  
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'departmentId' })
   department: DepartmentEntity;
 
-  @ManyToOne(() => SubDepartmentEntity, (subdepartment) => subdepartment.staff,{
-    onDelete: 'CASCADE',})
+  @ManyToOne(
+    () => SubDepartmentEntity,
+    (subdepartment) => subdepartment.staff,
+    {
+      onDelete: 'CASCADE',
+    },
+  )
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
 
   @OneToMany(() => ProceduresEntity, (procedures) => procedures.staff)
   procedures: ProceduresEntity[];
-  
+
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
   appointments: AppointmentEntity[];
 
   @ManyToMany(() => RoomEntity, (room) => room.staff, { onDelete: 'CASCADE' })
   @JoinTable({ name: 'staff_rooms' })
   rooms: RoomEntity[];
-
 }

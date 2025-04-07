@@ -15,7 +15,7 @@ export class CreateOfficeCase {
 
   async execute(officeDto: CreateOfficeDto): Promise<OfficeEntity> {
     const locationExist = await this.locationRepository.getLocationById(
-      officeDto.location
+      officeDto.location,
     );
     if (!locationExist) {
       throw new HttpException(
@@ -33,7 +33,7 @@ export class CreateOfficeCase {
       );
     }
 
-    const newOffice  = {
+    const newOffice = {
       ...officeDto,
       deparment: departmentExist?.id,
       location: locationExist?.id,

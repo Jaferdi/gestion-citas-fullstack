@@ -34,7 +34,7 @@ export class DepartamentController {
     return this.createDepartmentUseCase.execute(departmentDto);
   }
 
-  // Get all Department 
+  // Get all Department
   @Get()
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
@@ -61,7 +61,10 @@ export class DepartamentController {
   })
   @ApiResponse({ status: 200, description: 'Department updated' })
   @ApiResponse({ status: 404, description: 'Department not found' })
-  updateDepartment(@Param('id') id: number, @Body() updatedepartment: UpdateDepartamentDto) {
+  updateDepartment(
+    @Param('id') id: number,
+    @Body() updatedepartment: UpdateDepartamentDto,
+  ) {
     return this.updateDepartmentCase.execute(id, updatedepartment);
   }
   // Delete Department By Id

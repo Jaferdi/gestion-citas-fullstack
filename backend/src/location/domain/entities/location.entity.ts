@@ -9,14 +9,13 @@ import {
   OneToMany,
 } from 'typeorm';
 
-
 @Entity('locations')
 export class LocationEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column()
-  name: string; 
+  name: string;
 
   @Column()
   postalCode: string;
@@ -32,8 +31,4 @@ export class LocationEntity {
 
   @OneToMany(() => RoomEntity, (room) => room.location) // Relación con Room
   room: RoomEntity[];
-
 }
-
-
-

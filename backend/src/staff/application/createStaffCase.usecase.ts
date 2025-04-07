@@ -3,29 +3,41 @@ import { CreateStaffDto } from '../domain/dto/create-staff.dto';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
-import * as bcrypt from 'bcrypt'; 
+import * as bcrypt from 'bcrypt';
 import { StaffEntity } from '../domain/entities/staff.entity';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 import { RoomEntity } from 'src/room/domain/entities/room.entity';
 
-
 @Injectable()
 export class CreateStaffCase {
-  constructor(private readonly staffRepository: StaffRepositoryImpl, private readonly departmentRepository: DepartamentRepositoryImpl , private readonly subDepartmentRepository : SubDepartmentRepositoryImpl , private readonly roomRepository: RoomRepositoryImpl) {}
+  constructor(
+    private readonly staffRepository: StaffRepositoryImpl,
+    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
+    private readonly roomRepository: RoomRepositoryImpl,
+  ) {}
 
   async execute(staffDto: CreateStaffDto): Promise<StaffEntity> {
-    
-    const staffEmailExist = await this.staffRepository.getStaffByEmail(staffDto.email);
-    const departamentExist = staffDto.department ? await this.departmentRepository.getDepartmentById(staffDto.department) : null;
-    const subdepartamentExist = staffDto.subdepartment ? await this.subDepartmentRepository.getSubDepartmentById(staffDto.subdepartment):null
-    const rooms: RoomEntity[] = await this.roomRepository.findByIds(staffDto.rooms);
-
+    const staffEmailExist = await this.staffRepository.getStaffByEmail(
+      staffDto.email,
+    );
+    const departamentExist = staffDto.department
+      ? await this.departmentRepository.getDepartmentById(staffDto.department)
+      : null;
+    const subdepartamentExist = staffDto.subdepartment
+      ? await this.subDepartmentRepository.getSubDepartmentById(
+          staffDto.subdepartment,
+        )
+      : null;
+    const rooms: RoomEntity[] = await this.roomRepository.findByIds(
+      staffDto.rooms,
+    );
 
     if (!departamentExist) {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
-    if(!subdepartamentExist){
+    if (!subdepartamentExist) {
       throw new HttpException('SubDepartment not found', HttpStatus.NOT_FOUND);
     }
 
@@ -36,16 +48,15 @@ export class CreateStaffCase {
       throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
     }
 
-    const hashedPassword = await bcrypt.hash(staffDto.password, 10); 
+    const hashedPassword = await bcrypt.hash(staffDto.password, 10);
 
-    const newStaff  = {
+    const newStaff = {
       ...staffDto,
       password: hashedPassword,
-      department: departamentExist.id, 
+      department: departamentExist.id,
       subdepartment: subdepartamentExist.id,
       room: rooms.map((room) => room.id),
     };
-    return  await this.staffRepository.createStaff(newStaff);
+    return await this.staffRepository.createStaff(newStaff);
   }
 }
-

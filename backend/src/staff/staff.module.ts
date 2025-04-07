@@ -11,9 +11,19 @@ import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { RoomModule } from 'src/room/room.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([StaffEntity]), forwardRef(() => DepartamentModule),SubDeparmentModule,RoomModule],
+  imports: [
+    TypeOrmModule.forFeature([StaffEntity]),
+    forwardRef(() => DepartamentModule),
+    SubDeparmentModule,
+    RoomModule,
+  ],
   controllers: [StaffController],
-  providers: [CreateStaffCase, StaffRepositoryImpl,UpdateStaffUseCase,DeleteStaffCase],
-  exports:[StaffRepositoryImpl]
+  providers: [
+    CreateStaffCase,
+    StaffRepositoryImpl,
+    UpdateStaffUseCase,
+    DeleteStaffCase,
+  ],
+  exports: [StaffRepositoryImpl],
 })
 export class StaffModule {}

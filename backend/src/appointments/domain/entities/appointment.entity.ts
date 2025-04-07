@@ -31,7 +31,7 @@ export class AppointmentEntity {
   })
   status: 'pending' | 'in_progress' | 'completed' | 'declined';
 
-  @Column({length: 5, unique: true, default:""} )
+  @Column({ length: 5, unique: true, default: '' })
   code: string;
 
   @Column({ type: 'boolean', default: false })
@@ -57,7 +57,9 @@ export class AppointmentEntity {
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment: SubDepartmentEntity;
 
-  @ManyToOne(() => RoomEntity, (room) => room.appointments , { onDelete: 'CASCADE' }) 
+  @ManyToOne(() => RoomEntity, (room) => room.appointments, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'room_id' })
   room: RoomEntity;
 }

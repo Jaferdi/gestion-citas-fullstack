@@ -3,22 +3,24 @@ import { CreateLocationDto } from '../domain/dto/create-location.dto';
 import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
 import { LocationEntity } from '../domain/entities/location.entity';
 
-
 @Injectable()
 export class CreateLocationCase {
   constructor(private readonly locationRepository: LocationRepositoryImpl) {}
 
   async execute(locationDto: CreateLocationDto): Promise<LocationEntity> {
     const { name, postalCode } = locationDto;
-    const existingLocation = await this.locationRepository.getLocationBypostalCode(postalCode);
+    const existingLocation =
+      await this.locationRepository.getLocationBypostalCode(postalCode);
     if (existingLocation) {
-      throw new HttpException('Location already exists', HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'Location already exists',
+        HttpStatus.BAD_REQUEST,
+      );
     }
     const newLocation = new LocationEntity();
     newLocation.name = name;
     newLocation.postalCode = postalCode;
 
-    return  await this.locationRepository.createLocation(newLocation);
+    return await this.locationRepository.createLocation(newLocation);
   }
 }
-

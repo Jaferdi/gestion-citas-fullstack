@@ -19,7 +19,7 @@ export class UserController {
   constructor(
     private readonly createUserCase: CreateUserUseCase,
     private readonly updateUserCase: UpdateUserUseCase,
-    private readonly deleteUserCase:DeleteUserCase,
+    private readonly deleteUserCase: DeleteUserCase,
     private readonly userRepository: UserRepositoryImpl,
   ) {}
   //Get all users
@@ -30,7 +30,7 @@ export class UserController {
   async getAllUsers() {
     return this.userRepository.getAllUsers();
   }
- //Get User by Id
+  //Get User by Id
   @Get('/:id')
   @ApiResponse({ status: 200, description: 'User found' })
   @ApiResponse({ status: 404, description: 'User not found' })

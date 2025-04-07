@@ -20,9 +20,8 @@ export class RoomRepositoryImpl implements RoomRepository {
     });
     return this.roomRepository.save(roomEntity);
   }
-   getAllRoom(): Promise<RoomEntity[]> {
-   return this.roomRepository.find();
-    
+  getAllRoom(): Promise<RoomEntity[]> {
+    return this.roomRepository.find();
   }
   getRoomByIds(ids: number[]): Promise<RoomEntity[]> {
     return this.roomRepository.findBy({ id: In(ids) });
@@ -30,13 +29,14 @@ export class RoomRepositoryImpl implements RoomRepository {
   getRoomById(id: number): Promise<RoomEntity | null> {
     return this.roomRepository.findOne({ where: { id } });
   }
-  async updateRoom(id: number, roomDto: UpdateRoomDto): Promise<RoomEntity | null> {
+  async updateRoom(
+    id: number,
+    roomDto: UpdateRoomDto,
+  ): Promise<RoomEntity | null> {
     const room = await this.getRoomById(id);
     const updatedData = {
       ...roomDto,
-      location: roomDto.location
-        ? { id: roomDto.location }
-        : room?.location,
+      location: roomDto.location ? { id: roomDto.location } : room?.location,
     };
     await this.roomRepository.update(id, updatedData);
     return this.getRoomByIdWithAllRelations(id);
@@ -90,9 +90,6 @@ export class RoomRepositoryImpl implements RoomRepository {
   }
 
   async findByIds(ids: number[]): Promise<RoomEntity[]> {
-    return await this.roomRepository.findByIds(ids); 
+    return await this.roomRepository.findByIds(ids);
   }
- 
-
-  
 }

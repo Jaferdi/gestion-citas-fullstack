@@ -1,8 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsString,
-  IsNotEmpty,
-} from 'class-validator';
+import { IsString, IsNotEmpty } from 'class-validator';
 
 export class CreateLocationDto {
   @IsNotEmpty()
@@ -12,7 +9,7 @@ export class CreateLocationDto {
     example: 'Granada',
   })
   name: string;
-                
+
   @IsNotEmpty()
   @IsString()
   @ApiProperty({

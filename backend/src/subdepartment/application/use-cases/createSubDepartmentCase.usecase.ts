@@ -18,16 +18,20 @@ export class CreateSubDepartmentCase {
     );
 
     if (!department) {
-       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
+      throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
-    const subDepartment = await this.subDepartmentRepository.createSubDepartment({
-      ...createSubDepartmentDto,
-      department: department.id,
-    });
+    const subDepartment =
+      await this.subDepartmentRepository.createSubDepartment({
+        ...createSubDepartmentDto,
+        department: department.id,
+      });
 
     if (!subDepartment) {
-      throw new HttpException('Cannot create sub-department', HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'Cannot create sub-department',
+        HttpStatus.BAD_REQUEST,
+      );
     }
     return subDepartment;
   }

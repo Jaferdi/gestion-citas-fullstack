@@ -15,7 +15,6 @@ export class UpdateSubDepartmentDto {
   @ApiProperty({
     description: 'Description of the subdepartment',
     example: 'Management of personnel',
-    
   })
   @IsOptional()
   @IsString()
@@ -38,7 +37,8 @@ export class UpdateSubDepartmentDto {
   code?: string;
 
   @ApiProperty({
-    description: 'ID of the parent department to which this subdepartment belongs',
+    description:
+      'ID of the parent department to which this subdepartment belongs',
     example: 1,
   })
   @IsOptional()

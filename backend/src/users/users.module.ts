@@ -9,9 +9,12 @@ import { DeleteUserCase } from './application/uses-cases/deleteUserCase.usecase'
 @Module({
   imports: [TypeOrmModule.forFeature([UsersEntity])],
   controllers: [UserController],
-  providers: [CreateUserUseCase, UserRepositoryImpl,UpdateUserUseCase,DeleteUserCase], 
-  exports: [UserRepositoryImpl]
+  providers: [
+    CreateUserUseCase,
+    UserRepositoryImpl,
+    UpdateUserUseCase,
+    DeleteUserCase,
+  ],
+  exports: [UserRepositoryImpl],
 })
-export class UsersModule {
-  
-}
+export class UsersModule {}

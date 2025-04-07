@@ -21,7 +21,12 @@ import { DeleteRoomUseCase } from '../application/deleteRoomCase.usecase';
 @ApiTags('Rooms')
 @Controller('rooms')
 export class RoomController {
-  constructor(private readonly roomRepository: RoomRepositoryImpl,private readonly createRoomCase: CreateRoomUseCase,private readonly updateRoomCase: UpdateRoomUseCase, private readonly deleteRoomCase: DeleteRoomUseCase) {}
+  constructor(
+    private readonly roomRepository: RoomRepositoryImpl,
+    private readonly createRoomCase: CreateRoomUseCase,
+    private readonly updateRoomCase: UpdateRoomUseCase,
+    private readonly deleteRoomCase: DeleteRoomUseCase,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a new room' })
@@ -37,7 +42,9 @@ export class RoomController {
   }
 
   @Get('with-relations')
-  @ApiOperation({ summary: 'Get all rooms with location, staff, and appointments' })
+  @ApiOperation({
+    summary: 'Get all rooms with location, staff, and appointments',
+  })
   getAllRoomWithAllRelations(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoomWithAllRelations();
   }
@@ -69,31 +76,43 @@ export class RoomController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a room by id' })
-  getRoomById(@Param('id', ParseIntPipe) id: number): Promise<RoomEntity | null> {
+  getRoomById(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomById(id);
   }
 
   @Get(':id/with-relations')
-  @ApiOperation({ summary: 'Get a room by id with location, staff, and appointments' })
-  getRoomByIdWithAllRelations(@Param('id', ParseIntPipe) id: number): Promise<RoomEntity | null> {
+  @ApiOperation({
+    summary: 'Get a room by id with location, staff, and appointments',
+  })
+  getRoomByIdWithAllRelations(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomByIdWithAllRelations(id);
   }
 
   @Get(':id/with-location')
   @ApiOperation({ summary: 'Get a room by id with location relation' })
-  getRoomByIdWithLocation(@Param('id', ParseIntPipe) id: number): Promise<RoomEntity | null> {
+  getRoomByIdWithLocation(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomByIdWithLocation(id);
   }
 
   @Get(':id/with-staff')
   @ApiOperation({ summary: 'Get a room by id with staff relation' })
-  getRoomByIdWithStaff(@Param('id', ParseIntPipe) id: number): Promise<RoomEntity | null> {
+  getRoomByIdWithStaff(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomByIdWithStaff(id);
   }
 
   @Get(':id/with-appointments')
   @ApiOperation({ summary: 'Get a room by id with appointments relation' })
-  getRoomByIdWithAppointments(@Param('id', ParseIntPipe) id: number): Promise<RoomEntity | null> {
+  getRoomByIdWithAppointments(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomByIdWithAppointments(id);
   }
 
@@ -109,6 +128,6 @@ export class RoomController {
   @Delete('delete/:id')
   @ApiOperation({ summary: 'Delete a room by id' })
   deleteRoom(@Param('id') id: number): Promise<string> {
-     return this.deleteRoomCase.execute(id);
+    return this.deleteRoomCase.execute(id);
   }
-} 
+}

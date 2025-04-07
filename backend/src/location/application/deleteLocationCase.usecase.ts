@@ -7,7 +7,7 @@ export class DeleteLocationCase {
 
   async execute(locationId: number): Promise<string> {
     const location = await this.locationRepository.getLocationById(locationId);
-    
+
     if (!location) {
       throw new HttpException('Location not found', HttpStatus.NOT_FOUND);
     }
