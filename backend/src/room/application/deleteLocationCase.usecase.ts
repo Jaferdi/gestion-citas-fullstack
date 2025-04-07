@@ -1,5 +1,5 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
+import { LocationRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
 
 @Injectable()
 export class DeleteLocationCase {

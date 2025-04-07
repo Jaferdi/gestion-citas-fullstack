@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { CreateLocationDto } from '../domain/dto/create-room.dto';
 import { UpdateLocationDto } from '../domain/dto/update-room.dto';
-import { LocationRepositoryImpl } from './repositories/location.repository.impl';
+import { LocationRepositoryImpl } from './repositories/room.repository.impl';
 import { CreateLocationCase } from '../application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';
 import { DeleteLocationCase } from '../application/deleteLocationCase.usecase';
