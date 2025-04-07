@@ -19,7 +19,7 @@ export class RoomEntity {
   @JoinColumn({ name: 'location_id' })
   location: LocationEntity;
 
-  @ManyToMany(() => StaffEntity, (staff) => staff.rooms) 
+  @ManyToMany(() => StaffEntity, (staff) => staff.rooms, { onDelete: 'CASCADE' }) 
   staff?: StaffEntity[];
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.room) 

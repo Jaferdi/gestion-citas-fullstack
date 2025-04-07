@@ -74,7 +74,7 @@ export class StaffEntity {
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
   appointments: AppointmentEntity[];
 
-  @ManyToMany(() => RoomEntity, (room) => room.staff)
+  @ManyToMany(() => RoomEntity, (room) => room.staff, { onDelete: 'CASCADE' })
   @JoinTable({ name: 'staff_rooms' })
   rooms: RoomEntity[];
 

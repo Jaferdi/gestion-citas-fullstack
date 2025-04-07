@@ -5,7 +5,7 @@ import { RoomEntity } from '../domain/entities/room.entity';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 
 @Injectable()
-export class CreateRoomCase {
+export class CreateRoomUseCase {
   constructor(
     private readonly roomRepository: RoomRepositoryImpl,
     private readonly locationRepository: LocationRepositoryImpl,

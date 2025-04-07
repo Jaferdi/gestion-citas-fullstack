@@ -30,8 +30,16 @@ export class RoomRepositoryImpl implements RoomRepository {
   getRoomById(id: number): Promise<RoomEntity | null> {
     return this.roomRepository.findOne({ where: { id } });
   }
-  updateRoom(id: number, room: UpdateRoomDto): Promise<RoomEntity | null> {
-    throw new Error('Method not implemented.');
+  async updateRoom(id: number, roomDto: UpdateRoomDto): Promise<RoomEntity | null> {
+    const room = await this.getRoomById(id);
+    const updatedData = {
+      ...roomDto,
+      location: roomDto.location
+        ? { id: roomDto.location }
+        : room?.location,
+    };
+    await this.roomRepository.update(id, updatedData);
+    return this.getRoomByIdWithAllRelations(id);
   }
   async deleteRoomById(id: number): Promise<void> {
     await this.roomRepository.delete(id);

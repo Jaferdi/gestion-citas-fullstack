@@ -57,7 +57,7 @@ export class AppointmentEntity {
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment: SubDepartmentEntity;
 
-  @ManyToOne(() => RoomEntity, (room) => room.appointments) 
+  @ManyToOne(() => RoomEntity, (room) => room.appointments , { onDelete: 'CASCADE' }) 
   @JoinColumn({ name: 'room_id' })
   room: RoomEntity;
 }

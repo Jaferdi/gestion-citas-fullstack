@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { RoomRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
 
 @Injectable()
-export class DeleteRoomCase {
+export class DeleteRoomUseCase {
   constructor(private readonly roomRepository: RoomRepositoryImpl) {}
 
   async execute(roomId: number): Promise<string> {

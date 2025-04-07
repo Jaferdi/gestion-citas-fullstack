@@ -3,10 +3,11 @@ import { Module, forwardRef } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RoomEntity } from './domain/entities/room.entity';
 import { RoomRepositoryImpl } from './infrastructure/repositories/room.repository.impl';
-import { LocationModule } from '../location/location.module'; // Importa LocationModule
+import { LocationModule } from '../location/location.module'; 
 import { RoomController } from './infrastructure/room.controller';
-import { CreateRoomCase } from './application/createRoomCase.usecase';
-import { DeleteRoomCase } from './application/deleteRoomCase.usecase';
+import { CreateRoomUseCase } from './application/createRoomCase.usecase';
+import { DeleteRoomUseCase } from './application/deleteRoomCase.usecase';
+import { UpdateRoomUseCase } from './application/updateRoomCase.usecase';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { DeleteRoomCase } from './application/deleteRoomCase.usecase';
     forwardRef(() => LocationModule), 
   ],
   controllers: [RoomController],
-  providers: [CreateRoomCase, RoomRepositoryImpl, DeleteRoomCase],
+  providers: [CreateRoomUseCase, RoomRepositoryImpl, DeleteRoomUseCase,UpdateRoomUseCase],
   exports: [RoomRepositoryImpl],
 })
 export class RoomModule {}
