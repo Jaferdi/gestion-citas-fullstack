@@ -22,7 +22,7 @@ export class CreateOfficeDto {
   @IsString()
   @ApiProperty({
     description: 'The floor of the office',
-    example: '1',
+    example: '1st',
   })
   floor: string;
   @IsNotEmpty()
@@ -37,7 +37,7 @@ export class CreateOfficeDto {
   @IsNumber()
   @ApiProperty({
     description: 'The location id of the office',
-    example: '1',
+    example: 1,
   })
   location: number;
 
@@ -45,7 +45,7 @@ export class CreateOfficeDto {
   @IsNumber()
   @ApiProperty({
     description: 'The derpartment ID of the location',
-    example: '1',
+    example: 1,
   })
   department: number;
 }

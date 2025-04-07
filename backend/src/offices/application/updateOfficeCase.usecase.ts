@@ -6,7 +6,7 @@ import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/reposi
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 
 @Injectable()
-export class UpdateLocationUseCase {
+export class UpdateOfficeUseCase {
   constructor(private readonly locationRepository: LocationRepositoryImpl,
       private readonly officeRepository: officeRepositoryImpl,
       private readonly departmentRepository: DepartamentRepositoryImpl) {}
@@ -48,7 +48,7 @@ export class UpdateLocationUseCase {
     const updatedData = {
       ...officeDto,
       department: officeDto.department ?? office.department?.id,
-      location: officeDto.location ?? office.location.id,
+      location: officeDto.location ?? office.location?.id,
     };
 
     const updatedOffice = await this.officeRepository.updateOffice(

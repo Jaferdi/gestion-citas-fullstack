@@ -12,7 +12,7 @@ export class officeRepositoryImpl implements officeRepository {
     @InjectRepository(OfficeEntity)
     private readonly officeRepository: Repository<OfficeEntity>,
   ) {}
-  createOffice(createOfficeDto: CreateOfficeDto): Promise<OfficeEntity> {
+  async createOffice(createOfficeDto: CreateOfficeDto): Promise<OfficeEntity> {
     const officeEntity = this.officeRepository.create({
       ...createOfficeDto,
       department: { id: createOfficeDto.department },
@@ -26,12 +26,37 @@ export class officeRepositoryImpl implements officeRepository {
   getOfficeById(id: number): Promise<OfficeEntity | null> {
     return this.officeRepository.findOne({ where: { id } });
   }
-  updateOffice(id: number, Location: UpdateOfficeDto): Promise<OfficeEntity | null> {
-    return this.officeRepository.save({ ...Location, id });
+  async updateOffice(id: number, officeDto: UpdateOfficeDto): Promise<OfficeEntity | null> {
+    const office = await this.getOfficeById(id);
+    const updatedData = {
+      ...officeDto,
+      department: officeDto.department
+        ? { id: officeDto.department }
+        : office?.department,
+      location: officeDto.location
+        ? { id: officeDto.location }
+        : office?.department,
+    };
+    await this.officeRepository.update(id, updatedData);
+    return this.getOfficeByIdWithAllRelations(id);
   }
 
   async deleteOfficeById(id: number): Promise<void> {
     await this.officeRepository.delete(id);
+  }
+
+  getOfficeByIdWithAllRelations(
+    id: number,
+  ): Promise<OfficeEntity | null> {
+    return this.officeRepository.findOne({
+      where: { id },
+      relations: ['department', 'location'],
+    });
+  }
+  getAllOfficeWithAllRelations(): Promise<OfficeEntity[]> {
+    return this.officeRepository.find({
+      relations: ['department', 'location'],
+    });
   }
 
   
