@@ -12,9 +12,10 @@ import { DeleteAppointmentCase } from './application/deleteAppointmentCase.useca
 import { UpdateAppointmentUseCase } from './application/updateAppointmentCase.usecase';
 import { ProcedureModule } from 'src/procedures/procedures.module';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
+import { RoomModule } from 'src/room/room.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([AppointmentEntity]),forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => ProcedureModule)],
+  imports: [TypeOrmModule.forFeature([AppointmentEntity]),forwardRef(() => DepartamentModule),forwardRef(() => SubDeparmentModule),forwardRef(() => UsersModule),forwardRef(() => StaffModule),forwardRef(() => ProcedureModule) ,RoomModule],
   controllers: [AppointmentsController],
   providers: [CreateAppointmentCase, AppointmentRepositoryImpl,DeleteAppointmentCase,UpdateAppointmentUseCase,CodeGenerationService],
   exports:[AppointmentRepositoryImpl]

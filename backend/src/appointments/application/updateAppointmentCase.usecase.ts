@@ -7,6 +7,7 @@ import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.
 import { AppointmentEntity } from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { UpdateAppointmentDto } from '../domain/dto/update-appointment.dto';
+import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 
 @Injectable()
 export class UpdateAppointmentUseCase {
@@ -16,6 +17,7 @@ export class UpdateAppointmentUseCase {
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
+    private readonly roomRepository: RoomRepositoryImpl,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
   ) {}
 
@@ -76,6 +78,15 @@ export class UpdateAppointmentUseCase {
         throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
       }
     }
+
+    if (appointmentDto.room) {
+      const procedure = await this.roomRepository.getRoomById(
+        appointmentDto.room,
+      );
+      if (!procedure) {
+        throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
+      }
+    }
     const updatedData = {
       description: appointmentDto.description ?? appointment.description,
       status: appointmentDto.status ?? appointment.status,
@@ -86,6 +97,7 @@ export class UpdateAppointmentUseCase {
         appointmentDto.subdepartment ?? appointment.subdepartment?.id,
       user: appointmentDto.user ?? appointment.user?.id,
       staff: appointmentDto.staff ?? appointment.staff?.id,
+      room: appointmentDto.room ?? appointment.room?.id,
     };
 
     const updatedappointment =
