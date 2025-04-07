@@ -20,12 +20,4 @@ export class CreateLocationDto {
     example: '18100',
   })
   postalCode: string;
-
- // @IsNotEmpty()
-  //@IsInt()
-  //@ApiProperty({
-    //description: 'The ID of the subdepartment to which the staff member belongs',
-    //example: 1,
- // })
-  //office?: number;
 }

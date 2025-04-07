@@ -8,8 +8,8 @@ import {
   Delete,
   Put,
 } from '@nestjs/common';
-import { CreateLocationDto } from '../domain/dto/create-location.dto';
-import { UpdateLocationDto } from '../domain/dto/update-location.dto';
+import { CreateLocationDto } from '../domain/dto/create-room.dto';
+import { UpdateLocationDto } from '../domain/dto/update-room.dto';
 import { LocationRepositoryImpl } from './repositories/location.repository.impl';
 import { CreateLocationCase } from '../application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';

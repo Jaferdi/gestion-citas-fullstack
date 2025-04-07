@@ -1,5 +1,5 @@
-import { CreateLocationDto } from "../dto/create-location.dto";
-import { UpdateLocationDto } from "../dto/update-location.dto";
+import { CreateLocationDto } from "../dto/create-room.dto";
+import { UpdateLocationDto } from "../dto/update-room.dto";
 import { LocationEntity } from "../entities/room.entity";
 
 export interface LocationRepository {

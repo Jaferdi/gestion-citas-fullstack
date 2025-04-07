@@ -1,6 +1,6 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
-import { UpdateLocationDto } from '../domain/dto/update-location.dto';
+import { UpdateLocationDto } from '../domain/dto/update-room.dto';
 import { LocationEntity } from '../domain/entities/room.entity';
 
 @Injectable()
