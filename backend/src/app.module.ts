@@ -12,9 +12,10 @@ import { AuthModule } from './auth/auth.module';
 import { MulterModule } from '@nestjs/platform-express';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { LocationModule } from './location/location.module';
 dotenv.config();
 @Module({
-  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule , MulterModule.register({
+  imports: [CONFIG_DATABASE(), UsersModule,StaffModule, DepartamentModule,SubDeparmentModule,ProcedureModule,AppointmentsModule, AuthModule , LocationModule , MulterModule.register({
     dest: './uploads',
     limits: {
       fileSize: 5 * 1024 * 1024, 

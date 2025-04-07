@@ -47,7 +47,7 @@ export class UpdateProcedureDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  uploadedFiles?: Express.Multer.File[];
+  uploadedFiles?: string[];
 
   @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()
