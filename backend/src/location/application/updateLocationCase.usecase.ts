@@ -4,7 +4,7 @@ import { UpdateLocationDto } from '../domain/dto/update-location.dto';
 import { LocationEntity } from '../domain/entities/location.entity';
 
 @Injectable()
-export class UpdateStaffUseCase {
+export class UpdateLocationUseCase {
   constructor(private readonly locationRepository: LocationRepositoryImpl) {}
 
   async execute(
