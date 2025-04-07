@@ -8,6 +8,7 @@ import { AppointmentEntity} from '../domain/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
+import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 
 @Injectable()
 export class CreateAppointmentCase {
@@ -18,6 +19,7 @@ export class CreateAppointmentCase {
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
+    private readonly roomRepositoryImpl: RoomRepositoryImpl,
     private readonly codeGenerationService : CodeGenerationService
   ) {}
 
@@ -52,12 +54,18 @@ export class CreateAppointmentCase {
       throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
     }
 
+    const room = await this.roomRepositoryImpl.getRoomById(appointmentDto.room)
+    if(!room){
+      throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
+    }
+
     if (subdepartment.department?.id !== department.id) {
       throw new HttpException(
         'Subdepartment does not belong to the specified department',
         HttpStatus.BAD_REQUEST,
       );
     }
+
 
     if (
       staff.department?.id !== department.id ||
@@ -78,7 +86,8 @@ export class CreateAppointmentCase {
       user: user?.id,
       staff: staff.id,
       subdepartment: subdepartment.id,
-      procedure:procedure.id
+      procedure:procedure.id,
+      room: room.id,
     });
 
     if (!appointment) {

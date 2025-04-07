@@ -22,6 +22,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
       user: { id: appointment.user },
       staff: { id: appointment.staff },
       procedure: { id: appointment.procedure },
+      room: { id: appointment.room },
     });
 
     return this.appointmentRepository.save(appointmentEntity);
@@ -32,7 +33,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
   }
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
-      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure'],
+      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure', 'room'],
     });
   }
   getAppointmentById(id: number): Promise<AppointmentEntity | null> {
@@ -43,7 +44,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
   ): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({
       where: { id },
-      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure'],
+      relations: ['department', 'subdepartment', 'staff', 'user', 'procedure', 'room'],
     });
   }
   async updateAppointment(
@@ -67,6 +68,9 @@ export class AppointmentRepositoryImpl implements AppointmentRepository  {
       staff: appointmentDto.staff
         ? { id: appointmentDto.staff }
         : appointment?.staff,
+        room: appointmentDto.room
+        ? { id: appointmentDto.room }
+        : appointment?.room,
     };
     await this.appointmentRepository.update(id, updatedData);
     return this.getAppointmentByIdWithAllRelations(id);
