@@ -1,11 +1,10 @@
+import { OfficeEntity } from 'src/offices/domain/entities/office.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  ManyToOne,
-  JoinColumn,
   OneToMany,
 } from 'typeorm';
 
@@ -27,8 +26,8 @@ export class LocationEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  //@OneToMany(() => Office, (office) => office.location)
-  //offices: Office[];
+  @OneToMany(() => OfficeEntity, (office) => office.location)
+  offices: OfficeEntity[];
 
 }
 

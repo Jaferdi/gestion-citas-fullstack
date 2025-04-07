@@ -1,0 +1,24 @@
+import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import { CreateLocationDto } from '../domain/dto/create-office.dto';
+import { LocationRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
+import { LocationEntity } from '../domain/entities/office.entity';
+
+
+@Injectable()
+export class CreateLocationCase {
+  constructor(private readonly locationRepository: LocationRepositoryImpl) {}
+
+  async execute(locationDto: CreateLocationDto): Promise<LocationEntity> {
+    const { name, postalCode } = locationDto;
+    const existingLocation = await this.locationRepository.getLocationBypostalCode(postalCode);
+    if (existingLocation) {
+      throw new HttpException('Location already exists', HttpStatus.BAD_REQUEST);
+    }
+    const newLocation = new LocationEntity();
+    newLocation.name = name;
+    newLocation.postalCode = postalCode;
+
+    return  await this.locationRepository.createLocation(newLocation);
+  }
+}
+
