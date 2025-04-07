@@ -1,4 +1,5 @@
 import { OfficeEntity } from 'src/offices/domain/entities/office.entity';
+import { RoomEntity } from 'src/room/domain/entities/room.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -28,6 +29,9 @@ export class LocationEntity {
 
   @OneToMany(() => OfficeEntity, (office) => office.location)
   offices: OfficeEntity[];
+
+  @OneToMany(() => RoomEntity, (room) => room.locationEntity) // Relación con Room
+  rooms: RoomEntity[];
 
 }
 

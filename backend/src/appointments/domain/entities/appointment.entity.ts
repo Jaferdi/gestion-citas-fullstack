@@ -10,6 +10,7 @@ import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
+import { RoomEntity } from 'src/room/domain/entities/room.entity';
 
 @Entity({ name: 'appointments' })
 export class AppointmentEntity {
@@ -55,4 +56,8 @@ export class AppointmentEntity {
   @ManyToOne(() => SubDepartmentEntity)
   @JoinColumn({ name: 'subdepartment_id' })
   subdepartment: SubDepartmentEntity;
+
+  @ManyToOne(() => RoomEntity, (room) => room.appointments) 
+  @JoinColumn({ name: 'room_id' })
+  room: RoomEntity;
 }
