@@ -57,6 +57,13 @@ export class StaffController {
     return this.staffRepository.getStaffByPosition(position);
   }
 
+  @Get('/room/:id')
+  @ApiOperation({ summary: 'Get staff room' })
+  @ApiResponse({ status: 200, description: 'Staff room' })
+  getRoomWithStaff(@Param('id') id: number) {
+    return this.staffRepository.getStaffWithRooms(id);
+  }
+
   // Get staff member by ID
   @Get('/:id')
   @ApiOperation({ summary: 'Get staff by ID' })

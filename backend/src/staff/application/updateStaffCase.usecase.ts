@@ -64,7 +64,7 @@ export class UpdateStaffUseCase {
       password,
       department: staffDto.department ?? staff.department?.id,
       subdepartment: staffDto.subdepartment ?? staff.subdepartment?.id,
-      rooms: staffDto.rooms ?? staff.room?.map((room) => room.id),
+      rooms: staffDto.rooms ?? staff.rooms?.map((room) => room.id),
     };
 
     const updatedStaff = await this.staffRepository.updateStaff(
