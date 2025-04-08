@@ -1,13 +1,13 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { DepartamentRepository } from 'src/departament/domian/interfaces/departament.repository';
+import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
 
 @Injectable()
 export class GetDepartmentByIdWithRelationsUseCase {
-  constructor(private readonly departmentRepository: DepartamentRepository) {}
+  constructor(private readonly departmentRepository: DepartamentRepositoryImpl) {}
 
   async execute(id: number): Promise<DepartmentEntity> {
-    
+
     if (!id) {
       throw new HttpException('Invalid department ID', HttpStatus.BAD_REQUEST);
     }

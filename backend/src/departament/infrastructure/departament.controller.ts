@@ -18,6 +18,8 @@ import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentC
 import { GetAllDepartmentsUseCase } from '../application/use-cases/getAllDepartmentsCase.usecase';
 import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
+import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
+import { DepartmentEntity } from '../domian/entities/departament.entity';
 
 @Controller('department')
 export class DepartamentController {
@@ -29,7 +31,7 @@ export class DepartamentController {
     private readonly getAllDepartmentCase: GetAllDepartmentsUseCase,
     private readonly getDepartmentByIdCase: GetDepartmentByIdUseCase,
     private readonly getDepartmentByIdCaseWithRelations: GetDepartmentByIdWithRelationsUseCase,
-    private readonly getAllDepartmentWithRelations: GetDepar,
+    private readonly getAllDepartmentWithRelation: GetAllDepartmentWithRelationsUseCase,
   ) {}
   //Create Department
   @Post('/create')
@@ -48,6 +50,14 @@ export class DepartamentController {
   getAllDepartments() {
     return this.getAllDepartmentCase.execute();
   }
+
+    // Get all Department  with relations
+    @Get()
+    @ApiOperation({ summary: 'Get all department ' })
+    @ApiResponse({ status: 200, description: 'List of all department' })
+    getAllDepartmentWithRelations():Promise<DepartmentEntity[]>{
+      return this.getAllDepartmentWithRelation.execute();
+    }
 
   //Get Department By Id
   @Get('/:id')
