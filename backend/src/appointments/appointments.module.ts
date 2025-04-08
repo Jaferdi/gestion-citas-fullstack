@@ -13,6 +13,7 @@ import { UpdateAppointmentUseCase } from './application/updateAppointmentCase.us
 import { ProcedureModule } from 'src/procedures/procedures.module';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { RoomModule } from 'src/room/room.module';
+import { GetAppointmentByCodeUseCase } from './application/getAppointmentByCode.usecase';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { RoomModule } from 'src/room/room.module';
     DeleteAppointmentCase,
     UpdateAppointmentUseCase,
     CodeGenerationService,
+    GetAppointmentByCodeUseCase
   ],
   exports: [AppointmentRepositoryImpl],
 })

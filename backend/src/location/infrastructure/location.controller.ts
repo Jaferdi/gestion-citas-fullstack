@@ -16,7 +16,7 @@ import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase
 import { DeleteLocationCase } from '../application/deleteLocationCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 
-@ApiTags('location')
+@ApiTags('Location')
 @Controller('location')
 export class LocationController {
   constructor(

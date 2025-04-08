@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -31,6 +31,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async getAllAppointment(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find();
   }
+
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
       relations: [

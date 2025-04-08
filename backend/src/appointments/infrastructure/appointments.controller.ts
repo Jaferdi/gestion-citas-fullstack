@@ -15,6 +15,7 @@ import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { DeleteAppointmentCase } from '../application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from '../application/updateAppointmentCase.usecase';
 import { UpdateAppointmentDto } from '../domain/dto/update-appointment.dto';
+import { GetAppointmentByCodeUseCase } from '../application/getAppointmentByCode.usecase';
 
 @ApiTags('Appointments')
 @Controller('appointment')
@@ -24,6 +25,7 @@ export class AppointmentsController {
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
+    private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
   ) {}
 
   // Create a new appointment
@@ -51,6 +53,15 @@ export class AppointmentsController {
   getAllAppointmentsWithRelations() {
     return this.appointmentRepository.getAllAppointmentWithAllRelations();
   }
+   // Get appointment by ID with relations
+   @Get('/:id/with-relations')
+   @ApiOperation({ summary: 'Get Appointment with relations by ID' })
+   @ApiParam({ name: 'id', description: 'ID of the Appointment', type: Number })
+   @ApiResponse({ status: 200, description: 'Appointment found' })
+   @ApiResponse({ status: 404, description: 'Appointment not found' })
+   getAppointmentWithRelationsById(@Param('id') id: number) {
+     return this.appointmentRepository.getAppointmentByIdWithAllRelations(id);
+   }
 
   // Get appointment by ID
   @Get('/:id')
@@ -61,18 +72,18 @@ export class AppointmentsController {
   getAppointmentById(@Param('id') id: number) {
     return this.appointmentRepository.getAppointmentById(id);
   }
-
+  // Update appointment by Id
   @Put('/update/:id')
-  @ApiOperation({ summary: 'Update a procedure' })
+  @ApiOperation({ summary: 'Update a appointment' })
   @ApiParam({
     name: 'id',
-    description: 'ID of the procedure to update',
+    description: 'ID of the appointment to update',
     type: Number,
   })
   @ApiResponse({ status: 200, description: 'Procedure updated' })
   @ApiResponse({ status: 404, description: 'Procedure not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
-  updateProcedure(
+  updateAppointment(
     @Param('id') id: number,
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
@@ -81,15 +92,29 @@ export class AppointmentsController {
 
   //Delete appointment
   @Delete('/delete/:id')
-  @ApiOperation({ summary: 'Delete a procedure' })
+  @ApiOperation({ summary: 'Delete a appointment' })
   @ApiParam({
     name: 'id',
-    description: 'ID of the procedure to delete',
+    description: 'ID of the appointment to delete',
     type: Number,
   })
-  @ApiResponse({ status: 200, description: 'Procedure deleted' })
-  @ApiResponse({ status: 404, description: 'Procedure not found' })
-  deleteProcedureById(@Param('id') id: number) {
+  @ApiResponse({ status: 200, description: 'Appointment deleted' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  deleteAppointmentById(@Param('id') id: number) {
     return this.deleteAppointmentCase.execute(id);
+  }
+
+  //Get appointment By Code
+  @Delete('/code/:code')
+  @ApiOperation({ summary: 'Get appointment by Code' })
+  @ApiParam({
+    name: 'code',
+    description: 'Code of the appointment',
+    type: String,
+  })
+  @ApiResponse({ status: 200, description: 'Appointment found' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  getAppointmentByCode(@Param('code') code: string) {
+    return this.getAppointmentByCodeCase.execute(code);
   }
 }
