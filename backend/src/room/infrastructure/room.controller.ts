@@ -8,8 +8,9 @@ import {
   Put,
   Query,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { RoomEntity } from '../domain/entities/room.entity';
 import { CreateRoomDto } from '../domain/dto/create-room.dto';
 import { UpdateRoomDto } from '../domain/dto/update-room.dto';
@@ -17,6 +18,9 @@ import { RoomRepositoryImpl } from './repositories/room.repository.impl';
 import { CreateRoomUseCase } from '../application/createRoomCase.usecase';
 import { UpdateRoomUseCase } from '../application/updateRoomCase.usecase';
 import { DeleteRoomUseCase } from '../application/deleteRoomCase.usecase';
+import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { Roles } from 'src/auth/application/roles.decorator';
 
 @ApiTags('Rooms')
 @Controller('rooms')
@@ -29,6 +33,9 @@ export class RoomController {
   ) {}
 
   @Post()
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Create a new room' })
   @ApiResponse({ status: 201, description: 'Room created successfully' })
   createRoom(@Body() roomDto: CreateRoomDto): Promise<RoomEntity> {
@@ -36,12 +43,18 @@ export class RoomController {
   }
 
   @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all rooms' })
   getAllRoom(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoom();
   }
 
   @Get('with-relations')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({
     summary: 'Get all rooms with location, staff, and appointments',
   })
@@ -50,24 +63,36 @@ export class RoomController {
   }
 
   @Get('with-location')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all rooms with location relation' })
   getAllRoomWithLocation(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoomWithLocation();
   }
 
   @Get('with-staff')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all rooms with staff relation' })
   getAllRoomWithStaff(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoomWithStaff();
   }
 
   @Get('with-appointments')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all rooms with appointments relation' })
   getAllRoomWithAppointments(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoomWithAppointments();
   }
 
   @Get('ids')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get rooms by array of ids' })
   getRoomByIds(@Query('ids') ids: string): Promise<RoomEntity[]> {
     const idArray = ids.split(',').map((id) => parseInt(id));
@@ -75,6 +100,9 @@ export class RoomController {
   }
 
   @Get(':id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get a room by id' })
   getRoomById(
     @Param('id', ParseIntPipe) id: number,
@@ -83,6 +111,9 @@ export class RoomController {
   }
 
   @Get(':id/with-relations')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({
     summary: 'Get a room by id with location, staff, and appointments',
   })
@@ -93,6 +124,9 @@ export class RoomController {
   }
 
   @Get(':id/with-location')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get a room by id with location relation' })
   getRoomByIdWithLocation(
     @Param('id', ParseIntPipe) id: number,
@@ -101,6 +135,9 @@ export class RoomController {
   }
 
   @Get(':id/with-staff')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get a room by id with staff relation' })
   getRoomByIdWithStaff(
     @Param('id', ParseIntPipe) id: number,
@@ -109,6 +146,9 @@ export class RoomController {
   }
 
   @Get(':id/with-appointments')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get a room by id with appointments relation' })
   getRoomByIdWithAppointments(
     @Param('id', ParseIntPipe) id: number,
@@ -117,6 +157,9 @@ export class RoomController {
   }
 
   @Put('update/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Update a room by id' })
   updateRoom(
     @Param('id', ParseIntPipe) id: number,
@@ -126,6 +169,9 @@ export class RoomController {
   }
 
   @Delete('delete/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Delete a room by id' })
   deleteRoom(@Param('id') id: number): Promise<string> {
     return this.deleteRoomCase.execute(id);
