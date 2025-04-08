@@ -35,7 +35,7 @@ export class StaffController {
   @Roles('admin')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
-  @ApiOperation({ summary: 'Create a new staff member' }) // Operation description
+  @ApiOperation({ summary: 'Create a new staff member' }) 
   @ApiResponse({ status: 200, description: 'Staff created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Email exists' })
@@ -45,6 +45,9 @@ export class StaffController {
 
   // Get all staff members
   @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all staff members' })
   @ApiResponse({ status: 200, description: 'List of all staff' })
   getAllStaff() {
@@ -53,7 +56,7 @@ export class StaffController {
 
   // Get staff member by position
   @Get('/staff/:position')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff by position' })
@@ -68,7 +71,7 @@ export class StaffController {
   }
 
   @Get('/room/:id')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff room' })
@@ -79,7 +82,7 @@ export class StaffController {
 
   // Get staff member by ID
   @Get('/:id')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff by ID' })
@@ -92,11 +95,9 @@ export class StaffController {
 
   // Update staff member
   @Put('/update/:id')
-  @Roles('admin','staff')
+  @Roles('admin')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard) 
   @ApiOperation({ summary: 'Update an existing staff member' })
   @ApiParam({
     name: 'id',
@@ -111,7 +112,7 @@ export class StaffController {
 
   // Delete staff member
   @Delete('/delete/:id')
-  @Roles('admin','staff')
+  @Roles('admin')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Delete a staff member' })

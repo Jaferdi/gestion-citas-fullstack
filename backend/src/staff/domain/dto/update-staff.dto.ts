@@ -51,6 +51,15 @@ export class UpdateStaffDto {
   })
   phoneNumber?: string;
 
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The photo  of the staff member',
+    example:
+      'https://www.google.com/url?sa=i&url=https%3A%2F%2Finmofotos.es%2Flistas%2F8-tips-de-como-hacer-buenas-fotos-a-personas%2F&psig=AOvVaw2l1yaGUDBN8S1Pojdykjxf&ust=1744195807715000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCKCc6-2hyIwDFQAAAAAdAAAAABAE',
+  })
+  photo: string;
+
   @IsIn(['active', 'inactive', 'suspended', 'retired'])
   @ApiProperty({
     description: 'The status of the staff member',

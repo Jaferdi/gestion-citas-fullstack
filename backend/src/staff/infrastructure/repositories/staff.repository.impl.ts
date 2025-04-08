@@ -6,6 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
 import { UpdateStaffDto } from 'src/staff/domain/dto/update-staff.dto';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class StaffRepositoryImpl implements StaffRepository {
@@ -30,6 +31,7 @@ export class StaffRepositoryImpl implements StaffRepository {
         ? { id: createStaffDto.subdepartment }
         : undefined,
       rooms: rooms,
+      role: createStaffDto.role as 'staff' | 'admin', 
     });
 
     return this.staffRepository.save(staffEntity);
@@ -88,5 +90,33 @@ export class StaffRepositoryImpl implements StaffRepository {
       where: { id },
       relations: ['rooms'],
     });
+  }
+
+  async createDefaultStaffIfNotExists(): Promise<void> {
+    const defaultEmail = 'admin@plataforma.com';
+
+    const exists = await this.staffRepository.findOne({
+      where: { email: defaultEmail },
+    });
+
+    if (exists) {
+     
+    }
+
+    const hashedPassword = await bcrypt.hash('changeme', 10);
+    const defaultStaff = this.staffRepository.create({
+      name: 'Admin',
+      email: defaultEmail,
+      password: hashedPassword,
+      position: 'Administrador',
+      role: 'admin',
+      phoneNumber: '+changeme56789',
+      status: 'active',
+      startTime: '09:00:00',
+      endTime: '17:00:00',
+      workDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    });
+
+    await this.staffRepository.save(defaultStaff);
   }
 }

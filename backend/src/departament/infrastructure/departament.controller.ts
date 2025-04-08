@@ -7,11 +7,17 @@ import {
   Patch,
   Delete,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
 import { CreateDepartmentCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+} from '@nestjs/swagger';
 import { UpdateDepartamentDto } from '../domian/dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
@@ -20,6 +26,9 @@ import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartment
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
 import { DepartmentEntity } from '../domian/entities/departament.entity';
+import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { Roles } from 'src/auth/application/roles.decorator';
 
 @Controller('department')
 export class DepartamentController {
@@ -35,7 +44,10 @@ export class DepartamentController {
   ) {}
   //Create Department
   @Post('/create')
-  @ApiOperation({ summary: 'Create a new department' }) // Operation description
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiOperation({ summary: 'Create a new department' })
   @ApiResponse({ status: 200, description: 'Department created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Internet several Error' })
@@ -45,22 +57,31 @@ export class DepartamentController {
 
   // Get all Department
   @Get()
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllDepartments() {
     return this.getAllDepartmentCase.execute();
   }
 
-    // Get all Department  with relations
-    @Get()
-    @ApiOperation({ summary: 'Get all department ' })
-    @ApiResponse({ status: 200, description: 'List of all department' })
-    getAllDepartmentWithRelations():Promise<DepartmentEntity[]>{
-      return this.getAllDepartmentWithRelation.execute();
-    }
+  // Get all Department  with relations
+  @Get()
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiOperation({ summary: 'Get all department ' })
+  @ApiResponse({ status: 200, description: 'List of all department' })
+  getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
+    return this.getAllDepartmentWithRelation.execute();
+  }
 
   //Get Department By Id
   @Get('/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get department by ID' })
   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
   @ApiResponse({ status: 200, description: 'Department found' })
@@ -69,17 +90,23 @@ export class DepartamentController {
     return this.getDepartmentByIdCase.execute(id);
   }
 
-   //Get Department By Id with relations
-   @Get('/:id')
-   @ApiOperation({ summary: 'Get department by ID with relations' })
-   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
-   @ApiResponse({ status: 200, description: 'Department found' })
-   @ApiResponse({ status: 404, description: 'Department not found' })
-   getDepartmentByIdWithRelations(@Param('id') id: number) {
-     return this.getDepartmentByIdCaseWithRelations.execute(id);
-   }
+  //Get Department By Id with relations
+  @Get('/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @ApiOperation({ summary: 'Get department by ID with relations' })
+  @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
+  @ApiResponse({ status: 200, description: 'Department found' })
+  @ApiResponse({ status: 404, description: 'Department not found' })
+  getDepartmentByIdWithRelations(@Param('id') id: number) {
+    return this.getDepartmentByIdCaseWithRelations.execute(id);
+  }
   //Update Department by Id
   @Put('/update/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Update an existing department ' })
   @ApiParam({
     name: 'id',
@@ -96,6 +123,9 @@ export class DepartamentController {
   }
   // Delete Department By Id
   @Delete('/delete/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Delete a Department' })
   @ApiParam({
     name: 'id',

@@ -15,6 +15,7 @@ import {
 import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
 import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
 import { RoomEntity } from 'src/room/domain/entities/room.entity';
+import { Min } from 'class-validator';
 
 @Entity('staff')
 export class StaffEntity {
@@ -31,11 +32,14 @@ export class StaffEntity {
   email: string;
 
   @Column()
+  @Min(8)
   password: string;
 
   @Column({ default: '', nullable: true })
   phoneNumber: string;
 
+  @Column({ default: '', nullable: true })
+  photo: string;
   @Column({
     type: 'enum',
     enum: ['active', 'inactive', 'suspended', 'retired'],
