@@ -21,7 +21,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { LoginStaffDto } from 'src/commons/domain/dto/login-staff.dto';
-import { JwtAuthGuard } from '../application/jwt-auth.guard';
+import { JwtAuthGuard } from '../application/guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {

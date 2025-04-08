@@ -15,4 +15,6 @@ export interface DepartamentRepository {
   deleteDepartmentById(id: number): Promise<void>;
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null>;
   findOne(options: object): Promise<DepartmentEntity | null>;
+  getDepartmentByIdWithRelations(id: number): Promise<DepartmentEntity | null>;
+  getAllDepartmentWithRelations(): Promise<DepartmentEntity[]>
 }

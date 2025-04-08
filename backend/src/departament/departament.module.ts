@@ -9,6 +9,10 @@ import { UpdateDepartmentCase } from './application/use-cases/updateDepartmentCa
 import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCase.usecase';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
+import { GetAllDepartmentWithRelationsUseCase } from './application/use-cases/getAllDepartmentsWithRelations.usecase';
+import { GetAllDepartmentsUseCase } from './application/use-cases/getAllDepartmentsCase.usecase';
+import { GetDepartmentByIdWithRelationsUseCase } from './application/use-cases/getDepartmentByIdWithRelations.usecase';
+import { GetDepartmentByIdUseCase } from './application/use-cases/getDepartmentByIdUseCase.usecase';
 @Module({
   imports: [
     TypeOrmModule.forFeature([DepartmentEntity]),
@@ -22,6 +26,10 @@ import { AppointmentsModule } from 'src/appointments/appointments.module';
     UpdateDepartmentCase,
     DeleteDepartmentCase,
     CodeGenerationService,
+    GetAllDepartmentWithRelationsUseCase,
+    GetAllDepartmentsUseCase,
+    GetDepartmentByIdWithRelationsUseCase,
+    GetDepartmentByIdUseCase
   ],
   exports: [DepartamentRepositoryImpl, CodeGenerationService],
 })

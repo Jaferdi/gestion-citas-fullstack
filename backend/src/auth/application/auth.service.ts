@@ -61,6 +61,7 @@ export class AuthService {
       name: staff.name,
       position: staff.position,
       email: staff.email,
+      role: staff.role
     };
 
     if (!this.JWT_SECRET) {

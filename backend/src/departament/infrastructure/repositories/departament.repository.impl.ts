@@ -22,6 +22,10 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   }
   //Get all Departments
   getAllDepartment(): Promise<DepartmentEntity[]> {
+    return this.departmentRepository.find();
+  }
+  //Get all Departments with relations
+  getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
       relations: ['subdepartments', 'staff'],
     });
@@ -30,9 +34,18 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   async getDepartmentById(id: number): Promise<DepartmentEntity | null> {
     return await this.departmentRepository.findOne({
       where: { id },
+    });
+  }
+  //Get Department by Id with relations
+  async getDepartmentByIdWithRelations(
+    id: number,
+  ): Promise<DepartmentEntity | null> {
+    return await this.departmentRepository.findOne({
+      where: { id },
       relations: ['subdepartments', 'staff'],
     });
   }
+
   //Update department
   async updateDepartment(
     id: number,

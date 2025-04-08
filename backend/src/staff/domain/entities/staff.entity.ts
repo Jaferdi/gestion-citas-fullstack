@@ -58,6 +58,13 @@ export class StaffEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
+  @Column({
+    type: 'enum',
+    enum: ['admin', 'staff'],
+    default: 'staff',
+  })
+  role: 'admin' | 'staff';
+
   @ManyToOne(() => DepartmentEntity, (department) => department.staff, {
     onDelete: 'CASCADE',
   })

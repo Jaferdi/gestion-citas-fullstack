@@ -16,7 +16,7 @@ export class JwtAuthGuard implements CanActivate {
     const token = this.extractTokenFromHeader(request);
 
     if (!token) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException('Token is missing');
     }
 
     try {
@@ -24,8 +24,12 @@ export class JwtAuthGuard implements CanActivate {
         secret: process.env.JWT_SECRET,
       });
       request.staff = payload;
+      const userRole = payload.role;
+      if (!userRole) {
+        throw new UnauthorizedException('Role not found in token');
+      }
     } catch (error) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException('Invalid or expired token');
     }
 
     return true;
