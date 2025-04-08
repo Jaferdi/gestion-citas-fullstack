@@ -53,6 +53,15 @@ export class AppointmentsController {
   getAllAppointmentsWithRelations() {
     return this.appointmentRepository.getAllAppointmentWithAllRelations();
   }
+   // Get appointment by ID with relations
+   @Get('/:id/with-relations')
+   @ApiOperation({ summary: 'Get Appointment with relations by ID' })
+   @ApiParam({ name: 'id', description: 'ID of the Appointment', type: Number })
+   @ApiResponse({ status: 200, description: 'Appointment found' })
+   @ApiResponse({ status: 404, description: 'Appointment not found' })
+   getAppointmentWithRelationsById(@Param('id') id: number) {
+     return this.appointmentRepository.getAppointmentByIdWithAllRelations(id);
+   }
 
   // Get appointment by ID
   @Get('/:id')
