@@ -15,6 +15,7 @@ import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { UpdateDepartamentDto } from '../domian/dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
+import { GetAllDepartmentsUseCase } from '../application/use-cases/getAllDepartmentsCase.usecase';
 
 @Controller('department')
 export class DepartamentController {
@@ -23,6 +24,7 @@ export class DepartamentController {
     private readonly departamentRepository: DepartamentRepositoryImpl,
     private readonly updateDepartmentCase: UpdateDepartmentCase,
     private readonly deleteDepartmentCase: DeleteDepartmentCase,
+    private readonly getAllDepartmentCase: GetAllDepartmentsUseCase,
   ) {}
   //Create Department
   @Post('/create')
@@ -39,7 +41,7 @@ export class DepartamentController {
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllDepartments() {
-    return this.departamentRepository.getAllDepartment();
+    return this.getAllDepartmentCase.execute();
   }
 
   //Get Department By Id
