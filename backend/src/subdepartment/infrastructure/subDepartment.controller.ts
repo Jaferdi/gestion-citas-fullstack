@@ -7,14 +7,18 @@ import {
   Patch,
   Delete,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateSubDepartmentCase } from '../application/use-cases/createSubDepartmentCase.usecase';
 import { SubDepartmentRepositoryImpl } from './repositories/subDepartment.repository.impl';
-import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse,ApiBearerAuth } from '@nestjs/swagger';
 import { CreateSubDepartmentDto } from '../domian/dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from '../domian/dto/update-subdepartment.dto';
 import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
+import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { Roles } from 'src/auth/application/roles.decorator';
 
 @Controller('subDepartment')
 export class SubDepartamentController {
@@ -24,8 +28,12 @@ export class SubDepartamentController {
     private readonly updateSubDepartmentCase: UpdateSubDepartmentCase,
     private readonly deleteSubDepartmentCase: DeleteSubDepartmentCase,
   ) {}
+  
   //Create Subdepartment
   @Post('/create')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Create a new Subdepartment member' })
   @ApiResponse({ status: 200, description: 'Subdepartment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -36,6 +44,9 @@ export class SubDepartamentController {
 
   // Get all Subdepartment members
   @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllSubDepartment() {
@@ -44,6 +55,9 @@ export class SubDepartamentController {
 
   //Get Subdepartment By Id
   @Get('/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get Subdepartment by ID' })
   @ApiParam({
     name: 'id',
@@ -57,6 +71,9 @@ export class SubDepartamentController {
   }
 
   @Put('/update/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Update an existing Subdepartment ' })
   @ApiParam({
     name: 'id',
@@ -73,6 +90,9 @@ export class SubDepartamentController {
   }
 
   @Delete('/delete/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Delete a Subdepartment' })
   @ApiParam({
     name: 'id',
