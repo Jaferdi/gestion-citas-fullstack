@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateLocationDto } from '../domain/dto/create-location.dto';
 import { UpdateLocationDto } from '../domain/dto/update-location.dto';
@@ -14,7 +15,10 @@ import { LocationRepositoryImpl } from './repositories/location.repository.impl'
 import { CreateLocationCase } from '../application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';
 import { DeleteLocationCase } from '../application/deleteLocationCase.usecase';
-import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { ApiResponse, ApiTags, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { Roles } from 'src/auth/application/roles.decorator';
 
 @ApiTags('Location')
 @Controller('location')
@@ -28,6 +32,9 @@ export class LocationController {
 
   // Create a new location
   @Post('/create')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Create a new location' })
   @ApiResponse({ status: 200, description: 'Location created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -37,6 +44,9 @@ export class LocationController {
 
   // Get all location
   @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })
   getAlllocation() {
@@ -45,6 +55,9 @@ export class LocationController {
 
   // Get location by postal code
   @Get('/postalCode/:postalCode')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get location by postalcode' })
   @ApiParam({
     name: 'postalCode',
@@ -58,6 +71,9 @@ export class LocationController {
 
   // Get location by ID
   @Get('/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get Location by ID' })
   @ApiParam({ name: 'id', description: 'ID of the Location', type: Number })
   @ApiResponse({ status: 200, description: 'Location found' })
@@ -68,6 +84,9 @@ export class LocationController {
 
   // Update location
   @Put('/update/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Update an existing location' })
   @ApiParam({
     name: 'id',
@@ -82,6 +101,9 @@ export class LocationController {
 
   // Delete location
   @Delete('/delete/:id')
+  @Roles('admin')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Delete a Location' })
   @ApiParam({
     name: 'id',
