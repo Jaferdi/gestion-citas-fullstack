@@ -16,6 +16,8 @@ import { UpdateDepartamentDto } from '../domian/dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
 import { GetAllDepartmentsUseCase } from '../application/use-cases/getAllDepartmentsCase.usecase';
+import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
+import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 
 @Controller('department')
 export class DepartamentController {
@@ -25,6 +27,9 @@ export class DepartamentController {
     private readonly updateDepartmentCase: UpdateDepartmentCase,
     private readonly deleteDepartmentCase: DeleteDepartmentCase,
     private readonly getAllDepartmentCase: GetAllDepartmentsUseCase,
+    private readonly getDepartmentByIdCase: GetDepartmentByIdUseCase,
+    private readonly getDepartmentByIdCaseWithRelations: GetDepartmentByIdWithRelationsUseCase,
+    private readonly getAllDepartmentWithRelations: GetDepar,
   ) {}
   //Create Department
   @Post('/create')
@@ -51,8 +56,18 @@ export class DepartamentController {
   @ApiResponse({ status: 200, description: 'Department found' })
   @ApiResponse({ status: 404, description: 'Department not found' })
   getDepartmentById(@Param('id') id: number) {
-    return this.departamentRepository.getDepartmentById(id);
+    return this.getDepartmentByIdCase.execute(id);
   }
+
+   //Get Department By Id with relations
+   @Get('/:id')
+   @ApiOperation({ summary: 'Get department by ID with relations' })
+   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
+   @ApiResponse({ status: 200, description: 'Department found' })
+   @ApiResponse({ status: 404, description: 'Department not found' })
+   getDepartmentByIdWithRelations(@Param('id') id: number) {
+     return this.getDepartmentByIdCaseWithRelations.execute(id);
+   }
   //Update Department by Id
   @Put('/update/:id')
   @ApiOperation({ summary: 'Update an existing department ' })
