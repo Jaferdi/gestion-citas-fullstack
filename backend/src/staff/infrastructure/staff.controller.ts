@@ -45,7 +45,7 @@ export class StaffController {
 
   // Get all staff members
   @Get()
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all staff members' })
@@ -56,7 +56,7 @@ export class StaffController {
 
   // Get staff member by position
   @Get('/staff/:position')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff by position' })
@@ -71,7 +71,7 @@ export class StaffController {
   }
 
   @Get('/room/:id')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff room' })
@@ -82,7 +82,7 @@ export class StaffController {
 
   // Get staff member by ID
   @Get('/:id')
-  @Roles('admin')
+  @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get staff by ID' })
@@ -95,7 +95,7 @@ export class StaffController {
 
   // Update staff member
   @Put('/update/:id')
-  @Roles('admin','staff')
+  @Roles('admin')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Update an existing staff member' })

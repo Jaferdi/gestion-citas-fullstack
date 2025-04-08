@@ -7,8 +7,6 @@ import {
   IsArray,
   IsInt,
 } from 'class-validator';
-import { CreateRoomDto } from 'src/room/domain/dto/create-room.dto';
-import { RoomEntity } from 'src/room/domain/entities/room.entity';
 
 export class CreateStaffDto {
   @IsNotEmpty()
@@ -50,22 +48,33 @@ export class CreateStaffDto {
     example: '+1234567890',
   })
   phoneNumber: string;
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    description: 'The photo  of the staff member',
+    example:
+      'https://www.google.com/url?sa=i&url=https%3A%2F%2Finmofotos.es%2Flistas%2F8-tips-de-como-hacer-buenas-fotos-a-personas%2F&psig=AOvVaw2l1yaGUDBN8S1Pojdykjxf&ust=1744195807715000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCKCc6-2hyIwDFQAAAAAdAAAAABAE',
+  })
+  photo: string;
+  @IsOptional()
+  @IsString()
+  role?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: "The start time of the staff member's workday",
     example: '09:00',
   })
-  startTime: string;
+  startTime?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: "The end time of the staff member's workday",
     example: '17:00',
   })
-  endTime: string;
+  endTime?: string;
 
   @IsArray()
   @IsOptional()
@@ -74,7 +83,7 @@ export class CreateStaffDto {
     description: 'The workdays of the staff member',
     example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   })
-  workDays: string[];
+  workDays?: string[];
 
   @IsNotEmpty()
   @IsInt()

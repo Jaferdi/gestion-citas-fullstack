@@ -9,6 +9,8 @@ import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { RoomModule } from 'src/room/room.module';
+import { DefaultDataService } from './application/services/default-data.service';
+import { CreateDefaultStaffCase } from './application/create-default-staff.usecase';
 
 @Module({
   imports: [
@@ -23,6 +25,8 @@ import { RoomModule } from 'src/room/room.module';
     StaffRepositoryImpl,
     UpdateStaffUseCase,
     DeleteStaffCase,
+    CreateDefaultStaffCase, 
+    DefaultDataService,
   ],
   exports: [StaffRepositoryImpl],
 })
