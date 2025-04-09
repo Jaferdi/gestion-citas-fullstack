@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { Repository } from 'typeorm';
 import * as jwt from 'jsonwebtoken';
 import * as bcrypt from 'bcrypt';

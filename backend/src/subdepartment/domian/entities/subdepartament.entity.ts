@@ -8,10 +8,10 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
-import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
-import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 
 @Entity('subdepartments')
 export class SubDepartmentEntity {

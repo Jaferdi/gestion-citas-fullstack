@@ -1,6 +1,6 @@
-import { CreateStaffDto } from '../dto/create-staff.dto';
-import { UpdateStaffDto } from '../dto/update-staff.dto';
-import { StaffEntity } from '../entities/staff.entity';
+import { CreateStaffDto } from '../../infrastructure/dto/create-staff.dto';
+import { UpdateStaffDto } from '../../infrastructure/dto/update-staff.dto';
+import { StaffEntity } from '../../infrastructure/entities/staff.entity';
 
 export interface StaffRepository {
   createStaff(Staff: CreateStaffDto): Promise<StaffEntity>;

@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateRoomDto } from '../domain/dto/create-room.dto';
+import { CreateRoomDto } from '../infrastructure/dto/create-room.dto';
 import { RoomRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
-import { RoomEntity } from '../domain/entities/room.entity';
+import { RoomEntity } from '../infrastructure/entities/room.entity';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 
 @Injectable()

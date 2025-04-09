@@ -1,7 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { AppointmentsController } from './infrastructure/appointments.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppointmentEntity } from './domain/entities/appointment.entity';
+import { AppointmentEntity } from './infrastructure/entities/appointment.entity';
 import { AppointmentRepositoryImpl } from './infrastructure/repositories/appointments.repository.impl';
 import { CreateAppointmentCase } from './application/createAppointmentCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';

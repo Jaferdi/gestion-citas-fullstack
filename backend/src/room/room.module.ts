@@ -1,7 +1,7 @@
 // room.module.ts
 import { Module, forwardRef } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { RoomEntity } from './domain/entities/room.entity';
+import { RoomEntity } from './infrastructure/entities/room.entity';
 import { RoomRepositoryImpl } from './infrastructure/repositories/room.repository.impl';
 import { LocationModule } from '../location/location.module';
 import { RoomController } from './infrastructure/room.controller';

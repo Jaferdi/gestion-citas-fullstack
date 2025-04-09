@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateAppointmentDto } from 'src/appointments/domain/dto/create-appointment.dto';
-import { UpdateAppointmentDto } from 'src/appointments/domain/dto/update-appointment.dto';
+import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
+import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
 import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
 @Injectable()
 export class AppointmentRepositoryImpl implements AppointmentRepository {

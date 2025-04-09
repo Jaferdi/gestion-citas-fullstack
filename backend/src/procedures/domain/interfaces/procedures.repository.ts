@@ -1,6 +1,6 @@
-import { CreateProcedureDto } from '../dto/create-procedures.dto';
-import { UpdateProcedureDto } from '../dto/update-procedures.dto';
-import { ProceduresEntity } from '../entities/procedures.entity';
+import { CreateProcedureDto } from '../../infrastructure/dto/create-procedures.dto';
+import { UpdateProcedureDto } from '../../infrastructure/dto/update-procedures.dto';
+import { ProceduresEntity } from '../../infrastructure/entities/procedures.entity';
 
 export interface ProceduresRepository {
   createProcedures(procedures: CreateProcedureDto): Promise<ProceduresEntity>;

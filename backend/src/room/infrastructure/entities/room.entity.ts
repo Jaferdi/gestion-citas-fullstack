@@ -8,9 +8,9 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
-import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
-import { LocationEntity } from 'src/location/domain/entities/location.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
+import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 
 @Entity('rooms')
 export class RoomEntity {

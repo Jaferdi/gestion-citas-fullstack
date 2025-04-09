@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { StaffRepository } from 'src/staff/domain/interfaces/staff.repository';
-import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
-import { UpdateStaffDto } from 'src/staff/domain/dto/update-staff.dto';
+import { CreateStaffDto } from 'src/staff/infrastructure/dto/create-staff.dto';
+import { UpdateStaffDto } from 'src/staff/infrastructure/dto/update-staff.dto';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 import * as bcrypt from 'bcrypt';
 

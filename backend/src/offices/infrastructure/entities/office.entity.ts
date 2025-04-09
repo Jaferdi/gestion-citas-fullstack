@@ -6,8 +6,8 @@ import {
   ManyToOne,
   OneToMany,
 } from 'typeorm';
-import { LocationEntity } from 'src/location/domain/entities/location.entity';
-import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
+import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { Max } from 'class-validator';
 
 @Entity('offices')

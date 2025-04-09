@@ -1,12 +1,12 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateStaffDto } from '../domain/dto/create-staff.dto';
+import { CreateStaffDto } from '../infrastructure/dto/create-staff.dto';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import * as bcrypt from 'bcrypt';
-import { StaffEntity } from '../domain/entities/staff.entity';
+import { StaffEntity } from '../infrastructure/entities/staff.entity';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
-import { RoomEntity } from 'src/room/domain/entities/room.entity';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 
 @Injectable()
 export class CreateStaffCase {

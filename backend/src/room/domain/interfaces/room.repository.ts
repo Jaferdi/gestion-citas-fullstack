@@ -1,6 +1,6 @@
-import { CreateRoomDto } from '../dto/create-room.dto';
-import { UpdateRoomDto } from '../dto/update-room.dto';
-import { RoomEntity } from '../entities/room.entity';
+import { CreateRoomDto } from '../../infrastructure/dto/create-room.dto';
+import { UpdateRoomDto } from '../../infrastructure/dto/update-room.dto';
+import { RoomEntity } from '../../infrastructure/entities/room.entity';
 
 export interface RoomRepository {
   createRoom(room: CreateRoomDto): Promise<RoomEntity>;

@@ -1,5 +1,5 @@
-import { OfficeEntity } from 'src/offices/domain/entities/office.entity';
-import { RoomEntity } from 'src/room/domain/entities/room.entity';
+import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,

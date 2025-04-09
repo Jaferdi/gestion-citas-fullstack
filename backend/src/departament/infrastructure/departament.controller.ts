@@ -9,7 +9,7 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { CreateDepartamentDto } from 'src/departament/domian/dto/create-departament.dto';
+import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
 import { CreateDepartmentCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import {
@@ -18,14 +18,14 @@ import {
   ApiParam,
   ApiResponse,
 } from '@nestjs/swagger';
-import { UpdateDepartamentDto } from '../domian/dto/update-departament.dto';
+import { UpdateDepartamentDto } from './dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
 import { GetAllDepartmentsUseCase } from '../application/use-cases/getAllDepartmentsCase.usecase';
 import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
-import { DepartmentEntity } from '../domian/entities/departament.entity';
+import { DepartmentEntity } from './entities/departament.entity';
 import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
 import { RolesGuard } from 'src/auth/application/guards/roles.guard';
 import { Roles } from 'src/auth/application/roles.decorator';

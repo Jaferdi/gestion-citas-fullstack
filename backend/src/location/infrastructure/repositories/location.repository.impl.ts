@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LocationRepository } from 'src/location/domain/interfaces/location.repository';
-import { CreateLocationDto } from 'src/location/domain/dto/create-location.dto';
-import { UpdateLocationDto } from 'src/location/domain/dto/update-location.dto';
-import { LocationEntity } from 'src/location/domain/entities/location.entity';
+import { CreateLocationDto } from 'src/location/infrastructure/dto/create-location.dto';
+import { UpdateLocationDto } from 'src/location/infrastructure/dto/update-location.dto';
+import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 
 @Injectable()
 export class LocationRepositoryImpl implements LocationRepository {

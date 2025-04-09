@@ -6,11 +6,11 @@ import {
   UpdateDateColumn,
   OneToMany,
 } from 'typeorm';
-import { StaffEntity } from 'src/staff/domain/entities/staff.entity';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
-import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
-import { OfficeEntity } from 'src/offices/domain/entities/office.entity';
+import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
+import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
 
 @Entity('departments')
 export class DepartmentEntity {

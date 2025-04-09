@@ -1,6 +1,6 @@
-import { CreateAppointmentDto } from '../dto/create-appointment.dto';
-import { UpdateAppointmentDto } from '../dto/update-appointment.dto';
-import { AppointmentEntity } from '../entities/appointment.entity';
+import { CreateAppointmentDto } from '../../infrastructure/dto/create-appointment.dto';
+import { UpdateAppointmentDto } from '../../infrastructure/dto/update-appointment.dto';
+import { AppointmentEntity } from '../../infrastructure/entities/appointment.entity';
 
 export interface AppointmentRepository {
   createAppointment(

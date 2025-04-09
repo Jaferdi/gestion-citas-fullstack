@@ -1,6 +1,6 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { DepartamentController } from './infrastructure/departament.controller';
-import { DepartmentEntity } from './domian/entities/departament.entity';
+import { DepartmentEntity } from './infrastructure/entities/departament.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DepartamentRepositoryImpl } from './infrastructure/repositories/departament.repository.impl';
 import { CreateDepartmentCase } from './application/use-cases/createDepartmentCase.usecase';

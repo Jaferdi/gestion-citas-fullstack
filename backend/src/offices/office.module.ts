@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { OfficeController } from './infrastructure/office.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { OfficeEntity } from './domain/entities/office.entity';
+import { OfficeEntity } from './infrastructure/entities/office.entity';
 import { officeRepositoryImpl } from './infrastructure/repositories/office.repository.impl';
 import { CreateOfficeCase } from './application/createOfficeCase.usecase';
 import { UpdateOfficeUseCase } from './application/updateOfficeCase.usecase';

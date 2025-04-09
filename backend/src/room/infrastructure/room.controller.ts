@@ -11,9 +11,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { RoomEntity } from '../domain/entities/room.entity';
-import { CreateRoomDto } from '../domain/dto/create-room.dto';
-import { UpdateRoomDto } from '../domain/dto/update-room.dto';
+import { RoomEntity } from './entities/room.entity';
+import { CreateRoomDto } from './dto/create-room.dto';
+import { UpdateRoomDto } from './dto/update-room.dto';
 import { RoomRepositoryImpl } from './repositories/room.repository.impl';
 import { CreateRoomUseCase } from '../application/createRoomCase.usecase';
 import { UpdateRoomUseCase } from '../application/updateRoomCase.usecase';

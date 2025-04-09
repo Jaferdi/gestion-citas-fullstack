@@ -8,13 +8,13 @@ import {
   Delete,
   Put,
 } from '@nestjs/common';
-import { CreateAppointmentDto } from '../domain/dto/create-appointment.dto';
+import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
 import { CreateAppointmentCase } from '../application/createAppointmentCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { DeleteAppointmentCase } from '../application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from '../application/updateAppointmentCase.usecase';
-import { UpdateAppointmentDto } from '../domain/dto/update-appointment.dto';
+import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { GetAppointmentByCodeUseCase } from '../application/getAppointmentByCode.usecase';
 
 @ApiTags('Appointments')

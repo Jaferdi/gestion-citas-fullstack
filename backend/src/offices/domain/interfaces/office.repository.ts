@@ -1,6 +1,6 @@
-import { CreateOfficeDto } from '../dto/create-office.dto';
-import { UpdateOfficeDto } from '../dto/update-office.dto';
-import { OfficeEntity } from '../entities/office.entity';
+import { CreateOfficeDto } from '../../infrastructure/dto/create-office.dto';
+import { UpdateOfficeDto } from '../../infrastructure/dto/update-office.dto';
+import { OfficeEntity } from '../../infrastructure/entities/office.entity';
 
 export interface officeRepository {
   createOffice(office: CreateOfficeDto): Promise<OfficeEntity>;

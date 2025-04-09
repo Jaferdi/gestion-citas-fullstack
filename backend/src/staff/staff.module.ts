@@ -1,7 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { StaffController } from './infrastructure/staff.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { StaffEntity } from './domain/entities/staff.entity';
+import { StaffEntity } from './infrastructure/entities/staff.entity';
 import { StaffRepositoryImpl } from './infrastructure/repositories/staff.repository.impl';
 import { CreateStaffCase } from './application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';

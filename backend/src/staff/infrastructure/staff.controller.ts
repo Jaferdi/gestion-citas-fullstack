@@ -9,8 +9,8 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { CreateStaffDto } from '../domain/dto/create-staff.dto';
-import { UpdateStaffDto } from '../domain/dto/update-staff.dto';
+import { CreateStaffDto } from './dto/create-staff.dto';
+import { UpdateStaffDto } from './dto/update-staff.dto';
 import { StaffRepositoryImpl } from './repositories/staff.repository.impl';
 import { CreateStaffCase } from '../application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from '../application/updateStaffCase.usecase';

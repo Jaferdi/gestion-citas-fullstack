@@ -1,6 +1,6 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
-import { AppointmentEntity } from '../domain/entities/appointment.entity';
+import { AppointmentEntity } from '../infrastructure/entities/appointment.entity';
 
 @Injectable()
 export class GetAppointmentByCodeUseCase {

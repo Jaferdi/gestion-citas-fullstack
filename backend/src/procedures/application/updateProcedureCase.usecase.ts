@@ -3,9 +3,9 @@ import { ProceduresRepositoryImpl } from '../infrastructure/repositories/procedu
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
-import { ProceduresEntity } from '../domain/entities/procedures.entity';
+import { ProceduresEntity } from '../infrastructure/entities/procedures.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
-import { UpdateProcedureDto } from '../domain/dto/update-procedures.dto';
+import { UpdateProcedureDto } from '../infrastructure/dto/update-procedures.dto';
 
 @Injectable()
 export class UpdateProcedureUseCase {

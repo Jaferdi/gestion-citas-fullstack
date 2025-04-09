@@ -9,8 +9,8 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { CreateOfficeDto } from '../domain/dto/create-office.dto';
-import { UpdateOfficeDto } from '../domain/dto/update-office.dto';
+import { CreateOfficeDto } from './dto/create-office.dto';
+import { UpdateOfficeDto } from './dto/update-office.dto';
 import { officeRepositoryImpl } from './repositories/office.repository.impl';
 import { CreateOfficeCase } from '../application/createOfficeCase.usecase';
 import { UpdateOfficeUseCase } from '../application/updateOfficeCase.usecase';

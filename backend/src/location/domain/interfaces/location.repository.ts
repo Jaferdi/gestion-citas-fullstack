@@ -1,6 +1,6 @@
-import { CreateLocationDto } from '../dto/create-location.dto';
-import { UpdateLocationDto } from '../dto/update-location.dto';
-import { LocationEntity } from '../entities/location.entity';
+import { CreateLocationDto } from '../../infrastructure/dto/create-location.dto';
+import { UpdateLocationDto } from '../../infrastructure/dto/update-location.dto';
+import { LocationEntity } from '../../infrastructure/entities/location.entity';
 
 export interface LocationRepository {
   createLocation(location: CreateLocationDto): Promise<LocationEntity>;

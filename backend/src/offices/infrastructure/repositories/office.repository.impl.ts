@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { OfficeEntity } from 'src/offices/domain/entities/office.entity';
-import { CreateOfficeDto } from 'src/offices/domain/dto/create-office.dto';
-import { UpdateOfficeDto } from 'src/offices/domain/dto/update-office.dto';
+import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
+import { CreateOfficeDto } from 'src/offices/infrastructure/dto/create-office.dto';
+import { UpdateOfficeDto } from 'src/offices/infrastructure/dto/update-office.dto';
 import { officeRepository } from 'src/offices/domain/interfaces/office.repository';
 
 @Injectable()

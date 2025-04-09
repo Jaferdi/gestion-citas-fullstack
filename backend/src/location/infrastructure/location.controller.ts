@@ -9,8 +9,8 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { CreateLocationDto } from '../domain/dto/create-location.dto';
-import { UpdateLocationDto } from '../domain/dto/update-location.dto';
+import { CreateLocationDto } from './dto/create-location.dto';
+import { UpdateLocationDto } from './dto/update-location.dto';
 import { LocationRepositoryImpl } from './repositories/location.repository.impl';
 import { CreateLocationCase } from '../application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';

@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { RoomRepository } from 'src/room/domain/interfaces/room.repository';
-import { CreateRoomDto } from 'src/room/domain/dto/create-room.dto';
-import { RoomEntity } from 'src/room/domain/entities/room.entity';
-import { UpdateRoomDto } from 'src/room/domain/dto/update-room.dto';
-import { LocationEntity } from 'src/location/domain/entities/location.entity';
+import { CreateRoomDto } from 'src/room/infrastructure/dto/create-room.dto';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
+import { UpdateRoomDto } from 'src/room/infrastructure/dto/update-room.dto';
+import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 
 @Injectable()
 export class RoomRepositoryImpl implements RoomRepository {

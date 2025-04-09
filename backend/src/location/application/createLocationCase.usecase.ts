@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateLocationDto } from '../domain/dto/create-location.dto';
+import { CreateLocationDto } from '../infrastructure/dto/create-location.dto';
 import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
-import { LocationEntity } from '../domain/entities/location.entity';
+import { LocationEntity } from '../infrastructure/entities/location.entity';
 
 @Injectable()
 export class CreateLocationCase {

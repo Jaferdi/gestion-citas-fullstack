@@ -1,6 +1,6 @@
-import { CreateDepartamentDto } from '../dto/create-departament.dto';
-import { UpdateDepartamentDto } from '../dto/update-departament.dto';
-import { DepartmentEntity } from '../entities/departament.entity';
+import { CreateDepartamentDto } from '../../infrastructure/dto/create-departament.dto';
+import { UpdateDepartamentDto } from '../../infrastructure/dto/update-departament.dto';
+import { DepartmentEntity } from '../../infrastructure/entities/departament.entity';
 
 export interface DepartamentRepository {
   createDepartment(

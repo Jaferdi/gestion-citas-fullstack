@@ -11,7 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthService } from '../application/auth.service';
-import { CreateStaffDto } from 'src/staff/domain/dto/create-staff.dto';
+import { CreateStaffDto } from 'src/staff/infrastructure/dto/create-staff.dto';
 import { RegisterDto } from 'src/commons/domain/dto/register.dto';
 import {
   ApiBearerAuth,

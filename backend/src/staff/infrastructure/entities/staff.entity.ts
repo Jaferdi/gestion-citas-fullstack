@@ -1,5 +1,5 @@
 import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
-import { DepartmentEntity } from 'src/departament/domian/entities/departament.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -12,9 +12,9 @@ import {
   ManyToMany,
   JoinTable,
 } from 'typeorm';
-import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
-import { RoomEntity } from 'src/room/domain/entities/room.entity';
+import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 import { Min } from 'class-validator';
 
 @Entity('staff')

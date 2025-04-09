@@ -1,5 +1,5 @@
-import { AppointmentEntity } from 'src/appointments/domain/entities/appointment.entity';
-import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
+import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,

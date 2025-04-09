@@ -1,10 +1,10 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { CreateProcedureDto } from '../domain/dto/create-procedures.dto';
+import { CreateProcedureDto } from '../infrastructure/dto/create-procedures.dto';
 import { ProceduresRepositoryImpl } from '../infrastructure/repositories/procedures.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
-import { ProceduresEntity } from '../domain/entities/procedures.entity';
+import { ProceduresEntity } from '../infrastructure/entities/procedures.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 
 @Injectable()

@@ -4,9 +4,9 @@ import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/reposi
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
-import { AppointmentEntity } from '../domain/entities/appointment.entity';
+import { AppointmentEntity } from '../infrastructure/entities/appointment.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
-import { UpdateAppointmentDto } from '../domain/dto/update-appointment.dto';
+import { UpdateAppointmentDto } from '../infrastructure/dto/update-appointment.dto';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
 
 @Injectable()

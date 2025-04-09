@@ -1,9 +1,9 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { ProceduresEntity } from 'src/procedures/domain/entities/procedures.entity';
+import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateProcedureDto } from 'src/procedures/domain/dto/create-procedures.dto';
-import { UpdateProcedureDto } from 'src/procedures/domain/dto/update-procedures.dto';
+import { CreateProcedureDto } from 'src/procedures/infrastructure/dto/create-procedures.dto';
+import { UpdateProcedureDto } from 'src/procedures/infrastructure/dto/update-procedures.dto';
 import { ProceduresRepository } from 'src/procedures/domain/interfaces/procedures.repository';
 @Injectable()
 export class ProceduresRepositoryImpl implements ProceduresRepository {
