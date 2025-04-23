@@ -23,63 +23,60 @@ const LoginForm = ({
   error,
 }: LoginFormProps) => {
   return (
-    <div className="flex align-items-center justify-content-center min-h-screen">
-      <div className="w-full" style={{ maxWidth: '30rem' }}>
-        <Card className="bg-black-alpha-70 shadow-2 border-round-xl p-4">
-          <div className="text-center mb-5">
-            <h2 className="text-2xl font-bold text-dark mb-2">Bienvenido 👋</h2>
-            <p className="text-100">Accede a tu cuenta</p>
-          </div>
-              <FloatLabel htmlFor="email" className="text-600">
-                Correo electrónico
-              </FloatLabel>
-              <InputText
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ejemplo@correo.com"
-                className=""
-              />
-              <FloatLabel htmlFor="password" className="">
-                Contraseña
-              </FloatLabel>
-              <InputText
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full"
-              />
-
-            {error && (
-              <div className="bg-red-100 text-red-700 border-round text-center text-sm">
-                {error}
-              </div>
-            )}
-
-            <CustomButton
-              label="Iniciar sesión"
-              type="submit"
-              className="p-button-success p-button-sm w-full"
-              icon="pi pi-sign-in"
-              iconPos="right"
-              loading={false}
-              disabled={!email || !password}
-              severity="info"
-              raised={true}
-              tooltip="Iniciar sesión"
-              tooltipOptions={{ position: "top" }}
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+      <Card
+        title="Log in"
+        subTitle="Access your account"
+        className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg space-y-6"
+      >
+        <form onSubmit={onSubmit} className="space-y-5">
+          <div>
+            <FloatLabel htmlFor="email" className="text-gray-700 font-medium">
+              Email
+            </FloatLabel>
+            <InputText
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="example@email.com"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+          </div>
 
-            <div className="text-center mt-3">
-              <a href="#" className="text-sm text-600 hover:text-primary no-underline">
-                ¿Olvidaste tu contraseña?
-              </a>
+          <div>
+            <FloatLabel htmlFor="password" className="text-gray-700 font-medium">
+              Password
+            </FloatLabel>
+            <InputText
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          {error && (
+            <div className="p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+              {error}
             </div>
-        </Card>
-      </div>
+          )}
+
+          <CustomButton
+            label="Log in"
+            type="submit"
+            className="w-full py-3 rounded-lg bg-black text-white hover:bg-blue-700 transition duration-300"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            loading={false}
+            disabled={!email || !password}
+            tooltip="Log in to your account"
+            tooltipOptions={{ position: "bottom" }}
+          />
+        </form>
+      </Card>
     </div>
   );
 };
