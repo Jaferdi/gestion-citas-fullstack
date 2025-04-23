@@ -73,11 +73,15 @@ const LoginForm = ({
             </div>
           )}
 
-          <div className="flex justify-center">
+            <div className="flex justify-center">
             <CustomButton
               label="Log in"
               type="submit"
-              className="py-3 px-6 rounded-lg bg-black text-white hover:bg-blue-700 transition duration-300"
+              className={`py-3 px-6 rounded-lg text-white  transition duration-300 ${
+              !email || !password
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-black"
+              }`}
               icon="pi pi-arrow-right"
               iconPos="right"
               loading={false}
@@ -85,7 +89,7 @@ const LoginForm = ({
               tooltip="Log in to your account"
               tooltipOptions={{ position: "bottom" }}
             />
-          </div>
+            </div>
         </form>
       </Card>
     </div>
