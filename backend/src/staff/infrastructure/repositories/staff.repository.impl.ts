@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { StaffRepository } from 'src/staff/domain/interfaces/staff.repository';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { In, Repository } from 'typeorm';
@@ -76,8 +76,18 @@ export class StaffRepositoryImpl implements StaffRepository {
     return await this.staffRepository.save(staff);
   }
   async deleteStaffById(id: number): Promise<void> {
-    await this.staffRepository.delete(id);
+    try {
+      await this.staffRepository.delete(id);
+    } catch (error) {
+      console.error('Error en deleteStaffById:', error);
+      throw new HttpException(
+        'Error interno al eliminar el personal',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
+  
+  
 
   getStaffByEmail(email: string): Promise<StaffEntity | null> {
     return this.staffRepository.findOne({ where: { email } });
