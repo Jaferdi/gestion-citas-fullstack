@@ -34,47 +34,58 @@ const LoginForm = ({
             <FloatLabel htmlFor="email" className="text-gray-700 font-medium">
               Email
             </FloatLabel>
-            <InputText
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@email.com"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <div className="flex items-center border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500">
+              <i className="pi pi-envelope px-3 text-gray-500" />
+              <InputText
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="example@email.com"
+                className="w-full p-3 focus:outline-none text-center"
+              />
+            </div>
           </div>
 
           <div>
-            <FloatLabel htmlFor="password" className="text-gray-700 font-medium">
+            <FloatLabel
+              htmlFor="password"
+              className="text-gray-700 font-medium"
+            >
               Password
             </FloatLabel>
-            <InputText
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <div className="flex items-center border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500">
+              <i className="pi pi-lock px-3 text-gray-500" />
+              <InputText
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full p-3 focus:outline-none text-center"
+              />
+            </div>
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+            <div className="p-3 rounded-lg bg-red-100 text-red-700 text-sm text-center">
               {error}
             </div>
           )}
 
-          <CustomButton
-            label="Log in"
-            type="submit"
-            className="w-full py-3 rounded-lg bg-black text-white hover:bg-blue-700 transition duration-300"
-            icon="pi pi-arrow-right"
-            iconPos="right"
-            loading={false}
-            disabled={!email || !password}
-            tooltip="Log in to your account"
-            tooltipOptions={{ position: "bottom" }}
-          />
+          <div className="flex justify-center">
+            <CustomButton
+              label="Log in"
+              type="submit"
+              className="py-3 px-6 rounded-lg bg-black text-white hover:bg-blue-700 transition duration-300"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              loading={false}
+              disabled={!email || !password}
+              tooltip="Log in to your account"
+              tooltipOptions={{ position: "bottom" }}
+            />
+          </div>
         </form>
       </Card>
     </div>

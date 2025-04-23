@@ -1,4 +1,4 @@
-import { Button } from "primereact/button"; // ✅ Este es el botón real que quieres extender
+import { Button } from "primereact/button";
 import React from "react";
 
 interface ButtonProps {
