@@ -3,23 +3,18 @@ import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { useGetDepartment } from "../hooks/UseGetDepartments";
 import { useDeleteDepartment } from "../hooks/UseDeleteDepartments";
+import { useAddDepartment } from "../hooks/UseAddDepartment";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import Swal from "sweetalert2";
-
-interface Department {
-  id: string;
-  name: string;
-  description: string;
-  phoneNumber: string;
-  code: string;
-}
-
+import { Department } from "@/domain/entities/DepartmentEntity";
+import Card from "@/shared/components/Card/Card";
 export default function DepartmentsContainer() {
-  const { fetchDepartments, addDepartment } = useGetDepartment(); // Add addDepartment hook for creating new department
+  const { fetchDepartments } = useGetDepartment();
   const { deleteDepartment } = useDeleteDepartment();
+  const { addDepartment } = useAddDepartment(); // Import the addDepartment function
   const [departments, setDepartments] = useState<Department[]>([]);
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
     []
@@ -94,20 +89,21 @@ export default function DepartmentsContainer() {
         (dept) =>
           dept.name.toLowerCase().includes(query.toLowerCase()) ||
           dept.description.toLowerCase().includes(query.toLowerCase()) ||
-          dept.code.toLowerCase().includes(query.toLowerCase())
+          dept.code?.toLowerCase().includes(query.toLowerCase())
       );
       setFilteredDepartments(filtered);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setNewDepartment((prev) => ({ ...prev, [name]: value }));
+    const { id, value } = e.target;
+    setNewDepartment((prev) => ({ ...prev, [id]: value }));
   };
 
   const handleAddDepartment = async () => {
     try {
       await addDepartment(newDepartment);
+      console.log("Sending to backend:", newDepartment);
       setDepartments((prevDepartments) => [...prevDepartments, newDepartment]);
       setFilteredDepartments((prevFiltered) => [
         ...prevFiltered,
@@ -119,7 +115,7 @@ export default function DepartmentsContainer() {
         description: "",
         phoneNumber: "",
         code: "",
-      }); 
+      });
       setVisible(false); // Close the dialog
       Swal.fire("Success!", "New department added.", "success");
     } catch (error) {
@@ -135,46 +131,58 @@ export default function DepartmentsContainer() {
           label="Add Department"
           icon="pi pi-plus"
           onClick={() => setVisible(true)}
-          className="p-button-success"
+          className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
         />
         <Dialog visible={visible} modal onHide={() => setVisible(false)}>
-          <div className="flex flex-column gap-2 bg-amber-700 p-4 rounded-md">
-            <h3>Add New Department</h3>
-            <InputText
-              id="name"
-              placeholder="Department Name"
-              className="w-full"
-              value={newDepartment.name}
-              onChange={handleChange}
-            />
-            <InputText
-              id="description"
-              placeholder="Description"
-              className="w-full"
-              value={newDepartment.description}
-              onChange={handleChange}
-            />
-            <InputText
-              id="phoneNumber"
-              placeholder="Phone Number"
-              className="w-full"
-              value={newDepartment.phoneNumber}
-              onChange={handleChange}
-            />
-            <div className="flex justify-content-end mt-4">
-              <CustomButton
-                label="Save"
-                icon="pi pi-check"
-                onClick={handleAddDepartment}
-                className="p-button-success mr-2"
-              />
-              <CustomButton
-                label="Cancel"
-                icon="pi pi-times"
-                onClick={() => setVisible(false)}
-                className="p-button-secondary"
-              />
-            </div>
+          <div className="max-w-md mx-auto">
+            <Card title="Add New Department" className="p-6 shadow-lg">
+              <div className="space-y-4">
+                <div>
+                  <InputText
+                    id="name"
+                    placeholder="Department Name"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newDepartment.name}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="description"
+                    placeholder="Description"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newDepartment.description}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="phoneNumber"
+                    placeholder="Phone Number"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newDepartment.phoneNumber}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-4 mt-6">
+                <CustomButton
+                  label="Save"
+                  icon="pi pi-check"
+                  onClick={handleAddDepartment}
+                  className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
+                />
+                <CustomButton
+                  label="Cancel"
+                  icon="pi pi-times"
+                  onClick={() => setVisible(false)}
+                  className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
+                />
+              </div>
+            </Card>
           </div>
         </Dialog>
 

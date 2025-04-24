@@ -25,12 +25,4 @@ export class CreateDepartamentDto {
     example: '+1234567890',
   })
   phoneNumber: string;
-
-  @IsNotEmpty()
-  @IsString()
-  @ApiProperty({
-    description: 'The code string of the departament',
-    example: '134A',
-  })
-  code: string;
 }
