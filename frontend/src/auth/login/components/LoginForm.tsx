@@ -4,7 +4,6 @@ import CustomButton from "@/shared/components/Button/Button";
 import Card from "@/shared/components/Card/Card";
 import FloatLabel from "@/shared/components/Label/Label";
 import InputText from "@/shared/components/InputText/InputText";
-import Image from "next/image";
 
 
 type LoginFormProps = {

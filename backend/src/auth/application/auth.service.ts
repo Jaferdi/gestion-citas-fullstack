@@ -14,6 +14,8 @@ import { JwtPayload } from '../infrastructure/jwt-payload.interface';
 @Injectable()
 export class AuthService {
   private readonly JWT_SECRET = process.env.JWT_SECRET;
+  private readonly invalidatedTokens: Set<string> = new Set();
+  
   constructor(
     @InjectRepository(StaffEntity)
     private readonly staffRepository: Repository<StaffEntity>,
@@ -74,6 +76,20 @@ export class AuthService {
     return token;
   }
 
+  async logout(token: string): Promise<{ message: string }> {
+    if (!token) {
+      throw new UnauthorizedException('Token is required');
+    }
+    try {
+      await this.verifyToken(token);
+      this.invalidatedTokens.add(token);
+      return { message: 'Logout successful' };
+    } catch (error) {
+      console.error('Token verification failed:', error.message);
+      throw new UnauthorizedException(`Invalid token: ${error.message}`);
+    }
+  }
+
   async verifyToken(token: string): Promise<any> {
     try {
       if (!this.JWT_SECRET) {
@@ -81,10 +97,15 @@ export class AuthService {
           'JWT_SECRET is not defined in the environment variables.',
         );
       }
+      if (this.invalidatedTokens.has(token)) {
+        throw new UnauthorizedException('Token has been invalidated');
+      }
+      
       const decoded = jwt.verify(token, this.JWT_SECRET);
       return decoded;
     } catch (error) {
-      throw new UnauthorizedException('Invalid token');
+      console.error('Token verification failed:', error.message);
+      throw new UnauthorizedException(`Invalid token: ${error.message}`);
     }
   }
 }

@@ -11,7 +11,6 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthService } from '../application/auth.service';
-import { CreateStaffDto } from 'src/staff/infrastructure/dto/create-staff.dto';
 import { RegisterDto } from 'src/commons/domain/dto/register.dto';
 import {
   ApiBearerAuth,
@@ -44,6 +43,24 @@ export class AuthController {
       token: token,
     };
   }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Staff Logout' })
+  @ApiResponse({ status: 200, description: 'Logout successful' })
+  @ApiUnauthorizedResponse({ description: 'Invalid token' })
+  async logout(@Body() { token }: { token: string }) {
+    try {
+      const result = await this.authService.logout(token);
+      return {
+        success: true,
+        ...result
+      };
+    } catch (error) {
+      throw new UnauthorizedException(error.message);
+    }
+  }
+
   @Post('register')
   @ApiOperation({ summary: 'Create new Staff' })
   @ApiResponse({ status: 201, description: 'Staff create successfully' })
