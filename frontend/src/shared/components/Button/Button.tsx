@@ -42,6 +42,7 @@ const CustomButton: React.FC<ButtonProps> = ({
   tooltip,
   className = "",
   onClick,
+  iconClassName,
   tooltipOptions,
   type = "button",
   ...rest

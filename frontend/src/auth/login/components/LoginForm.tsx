@@ -4,6 +4,8 @@ import CustomButton from "@/shared/components/Button/Button";
 import Card from "@/shared/components/Card/Card";
 import FloatLabel from "@/shared/components/Label/Label";
 import InputText from "@/shared/components/InputText/InputText";
+import Image from "next/image";
+
 
 type LoginFormProps = {
   email: string;
@@ -25,8 +27,17 @@ const LoginForm = ({
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <Card
-        title="Log in"
-        subTitle="Access your account"
+        header={
+            <div className="flex items-center justify-center">
+            <div className="flex-1">
+              <h2 className="text-2xl font-bold text-indigo-700">Log in</h2>
+              <p className="text-gray-600">Access your account</p>
+            </div>
+            <div className=" h-20 w-20 flex items-center justify-center">
+              <img src="../logo.png" alt="Logo" />
+            </div>
+            </div>
+        }
         className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg space-y-6"
       >
         <form onSubmit={onSubmit} className="space-y-5">
@@ -77,13 +88,14 @@ const LoginForm = ({
             <CustomButton
               label="Log in"
               type="submit"
-              className={`py-3 px-6 rounded-lg text-white  transition duration-300 ${
+              className={`py-3 px-6 rounded-lg text-white transition duration-300 ${
               !email || !password
                 ? "bg-gray-400 cursor-not-allowed"
                 : "bg-black"
               }`}
               icon="pi pi-arrow-right"
               iconPos="right"
+              iconClassName="ml-2" // Add margin to the left of the icon
               loading={false}
               disabled={!email || !password}
               tooltip="Log in to your account"

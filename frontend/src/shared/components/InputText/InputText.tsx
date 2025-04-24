@@ -1,9 +1,9 @@
 import React from 'react';
 
 interface InputTextProps extends React.InputHTMLAttributes<HTMLInputElement> {
-    id: string; 
-    value: string; 
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; 
+  id: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const InputText: React.FC<InputTextProps> = ({
@@ -14,15 +14,16 @@ const InputText: React.FC<InputTextProps> = ({
   placeholder = '',
   ...rest
 }) => {
-  console.log("InputText rendered"); // Debugging line to check if the component is re-rendering unnecessarily
+  console.log("InputText rendered");
   return (
-      <input
-        id={id}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className={`border border-gray-300 p-2 rounded ${className}`}
-      />
+    <input
+      id={id}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      className={`border border-gray-300 p-2 rounded ${className}`}
+      {...rest}
+    />
   );
 };
 
