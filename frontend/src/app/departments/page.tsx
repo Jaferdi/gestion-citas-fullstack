@@ -1,9 +1,9 @@
-// app/departments/page.tsx
 "use client";
 
 import React from 'react';
 import SidebarMenu from '@/shared/components/SideBar/SideBar';
 import AuthGuard from '@/shared/components/Auth/AuthGuard';
+import DepartmentsContainer from '@/deparments/container/DepartmentsContainer';
 const DepartmentsPage = () => {
     return (
         <AuthGuard>
@@ -12,7 +12,7 @@ const DepartmentsPage = () => {
             <main className="flex-1 p-8">
                 <h1 className="text-3xl font-bold mb-6">Departments</h1>
                 <div className="bg-white shadow-md rounded-lg p-6">
-                    <p className="text-gray-600">List of departments will appear here.</p>
+                    <DepartmentsContainer />
                 </div>
             </main>
         </div>
