@@ -5,7 +5,6 @@ import LoginForm from "../components/LoginForm";
 import { useAuth } from "@/store/useAuth"; 
 import useLoginAuth from "../hooks/UseLogin"; 
 const LoginFormContainer = () => {
-  console.log("LoginFormContainer rendered");
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { setToken } = useAuth();  

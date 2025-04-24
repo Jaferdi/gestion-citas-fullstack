@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
-import { useAuth } from '@/store/useAuth'; // ajusta la ruta según tu estructura
+import { useAuth } from '@/store/useAuth'; 
 
 const useLoginAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -22,7 +22,7 @@ const useLoginAuth = () => {
       setIsAuthenticated(true);
       setToken(data.token);
       console.log(data.token); // guarda el token en Zustand
-      router.push('/prima');
+      router.push('/departments');
       
       return data.token;
     } catch (error: any) {
