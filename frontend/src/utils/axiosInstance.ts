@@ -1,4 +1,3 @@
-// src/utils/axiosInstance.ts
 import axios from "axios";
 import { useAuth } from "@/store/useAuth";
 

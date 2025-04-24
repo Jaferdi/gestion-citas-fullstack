@@ -1,9 +1,11 @@
 import React from 'react';
 
 interface InputTextProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  id: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  id?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  className?: string;
 }
 
 const InputText: React.FC<InputTextProps> = ({
