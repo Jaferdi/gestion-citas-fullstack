@@ -4,13 +4,15 @@ import { useState } from "react";
 import LoginForm from "../components/LoginForm";
 import { useAuthStore } from "@/store/useAuth";
 import useLoginAuth from "../hooks/UseLogin";
+import { useRouter } from 'next/navigation';
 
 const LoginFormContainer = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { setAccessToken } = useAuthStore();
+  const { setAccessToken, setRefreshToken } = useAuthStore();
   const { login } = useLoginAuth();
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,11 +23,17 @@ const LoginFormContainer = () => {
     }
 
     try {
-      
       const response = await login(email, password);
-      console.log("Response:", response); // Verificar la respuesta en la consola
+      console.log("Response:", response);
+      
       if (response?.token?.accessToken) {
-        setAccessToken(response.token.accessToken); 
+        setAccessToken(response.token.accessToken);
+        
+        if (response.token.refreshToken) {
+          setRefreshToken(response.token.refreshToken);
+        }
+        
+        router.push('/departments');
       }
       else {
         setError("No se pudo iniciar sesión. Por favor, intente nuevamente.");

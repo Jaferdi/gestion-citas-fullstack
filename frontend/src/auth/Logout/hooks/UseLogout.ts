@@ -39,7 +39,7 @@ export const useLogout = () => {
         throw new Error('Unexpected response from server');
       }
     } catch (err: any) {
-      setError(err?.message ?? 'Logout error');
+      setError(err?.response?.data?.message ?? err?.message ?? 'Logout error');
       console.error('Logout error:', err);
     } finally {
       setIsLoading(false);

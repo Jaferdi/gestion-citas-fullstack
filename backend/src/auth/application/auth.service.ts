@@ -55,7 +55,7 @@ export class AuthService {
     return this.staffRepository.save(staff);
   }
 
-  async login(loginStaffDto: LoginStaffDto): Promise<{ accessToken: string }> {
+  async login(loginStaffDto: LoginStaffDto): Promise<{ accessToken: string, refreshToken: string }> {
     const { email, password } = loginStaffDto;
 
     const staff = await this.staffRepository.findOne({ where: { email } });
@@ -83,15 +83,20 @@ export class AuthService {
       expiresIn: '15m',
     });
 
-    // Aquí podrías setear la cookie con el refreshToken si estás usando res.cookie()
-    // Ejemplo si luego usas @Res() para manipular directamente la respuesta
+    const refreshToken = jwt.sign(payload, this.JWT_REFRESH_SECRET!, {
+      expiresIn: '7d',
+    });
 
-    return { accessToken };
+    return { accessToken, refreshToken };
   }
 
   async refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
     try {
       this.ensureSecrets();
+
+      if (!refreshToken) {
+        throw new UnauthorizedException('Refresh token not provided');
+      }
 
       const decoded: any = jwt.verify(refreshToken, this.JWT_REFRESH_SECRET!);
 
