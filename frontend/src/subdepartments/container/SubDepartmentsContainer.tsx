@@ -256,7 +256,6 @@ const handleEdit = (subdepartment: SubDepartment) => {
                 <CustomButton
                   label={isEditing ? "Update" : "Save"}
                   icon="pi pi-check"
-                  // Corregido: usar handleUpdate correctamente
                   onClick={isEditing ? async () => { await handleUpdate(); setVisible(false); } : handleSave}
                   className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
                 />

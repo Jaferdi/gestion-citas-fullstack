@@ -19,7 +19,6 @@ export const useGetSubDepartment = () => {
       const res = await axiosInstance.get('/v1/subdepartment', {
         params: { page, limit }
       });
-      // El backend responde con { data, total, page, lastPage }
       setSubDepartmentList(res.data.data);
       setTotal(res.data.total);
     
