@@ -8,10 +8,9 @@ export const useUpdateSubDepartment = () => {
         name: subDepartment.name,
         description: subDepartment.description,
         phoneNumber: subDepartment.phoneNumber,
-        departmentId: subDepartment.departmentId,
+        department: subDepartment.department,
       };
-
-      const res = await axiosInstance.put(`/v1/department/update/${subDepartment.id}`, subDepartmentData, {
+      const res = await axiosInstance.put(`/v1/subDepartment/update/${subDepartment.id}`, subDepartmentData, {
         headers: {
           'Content-Type': 'application/json',
         },

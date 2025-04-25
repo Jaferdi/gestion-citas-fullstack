@@ -1,6 +1,6 @@
-import { CreateSubDepartmentDto } from '../dto/create-subdepartment.dto';
-import { UpdateSubDepartmentDto } from '../dto/update-subdepartment.dto';
-import { SubDepartmentEntity } from '../entities/subdepartament.entity';
+import { CreateSubDepartmentDto } from '../../infrastructure/dto/create-subdepartment.dto';
+import { UpdateSubDepartmentDto } from '../../infrastructure/dto/update-subdepartment.dto';
+import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 
 export interface SubDepartmentRepository {
   createSubDepartment(

@@ -1,5 +1,5 @@
 import axiosInstance from '@/utils/axiosInstance';
-import { SubDepartment } from '@/domain/entities/SubdepartmentEntity'; // Asegúrate de tener este tipo definido
+import { SubDepartment } from '@/domain/entities/SubdepartmentEntity'; 
 
 export const useAddSubDepartment = () => {
   const addSubDepartment = async (subdepartment: SubDepartment) => {
@@ -8,10 +8,10 @@ export const useAddSubDepartment = () => {
         name: subdepartment.name,
         description: subdepartment.description,
         phoneNumber: subdepartment.phoneNumber,
-        departmentId: subdepartment.departmentId,
+        department: subdepartment.department,
       };
 
-      const res = await axiosInstance.post('/v1/department/create', subdepartmentData, {
+      const res = await axiosInstance.post('/v1/subDepartment/create', subdepartmentData, {
         headers: {
           'Content-Type': 'application/json',
         },

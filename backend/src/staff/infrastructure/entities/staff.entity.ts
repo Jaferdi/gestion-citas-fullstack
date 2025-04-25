@@ -1,4 +1,4 @@
-import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
+import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import {
   Entity,

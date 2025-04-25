@@ -1,8 +1,8 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { UpdateSubDepartmentDto } from 'src/subdepartment/domian/dto/update-subdepartment.dto';
-import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
+import { UpdateSubDepartmentDto } from 'src/subdepartment/infrastructure/dto/update-subdepartment.dto';
+import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 
 @Injectable()
 export class UpdateSubDepartmentCase {

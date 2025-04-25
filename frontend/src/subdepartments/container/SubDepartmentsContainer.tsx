@@ -12,15 +12,19 @@ import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
+import { Department } from "@/domain/entities/DepartmentEntity";
+import { useGetDepartment } from "@/deparments/hooks/UseGetDepartments";
 import Card from "@/shared/components/Card/Card";
 import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
+import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
+
 export default function SubDepartmentsContainer() {
   const { fetchSubDepartments } = useGetSubDepartment();
   const { deleteSubDepartment } = useDeleteSubDepartment();
   const { addSubDepartment } = useAddSubDepartment();
   const { updateSubDepartment } = useUpdateSubDepartment();
-
+  const { fetchDepartments } = useGetDepartment();
   const {
     newEntity,
     handleChange,
@@ -39,7 +43,7 @@ export default function SubDepartmentsContainer() {
       description: "",
       phoneNumber: "",
       code: "",
-      departmentId: "",
+      department: 0,
     },
     async () => {
       await loadSubDepartments();
@@ -54,6 +58,7 @@ export default function SubDepartmentsContainer() {
         description: "",
         phoneNumber: "",
         code: "",
+        department: 0,
       });
     }
   );
@@ -65,6 +70,7 @@ export default function SubDepartmentsContainer() {
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [departments, setDepartments] = useState<Department[]>([]);
 
   const loadSubDepartments = async () => {
     try {
@@ -80,8 +86,20 @@ export default function SubDepartmentsContainer() {
     }
   };
 
+  const loadDepartments = async () => {
+    try {
+      const data = await fetchDepartments();
+      setDepartments(data);
+
+      console.log("Departments loaded:", data);
+    } catch (error) {
+      console.error("Error fetching departments:", error);
+    }
+  };
+
   useEffect(() => {
     loadSubDepartments();
+    loadDepartments();
   }, []);
 
   const handleSearch = (query: string) => {
@@ -120,13 +138,30 @@ export default function SubDepartmentsContainer() {
   const handleEdit = (subdepartment: SubDepartment) => {
     setVisible(true);
     setIsEditing(true);
-    Object.assign(newEntity, subdepartment);
+    setNewEntity({ ...subdepartment })
+    console.log("Editing subdepartment:", subdepartment);
+    console.log("New entity state:", newEntity);
   };
 
-  const handleCancelAction = () => {
+  const handleCancelAction = (): void => {
     handleCancel();
   };
 
+  const handleDepartmentChange = (e: DropdownChangeEvent) => {
+    setNewEntity((prev) => ({
+      ...prev,
+      department: e.value,
+    }));
+    console.log("Selected department ID:", e.value);
+  };
+
+  const departmentOptionTemplate = (option: Department) => {
+    return (
+      <div className="flex align-items-center">
+        <span>{option.name}</span>
+      </div>
+    );
+  };
   return (
     <div>
       <div className="flex justify-between mb-4">
@@ -136,6 +171,14 @@ export default function SubDepartmentsContainer() {
           onClick={() => {
             setIsEditing(false);
             setVisible(true);
+            setNewEntity({
+              id: "",
+              name: "",
+              description: "",
+              phoneNumber: "",
+              code: "",
+              department: 0,
+            });
           }}
           className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
         />
@@ -173,6 +216,26 @@ export default function SubDepartmentsContainer() {
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={newEntity.phoneNumber}
                     onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="department"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Department
+                  </label>
+                  <Dropdown
+                    id="department"
+                    value={newEntity.department}
+                    options={departments}
+                    onChange={handleDepartmentChange}
+                    optionLabel="name"
+                    optionValue="id"
+                    placeholder="Select a Department"
+                    itemTemplate={departmentOptionTemplate}
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
                   />
                 </div>
               </div>
@@ -214,6 +277,12 @@ export default function SubDepartmentsContainer() {
             <Column field="description" header="Description" sortable></Column>
             <Column field="phoneNumber" header="Phone Number" sortable></Column>
             <Column field="code" header="Code" sortable></Column>
+            <Column
+              field="department.name"
+              header="Department"
+              body={(rowData) => rowData.department?.name}
+            />
+            
             <Column
               field="actions"
               header="Actions"
