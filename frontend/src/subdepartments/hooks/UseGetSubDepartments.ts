@@ -6,31 +6,32 @@ export const useGetSubDepartment = () => {
   const [subDepartmentList, setSubDepartmentList] = useState<SubDepartment[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [total, setTotal] = useState<number>(0);
 
   useEffect(() => {
-    fetchSubDepartments()
-      .then((data) => {
-        setSubDepartmentList(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching subdepartments:", error);
-        setError("Failed to fetch subdepartments");
-        setLoading(false);
-      });
+    fetchSubDepartments(1);
   }, []);
 
-  const fetchSubDepartments = async (): Promise<SubDepartment[]> => {
+  const fetchSubDepartments = async (page: number = 1, limit: number = 10): Promise<SubDepartment[]> => {
     try {
       setLoading(true);
-      const res = await axiosInstance.get('/v1/subdepartment');
-      return res.data;
+      setError(null);
+      const res = await axiosInstance.get('/v1/subdepartment', {
+        params: { page, limit }
+      });
+      // El backend responde con { data, total, page, lastPage }
+      setSubDepartmentList(res.data.data);
+      setTotal(res.data.total);
+    
+      return res.data.data;
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || 
-                          error.message || 
-                          'Unknown error occurred';
+      const errorMessage = error.response?.data?.message ??
+        error.message ??
+        'Unknown error occurred';
       console.error("Error fetching subdepartments:", errorMessage, error);
       setError(errorMessage);
+      setSubDepartmentList([]);
+      setTotal(0);
       return [];
     } finally {
       setLoading(false);
@@ -41,6 +42,6 @@ export const useGetSubDepartment = () => {
     fetchSubDepartments,
     subDepartmentList,
     loading,
-    error
+    total,
   };
 };

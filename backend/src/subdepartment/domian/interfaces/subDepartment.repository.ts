@@ -6,11 +6,12 @@ export interface SubDepartmentRepository {
   createSubDepartment(
     SubDepartament: CreateSubDepartmentDto,
   ): Promise<SubDepartmentEntity>;
-  getAllSubDepartment(): Promise<SubDepartmentEntity[]>;
+  getAllSubDepartment(page: number, limit: number): Promise<{ data: SubDepartmentEntity[]; total: number; page: number; lastPage: number }>;
   getSubDepartmentById(id: number): Promise<SubDepartmentEntity | null>;
   updateSubDepartment(
     id: number,
     SubDepartament: UpdateSubDepartmentDto,
   ): Promise<SubDepartmentEntity | null>;
   deleteSubDepartmentById(id: number): Promise<void>;
+  findOne(options: object): Promise<SubDepartmentEntity | null>;
 }

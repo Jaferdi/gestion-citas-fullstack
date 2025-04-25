@@ -20,7 +20,12 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
 
 export default function SubDepartmentsContainer() {
-  const { fetchSubDepartments } = useGetSubDepartment();
+  const {
+    fetchSubDepartments,
+    subDepartmentList,
+    loading,
+    total,
+  } = useGetSubDepartment();
   const { deleteSubDepartment } = useDeleteSubDepartment();
   const { addSubDepartment } = useAddSubDepartment();
   const { updateSubDepartment } = useUpdateSubDepartment();
@@ -63,26 +68,21 @@ export default function SubDepartmentsContainer() {
     }
   );
 
-  const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
   const [filteredSubDepartments, setFilteredSubDepartments] = useState<
     SubDepartment[]
   >([]);
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const loadSubDepartments = async () => {
+  const loadSubDepartments = async (pageToLoad: number = 1) => {
     try {
-      setLoading(true);
-      const data = await fetchSubDepartments();
-      setSubDepartments(data);
-      setFilteredSubDepartments(data);
-      console.log("Subdepartments loaded:", data);
+      await fetchSubDepartments(pageToLoad, 10);
+      setCurrentPage(pageToLoad);
+      setFilteredSubDepartments([]);
     } catch (error) {
       console.error("Error fetching subdepartments:", error);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -98,19 +98,25 @@ export default function SubDepartmentsContainer() {
   };
 
   useEffect(() => {
-    loadSubDepartments();
+    loadSubDepartments(1);
     loadDepartments();
   }, []);
 
+ 
+  useEffect(() => {
+    setFilteredSubDepartments(subDepartmentList);
+  }, [subDepartmentList]);
+
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
-      setFilteredSubDepartments(subDepartments);
+      setFilteredSubDepartments(subDepartmentList);
     } else {
-      const filtered = subDepartments.filter(
+      const filtered = subDepartmentList.filter(
         (subdept) =>
           subdept.name.toLowerCase().includes(query.toLowerCase()) ||
           subdept.description.toLowerCase().includes(query.toLowerCase()) ||
-          subdept.code?.toLowerCase().includes(query.toLowerCase())
+          subdept.code?.toLowerCase().includes(query.toLowerCase()) ||
+          subdept.phoneNumber?.toLowerCase().includes(query.toLowerCase())
       );
       setFilteredSubDepartments(filtered);
     }
@@ -129,19 +135,25 @@ export default function SubDepartmentsContainer() {
     }).then(async (result) => {
       if (result.isConfirmed) {
         await handleDelete(id);
-        setFilteredSubDepartments((prev) => prev.filter((d) => d.id !== id));
+        await loadSubDepartments(currentPage);
         Swal.fire("Deleted!", "The subdepartment has been deleted.", "success");
       }
     });
   };
+const handleEdit = (subdepartment: SubDepartment) => {
+  // If it's an object, extract its id; if it's a string or number, convert it to number
+  const departmentId =
+    typeof subdepartment.department === "object" && subdepartment.department !== null
+      ? Number((subdepartment.department as Department).id)
+      : Number(subdepartment.department);
+  setVisible(true);
+  setIsEditing(true);
+  setNewEntity({
+    ...subdepartment,
+    department: departmentId,
+  });
+};
 
-  const handleEdit = (subdepartment: SubDepartment) => {
-    setVisible(true);
-    setIsEditing(true);
-    setNewEntity({ ...subdepartment })
-    console.log("Editing subdepartment:", subdepartment);
-    console.log("New entity state:", newEntity);
-  };
 
   const handleCancelAction = (): void => {
     handleCancel();
@@ -244,7 +256,8 @@ export default function SubDepartmentsContainer() {
                 <CustomButton
                   label={isEditing ? "Update" : "Save"}
                   icon="pi pi-check"
-                  onClick={isEditing ? handleUpdate : handleSave}
+                  // Corregido: usar handleUpdate correctamente
+                  onClick={isEditing ? async () => { await handleUpdate(); setVisible(false); } : handleSave}
                   className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
                 />
                 <CustomButton
@@ -271,7 +284,17 @@ export default function SubDepartmentsContainer() {
             />
           </div>
         ) : (
-          <DataTable value={filteredSubDepartments} paginator rows={10}>
+          <DataTable
+            value={filteredSubDepartments.length > 0 ? filteredSubDepartments : subDepartmentList}
+            paginator
+            rows={10}
+            totalRecords={total}
+            first={(currentPage - 1) * 10}
+            onPage={(e) => {
+              const newPage = Math.floor(e.first / e.rows) + 1;
+              loadSubDepartments(newPage);
+            }}
+          >
             <Column field="id" header="ID" sortable></Column>
             <Column field="name" header="Name" sortable></Column>
             <Column field="description" header="Description" sortable></Column>
@@ -282,7 +305,6 @@ export default function SubDepartmentsContainer() {
               header="Department"
               body={(rowData) => rowData.department?.name}
             />
-            
             <Column
               field="actions"
               header="Actions"

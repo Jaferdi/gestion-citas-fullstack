@@ -23,10 +23,22 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     return await this.subDepartmentRepository.save(subdepartament);
   }
   //Get all subDepartament
-  getAllSubDepartment(): Promise<SubDepartmentEntity[]> {
-    return this.subDepartmentRepository.find({
+  async getAllSubDepartment(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{ data: SubDepartmentEntity[]; total: number; page: number; lastPage: number }> {
+    const [data, total] = await this.subDepartmentRepository.findAndCount({
       relations: ['department', 'staff'],
+      skip: (page - 1) * limit,
+      take: limit,
     });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
   }
   //Get subDepartament by Id
   getSubDepartmentById(id: number): Promise<SubDepartmentEntity | null> {
