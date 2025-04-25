@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
 import { SubDepartment } from '@/domain/entities/SubdepartmentEntity';
 
-export const useGetDepartment = () => {
+export const useGetSubDepartment = () => {
   const [subDepartmentList, setSubDepartmentList] = useState<SubDepartment[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
