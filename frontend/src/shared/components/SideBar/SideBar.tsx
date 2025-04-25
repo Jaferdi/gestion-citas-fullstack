@@ -7,7 +7,6 @@ import CustomButton from "../Button/Button";
 import { StyleClass } from "primereact/styleclass";
 import Link from "next/link";
 import { Avatar } from "primereact/avatar";
-import { useAuth } from "@/store/useAuth";
 interface MenuItem {
   label: string;
   icon: string;
@@ -168,7 +167,6 @@ const SubMenu: React.FC<SubMenuProps> = ({ item, level = 0 }) => {
 const SidebarMenu = () => {
   const [visible, setVisible] = useState(false);
   const logout = useLogout();
-  const {token} = useAuth();
 
   return (
     <>

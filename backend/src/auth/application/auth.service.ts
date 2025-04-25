@@ -11,18 +11,29 @@ import * as bcrypt from 'bcrypt';
 import { RegisterDto } from 'src/commons/domain/dto/register.dto';
 import { LoginStaffDto } from 'src/commons/domain/dto/login-staff.dto';
 import { JwtPayload } from '../infrastructure/jwt-payload.interface';
+
 @Injectable()
 export class AuthService {
   private readonly JWT_SECRET = process.env.JWT_SECRET;
+  private readonly JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
   private readonly invalidatedTokens: Set<string> = new Set();
-  
+
   constructor(
     @InjectRepository(StaffEntity)
     private readonly staffRepository: Repository<StaffEntity>,
   ) {}
 
+  private ensureSecrets() {
+    if (!this.JWT_SECRET || !this.JWT_REFRESH_SECRET) {
+      throw new Error(
+        'JWT_SECRET or JWT_REFRESH_SECRET are not defined in the environment variables.',
+      );
+    }
+  }
+
   async registerStaff(registerDto: RegisterDto): Promise<StaffEntity> {
     const { name, position, email, password } = registerDto;
+
     const existingStaff = await this.staffRepository.findOne({
       where: [{ name }, { email }],
     });
@@ -40,14 +51,14 @@ export class AuthService {
       email,
       password: hashedPassword,
     });
+
     return this.staffRepository.save(staff);
   }
 
-  async login(loginStaffDto: LoginStaffDto): Promise<string | null> {
+  async login(loginStaffDto: LoginStaffDto): Promise<{ accessToken: string }> {
     const { email, password } = loginStaffDto;
-    const staff = await this.staffRepository.findOne({
-      where: { email: email },
-    });
+
+    const staff = await this.staffRepository.findOne({ where: { email } });
 
     if (!staff) {
       throw new UnauthorizedException('Credenciales incorrectas');
@@ -63,23 +74,50 @@ export class AuthService {
       name: staff.name,
       position: staff.position,
       email: staff.email,
-      role: staff.role
+      role: staff.role,
     };
 
-    if (!this.JWT_SECRET) {
-      throw new Error(
-        'JWT_SECRET is not defined in the environment variables.',
-      );
-    }
-    const token = jwt.sign(payload, this.JWT_SECRET, { expiresIn: '300h' });
+    this.ensureSecrets();
 
-    return token;
+    const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+      expiresIn: '15m',
+    });
+
+    // Aquí podrías setear la cookie con el refreshToken si estás usando res.cookie()
+    // Ejemplo si luego usas @Res() para manipular directamente la respuesta
+
+    return { accessToken };
+  }
+
+  async refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
+    try {
+      this.ensureSecrets();
+
+      const decoded: any = jwt.verify(refreshToken, this.JWT_REFRESH_SECRET!);
+
+      const payload: JwtPayload = {
+        name: decoded.name,
+        position: decoded.position,
+        email: decoded.email,
+        role: decoded.role,
+      };
+
+      const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+        expiresIn: '15m',
+      });
+
+      return { accessToken };
+    } catch (error) {
+      console.error('Error verifying refresh token:', error.message);
+      throw new UnauthorizedException('Invalid refresh token');
+    }
   }
 
   async logout(token: string): Promise<{ message: string }> {
     if (!token) {
       throw new UnauthorizedException('Token is required');
     }
+
     try {
       await this.verifyToken(token);
       this.invalidatedTokens.add(token);
@@ -92,16 +130,13 @@ export class AuthService {
 
   async verifyToken(token: string): Promise<any> {
     try {
-      if (!this.JWT_SECRET) {
-        throw new Error(
-          'JWT_SECRET is not defined in the environment variables.',
-        );
-      }
+      this.ensureSecrets();
+
       if (this.invalidatedTokens.has(token)) {
         throw new UnauthorizedException('Token has been invalidated');
       }
-      
-      const decoded = jwt.verify(token, this.JWT_SECRET);
+
+      const decoded = jwt.verify(token, this.JWT_SECRET!);
       return decoded;
     } catch (error) {
       console.error('Token verification failed:', error.message);

@@ -21,6 +21,7 @@ import {
 } from '@nestjs/swagger';
 import { LoginStaffDto } from 'src/commons/domain/dto/login-staff.dto';
 import { JwtAuthGuard } from '../application/guards/jwt-auth.guard';
+import { RefreshTokenDto } from './dto/refreshToken.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -84,29 +85,13 @@ export class AuthController {
       throw error;
     }
   }
-
-  @Get('main')
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: 'Acceder a la ruta protegida /main/' })
-  @ApiResponse({
-    status: 200,
-    description: 'Has accedido a la ruta protegida /main/',
-  })
-  async getMain(@Req() req) {
-    return req.staff;
-  }
-
-  @Post('verify-token')
-  @ApiOperation({ summary: 'Verify Token' })
-  @ApiResponse({ status: 200, description: 'Validated Token' })
-  @ApiUnauthorizedResponse({ description: 'Invalid token' })
-  async verifyToken(@Body() { token }: { token: string }) {
+  @Post('refresh')
+  async refresh(@Body() refreshTokenDto: RefreshTokenDto) {
     try {
-      const decoded = await this.authService.verifyToken(token);
-      return { success: true, user: decoded };
+      const { accessToken } = await this.authService.refreshAccessToken(refreshTokenDto.refreshToken);
+      return { accessToken };
     } catch (error) {
-      throw new UnauthorizedException('Invalid token');
+      throw new UnauthorizedException(`Invalid refresh token: ${error.message}`);
     }
   }
 }

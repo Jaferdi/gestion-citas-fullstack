@@ -16,7 +16,6 @@ const InputText: React.FC<InputTextProps> = ({
   placeholder = '',
   ...rest
 }) => {
-  console.log("InputText rendered");
   return (
     <input
       id={id}

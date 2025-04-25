@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsNumber } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class CreateDepartamentDto {
   @IsNotEmpty()
@@ -25,4 +25,9 @@ export class CreateDepartamentDto {
     example: '+1234567890',
   })
   phoneNumber: string;
+
+  @IsOptional()
+  @IsString()
+  code?: string;
+
 }

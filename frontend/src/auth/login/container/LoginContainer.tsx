@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import LoginForm from "../components/LoginForm"; 
-import { useAuth } from "@/store/useAuth"; 
-import useLoginAuth from "../hooks/UseLogin"; 
+import LoginForm from "../components/LoginForm";
+import { useAuthStore } from "@/store/useAuth";
+import useLoginAuth from "../hooks/UseLogin";
+
 const LoginFormContainer = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { setToken } = useAuth();  
+  const { setAccessToken } = useAuthStore();
   const { login } = useLoginAuth();
-  const [error, setError] = useState<string | null>(null); 
-
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,16 +21,18 @@ const LoginFormContainer = () => {
     }
 
     try {
-
+      
       const response = await login(email, password);
-      if (response.token) {
-        setToken(response.token);  
-      } else {
-        setError("Failed to log in. Please try again.");
+      console.log("Response:", response); // Verificar la respuesta en la consola
+      if (response?.token?.accessToken) {
+        setAccessToken(response.token.accessToken); 
       }
-    } catch (err) {
-      setError("Invalid credentials. Please try again.");
-      console.log(err);
+      else {
+        setError("No se pudo iniciar sesión. Por favor, intente nuevamente.");
+      }
+    } catch (err: any) {
+      setError("Credenciales incorrectas. Por favor, intente nuevamente.");
+      console.log("Error:", err);
     }
   };
 

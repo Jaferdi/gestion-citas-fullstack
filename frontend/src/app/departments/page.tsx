@@ -1,5 +1,3 @@
-"use client";
-
 import React from 'react';
 import SidebarMenu from '@/shared/components/SideBar/SideBar';
 import AuthGuard from '@/shared/components/Auth/AuthGuard';
