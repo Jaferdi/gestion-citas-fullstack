@@ -5,7 +5,8 @@ import {
   IsString,
   IsNotEmpty,
   IsOptional,
-  IsPhoneNumber,
+
+  IsNumber,
 } from 'class-validator';
 
 export class CreateSubDepartmentDto {
@@ -32,22 +33,19 @@ export class CreateSubDepartmentDto {
     required: false,
   })
   @IsOptional()
-  @IsPhoneNumber()
+  @IsString()
   phoneNumber: string;
 
-  @ApiProperty({
-    description: 'Unique code for the subdepartment',
-    example: 'HR001',
-  })
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  code: string;
-
+  code?: string;
+  
   @ApiProperty({
     description:
       'ID of the parent department to which this subdepartment belongs',
     example: 1,
   })
   @IsNotEmpty()
+  @IsNumber()
   department: number;
 }

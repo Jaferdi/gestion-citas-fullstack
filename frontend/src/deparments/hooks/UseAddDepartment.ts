@@ -1,5 +1,5 @@
 import axiosInstance from '@/utils/axiosInstance';
-import { Department } from '@/domain/entities/DepartmentEntity'; // Asegúrate de tener este tipo definido
+import { Department } from '@/domain/entities/DepartmentEntity'; 
 
 export const useAddDepartment = () => {
   const addDepartment = async (department: Department) => {

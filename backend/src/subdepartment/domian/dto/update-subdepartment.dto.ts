@@ -33,7 +33,6 @@ export class UpdateSubDepartmentDto {
     example: 'HR001',
   })
   @IsOptional()
-  @IsString()
   code?: string;
 
   @ApiProperty({

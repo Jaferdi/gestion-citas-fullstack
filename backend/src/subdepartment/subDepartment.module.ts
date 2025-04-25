@@ -7,10 +7,14 @@ import { CreateSubDepartmentCase } from './application/use-cases/createSubDepart
 import { UpdateSubDepartmentCase } from './application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentCase } from './application/use-cases/deleteSubDepartmentCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
+import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
+import { AppointmentsModule } from 'src/appointments/appointments.module';
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([SubDepartmentEntity]),
     forwardRef(() => DepartamentModule),
+    forwardRef(() => AppointmentsModule),
   ],
   controllers: [SubDepartamentController],
   providers: [
@@ -18,6 +22,7 @@ import { DepartamentModule } from 'src/departament/departament.module';
     CreateSubDepartmentCase,
     UpdateSubDepartmentCase,
     DeleteSubDepartmentCase,
+    CodeGenerationService,
   ],
   exports: [SubDepartmentRepositoryImpl],
 })

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
@@ -14,46 +14,69 @@ import { useEntityActions } from "@/utils/useEntityActions";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import Card from "@/shared/components/Card/Card";
 import Swal from "sweetalert2";
-import { ProgressSpinner } from "primereact/progressspinner";  
-export default function DepartmentsContainer() {
+import { ProgressSpinner } from "primereact/progressspinner";
+export default function SubDepartmentsContainer() {
   const { fetchSubDepartments } = useGetSubDepartment();
   const { deleteSubDepartment } = useDeleteSubDepartment();
   const { addSubDepartment } = useAddSubDepartment();
   const { updateSubDepartment } = useUpdateSubDepartment();
 
-  const { newEntity, handleChange, handleSave, handleDelete, handleUpdate, handleCancel, setNewEntity } =
-    useEntityActions<SubDepartment>(
-      addSubDepartment,
-      deleteSubDepartment,
-      updateSubDepartment,
-      { id: "", name: "", description: "", phoneNumber: "", code: "" , departmentId: "" },
-      async () => {
-        await loadSubDepartments();
-        setVisible(false);
-      },
-      async () => {
-        setVisible(false);
-        setIsEditing(false);
-        setNewEntity({ id: "", name: "", description: "", phoneNumber: "", code: "" });
-      }
-    );
+  const {
+    newEntity,
+    handleChange,
+    handleSave,
+    handleDelete,
+    handleUpdate,
+    handleCancel,
+    setNewEntity,
+  } = useEntityActions<SubDepartment>(
+    addSubDepartment,
+    deleteSubDepartment,
+    updateSubDepartment,
+    {
+      id: "",
+      name: "",
+      description: "",
+      phoneNumber: "",
+      code: "",
+      departmentId: "",
+    },
+    async () => {
+      await loadSubDepartments();
+      setVisible(false);
+    },
+    async () => {
+      setVisible(false);
+      setIsEditing(false);
+      setNewEntity({
+        id: "",
+        name: "",
+        description: "",
+        phoneNumber: "",
+        code: "",
+      });
+    }
+  );
 
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
-  const [filteredSubDepartments, setFilteredSubDepartments] = useState<SubDepartment[]>([]);
+  const [filteredSubDepartments, setFilteredSubDepartments] = useState<
+    SubDepartment[]
+  >([]);
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [loading, setLoading] = useState(false);  
+  const [loading, setLoading] = useState(false);
 
   const loadSubDepartments = async () => {
     try {
-      setLoading(true);  
+      setLoading(true);
       const data = await fetchSubDepartments();
       setSubDepartments(data);
       setFilteredSubDepartments(data);
+      console.log("Subdepartments loaded:", data);
     } catch (error) {
       console.error("Error fetching subdepartments:", error);
     } finally {
-      setLoading(false);  
+      setLoading(false);
     }
   };
 
@@ -66,10 +89,10 @@ export default function DepartmentsContainer() {
       setFilteredSubDepartments(subDepartments);
     } else {
       const filtered = subDepartments.filter(
-        (dept) =>
-          dept.name.toLowerCase().includes(query.toLowerCase()) ||
-          dept.description.toLowerCase().includes(query.toLowerCase()) ||
-          dept.code?.toLowerCase().includes(query.toLowerCase())
+        (subdept) =>
+          subdept.name.toLowerCase().includes(query.toLowerCase()) ||
+          subdept.description.toLowerCase().includes(query.toLowerCase()) ||
+          subdept.code?.toLowerCase().includes(query.toLowerCase())
       );
       setFilteredSubDepartments(filtered);
     }
@@ -77,19 +100,19 @@ export default function DepartmentsContainer() {
 
   const confirmDelete = (id: string) => {
     Swal.fire({
-      title: 'Are you sure?',
-      text: 'You won\'t be able to revert this action',
-      icon: 'warning',
+      title: "Are you sure?",
+      text: "You won't be able to revert this action",
+      icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Cancel',
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
     }).then(async (result) => {
       if (result.isConfirmed) {
         await handleDelete(id);
         setFilteredSubDepartments((prev) => prev.filter((d) => d.id !== id));
-        Swal.fire('Deleted!', 'The department has been deleted.', 'success');
+        Swal.fire("Deleted!", "The subdepartment has been deleted.", "success");
       }
     });
   };
@@ -108,7 +131,7 @@ export default function DepartmentsContainer() {
     <div>
       <div className="flex justify-between mb-4">
         <CustomButton
-          label="Add Department"
+          label="Add SubDepartment"
           icon="pi pi-plus"
           onClick={() => {
             setIsEditing(false);
@@ -119,7 +142,7 @@ export default function DepartmentsContainer() {
         <Dialog visible={visible} modal onHide={() => setVisible(false)}>
           <div className="max-w-md mx-auto">
             <Card
-              title={isEditing ? "Edit Department" : "Add New Department"}
+              title={isEditing ? "Edit SubDepartment" : "Add New SubDepartment"}
               className="p-6 shadow-lg"
             >
               <div className="space-y-4">
@@ -154,7 +177,6 @@ export default function DepartmentsContainer() {
                 </div>
               </div>
 
-
               <div className="flex justify-end gap-4 mt-6">
                 <CustomButton
                   label={isEditing ? "Update" : "Save"}
@@ -176,9 +198,14 @@ export default function DepartmentsContainer() {
         <SearchComponent onSearch={handleSearch} />
       </div>
       <div className="card">
-        {loading ? (  
+        {loading ? (
           <div className="flex justify-center items-center">
-            <ProgressSpinner style={{ width: '50px', height: '50px' }} strokeWidth="8" fill="var(--surface-ground)" animationDuration=".5s" />
+            <ProgressSpinner
+              style={{ width: "50px", height: "50px" }}
+              strokeWidth="8"
+              fill="var(--surface-ground)"
+              animationDuration=".5s"
+            />
           </div>
         ) : (
           <DataTable value={filteredSubDepartments} paginator rows={10}>

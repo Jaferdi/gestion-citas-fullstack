@@ -53,4 +53,7 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
   async deleteSubDepartmentById(id: number): Promise<void> {
     await this.subDepartmentRepository.delete(id);
   }
+  async findOne(options: object): Promise<SubDepartmentEntity | null> {
+      return this.subDepartmentRepository.findOne(options);
+    }
 }

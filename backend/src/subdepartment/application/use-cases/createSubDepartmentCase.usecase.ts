@@ -3,11 +3,13 @@ import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepart
 import { CreateSubDepartmentDto } from 'src/subdepartment/domian/dto/create-subdepartment.dto';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
+import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 @Injectable()
 export class CreateSubDepartmentCase {
   constructor(
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly codeGenerationService: CodeGenerationService,
   ) {}
 
   async execute(
@@ -16,23 +18,23 @@ export class CreateSubDepartmentCase {
     const department = await this.departmentRepository.getDepartmentById(
       createSubDepartmentDto.department,
     );
-
+    
     if (!department) {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
-
-    const subDepartment =
-      await this.subDepartmentRepository.createSubDepartment({
+    
+    try {
+      const code = await this.codeGenerationService.generateUniqueCode('subdepartment');
+      return await this.subDepartmentRepository.createSubDepartment({
         ...createSubDepartmentDto,
         department: department.id,
+        code,
       });
-
-    if (!subDepartment) {
+    } catch (error) {
       throw new HttpException(
-        'Cannot create sub-department',
-        HttpStatus.BAD_REQUEST,
+        'Error generating subdepartment code: ' + error.message,
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
-    return subDepartment;
   }
 }
