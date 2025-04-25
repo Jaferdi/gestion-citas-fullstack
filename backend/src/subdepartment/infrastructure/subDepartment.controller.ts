@@ -8,12 +8,13 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateSubDepartmentCase } from '../application/use-cases/createSubDepartmentCase.usecase';
 import { SubDepartmentRepositoryImpl } from './repositories/subDepartment.repository.impl';
 import { ApiOperation, ApiParam, ApiResponse,ApiBearerAuth } from '@nestjs/swagger';
-import { CreateSubDepartmentDto } from '../domian/dto/create-subdepartment.dto';
-import { UpdateSubDepartmentDto } from '../domian/dto/update-subdepartment.dto';
+import { CreateSubDepartmentDto } from './dto/create-subdepartment.dto';
+import { UpdateSubDepartmentDto } from './dto/update-subdepartment.dto';
 import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
 import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
@@ -49,8 +50,13 @@ export class SubDepartamentController {
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
-  getAllSubDepartment() {
-    return this.subDepartamentRepository.getAllSubDepartment();
+  @ApiResponse({ status: 404, description: 'No department found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  getAllSubDepartment(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10
+  ) {
+    return this.subDepartamentRepository.getAllSubDepartment(page, limit);
   }
 
   //Get Subdepartment By Id

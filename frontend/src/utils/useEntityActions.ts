@@ -17,6 +17,7 @@ export const useEntityActions = <T extends { id: string }>(
   };
 
   const handleSave = async () => {
+    console.log("Trying to save:", newEntity);
     try {
       await addFn(newEntity);
       Swal.fire("Success", "Entity created successfully", "success");
@@ -29,6 +30,7 @@ export const useEntityActions = <T extends { id: string }>(
   };
 
   const handleUpdate = async () => {
+    console.log("Trying to update:", newEntity);
     try {
       await updateFn(newEntity);
       Swal.fire("Success", "Entity updated successfully", "success");

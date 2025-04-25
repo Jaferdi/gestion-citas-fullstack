@@ -9,7 +9,7 @@ import { UsersEntity } from 'src/users/domain/entities/user.entity';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
-import { SubDepartmentEntity } from 'src/subdepartment/domian/entities/subdepartament.entity';
+import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 
 @Entity({ name: 'appointments' })

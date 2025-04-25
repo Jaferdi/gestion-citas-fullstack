@@ -1,7 +1,7 @@
 // src/subdepartments/dto/update-subdepartment.dto.ts
 
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsOptional, IsPhoneNumber } from 'class-validator';
+import { IsString, IsOptional } from 'class-validator';
 
 export class UpdateSubDepartmentDto {
   @ApiProperty({
@@ -25,7 +25,7 @@ export class UpdateSubDepartmentDto {
     example: '+1234567890',
   })
   @IsOptional()
-  @IsPhoneNumber()
+  @IsString()
   phoneNumber?: string;
 
   @ApiProperty({
@@ -33,7 +33,6 @@ export class UpdateSubDepartmentDto {
     example: 'HR001',
   })
   @IsOptional()
-  @IsString()
   code?: string;
 
   @ApiProperty({

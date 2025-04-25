@@ -53,7 +53,7 @@ export default function DepartmentsContainer() {
     } catch (error) {
       console.error("Error fetching departments:", error);
     } finally {
-      setLoading(false);  // Detiene el spinner
+      setLoading(false);  
     }
   };
 
