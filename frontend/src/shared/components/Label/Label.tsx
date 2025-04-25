@@ -7,7 +7,6 @@ interface FloatLabelProps {
 }
 
 const FloatLabel: React.FC<FloatLabelProps> = ({ children, className = '', htmlFor }) => {
-  console.log("FloatLabel rendered");
   return (
     <div className={` ${className}`}>
       <label htmlFor={htmlFor}>{children}</label>

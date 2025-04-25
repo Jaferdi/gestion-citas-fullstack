@@ -1,23 +1,25 @@
-// src/components/AuthGuard.tsx
 "use client";
 
-import { useAuth } from '@/store/useAuth';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-
+import { useAuthStore } from '@/store/useAuth';
 const AuthGuard = ({ children }: { children: React.ReactNode }) => {
-  const { token } = useAuth();
+  const [isClient, setIsClient] = useState(false);
+  const { accessToken } = useAuthStore();
   const router = useRouter();
 
   useEffect(() => {
-    if (!token) {
+    setIsClient(true);
+    
+    if (!accessToken) {
       router.push('/login');
     }
-  }, [token]);
-
-  if (!token) return null; 
-
-  return <>{children}</>;
+  }, [accessToken, router]);
+  return (
+    <div className="auth-guard">
+      {isClient ? children : <div className="flex">Loading...</div>}
+    </div>
+  );
 };
 
 export default AuthGuard;

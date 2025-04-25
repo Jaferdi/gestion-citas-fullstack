@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.4",
+    "@types/js-cookie": "^3.0.6",
     "axios": "^1.8.4",
     "frontend": "file:",
+    "js-cookie": "^3.0.5",
     "next": "15.3.1",
     "primeicons": "^7.0.0",
     "primereact": "^10.9.4",

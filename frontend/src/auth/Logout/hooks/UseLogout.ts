@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import axios from 'axios';
-import { useAuth } from '@/store/useAuth'; 
+import { useAuthStore } from '@/store/useAuth'; 
 import { useRouter } from 'next/navigation';
 
 export const useLogout = () => {
@@ -10,7 +10,7 @@ export const useLogout = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
 
-  const { token, clearToken } = useAuth();
+  const { accessToken, clearTokens } = useAuthStore();
   const router = useRouter();
 
   const logout = async () => {
@@ -19,27 +19,27 @@ export const useLogout = () => {
     setSuccess(false);
 
     try {
-      if (!token) throw new Error('No token found');
+      if (!accessToken) throw new Error('No token found');
 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/auth/logout`,
-        {token},
+        {accessToken},
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${accessToken}`,
           },
         }
       );
 
       if (response.data.message === 'Logout successful') {
-        clearToken();
+        clearTokens();
         setSuccess(true);
         router.push('/login');
       } else {
         throw new Error('Unexpected response from server');
       }
     } catch (err: any) {
-      setError(err?.message ?? 'Logout error');
+      setError(err?.response?.data?.message ?? err?.message ?? 'Logout error');
       console.error('Logout error:', err);
     } finally {
       setIsLoading(false);

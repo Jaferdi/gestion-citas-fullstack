@@ -1,33 +1,51 @@
-"use client";
-
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
-import { useAuth } from '@/store/useAuth'; 
+import { useAuthStore } from '@/store/useAuth';
+
+interface LoginResponse {
+  token: {
+    accessToken: string;
+    refreshToken?: string;
+  };
+}
 
 const useLoginAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
-  const { setToken } = useAuth();
+  const { setAccessToken } = useAuthStore();
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<LoginResponse> => {
     try {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/auth/login`,
         { email, password },
-        { headers: { 'Content-Type': 'application/json' } }
+        {
+          headers: { 'Content-Type': 'application/json' },
+        }
       );
 
       const data = response.data;
-      setIsAuthenticated(true);
-      setToken(data.token);
-      console.log(data.token); // guarda el token en Zustand
-      router.push('/departments');
-      
-      return data.token;
+      console.log('Login response:', data);
+
+      if (data?.accessToken) {
+        setIsAuthenticated(true);
+        setAccessToken(data.accessToken);
+        router.push('/departments');
+        return {
+          token: {
+            accessToken: data.accessToken,
+            refreshToken: data.refreshToken 
+          }
+        };
+      } else {
+        throw new Error('Invalid login response');
+      }
     } catch (error: any) {
-      console.error('Login error:', error.response?.data ?? error.message);
-      throw new Error('Login failed');
+      console.error('Login failed:', error);
+      const errorMessage = error?.response?.data?.message || 
+                          (error?.response?.status === 404 ? 'API endpoint not found' : 'Login failed');
+      throw new Error(errorMessage);
     }
   };
 
