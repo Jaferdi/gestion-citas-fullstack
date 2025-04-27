@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
@@ -14,61 +14,84 @@ import { useEntityActions } from "@/utils/useEntityActions";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import Card from "@/shared/components/Card/Card";
 import Swal from "sweetalert2";
-import { ProgressSpinner } from "primereact/progressspinner";  
+import { ProgressSpinner } from "primereact/progressspinner";
 export default function DepartmentsContainer() {
-  const { fetchDepartments } = useGetDepartment();
+  const {
+    fetchDepartments,
+    departmentList,
+    error,
+    loading: fetchLoading,
+    total,
+  } = useGetDepartment();
   const { deleteDepartment } = useDeleteDepartment();
   const { addDepartment } = useAddDepartment();
   const { updateDepartment } = useUpdateDepartment();
+ console.log("Department List:", departmentList);
+  const {
+    newEntity,
+    handleChange,
+    handleSave,
+    handleDelete,
+    handleUpdate,
+    handleCancel,
+    setNewEntity,
+  } = useEntityActions<Department>(
+    addDepartment,
+    deleteDepartment,
+    updateDepartment,
+    { id: "", name: "", description: "", phoneNumber: "", code: "" },
+    async () => {
+      await loadDepartments();
+      setVisible(false);
+    },
+    async () => {
+      setVisible(false);
+      setIsEditing(false);
+      setNewEntity({
+        id: "",
+        name: "",
+        description: "",
+        phoneNumber: "",
+        code: "",
+      });
+    }
+  );
 
-  const { newEntity, handleChange, handleSave, handleDelete, handleUpdate, handleCancel, setNewEntity } =
-    useEntityActions<Department>(
-      addDepartment,
-      deleteDepartment,
-      updateDepartment,
-      { id: "", name: "", description: "", phoneNumber: "", code: "" },
-      async () => {
-        await loadDepartments();
-        setVisible(false);
-      },
-      async () => {
-        setVisible(false);
-        setIsEditing(false);
-        setNewEntity({ id: "", name: "", description: "", phoneNumber: "", code: "" });
-      }
-    );
-
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>([]);
+  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
+    []
+  );
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [loading, setLoading] = useState(false);  
-
-  const loadDepartments = async () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+ console.log("DepartmentsContainer rendered");
+  console.log("Filtered Departments:", filteredDepartments);
+  console.log("Department List:", departmentList);
+  console.log("Current Page:", currentPage);
+  const loadDepartments = async (pageToLoad: number = 1) => {
     try {
-      setLoading(true);  
-      const data = await fetchDepartments();
-      setDepartments(data);
-      setFilteredDepartments(data);
+      await fetchDepartments(pageToLoad, 10);
+      setCurrentPage(pageToLoad);
     } catch (error) {
       console.error("Error fetching departments:", error);
-    } finally {
-      setLoading(false);  
     }
   };
 
   useEffect(() => {
-    loadDepartments();
+    loadDepartments(1);
   }, []);
+
+  useEffect(() => {
+    setFilteredDepartments(departmentList);
+  }, [departmentList]);
 
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
-      setFilteredDepartments(departments);
+      setFilteredDepartments(departmentList);
     } else {
-      const filtered = departments.filter(
+      const filtered = departmentList.filter(
         (dept) =>
-          dept.name.toLowerCase().includes(query.toLowerCase()) ||
-          dept.description.toLowerCase().includes(query.toLowerCase()) ||
+          dept.name?.toLowerCase().includes(query.toLowerCase()) ||
+          dept.description?.toLowerCase().includes(query.toLowerCase()) ||
           dept.code?.toLowerCase().includes(query.toLowerCase())
       );
       setFilteredDepartments(filtered);
@@ -77,19 +100,21 @@ export default function DepartmentsContainer() {
 
   const confirmDelete = (id: string) => {
     Swal.fire({
-      title: 'Are you sure?',
-      text: 'You won\'t be able to revert this action',
-      icon: 'warning',
+      title: "Are you sure?",
+      text: "You won't be able to revert this action",
+      icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Cancel',
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
     }).then(async (result) => {
       if (result.isConfirmed) {
         await handleDelete(id);
+        await loadDepartments(currentPage);
         setFilteredDepartments((prev) => prev.filter((d) => d.id !== id));
-        Swal.fire('Deleted!', 'The department has been deleted.', 'success');
+        Swal.fire("Deleted!", "The department has been deleted.", "success");
+        
       }
     });
   };
@@ -175,36 +200,66 @@ export default function DepartmentsContainer() {
         <SearchComponent onSearch={handleSearch} />
       </div>
       <div className="card">
-        {loading ? (  
+        {fetchLoading ? (
           <div className="flex justify-center items-center">
-            <ProgressSpinner style={{ width: '50px', height: '50px' }} strokeWidth="8" fill="var(--surface-ground)" animationDuration=".5s" />
+            <ProgressSpinner
+              style={{ width: "50px", height: "50px" }}
+              strokeWidth="8"
+              fill="var(--surface-ground)"
+              animationDuration=".5s"
+            />
           </div>
         ) : (
-          <DataTable value={filteredDepartments} paginator rows={10}>
-            <Column field="id" header="ID" sortable></Column>
-            <Column field="name" header="Name" sortable></Column>
-            <Column field="description" header="Description" sortable></Column>
-            <Column field="phoneNumber" header="Phone Number" sortable></Column>
-            <Column field="code" header="Code" sortable></Column>
-            <Column
-              field="actions"
-              header="Actions"
-              body={(rowData) => (
-                <>
-                  <CustomButton
-                    icon="pi pi-pencil"
-                    onClick={() => handleEdit(rowData)}
-                  />
-                  <CustomButton
-                    icon="pi pi-trash"
-                    onClick={() => confirmDelete(rowData.id)}
-                  />
-                </>
-              )}
-            ></Column>
-          </DataTable>
+          <>
+            <DataTable
+              value={filteredDepartments}
+              paginator
+              rows={10}
+              paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+              lazy
+              totalRecords={total}
+              first={(currentPage - 1) * 10}
+              onPage={(e) => {
+                console.log("Page event:", e);
+                const newPage = Math.floor(e.first / e.rows) + 1;
+                console.log("Navigating to page:", newPage);
+                loadDepartments(newPage);
+              }}
+            >
+              <Column field="id" header="ID" sortable></Column>
+              <Column field="name" header="Name" sortable></Column>
+              <Column
+                field="description"
+                header="Description"
+                sortable
+              ></Column>
+              <Column
+                field="phoneNumber"
+                header="Phone Number"
+                sortable
+              ></Column>
+              <Column field="code" header="Code" sortable></Column>
+              <Column
+                field="actions"
+                header="Actions"
+                body={(rowData) => (
+                  <>
+                    <CustomButton
+                      icon="pi pi-pencil"
+                      onClick={() => handleEdit(rowData)}
+                    />
+                    <CustomButton
+                      icon="pi pi-trash"
+                      onClick={() => confirmDelete(rowData.id)}
+                    />
+                  </>
+                )}
+              ></Column>
+            </DataTable>
+          </>
         )}
       </div>
     </div>
+  
   );
 }

@@ -26,7 +26,7 @@ const menuItems: MenuItem[] = [
     to: "/dashboard",
   },
   {
-    label: "Gestión",
+    label: "Management",
     icon: "pi pi-cog",
     items: [
       {

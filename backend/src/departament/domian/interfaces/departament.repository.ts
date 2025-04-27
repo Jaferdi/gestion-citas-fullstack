@@ -6,7 +6,10 @@ export interface DepartamentRepository {
   createDepartment(
     Departament: CreateDepartamentDto,
   ): Promise<DepartmentEntity>;
-  getAllDepartment(): Promise<DepartmentEntity[]>;
+  getAllDepartment(
+    page,
+    limit,
+  ): Promise<{ data: DepartmentEntity[]; total: number; page: number; lastPage: number }>
   getDepartmentById(id: number): Promise<DepartmentEntity | null>;
   updateDepartment(
     id: number,

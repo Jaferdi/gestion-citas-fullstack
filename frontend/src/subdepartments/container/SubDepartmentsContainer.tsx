@@ -79,8 +79,8 @@ export default function SubDepartmentsContainer() {
   const loadSubDepartments = async (pageToLoad: number = 1) => {
     try {
       await fetchSubDepartments(pageToLoad, 10);
-      setCurrentPage(pageToLoad);
-      setFilteredSubDepartments([]);
+      setCurrentPage(pageToLoad);;
+      
     } catch (error) {
       console.error("Error fetching subdepartments:", error);
     }
@@ -102,7 +102,6 @@ export default function SubDepartmentsContainer() {
     loadDepartments();
   }, []);
 
- 
   useEffect(() => {
     setFilteredSubDepartments(subDepartmentList);
   }, [subDepartmentList]);
@@ -283,44 +282,51 @@ const handleEdit = (subdepartment: SubDepartment) => {
             />
           </div>
         ) : (
-          <DataTable
-            value={filteredSubDepartments.length > 0 ? filteredSubDepartments : subDepartmentList}
-            paginator
-            rows={10}
-            totalRecords={total}
-            first={(currentPage - 1) * 10}
-            onPage={(e) => {
-              const newPage = Math.floor(e.first / e.rows) + 1;
-              loadSubDepartments(newPage);
-            }}
-          >
-            <Column field="id" header="ID" sortable></Column>
-            <Column field="name" header="Name" sortable></Column>
-            <Column field="description" header="Description" sortable></Column>
-            <Column field="phoneNumber" header="Phone Number" sortable></Column>
-            <Column field="code" header="Code" sortable></Column>
-            <Column
-              field="department.name"
-              header="Department"
-              body={(rowData) => rowData.department?.name}
-            />
-            <Column
-              field="actions"
-              header="Actions"
-              body={(rowData) => (
-                <>
-                  <CustomButton
-                    icon="pi pi-pencil"
-                    onClick={() => handleEdit(rowData)}
-                  />
-                  <CustomButton
-                    icon="pi pi-trash"
-                    onClick={() => confirmDelete(rowData.id)}
-                  />
-                </>
-              )}
-            ></Column>
-          </DataTable>
+          <>
+            <div className="mb-2">Debug Info: Total records: {total}, Current page: {currentPage}, Items shown: {filteredSubDepartments.length}</div>
+            <DataTable
+              value={filteredSubDepartments}
+              paginator
+              rows={10}
+              paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+              lazy
+              totalRecords={total}
+              first={(currentPage - 1) * 10}
+              onPage={(e) => {
+                console.log("Page event:", e);
+                const newPage = Math.floor(e.first / e.rows) + 1;
+                console.log("Navigating to page:", newPage);
+                loadSubDepartments(newPage);
+              }}
+            >
+              <Column field="id" header="ID" sortable></Column>
+              <Column field="name" header="Name" sortable></Column>
+              <Column field="description" header="Description" sortable></Column>
+              <Column field="phoneNumber" header="Phone Number" sortable></Column>
+              <Column field="code" header="Code" sortable></Column>
+              <Column
+                field="department.name"
+                header="Department"
+                body={(rowData) => rowData.department?.name}
+              />
+              <Column
+                field="actions"
+                header="Actions"
+                body={(rowData) => (
+                  <>
+                    <CustomButton
+                      icon="pi pi-pencil"
+                      onClick={() => handleEdit(rowData)}
+                    />
+                    <CustomButton
+                      icon="pi pi-trash"
+                      onClick={() => confirmDelete(rowData.id)}
+                    />
+                  </>
+                )}
+              ></Column>
+            </DataTable>
+          </>
         )}
       </div>
     </div>

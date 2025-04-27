@@ -6,31 +6,31 @@ export const useGetDepartment = () => {
   const [departmentList, setDepartmentList] = useState<Department[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [total, setTotal] = useState<number>(0);
 
   useEffect(() => {
-    fetchDepartments()
-      .then((data) => {
-        setDepartmentList(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching departments:", error);
-        setError("Failed to fetch departments");
-        setLoading(false);
-      });
+    fetchDepartments(1);
   }, []);
 
-  const fetchDepartments = async (): Promise<Department[]> => {
+  const fetchDepartments = async (page: number = 1, limit: number = 10): Promise<Department[]> => {
     try {
       setLoading(true);
-      const res = await axiosInstance.get('/v1/department');
-      return res.data;
+      setError(null);
+      const res = await axiosInstance.get('/v1/department', {
+        params: { page, limit }
+      });
+      setDepartmentList(res.data.data);
+      setTotal(res.data.total);
+      
+      return res.data.data;
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || 
-                          error.message || 
+      const errorMessage = error.response?.data?.message ?? 
+                          error.message ?? 
                           'Unknown error occurred';
       console.error("Error fetching departments:", errorMessage, error);
       setError(errorMessage);
+      setDepartmentList([]);
+      setTotal(0);
       return [];
     } finally {
       setLoading(false);
@@ -41,6 +41,7 @@ export const useGetDepartment = () => {
     fetchDepartments,
     departmentList,
     loading,
-    error
+    error,
+    total
   };
 };

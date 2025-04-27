@@ -8,6 +8,7 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
 import { CreateDepartmentCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
@@ -21,7 +22,6 @@ import {
 import { UpdateDepartamentDto } from './dto/update-departament.dto';
 import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
 import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
-import { GetAllDepartmentsUseCase } from '../application/use-cases/getAllDepartmentsCase.usecase';
 import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
@@ -37,7 +37,6 @@ export class DepartamentController {
     private readonly departamentRepository: DepartamentRepositoryImpl,
     private readonly updateDepartmentCase: UpdateDepartmentCase,
     private readonly deleteDepartmentCase: DeleteDepartmentCase,
-    private readonly getAllDepartmentCase: GetAllDepartmentsUseCase,
     private readonly getDepartmentByIdCase: GetDepartmentByIdUseCase,
     private readonly getDepartmentByIdCaseWithRelations: GetDepartmentByIdWithRelationsUseCase,
     private readonly getAllDepartmentWithRelation: GetAllDepartmentWithRelationsUseCase,
@@ -62,8 +61,11 @@ export class DepartamentController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
-  getAllDepartments() {
-    return this.getAllDepartmentCase.execute();
+  getAllSubDepartment(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10
+  ) {
+    return this.departamentRepository.getAllDepartment(page, limit);
   }
 
   // Get all Department  with relations
