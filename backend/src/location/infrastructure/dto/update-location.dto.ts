@@ -18,11 +18,12 @@ export class UpdateLocationDto {
   })
   postalCode?: string;
 
-  // @IsNotEmpty()
-  //@IsInt()
-  //@ApiProperty({
-  //description: 'The ID of the subdepartment to which the staff member belongs',
-  //example: 1,
-  // })
-  //office?: number;
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The autonomous community of the location',
+    example: 'Andalucía',
+  })
+  autonomous_community?: string;
+
 }

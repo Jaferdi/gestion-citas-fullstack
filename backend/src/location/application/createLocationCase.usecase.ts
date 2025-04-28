@@ -8,7 +8,7 @@ export class CreateLocationCase {
   constructor(private readonly locationRepository: LocationRepositoryImpl) {}
 
   async execute(locationDto: CreateLocationDto): Promise<LocationEntity> {
-    const { name, postalCode } = locationDto;
+    const { name, postalCode, autonomous_community} = locationDto;
     const existingLocation =
       await this.locationRepository.getLocationBypostalCode(postalCode);
     if (existingLocation) {
@@ -20,6 +20,7 @@ export class CreateLocationCase {
     const newLocation = new LocationEntity();
     newLocation.name = name;
     newLocation.postalCode = postalCode;
+    newLocation.autonomous_community = autonomous_community;
 
     return await this.locationRepository.createLocation(newLocation);
   }
