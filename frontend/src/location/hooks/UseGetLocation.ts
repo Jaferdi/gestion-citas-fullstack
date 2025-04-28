@@ -27,7 +27,7 @@ export const useGetLocation = () => {
       const errorMessage = error.response?.data?.message ?? 
                           error.message ?? 
                           'Unknown error occurred';
-      console.error("Error fetching departments:", errorMessage, error);
+      console.error("Error fetching locations:", errorMessage, error);
       setError(errorMessage);
       setLocations([]);
       setTotal(0);
