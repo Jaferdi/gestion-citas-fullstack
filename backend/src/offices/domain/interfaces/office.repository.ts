@@ -2,7 +2,7 @@ import { CreateOfficeDto } from '../../infrastructure/dto/create-office.dto';
 import { UpdateOfficeDto } from '../../infrastructure/dto/update-office.dto';
 import { OfficeEntity } from '../../infrastructure/entities/office.entity';
 
-export interface officeRepository {
+export interface OfficeRepository {
   createOffice(office: CreateOfficeDto): Promise<OfficeEntity>;
   getAllOffice(): Promise<OfficeEntity[]>;
   getOfficeById(id: number): Promise<OfficeEntity | null>;
@@ -11,4 +11,8 @@ export interface officeRepository {
     office: UpdateOfficeDto,
   ): Promise<OfficeEntity | null>;
   deleteOfficeById(id: number): Promise<void>;
+  getAllOfficeWithRelations(
+    page,
+    limit
+  ): Promise<{ data: OfficeEntity[]; total: number; page: number; lastPage: number }>
 }

@@ -8,6 +8,7 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateOfficeDto } from './dto/create-office.dto';
 import { UpdateOfficeDto } from './dto/update-office.dto';
@@ -60,9 +61,12 @@ export class OfficeController {
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get Office with relations' })
   @ApiResponse({ status: 200, description: 'Office with Relations' })
-  getAllOfficeWithAllRelations() {
-    return this.officeRepository.getAllOfficeWithAllRelations();
-  }
+   getAllOfficeWithRelations(
+      @Query('page') page: number = 1,
+      @Query('limit') limit: number = 10
+    ) {
+      return this.officeRepository.getAllOfficeWithRelations(page, limit);
+    }
 
   // Get Office with relations by ID
   @Get('/-with-relations/:id')
