@@ -2,10 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
-import { useGetDepartment } from "../hooks/UseGetDepartments";
-import { useDeleteDepartment } from "../hooks/UseDeleteDepartments";
-import { useAddDepartment } from "../hooks/UseAddDepartment";
-import { useUpdateDepartment } from "../hooks/UseUpdateDepartment";
+import { useGetLocation } from "../hooks/UseGetLocation";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import InputText from "@/shared/components/InputText/InputText";
@@ -17,12 +14,12 @@ import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 export default function DepartmentsContainer() {
   const {
-    fetchDepartments,
-    departmentList,
+    fetchLocation,
+    locations,
     error,
     loading: fetchLoading,
     total,
-  } = useGetDepartment();
+  } = useGetLocation();
   const { deleteDepartment } = useDeleteDepartment();
   const { addDepartment } = useAddDepartment();
   const { updateDepartment } = useUpdateDepartment();
