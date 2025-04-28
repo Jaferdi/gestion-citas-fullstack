@@ -283,7 +283,6 @@ const handleEdit = (subdepartment: SubDepartment) => {
           </div>
         ) : (
           <>
-            <div className="mb-2">Debug Info: Total records: {total}, Current page: {currentPage}, Items shown: {filteredSubDepartments.length}</div>
             <DataTable
               value={filteredSubDepartments}
               paginator

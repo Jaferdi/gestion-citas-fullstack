@@ -220,9 +220,7 @@ export default function DepartmentsContainer() {
               totalRecords={total}
               first={(currentPage - 1) * 10}
               onPage={(e) => {
-                console.log("Page event:", e);
                 const newPage = Math.floor(e.first / e.rows) + 1;
-                console.log("Navigating to page:", newPage);
                 loadDepartments(newPage);
               }}
             >

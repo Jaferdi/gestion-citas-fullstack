@@ -10,7 +10,6 @@ import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCa
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 import { GetAllDepartmentWithRelationsUseCase } from './application/use-cases/getAllDepartmentsWithRelations.usecase';
-import { GetAllDepartmentsUseCase } from './application/use-cases/getAllDepartmentsCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from './application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetDepartmentByIdUseCase } from './application/use-cases/getDepartmentByIdUseCase.usecase';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
@@ -30,7 +29,6 @@ import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
     DeleteDepartmentCase,
     CodeGenerationService,
     GetAllDepartmentWithRelationsUseCase,
-    GetAllDepartmentsUseCase,
     GetDepartmentByIdWithRelationsUseCase,
     GetDepartmentByIdUseCase
   ],
