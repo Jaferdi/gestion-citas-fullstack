@@ -8,6 +8,7 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
@@ -49,8 +50,11 @@ export class LocationController {
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })
-  getAlllocation() {
-    return this.locationRepository.getAllLocation();
+  getAllLocation(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10
+  ) {
+    return this.locationRepository.getAllLocation(page, limit);
   }
 
   // Get location by postal code
