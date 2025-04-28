@@ -20,6 +20,9 @@ export class LocationEntity {
   @Column()
   postalCode: string;
 
+  @Column({ default: true })
+  autonomous_community: string
+
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
 

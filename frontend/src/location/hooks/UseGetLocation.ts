@@ -16,7 +16,7 @@ export const useGetLocation = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axiosInstance.get('/v1/department', {
+      const res = await axiosInstance.get('/v1/location', {
         params: { page, limit }
       });
       setLocations(res.data.data);

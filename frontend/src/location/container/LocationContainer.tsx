@@ -3,16 +3,19 @@ import React, { useState, useEffect } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { useGetLocation } from "../hooks/UseGetLocation";
+import { useDeleteLocation } from "../hooks/UseDeleteLocation";
+import { useAddLocation } from "../hooks/UseAddLocation";
+import { useUpdateLocation } from "../hooks/UseUpdateLocation";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
-import { Department } from "@/domain/entities/DepartmentEntity";
+import { Location } from "@/domain/entities/LocationEntity";
 import Card from "@/shared/components/Card/Card";
 import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
-export default function DepartmentsContainer() {
+export default function LocationsContainer() {
   const {
     fetchLocation,
     locations,
@@ -20,10 +23,9 @@ export default function DepartmentsContainer() {
     loading: fetchLoading,
     total,
   } = useGetLocation();
-  const { deleteDepartment } = useDeleteDepartment();
-  const { addDepartment } = useAddDepartment();
-  const { updateDepartment } = useUpdateDepartment();
- console.log("Department List:", departmentList);
+  const { deleteLocation } = useDeleteLocation();
+  const { addLocation } = useAddLocation();
+  const { updateLocation } = useUpdateLocation();
   const {
     newEntity,
     handleChange,
@@ -32,13 +34,13 @@ export default function DepartmentsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
-  } = useEntityActions<Department>(
-    addDepartment,
-    deleteDepartment,
-    updateDepartment,
-    { id: "", name: "", description: "", phoneNumber: "", code: "" },
+  } = useEntityActions<Location>(
+    addLocation,
+    deleteLocation,
+    updateLocation,
+    { id: "", name: "", postalCode: "", autonomous_community: "" },
     async () => {
-      await loadDepartments();
+      await loadLocations();
       setVisible(false);
     },
     async () => {
@@ -47,51 +49,45 @@ export default function DepartmentsContainer() {
       setNewEntity({
         id: "",
         name: "",
-        description: "",
-        phoneNumber: "",
-        code: "",
+        postalCode: "",
+        autonomous_community: "",
       });
     }
   );
 
-  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
-    []
-  );
+  const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
- console.log("DepartmentsContainer rendered");
-  console.log("Filtered Departments:", filteredDepartments);
-  console.log("Department List:", departmentList);
-  console.log("Current Page:", currentPage);
-  const loadDepartments = async (pageToLoad: number = 1) => {
+
+  const loadLocations = async (pageToLoad: number = 1) => {
     try {
-      await fetchDepartments(pageToLoad, 10);
+      await fetchLocation(pageToLoad, 10);
       setCurrentPage(pageToLoad);
     } catch (error) {
-      console.error("Error fetching departments:", error);
+      console.error("Error fetching locations:", error);
     }
   };
 
   useEffect(() => {
-    loadDepartments(1);
+    loadLocations(1);
   }, []);
 
   useEffect(() => {
-    setFilteredDepartments(departmentList);
-  }, [departmentList]);
+    setFilteredLocations(locations);
+  }, [locations]);
 
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
-      setFilteredDepartments(departmentList);
+      setFilteredLocations(locations);
     } else {
-      const filtered = departmentList.filter(
-        (dept) =>
-          dept.name?.toLowerCase().includes(query.toLowerCase()) ||
-          dept.description?.toLowerCase().includes(query.toLowerCase()) ||
-          dept.code?.toLowerCase().includes(query.toLowerCase())
+      const filtered = locations.filter(
+        (lct) =>
+          lct.name?.toLowerCase().includes(query.toLowerCase()) ||
+          lct.postalCode?.toLowerCase().includes(query.toLowerCase()) ||
+          lct.autonomous_community?.toLowerCase().includes(query.toLowerCase())
       );
-      setFilteredDepartments(filtered);
+      setFilteredLocations(filtered);
     }
   };
 
@@ -108,18 +104,17 @@ export default function DepartmentsContainer() {
     }).then(async (result) => {
       if (result.isConfirmed) {
         await handleDelete(id);
-        await loadDepartments(currentPage);
-        setFilteredDepartments((prev) => prev.filter((d) => d.id !== id));
-        Swal.fire("Deleted!", "The department has been deleted.", "success");
-        
+        await loadLocations(currentPage);
+        setFilteredLocations((prev) => prev.filter((lct) => lct.id !== id));
+        Swal.fire("Deleted!", "The location has been deleted.", "success");
       }
     });
   };
 
-  const handleEdit = (department: Department) => {
+  const handleEdit = (location: Location) => {
     setVisible(true);
     setIsEditing(true);
-    Object.assign(newEntity, department);
+    Object.assign(newEntity, location);
   };
 
   const handleCancelAction = () => {
@@ -130,7 +125,7 @@ export default function DepartmentsContainer() {
     <div>
       <div className="flex justify-between mb-4">
         <CustomButton
-          label="Add Department"
+          label="Add Location"
           icon="pi pi-plus"
           onClick={() => {
             setIsEditing(false);
@@ -148,7 +143,7 @@ export default function DepartmentsContainer() {
                 <div>
                   <InputText
                     id="name"
-                    placeholder="Department Name"
+                    placeholder="Location Name"
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={newEntity.name}
                     onChange={handleChange}
@@ -157,20 +152,20 @@ export default function DepartmentsContainer() {
 
                 <div>
                   <InputText
-                    id="description"
-                    placeholder="Description"
+                    id="postalCode"
+                    placeholder="Postal Code"
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.description}
+                    value={newEntity.postalCode}
                     onChange={handleChange}
                   />
                 </div>
 
                 <div>
                   <InputText
-                    id="phoneNumber"
-                    placeholder="Phone Number"
+                    id="autonomous_community"
+                    placeholder="Autonomous Community"
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.phoneNumber}
+                    value={newEntity.autonomous_community}
                     onChange={handleChange}
                   />
                 </div>
@@ -209,31 +204,43 @@ export default function DepartmentsContainer() {
         ) : (
           <>
             <DataTable
-              value={filteredDepartments}
+              value={filteredLocations}
               paginator
               rows={10}
+              
               paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
               lazy
               totalRecords={total}
               first={(currentPage - 1) * 10}
               onPage={(e) => {
                 const newPage = Math.floor(e.first / e.rows) + 1;
-                loadDepartments(newPage);
+                loadLocations(newPage);
               }}
             >
-              <Column field="id" header="ID" sortable></Column>
-              <Column field="name" header="Name" sortable></Column>
               <Column
-                field="description"
-                header="Description"
+                field="id"
+                header="ID"
                 sortable
+                style={{ width: "20%" }}
               ></Column>
               <Column
-                field="phoneNumber"
-                header="Phone Number"
+                field="name"
+                header="Name"
                 sortable
+                style={{ width: "20%" }}
               ></Column>
-              <Column field="code" header="Code" sortable></Column>
+              <Column
+                field="postalCode"
+                header="Postal Code"
+                sortable
+                style={{ width: "20%" }}
+              ></Column>
+              <Column
+                field="autonomous_community"
+                header="Autonomous Community"
+                sortable
+                style={{ width: "20%" }}
+              ></Column>
               <Column
                 field="actions"
                 header="Actions"
@@ -255,6 +262,5 @@ export default function DepartmentsContainer() {
         )}
       </div>
     </div>
-  
   );
 }

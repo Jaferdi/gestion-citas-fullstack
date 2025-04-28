@@ -17,4 +17,12 @@ export class CreateLocationDto {
     example: '18100',
   })
   postalCode: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The autonomous community of the location',
+    example: 'Andalucía',
+  })
+  autonomous_community: string;
 }
