@@ -21,8 +21,8 @@ export const useGetAllLocation = () => {
         },
       });
 
-      setLocations(res.data.data ?? []);
-      return res.data.data ?? [];
+      setLocations(res.data ?? []);
+      return res.data ?? [];
     } catch (error: any) {
       const errorMessage =
         error.response?.data?.message ??

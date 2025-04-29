@@ -54,7 +54,7 @@ export class DepartamentController {
     return this.createDepartmentUseCase.execute(departmentDto);
   }
 
-  // Get all Department
+  // Get all Department paginated
   @Get()
   @Roles('admin', 'staff')
   @ApiBearerAuth()
@@ -65,16 +65,29 @@ export class DepartamentController {
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10
   ) {
-    return this.departamentRepository.getAllDepartment(page, limit);
+    return this.departamentRepository.getAllDepartmentPaginated(page, limit);
   }
 
-  // Get all Department  with relations
-  @Get()
+
+  // Get all Department
+  @Get('/all')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
+  getAllDepartment() {
+    return this.departamentRepository.getAllDepartment();
+  }
+
+
+  // Get all Department  with relations
+  @Get('all/relations')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiOperation({ summary: 'Get all department with relations' })
+  @ApiResponse({ status: 200, description: 'List of all department with relations' })
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.getAllDepartmentWithRelation.execute();
   }

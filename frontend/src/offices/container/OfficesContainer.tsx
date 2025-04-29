@@ -6,8 +6,8 @@ import { useGetOffices } from "../hooks/useGetOffices";
 import { useDeleteOffice } from "../hooks/UseDeleteOffice";
 import { useAddOffice } from "../hooks/UseAddOffices";
 import { useUpdateOffice } from "../hooks/UseUpdateOffices";
-import { useGetLocation } from "@/location/hooks/UseGetLocation";
-import { useGetDepartment } from "@/deparments/hooks/UseGetDepartments";
+import { useGetAllLocation } from "@/location/hooks/UseGetAllLocation";
+import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import InputText from "@/shared/components/InputText/InputText";
@@ -31,11 +31,8 @@ export default function OfficesContainer() {
   const { deleteOffice } = useDeleteOffice();
   const { addOffice } = useAddOffice();
   const { updateOffice } = useUpdateOffice();
-  const {
-    fetchLocation,
-    locations = [],
-  } = useGetLocation();
-  const { departmentList = [] } = useGetDepartment();
+  const { fetchLocation, locations = [] } = useGetAllLocation();
+  const { departmentList = [],fetchDepartments } = useGetAllDepartments();
   const {
     newEntity,
     handleChange,
@@ -93,6 +90,7 @@ export default function OfficesContainer() {
   useEffect(() => {
     loadOffices(1);
     fetchLocation();
+    fetchDepartments();
   }, []);
 
   useEffect(() => {
@@ -229,7 +227,7 @@ export default function OfficesContainer() {
                     optionLabel="name"
                     optionValue="id"
                     placeholder="Select Location"
-                    className="w-full"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
                   />
                 </div>
                 <div>
@@ -246,7 +244,7 @@ export default function OfficesContainer() {
                     optionLabel="name"
                     optionValue="id"
                     placeholder="Select Department"
-                    className="w-full"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
                   />
                 </div>
               </div>

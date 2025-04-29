@@ -20,23 +20,32 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     const departament = this.departmentRepository.create(department);
     return await this.departmentRepository.save(departament);
   }
-  //Get all Departments
-  async getAllDepartment(
-     page: number = 1,
-     limit: number = 10,
-   ): Promise<{ data: DepartmentEntity[]; total: number; page: number; lastPage: number }> {
-     const [data, total] = await this.departmentRepository.findAndCount({
-       skip: (page - 1) * limit,
-       take: limit,
-     });
- 
-     return {
-       data,
-       total,
-       page,
-       lastPage: Math.ceil(total / limit),
-     };
-   }
+  //Get all Departments paginated
+  async getAllDepartmentPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: DepartmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.departmentRepository.findAndCount({
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
+
+  getAllDepartment(): Promise<DepartmentEntity[]> {
+    return this.departmentRepository.find();
+  }
   //Get all Departments with relations
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
