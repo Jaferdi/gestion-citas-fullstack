@@ -12,9 +12,14 @@ import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { Department } from "@/domain/entities/DepartmentEntity";
+import { Office } from "@/domain/entities/OfficesEntity";
+import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import Card from "@/shared/components/Card/Card";
 import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
+import { TreeTable } from "primereact/treetable";
+import { Paginator } from "primereact/paginator";
+
 export default function DepartmentsContainer() {
   const {
     fetchDepartments,
@@ -26,7 +31,7 @@ export default function DepartmentsContainer() {
   const { deleteDepartment } = useDeleteDepartment();
   const { addDepartment } = useAddDepartment();
   const { updateDepartment } = useUpdateDepartment();
- console.log("Department List:", departmentList);
+  console.log("Department List:", departmentList);
   const {
     newEntity,
     handleChange,
@@ -63,10 +68,112 @@ export default function DepartmentsContainer() {
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
- console.log("DepartmentsContainer rendered");
-  console.log("Filtered Departments:", filteredDepartments);
-  console.log("Department List:", departmentList);
-  console.log("Current Page:", currentPage);
+  const [expandedKeys, setExpandedKeys] = useState({});
+  const [treeNodes, setTreeNodes] = useState<TreeNode[]>([]);
+
+  // Función para crear la estructura jerárquica
+  const createTreeNodes = (departments: Department[]) => {
+    return departments.map((dept) => ({
+      key: dept.id.toString(),
+      data: {
+        ...dept,
+        nodeType: "department",
+        name: dept.name,
+        description: dept.description,
+        phoneNumber: dept.phoneNumber,
+        code: dept.code,
+      },
+      children: [
+        ...(dept.subdepartments && dept.subdepartments.length > 0
+          ? [
+              {
+                key: `${dept.id}_subdepartments`,
+                data: {
+                  id: dept.id,
+                  name: "Subdepartments",
+                  nodeType: "category",
+                  description: `${dept.subdepartments.length} subdepartments`,
+                },
+                children: dept.subdepartments.map((subDept: SubDepartment) => ({
+                  key: `${dept.id}_sub_${subDept.id}`,
+                  data: {
+                    ...subDept,
+                    nodeType: "subdepartment",
+                    name: subDept.name,
+                    description: subDept.description,
+                    phoneNumber: subDept.phoneNumber,
+                    code: subDept.code,
+                  },
+                })),
+              },
+            ]
+          : []),
+        ...(dept.offices && dept.offices.length > 0
+          ? [
+              {
+                key: `${dept.id}_offices`,
+                data: {
+                  name: "Offices",
+                  nodeType: "category",
+                  description: `${dept.offices.length} offices`,
+                },
+                children: dept.offices.map((office: Office) => ({
+                  key: `${dept.id}_office_${office.id}`,
+                  data: {
+                    ...office,
+                    nodeType: "office",
+                    name: office.name,
+                    description: office.description,
+                    phoneNumber: office.phone,
+                    location: office.location?.toString(),
+                  },
+                  children: [],
+                })),
+              },
+            ]
+          : []),
+      ],
+    }));
+  };
+
+  interface TreeNode {
+    key: string;
+    data: {
+      nodeType: string;
+      [key: string]: any;
+    };
+    children?: TreeNode[];
+  }
+
+  const nodeTypeTemplate = (node: TreeNode) => {
+    const nodeType = node.data.nodeType;
+
+    switch (nodeType) {
+      case "department":
+        return <i className="pi pi-building mr-2 text-blue-500"></i>;
+      case "subdepartment":
+        return <i className="pi pi-sitemap mr-2 text-green-500"></i>;
+      case "category":
+        return <i className="pi pi-folder mr-2 text-orange-500"></i>;
+      case "office":
+        return <i className="pi pi-home mr-2 text-purple-500"></i>;
+      case "staff":
+        return <i className="pi pi-user mr-2 text-indigo-500"></i>;
+      case "procedure":
+        return <i className="pi pi-file mr-2 text-pink-500"></i>;
+      default:
+        return <i className="pi pi-circle-fill mr-2 text-gray-500"></i>;
+    }
+  };
+  const nameTemplate = (node: TreeNode) => {
+    return (
+      <div className="flex items-center gap-2">
+        {nodeTypeTemplate(node)}
+        <span>{node.data.name}</span>
+      </div>
+    );
+  };
+
   const loadDepartments = async (pageToLoad: number = 1) => {
     try {
       await fetchDepartments(pageToLoad, 10);
@@ -79,22 +186,49 @@ export default function DepartmentsContainer() {
   useEffect(() => {
     loadDepartments(1);
   }, []);
-
   useEffect(() => {
-    setFilteredDepartments(departmentList);
+    if (departmentList && departmentList.length > 0) {
+      setFilteredDepartments(departmentList);
+      const nodes = createTreeNodes(departmentList);
+      setTreeNodes(nodes);
+    }
   }, [departmentList]);
 
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
       setFilteredDepartments(departmentList);
+      setTreeNodes(createTreeNodes(departmentList));
     } else {
-      const filtered = departmentList.filter(
-        (dept) =>
-          dept.name?.toLowerCase().includes(query.toLowerCase()) ||
-          dept.description?.toLowerCase().includes(query.toLowerCase()) ||
-          dept.code?.toLowerCase().includes(query.toLowerCase())
-      );
-      setFilteredDepartments(filtered);
+      const filtered = departmentList.filter((dept) => {
+        let match = false;
+        Object.keys(dept).forEach((key) => {
+          const value = dept[key as keyof Department];
+          if (
+            typeof value === "string" &&
+            value?.toLowerCase().includes(query.toLowerCase())
+          ) {
+            match = true;
+          } else if (Array.isArray(value)) {
+            value.forEach((item: any) => {
+              if (typeof item === "object") {
+                Object.keys(item).forEach((subKey) => {
+                  if (
+                    typeof item[subKey] === "string" &&
+                    item[subKey]?.toLowerCase().includes(query.toLowerCase())
+                  ) {
+                    match = true;
+                  }
+                });
+              }
+            });
+          }
+        });
+
+        return match;
+      });
+
+      setFilteredDepartments(filtered); // Actualizar el estado con los departamentos filtrados
+      setTreeNodes(createTreeNodes(filtered)); // Update tree nodes with filtered data
     }
   };
 
@@ -114,7 +248,6 @@ export default function DepartmentsContainer() {
         await loadDepartments(currentPage);
         setFilteredDepartments((prev) => prev.filter((d) => d.id !== id));
         Swal.fire("Deleted!", "The department has been deleted.", "success");
-        
       }
     });
   };
@@ -122,11 +255,38 @@ export default function DepartmentsContainer() {
   const handleEdit = (department: Department) => {
     setVisible(true);
     setIsEditing(true);
-    Object.assign(newEntity, department);
+    setNewEntity({ ...department });
   };
 
   const handleCancelAction = () => {
     handleCancel();
+  };
+  const actionsTemplate = (node: TreeNode) => {
+    if (node.data.nodeType === "department") {
+      const departmentData: Department = {
+        id: node.data.id,
+        name: node.data.name,
+        description: node.data.description,
+        phoneNumber: node.data.phoneNumber,
+        code: node.data.code,
+      };
+
+      return (
+        <div className="flex gap-2">
+          <CustomButton
+            icon="pi pi-pencil"
+            onClick={() => handleEdit(departmentData)}
+            className="p-button-sm p-button-rounded p-button-outlined"
+          />
+          <CustomButton
+            icon="pi pi-trash"
+            onClick={() => confirmDelete(node.data.id)}
+            className="p-button-sm p-button-rounded p-button-outlined p-button-danger"
+          />
+        </div>
+      );
+    }
+    return null;
   };
 
   return (
@@ -211,53 +371,54 @@ export default function DepartmentsContainer() {
           </div>
         ) : (
           <>
-            <DataTable
-              value={filteredDepartments}
-              paginator
-              rows={10}
-              paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
-              lazy
-              totalRecords={total}
-              first={(currentPage - 1) * 10}
-              onPage={(e) => {
-                const newPage = Math.floor(e.first / e.rows) + 1;
-                loadDepartments(newPage);
-              }}
+            <TreeTable
+              value={treeNodes} // Change from filteredDepartments to treeNodes
+              expandedKeys={expandedKeys}
+              onToggle={(e) => setExpandedKeys(e.value)}
+              resizableColumns
+              filterMode="lenient"
+              showGridlines
+              className="p-treetable-sm"
             >
-              <Column field="id" header="ID" sortable></Column>
-              <Column field="name" header="Name" sortable></Column>
+              <Column expander style={{ width: "2rem" }} />
+              <Column
+                field="name"
+                header="Name"
+                body={nameTemplate}
+                filter
+                filterPlaceholder="Filter by Name"
+                sortable
+              />
               <Column
                 field="description"
                 header="Description"
+                filter
+                filterPlaceholder="Filter by Description"
                 sortable
-              ></Column>
+              />
               <Column
                 field="phoneNumber"
                 header="Phone Number"
+                filter
+                filterPlaceholder="Filter by Phone"
                 sortable
-              ></Column>
-              <Column field="code" header="Code" sortable></Column>
-              <Column
-                field="actions"
-                header="Actions"
-                body={(rowData) => (
-                  <>
-                    <CustomButton
-                      icon="pi pi-pencil"
-                      onClick={() => handleEdit(rowData)}
-                    />
-                    <CustomButton
-                      icon="pi pi-trash"
-                      onClick={() => confirmDelete(rowData.id)}
-                    />
-                  </>
-                )}
-              ></Column>
-            </DataTable>
+              />
+              <Column field="code" header="Code" sortable />
+              <Column header="Actions" body={actionsTemplate} />
+            </TreeTable>
+            <Paginator
+              first={(currentPage - 1) * 10}
+              rows={10}
+              totalRecords={total}
+              rowsPerPageOptions={[10, 20, 30]}
+              onPageChange={(e) => {
+                const newPage = Math.floor(e.first / e.rows) + 1;
+                loadDepartments(newPage);
+              }}
+            />
           </>
         )}
       </div>
     </div>
-  
   );
 }
