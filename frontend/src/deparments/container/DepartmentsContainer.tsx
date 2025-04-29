@@ -1,6 +1,5 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { useGetDepartment } from "../hooks/UseGetDepartments";
 import { useDeleteDepartment } from "../hooks/UseDeleteDepartments";
@@ -60,10 +59,6 @@ export default function DepartmentsContainer() {
         code: "",
       });
     }
-  );
-
-  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
-    []
   );
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -187,8 +182,7 @@ export default function DepartmentsContainer() {
     loadDepartments(1);
   }, []);
   useEffect(() => {
-    if (departmentList && departmentList.length > 0) {
-      setFilteredDepartments(departmentList);
+    if (departmentList && departmentList.length > 0) {;
       const nodes = createTreeNodes(departmentList);
       setTreeNodes(nodes);
     }
@@ -196,7 +190,6 @@ export default function DepartmentsContainer() {
 
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
-      setFilteredDepartments(departmentList);
       setTreeNodes(createTreeNodes(departmentList));
     } else {
       const filtered = departmentList.filter((dept) => {
@@ -226,8 +219,6 @@ export default function DepartmentsContainer() {
 
         return match;
       });
-
-      setFilteredDepartments(filtered); // Actualizar el estado con los departamentos filtrados
       setTreeNodes(createTreeNodes(filtered)); // Update tree nodes with filtered data
     }
   };
@@ -246,7 +237,9 @@ export default function DepartmentsContainer() {
       if (result.isConfirmed) {
         await handleDelete(id);
         await loadDepartments(currentPage);
-        setFilteredDepartments((prev) => prev.filter((d) => d.id !== id));
+        setTreeNodes((prev) =>
+          prev.filter((node) => node.data.id !== id)
+        ); 
         Swal.fire("Deleted!", "The department has been deleted.", "success");
       }
     });
