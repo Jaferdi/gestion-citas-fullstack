@@ -23,6 +23,24 @@ export class RoomRepositoryImpl implements RoomRepository {
   getAllRoom(): Promise<RoomEntity[]> {
     return this.roomRepository.find();
   }
+
+   async getAllRoomPaginated(
+      page: number = 1,
+      limit: number = 10,
+    ): Promise<{ data: RoomEntity[]; total: number; page: number; lastPage: number }> {
+      const [data, total] = await this.roomRepository.findAndCount({
+        relations: ['location'],
+        skip: (page - 1) * limit,
+        take: limit,
+      });
+  
+      return {
+        data,
+        total,
+        page,
+        lastPage: Math.ceil(total / limit),
+      };
+    }
   getRoomByIds(ids: number[]): Promise<RoomEntity[]> {
     return this.roomRepository.findBy({ id: In(ids) });
   }
