@@ -21,7 +21,7 @@ export default function LocationsContainer() {
     locations,
     error,
     loading: fetchLoading,
-    total,
+    totalLocation,
   } = useGetLocation();
   const { deleteLocation } = useDeleteLocation();
   const { addLocation } = useAddLocation();
@@ -210,7 +210,7 @@ export default function LocationsContainer() {
               
               paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
               lazy
-              totalRecords={total}
+              totalRecords={totalLocation}
               first={(currentPage - 1) * 10}
               onPage={(e) => {
                 const newPage = Math.floor(e.first / e.rows) + 1;

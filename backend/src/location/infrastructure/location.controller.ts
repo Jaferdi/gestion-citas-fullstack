@@ -50,11 +50,22 @@ export class LocationController {
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })
-  getAllLocation(
+  getAllLocationPaginated(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10
   ) {
-    return this.locationRepository.getAllLocation(page, limit);
+    return this.locationRepository.getAllLocationpaginated(page, limit);
+  }
+
+  @Get("all")
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @ApiOperation({ summary: 'Get all location' })
+  @ApiResponse({ status: 200, description: 'List of all location' })
+  getAllLocation(
+  ) {
+    return this.locationRepository.getAllLocation();
   }
 
   // Get location by postal code

@@ -4,7 +4,7 @@ import { LocationEntity } from '../../infrastructure/entities/location.entity';
 
 export interface LocationRepository {
   createLocation(location: CreateLocationDto): Promise<LocationEntity>;
-  getAllLocation(
+  getAllLocationpaginated(
     page,
     limit,
   ): Promise<{
@@ -13,6 +13,7 @@ export interface LocationRepository {
     page: number;
     lastPage: number;
   }>;
+  getAllLocation(): Promise<LocationEntity[]>;
   getLocationById(id: number): Promise<LocationEntity | null>;
   updateLocation(
     id: number,

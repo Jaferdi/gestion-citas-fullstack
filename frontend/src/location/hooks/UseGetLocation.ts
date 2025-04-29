@@ -6,7 +6,7 @@ export const useGetLocation = () => {
   const [locations, setLocations] = useState<Location[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [total, setTotal] = useState<number>(0);
+  const [totalLocation, setTotalLocation] = useState<number>(0);
 
   useEffect(() => {
     fetchLocation(1);
@@ -20,7 +20,7 @@ export const useGetLocation = () => {
         params: { page, limit }
       });
       setLocations(res.data.data);
-      setTotal(res.data.total);
+      setTotalLocation(res.data.total);
       
       return res.data.data;
     } catch (error: any) {
@@ -30,7 +30,7 @@ export const useGetLocation = () => {
       console.error("Error fetching locations:", errorMessage, error);
       setError(errorMessage);
       setLocations([]);
-      setTotal(0);
+      setTotalLocation(0);
       return [];
     } finally {
       setLoading(false);
@@ -42,6 +42,6 @@ export const useGetLocation = () => {
     locations,
     loading,
     error,
-    total
+    totalLocation
   };
 };

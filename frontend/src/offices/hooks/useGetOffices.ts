@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
 import { Office } from '@/domain/entities/OfficesEntity';
 
-export const useGetLocation = () => {
+export const useGetOffices = () => {
   const [offices, setOffices] = useState<Office[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export const useGetLocation = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axiosInstance.get('/v1/offices', {
+      const res = await axiosInstance.get('/v1/office', {
         params: { page, limit }
       });
       setOffices(res.data.data);

@@ -16,7 +16,7 @@ export class LocationRepositoryImpl implements LocationRepository {
     const newLocation = this.locationRepository.create(location);
     return this.locationRepository.save(newLocation);
   }
-  async getAllLocation(
+  async getAllLocationpaginated(
     page: number = 1,
     limit: number = 10,
   ): Promise<{
@@ -36,6 +36,10 @@ export class LocationRepositoryImpl implements LocationRepository {
       page,
       lastPage: Math.ceil(total / limit),
     };
+  }
+
+  getAllLocation(): Promise<LocationEntity[]> {
+    return this.locationRepository.find();
   }
   getLocationById(id: number): Promise<LocationEntity | null> {
     return this.locationRepository.findOne({ where: { id } });

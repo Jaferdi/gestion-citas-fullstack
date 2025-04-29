@@ -1,8 +1,8 @@
 import axiosInstance from '@/utils/axiosInstance';
 import { Office } from '@/domain/entities/OfficesEntity';
 
-export const useAddOffice = () => {
-  const addOffice = async (office: Office) => {
+export const useUpdateOffice = () => {
+  const updateOffice = async (office: Office) => {
     try {
       const officeData = {
         name: office.name,
@@ -34,6 +34,6 @@ export const useAddOffice = () => {
   };
 
   return {
-    addOffice,
+    updateOffice,
   };
 };
