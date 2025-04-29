@@ -8,6 +8,7 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateOfficeDto } from './dto/create-office.dto';
 import { UpdateOfficeDto } from './dto/update-office.dto';
@@ -15,7 +16,14 @@ import { officeRepositoryImpl } from './repositories/office.repository.impl';
 import { CreateOfficeCase } from '../application/createOfficeCase.usecase';
 import { UpdateOfficeUseCase } from '../application/updateOfficeCase.usecase';
 import { DeleteOfficeCase } from '../application/deleteOfficeCase.usecase';
-import { ApiResponse, ApiTags, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiResponse,
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiBearerAuth,
+  ApiQuery,
+} from '@nestjs/swagger';
 import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
 import { RolesGuard } from 'src/auth/application/guards/roles.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
@@ -34,7 +42,7 @@ export class OfficeController {
   @Post('/create')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Create a new Office' })
   @ApiResponse({ status: 200, description: 'Office created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -44,31 +52,38 @@ export class OfficeController {
 
   // Get all Office
   @Get()
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get all Office' })
   @ApiResponse({ status: 200, description: 'List of all Office' })
-  getAllOffice() {
-    return this.officeRepository.getAllOffice();
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    type: Number,
+    description: 'Page number for pagination',
+    default: 1,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: Number,
+    description: 'Number of items per page',
+    default: 10,
+  })
+  getAllOfficeWithRelations(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10
+  ) {
+    return this.officeRepository.getAllOfficeWithRelations(page, limit);
   }
-
-  // Get Office with relations
-  @Get('/-with-relations')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
-  @ApiOperation({ summary: 'Get Office with relations' })
-  @ApiResponse({ status: 200, description: 'Office with Relations' })
-  getAllOfficeWithAllRelations() {
-    return this.officeRepository.getAllOfficeWithAllRelations();
-  }
+  
 
   // Get Office with relations by ID
-  @Get('/-with-relations/:id')
-  @Roles('admin','staff')
+  @Get('/with-relations/:id')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get Office with relations' })
   @ApiResponse({ status: 200, description: 'Office with Relations' })
   @ApiParam({
@@ -83,9 +98,9 @@ export class OfficeController {
 
   // Get Office by ID
   @Get('/:id')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Get Office by ID' })
   @ApiParam({ name: 'id', description: 'ID of the Office', type: Number })
   @ApiResponse({ status: 200, description: 'Office found' })
@@ -98,7 +113,7 @@ export class OfficeController {
   @Put('/update/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Update an existing Office' })
   @ApiParam({
     name: 'id',
@@ -115,7 +130,7 @@ export class OfficeController {
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: 'Delete a Office' })
   @ApiParam({
     name: 'id',

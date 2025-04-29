@@ -6,7 +6,8 @@ export interface DepartamentRepository {
   createDepartment(
     Departament: CreateDepartamentDto,
   ): Promise<DepartmentEntity>;
-  getAllDepartment(
+  getAllDepartment(): Promise<DepartmentEntity[]>;
+  getAllDepartmentPaginated(
     page,
     limit,
   ): Promise<{ data: DepartmentEntity[]; total: number; page: number; lastPage: number }>
@@ -20,4 +21,5 @@ export interface DepartamentRepository {
   findOne(options: object): Promise<DepartmentEntity | null>;
   getDepartmentByIdWithRelations(id: number): Promise<DepartmentEntity | null>;
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]>
+
 }

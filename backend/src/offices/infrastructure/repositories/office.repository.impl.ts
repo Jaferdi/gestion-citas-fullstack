@@ -4,10 +4,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
 import { CreateOfficeDto } from 'src/offices/infrastructure/dto/create-office.dto';
 import { UpdateOfficeDto } from 'src/offices/infrastructure/dto/update-office.dto';
-import { officeRepository } from 'src/offices/domain/interfaces/office.repository';
+import { OfficeRepository } from 'src/offices/domain/interfaces/office.repository';
 
 @Injectable()
-export class officeRepositoryImpl implements officeRepository {
+export class officeRepositoryImpl implements OfficeRepository {
   constructor(
     @InjectRepository(OfficeEntity)
     private readonly officeRepository: Repository<OfficeEntity>,
@@ -54,9 +54,22 @@ export class officeRepositoryImpl implements officeRepository {
       relations: ['department', 'location'],
     });
   }
-  getAllOfficeWithAllRelations(): Promise<OfficeEntity[]> {
-    return this.officeRepository.find({
-      relations: ['department', 'location'],
-    });
+   async getAllOfficeWithRelations(
+     page: number = 1,
+     limit: number = 10,
+   ): Promise<{ data: OfficeEntity[]; total: number; page: number; lastPage: number }> {
+     const [data, total] = await this.officeRepository.findAndCount({
+       relations: ['department', 'location'],
+       skip: (page - 1) * limit,
+       take: limit,
+     });
+ 
+     return {
+       data,
+       total,
+       page,
+       lastPage: Math.ceil(total / limit),
+     };
+   }
   }
-}
+

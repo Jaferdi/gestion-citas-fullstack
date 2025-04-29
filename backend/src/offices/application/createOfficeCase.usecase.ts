@@ -28,14 +28,14 @@ export class CreateOfficeCase {
     );
     if (!departmentExist) {
       throw new HttpException(
-        'Location does not exist',
+        'Department does not exist',
         HttpStatus.BAD_REQUEST,
       );
     }
 
     const newOffice = {
       ...officeDto,
-      deparment: departmentExist?.id,
+      department: departmentExist?.id,
       location: locationExist?.id,
     };
 
