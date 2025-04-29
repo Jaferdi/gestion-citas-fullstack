@@ -205,7 +205,8 @@ const SidebarMenu = () => {
               icon="pi pi-sign-out"
               iconPos="right"
               className="w-full "
-              label="Cerrar Sesión"
+              label="Logout"
+              severity="danger"
               onClick={() => {
                 logout.logout()
               }}

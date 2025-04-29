@@ -169,6 +169,9 @@ export default function RoomContainer() {
               className="p-6 shadow-lg"
             >
               <div className="space-y-4">
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  Name
+                </label>
                 <div>
                   <InputText
                     id="name"
@@ -180,6 +183,9 @@ export default function RoomContainer() {
                 </div>
 
                 <div>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  Address
+                </label>
                   <InputText
                     id="address"
                     placeholder="Address"
