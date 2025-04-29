@@ -1,5 +1,5 @@
-export interface RoomEntity {
-  id: number;
+export interface Room {
+  id: string;
   name: string;
   address: string;
   location: number;

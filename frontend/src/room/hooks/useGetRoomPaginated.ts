@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
-import { RoomEntity } from '@/domain/entities/RoomEntity';
+import { Room } from '@/domain/entities/RoomEntity';
 
 export const useGetRoomPaginated = () => {
-  const [roomsList, setRoomsList] = useState<RoomEntity[]>([]);
+  const [roomsList, setRoomsList] = useState<Room[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [total, setTotal] = useState<number>(0);
 
   useEffect(() => {
-    fetchSubDepartments(1);
+    fetchRooms(1);
   }, []);
-  const fetchSubDepartments = async (page: number = 1, limit: number = 10): Promise<RoomEntity[]> => {
+  const fetchRooms = async (page: number = 1, limit: number = 10): Promise<Room[]> => {
     try {
       setLoading(true);
       setError(null);
@@ -26,7 +26,7 @@ export const useGetRoomPaginated = () => {
       const errorMessage = error.response?.data?.message ??
         error.message ??
         'Unknown error occurred';
-      console.error("Error fetching subdepartments:", errorMessage, error);
+      console.error("Error fetching rooms:", errorMessage, error);
       setError(errorMessage);
       setRoomsList([]);
       setTotal(0);
@@ -37,7 +37,7 @@ export const useGetRoomPaginated = () => {
   };
 
   return {
-    fetchSubDepartments,
+    fetchRooms,
     roomsList,
     loading,
     total,

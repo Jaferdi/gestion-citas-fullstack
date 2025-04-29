@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import axiosInstance from "@/utils/axiosInstance";
-import { RoomEntity } from "@/domain/entities/RoomEntity";
+import { Room } from "@/domain/entities/RoomEntity";
 
 export const useGetAllRooms = () => {
-  const [roomList, setRoomList] = useState<RoomEntity[]>([]);
+  const [roomList, setRoomList] = useState<Room[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -11,7 +11,7 @@ export const useGetAllRooms = () => {
     fetchRooms();
   }, []);
 
-  const fetchRooms = async (): Promise<RoomEntity[]> => {
+  const fetchRooms = async (): Promise<Room[]> => {
     try {
       setLoading(true);
       setError(null);

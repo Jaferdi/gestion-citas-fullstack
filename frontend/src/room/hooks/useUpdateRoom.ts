@@ -1,8 +1,8 @@
 import axiosInstance from '@/utils/axiosInstance';
-import { RoomEntity } from '@/domain/entities/RoomEntity';
+import { Room } from '@/domain/entities/RoomEntity';
 
-export const useAddSubDepartment = () => {
-  const addSubDepartment = async (room: RoomEntity) => {
+export const useUpdateRoom = () => {
+  const updateRoom = async (room: Room) => {
     try {
       const roomData = {
         name: room.name,
@@ -30,6 +30,6 @@ export const useAddSubDepartment = () => {
   };
 
   return {
-    addSubDepartment,
+    updateRoom,
   };
 };
