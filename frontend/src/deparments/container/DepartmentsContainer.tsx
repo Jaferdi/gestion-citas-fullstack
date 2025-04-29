@@ -65,8 +65,9 @@ export default function DepartmentsContainer() {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [expandedKeys, setExpandedKeys] = useState({});
   const [treeNodes, setTreeNodes] = useState<TreeNode[]>([]);
+  const [allDepartments, setAllDepartments] = useState<Department[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
 
-  // Función para crear la estructura jerárquica
   const createTreeNodes = (departments: Department[]) => {
     return departments.map((dept) => ({
       key: dept.id.toString(),
@@ -162,7 +163,7 @@ export default function DepartmentsContainer() {
   };
   const nameTemplate = (node: TreeNode) => {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center  ">
         {nodeTypeTemplate(node)}
         <span>{node.data.name}</span>
       </div>
@@ -178,6 +179,18 @@ export default function DepartmentsContainer() {
     }
   };
 
+  const loadAllDepartmentsForSearch = async () => {
+    setIsSearching(true);
+    try {
+      const response = await fetchDepartments(1, total || 1000);
+      setAllDepartments(departmentList);
+    } catch (error) {
+      console.error("Error fetching all departments for search:", error);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   useEffect(() => {
     loadDepartments(1);
   }, []);
@@ -185,14 +198,22 @@ export default function DepartmentsContainer() {
     if (departmentList && departmentList.length > 0) {;
       const nodes = createTreeNodes(departmentList);
       setTreeNodes(nodes);
+      if (total && total > departmentList.length && !isSearching) {
+        loadAllDepartmentsForSearch();
+      }
     }
-  }, [departmentList]);
+  }, [departmentList, total]);
 
-  const handleSearch = (query: string) => {
+  const handleSearch = async (query: string) => {
+    if (query.trim() !== "" && (!allDepartments.length || allDepartments.length < total)) {
+      await loadAllDepartmentsForSearch();
+    }
+    
     if (query.trim() === "") {
       setTreeNodes(createTreeNodes(departmentList));
     } else {
-      const filtered = departmentList.filter((dept) => {
+      const dataToSearch = allDepartments.length ? allDepartments : departmentList;
+      const filtered = dataToSearch.filter((dept) => {
         let match = false;
         Object.keys(dept).forEach((key) => {
           const value = dept[key as keyof Department];
@@ -219,7 +240,7 @@ export default function DepartmentsContainer() {
 
         return match;
       });
-      setTreeNodes(createTreeNodes(filtered)); // Update tree nodes with filtered data
+      setTreeNodes(createTreeNodes(filtered));
     }
   };
 
@@ -365,15 +386,16 @@ export default function DepartmentsContainer() {
         ) : (
           <>
             <TreeTable
-              value={treeNodes} // Change from filteredDepartments to treeNodes
+              value={treeNodes}
               expandedKeys={expandedKeys}
               onToggle={(e) => setExpandedKeys(e.value)}
               resizableColumns
               filterMode="lenient"
               showGridlines
               className="p-treetable-sm"
+              tableStyle={{ tableLayout: 'auto' }} 
             >
-              <Column expander style={{ width: "2rem" }} />
+              <Column expander style={{ width: "3rem", minWidth: "3rem" }} />
               <Column
                 field="name"
                 header="Name"
