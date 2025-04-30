@@ -249,9 +249,32 @@ export default function DepartmentsContainer() {
       });
       const nodes = createTreeNodes(filtered);
       setTreeNodes(nodes);
+      // Expande solo los nodos hijos que contengan la letra
       const expanded: Record<string, boolean> = {};
       nodes.forEach((node) => {
-        expanded[node.key] = true;
+        if (node.children && node.children.length > 0) {
+          node.children.forEach((child) => {
+            let childHasMatch = false;
+            if (child.children && child.children.length > 0) {
+              child.children.forEach((grandchild) => {
+                const values = Object.values(grandchild.data);
+                if (
+                  values.some(
+                    (v) =>
+                      typeof v === "string" &&
+                      v.toLowerCase().includes(query.toLowerCase())
+                  )
+                ) {
+                  childHasMatch = true;
+                }
+              });
+            }
+            if (childHasMatch) {
+              expanded[node.key] = true;
+              expanded[child.key] = true;
+            }
+          });
+        }
       });
       setExpandedKeys(expanded);
     }
