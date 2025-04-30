@@ -517,7 +517,6 @@ export default function DepartmentsContainer() {
               first={(currentPage - 1) * 10}
               rows={10}
               totalRecords={total}
-              rowsPerPageOptions={[10, 20, 30]}
               onPageChange={(e) => {
                 const newPage = Math.floor(e.first / e.rows) + 1;
                 loadDepartments(newPage);

@@ -4,7 +4,6 @@ export const useUpdateUsers = () => {
   const updateUsers = async (user: UsersEntity) => {
     try {
       const usersData = {
-        id: user.id,
         firstname: user.firstname,
         lastname: user.lastname,
         email: user.email,

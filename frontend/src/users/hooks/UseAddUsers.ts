@@ -4,7 +4,6 @@ export const useAddusers = () => {
   const addUsers = async (user: UsersEntity) => {
     try {
       const usersData = {
-        id: user.id,
         firstname: user.firstname,
         lastname: user.lastname,
         email: user.email,
