@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { Column } from "primereact/column";
 import { useGetDepartment } from "../hooks/UseGetDepartments";
 import { useDeleteDepartment } from "../hooks/UseDeleteDepartments";
@@ -68,8 +68,9 @@ export default function DepartmentsContainer() {
   const [allDepartments, setAllDepartments] = useState<Department[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const lastQueryRef = useRef<string>("");
 
-  const createTreeNodes = (departments: Department[]) => {
+  const createTreeNodes = useCallback((departments: Department[]) => {
     return departments.map((dept) => ({
       key: dept.id.toString(),
       data: {
@@ -131,7 +132,7 @@ export default function DepartmentsContainer() {
           : []),
       ],
     }));
-  };
+  }, []);
 
   interface TreeNode {
     key: string;
@@ -198,87 +199,95 @@ export default function DepartmentsContainer() {
 
   useEffect(() => {
     if (departmentList && departmentList.length > 0) {
-      const nodes = createTreeNodes(departmentList);
-      setTreeNodes(nodes);
-      setExpandedKeys({});
-    }
-  }, [departmentList, total]);
-
-  const handleSearch = async (query: string) => {
-    if (
-      query.trim() !== "" &&
-      (!allDepartments.length || allDepartments.length < total)
-    ) {
-      await loadAllDepartmentsForSearch();
-    }
-
-    if (query.trim() === "") {
       setTreeNodes(createTreeNodes(departmentList));
       setExpandedKeys({});
-      setCurrentPage(1);
-    } else {
-      const dataToSearch = allDepartments.length
-        ? allDepartments
-        : departmentList;
-      const filtered = dataToSearch.filter((dept) => {
-        let match = false;
-        Object.keys(dept).forEach((key) => {
-          const value = dept[key as keyof Department];
-          if (
-            typeof value === "string" &&
-            value?.toLowerCase().includes(query.toLowerCase())
-          ) {
-            match = true;
-          } else if (Array.isArray(value)) {
-            value.forEach((item: any) => {
-              if (typeof item === "object") {
-                Object.keys(item).forEach((subKey) => {
+    }
+  }, [createTreeNodes, departmentList, total]);
+
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleSearch = useCallback((query: string) => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+
+    debounceRef.current = setTimeout(async () => {
+      if (query === lastQueryRef.current) return;
+      lastQueryRef.current = query;
+
+      if (
+        query.trim() !== "" &&
+        (!allDepartments.length || allDepartments.length < total)
+      ) {
+        await loadAllDepartmentsForSearch();
+      }
+
+      if (query.trim() === "") {
+        setTreeNodes(createTreeNodes(departmentList));
+        setExpandedKeys({});
+        setCurrentPage(1);
+      } else {
+        const dataToSearch = allDepartments.length
+          ? allDepartments
+          : departmentList;
+        const filtered = dataToSearch.filter((dept) => {
+          let match = false;
+          Object.keys(dept).forEach((key) => {
+            const value = dept[key as keyof Department];
+            if (
+              typeof value === "string" &&
+              value?.toLowerCase().includes(query.toLowerCase())
+            ) {
+              match = true;
+            } else if (Array.isArray(value)) {
+              value.forEach((item: any) => {
+                if (typeof item === "object") {
+                  Object.keys(item).forEach((subKey) => {
+                    if (
+                      typeof item[subKey] === "string" &&
+                      item[subKey]?.toLowerCase().includes(query.toLowerCase())
+                    ) {
+                      match = true;
+                    }
+                  });
+                }
+              });
+            }
+          });
+
+          return match;
+        });
+        const nodes = createTreeNodes(filtered);
+        setTreeNodes(nodes);
+       
+        const expanded: Record<string, boolean> = {};
+        nodes.forEach((node) => {
+          if (node.children && node.children.length > 0) {
+            node.children.forEach((child) => {
+              let childHasMatch = false;
+              if (child.children && child.children.length > 0) {
+                child.children.forEach((grandchild) => {
+                  const values = Object.values(grandchild.data);
                   if (
-                    typeof item[subKey] === "string" &&
-                    item[subKey]?.toLowerCase().includes(query.toLowerCase())
+                    values.some(
+                      (v) =>
+                        typeof v === "string" &&
+                        v.toLowerCase().includes(query.toLowerCase())
+                    )
                   ) {
-                    match = true;
+                    childHasMatch = true;
                   }
                 });
+              }
+              if (childHasMatch) {
+                expanded[node.key] = true;
+                expanded[child.key] = true;
               }
             });
           }
         });
-
-        return match;
-      });
-      const nodes = createTreeNodes(filtered);
-      setTreeNodes(nodes);
-      // Expande solo los nodos hijos que contengan la letra
-      const expanded: Record<string, boolean> = {};
-      nodes.forEach((node) => {
-        if (node.children && node.children.length > 0) {
-          node.children.forEach((child) => {
-            let childHasMatch = false;
-            if (child.children && child.children.length > 0) {
-              child.children.forEach((grandchild) => {
-                const values = Object.values(grandchild.data);
-                if (
-                  values.some(
-                    (v) =>
-                      typeof v === "string" &&
-                      v.toLowerCase().includes(query.toLowerCase())
-                  )
-                ) {
-                  childHasMatch = true;
-                }
-              });
-            }
-            if (childHasMatch) {
-              expanded[node.key] = true;
-              expanded[child.key] = true;
-            }
-          });
-        }
-      });
-      setExpandedKeys(expanded);
-    }
-  };
+        setExpandedKeys(expanded);
+      }
+    }, 500);
+  }, [allDepartments, departmentList, createTreeNodes, total]);
 
   const confirmDelete = (id: string) => {
     Swal.fire({
