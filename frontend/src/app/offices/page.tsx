@@ -10,7 +10,7 @@ const LocationPage = () => {
         <div className="flex flex-1">
           <SidebarMenu />
           <main className="flex-1 p-8">
-            <h1 className="text-3xl font-bold mb-6">Users</h1>
+            <h1 className="text-3xl font-bold mb-6">Offices</h1>
             <div className="bg-white shadow-md rounded-lg p-6">
               <OfficesContainer />
             </div>

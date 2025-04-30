@@ -25,7 +25,7 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
 import { TreeNode } from "@/domain/interfaces/TreeNode";
-import { Location } from "@/domain/entities/LocationEntity";
+import Link from "next/link";
 
 export default function DepartmentsContainer() {
   const {
