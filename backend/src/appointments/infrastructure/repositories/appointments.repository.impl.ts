@@ -1,0 +1,102 @@
+import { Injectable } from '@nestjs/common';
+import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
+import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
+import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
+@Injectable()
+export class AppointmentRepositoryImpl implements AppointmentRepository {
+  constructor(
+    @InjectRepository(AppointmentEntity)
+    private readonly appointmentRepository: Repository<AppointmentEntity>,
+  ) {}
+
+  async createAppointment(
+    appointment: CreateAppointmentDto,
+  ): Promise<AppointmentEntity> {
+    const appointmentEntity = this.appointmentRepository.create({
+      ...appointment,
+      department: { id: appointment.department },
+      subdepartment: { id: appointment.subdepartment },
+      user: { id: appointment.user },
+      staff: { id: appointment.staff },
+      procedure: { id: appointment.procedure },
+      room: { id: appointment.room },
+    });
+
+    return this.appointmentRepository.save(appointmentEntity);
+  }
+
+  async getAllAppointment(): Promise<AppointmentEntity[]> {
+    return this.appointmentRepository.find();
+  }
+
+  getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
+    return this.appointmentRepository.find({
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+    });
+  }
+  getAppointmentById(id: number): Promise<AppointmentEntity | null> {
+    return this.appointmentRepository.findOne({ where: { id } });
+  }
+  getAppointmentByIdWithAllRelations(
+    id: number,
+  ): Promise<AppointmentEntity | null> {
+    return this.appointmentRepository.findOne({
+      where: { id },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+    });
+  }
+  async updateAppointment(
+    id: number,
+    appointmentDto: UpdateAppointmentDto,
+  ): Promise<AppointmentEntity | null> {
+    const appointment = await this.getAppointmentById(id);
+    const updatedData = {
+      description: appointmentDto.description ?? appointment?.description,
+      status: appointmentDto.status ?? appointment?.status,
+      date: appointmentDto.date ?? appointment?.date,
+      department: appointmentDto.department
+        ? { id: appointmentDto.department }
+        : appointment?.department,
+      subdepartment: appointmentDto.subdepartment
+        ? { id: appointmentDto.subdepartment }
+        : appointment?.subdepartment,
+      user: appointmentDto.user
+        ? { id: appointmentDto.user }
+        : appointment?.user,
+      staff: appointmentDto.staff
+        ? { id: appointmentDto.staff }
+        : appointment?.staff,
+      room: appointmentDto.room
+        ? { id: appointmentDto.room }
+        : appointment?.room,
+    };
+    await this.appointmentRepository.update(id, updatedData);
+    return this.getAppointmentByIdWithAllRelations(id);
+  }
+  async deleteAppointmentById(id: number): Promise<void> {
+    await this.appointmentRepository.delete(id);
+  }
+  async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
+    return this.appointmentRepository.findOne({ where: { code } });
+  }
+  async findOne(options: object): Promise<AppointmentEntity | null> {
+    return this.appointmentRepository.findOne(options);
+  }
+}

@@ -1,0 +1,113 @@
+import { ApiProperty } from '@nestjs/swagger';
+import {
+  IsString,
+  IsNotEmpty,
+  IsEmail,
+  IsOptional,
+  IsArray,
+  IsInt,
+} from 'class-validator';
+
+export class CreateStaffDto {
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The name of the staff member',
+    example: 'Jose Ferrer',
+  })
+  name: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The position or role of the staff member',
+    example: 'Public Service Officer',
+  })
+  position: string;
+
+  @IsEmail()
+  @IsNotEmpty()
+  @ApiProperty({
+    description: 'The email of the staff member',
+    example: 'joseferrer@gmail.com',
+  })
+  email: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The password of the staff member',
+    example: 'securepassword123',
+  })
+  password: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: 'The phone number of the staff member',
+    example: '+1234567890',
+  })
+  phoneNumber: string;
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    description: 'The photo  of the staff member',
+    example:
+      '',
+  })
+  photo: string;
+  @IsOptional()
+  @IsString()
+  role?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    description: "The start time of the staff member's workday",
+    example: '09:00',
+  })
+  startTime?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    description: "The end time of the staff member's workday",
+    example: '17:00',
+  })
+  endTime?: string;
+
+  @IsArray()
+  @IsOptional()
+  @IsString({ each: true })
+  @ApiProperty({
+    description: 'The workdays of the staff member',
+    example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  })
+  workDays?: string[];
+
+  @IsNotEmpty()
+  @IsInt()
+  @ApiProperty({
+    description: 'The ID of the department to which the staff member belongs',
+    example: 1,
+  })
+  department?: number;
+
+  @IsNotEmpty()
+  @IsInt()
+  @ApiProperty({
+    description:
+      'The ID of the subdepartment to which the staff member belongs',
+    example: 1,
+  })
+  subdepartment?: number;
+
+  @IsArray()
+  @IsInt({ each: true })
+  @ApiProperty({
+    description: 'List of room IDs the staff is assigned to',
+    example: [1, 2, 3],
+    type: [Number],
+  })
+  rooms: number[];
+}
