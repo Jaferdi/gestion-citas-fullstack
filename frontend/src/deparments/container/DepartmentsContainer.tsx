@@ -18,8 +18,6 @@ import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
-import { filterTreeNodes, expandAllNodes, collapseAllNodes } from "@/utils/treeUtils";
-
 
 export default function DepartmentsContainer() {
   const {
@@ -197,17 +195,67 @@ export default function DepartmentsContainer() {
   useEffect(() => {
     loadDepartments(1);
   }, []);
+
   useEffect(() => {
     if (departmentList && departmentList.length > 0) {
       const nodes = createTreeNodes(departmentList);
       setTreeNodes(nodes);
-      if (total && total > departmentList.length && !isSearching) {
-        loadAllDepartmentsForSearch();
-      }
+      setExpandedKeys({});
     }
   }, [departmentList, total]);
 
+  const handleSearch = async (query: string) => {
+    if (
+      query.trim() !== "" &&
+      (!allDepartments.length || allDepartments.length < total)
+    ) {
+      await loadAllDepartmentsForSearch();
+    }
 
+    if (query.trim() === "") {
+      setTreeNodes(createTreeNodes(departmentList));
+      setExpandedKeys({});
+      setCurrentPage(1);
+    } else {
+      const dataToSearch = allDepartments.length
+        ? allDepartments
+        : departmentList;
+      const filtered = dataToSearch.filter((dept) => {
+        let match = false;
+        Object.keys(dept).forEach((key) => {
+          const value = dept[key as keyof Department];
+          if (
+            typeof value === "string" &&
+            value?.toLowerCase().includes(query.toLowerCase())
+          ) {
+            match = true;
+          } else if (Array.isArray(value)) {
+            value.forEach((item: any) => {
+              if (typeof item === "object") {
+                Object.keys(item).forEach((subKey) => {
+                  if (
+                    typeof item[subKey] === "string" &&
+                    item[subKey]?.toLowerCase().includes(query.toLowerCase())
+                  ) {
+                    match = true;
+                  }
+                });
+              }
+            });
+          }
+        });
+
+        return match;
+      });
+      const nodes = createTreeNodes(filtered);
+      setTreeNodes(nodes);
+      const expanded: Record<string, boolean> = {};
+      nodes.forEach((node) => {
+        expanded[node.key] = true;
+      });
+      setExpandedKeys(expanded);
+    }
+  };
 
   const confirmDelete = (id: string) => {
     Swal.fire({
@@ -228,20 +276,6 @@ export default function DepartmentsContainer() {
       }
     });
   };
-
-  const handleSearch = (query: string) => {
-    if (query.trim() === "") {
-      setTreeNodes(createTreeNodes(departmentList));
-      setExpandedKeys(collapseAllNodes());
-    } else {
-      const originalNodes = createTreeNodes(departmentList);
-      const newExpanded: Record<string, boolean> = {};
-      const filtered = filterTreeNodes(originalNodes, query, newExpanded);
-      setTreeNodes(filtered);
-      setExpandedKeys(newExpanded);
-    }
-  };
-  
 
   const handleEdit = (department: Department) => {
     setVisible(true);
@@ -350,6 +384,7 @@ export default function DepartmentsContainer() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <SearchComponent onSearch={handleSearch} />
           <CustomButton
+            label="Filters"
             icon="pi pi-filter"
             onClick={() => setShowFilters((prev) => !prev)}
             className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
