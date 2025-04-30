@@ -68,13 +68,4 @@ export class UserController {
   async deleteUser(@Param('id') id: number) {
     return this.deleteUserCase.execute(id);
   }
-  //Get user by role
-  @Get('/role/:role')
-  @ApiResponse({ status: 200, description: 'Users found by role' })
-  @ApiResponse({ status: 404, description: 'Users not found' })
-  @ApiOperation({ summary: 'Get all users by role' })
-  @ApiResponse({ status: 400, description: 'Invalid role' })
-  async getAllUsersByRole(@Param('role') role: 'ciudadano' | 'administrador') {
-    return this.userRepository.getAllUsersByRole(role);
-  }
 }

@@ -13,7 +13,4 @@ export interface UserRepository {
   deleteUserById(id: number): Promise<void>;
   getUserByEmail(email: string): Promise<UsersEntity | null>;
   getUserByDni(dni: string): Promise<UsersEntity | null>;
-  getAllUsersByRole(
-    role: 'ciudadano' | 'administrador',
-  ): Promise<UsersEntity[] | null>;
 }
