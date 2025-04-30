@@ -67,6 +67,7 @@ export default function DepartmentsContainer() {
   const [treeNodes, setTreeNodes] = useState<TreeNode[]>([]);
   const [allDepartments, setAllDepartments] = useState<Department[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   const createTreeNodes = (departments: Department[]) => {
     return departments.map((dept) => ({
@@ -195,7 +196,7 @@ export default function DepartmentsContainer() {
     loadDepartments(1);
   }, []);
   useEffect(() => {
-    if (departmentList && departmentList.length > 0) {;
+    if (departmentList && departmentList.length > 0) {
       const nodes = createTreeNodes(departmentList);
       setTreeNodes(nodes);
       if (total && total > departmentList.length && !isSearching) {
@@ -205,14 +206,19 @@ export default function DepartmentsContainer() {
   }, [departmentList, total]);
 
   const handleSearch = async (query: string) => {
-    if (query.trim() !== "" && (!allDepartments.length || allDepartments.length < total)) {
+    if (
+      query.trim() !== "" &&
+      (!allDepartments.length || allDepartments.length < total)
+    ) {
       await loadAllDepartmentsForSearch();
     }
-    
+
     if (query.trim() === "") {
       setTreeNodes(createTreeNodes(departmentList));
     } else {
-      const dataToSearch = allDepartments.length ? allDepartments : departmentList;
+      const dataToSearch = allDepartments.length
+        ? allDepartments
+        : departmentList;
       const filtered = dataToSearch.filter((dept) => {
         let match = false;
         Object.keys(dept).forEach((key) => {
@@ -258,9 +264,7 @@ export default function DepartmentsContainer() {
       if (result.isConfirmed) {
         await handleDelete(id);
         await loadDepartments(currentPage);
-        setTreeNodes((prev) =>
-          prev.filter((node) => node.data.id !== id)
-        ); 
+        setTreeNodes((prev) => prev.filter((node) => node.data.id !== id));
         Swal.fire("Deleted!", "The department has been deleted.", "success");
       }
     });
@@ -370,9 +374,16 @@ export default function DepartmentsContainer() {
             </Card>
           </div>
         </Dialog>
-
-        <SearchComponent onSearch={handleSearch} />
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <SearchComponent onSearch={handleSearch} />
+          <CustomButton
+            icon="pi pi-filter"
+            onClick={() => setShowFilters((prev) => !prev)}
+            className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
+          />
+        </div>
       </div>
+
       <div className="card">
         {fetchLoading ? (
           <div className="flex justify-center items-center">
@@ -393,32 +404,38 @@ export default function DepartmentsContainer() {
               filterMode="lenient"
               showGridlines
               className="p-treetable-sm"
-              tableStyle={{ tableLayout: 'auto' }} 
+              tableStyle={{ tableLayout: "auto" }}
             >
               <Column expander style={{ width: "3rem", minWidth: "3rem" }} />
               <Column
                 field="name"
                 header="Name"
                 body={nameTemplate}
-                filter
+                filter={showFilters}
                 filterPlaceholder="Filter by Name"
                 sortable
               />
               <Column
                 field="description"
                 header="Description"
-                filter
+                filter={showFilters}
                 filterPlaceholder="Filter by Description"
                 sortable
               />
               <Column
                 field="phoneNumber"
                 header="Phone Number"
-                filter
+                filter={showFilters}
                 filterPlaceholder="Filter by Phone"
                 sortable
               />
-              <Column field="code" header="Code" sortable />
+              <Column
+                field="code"
+                header="Code"
+                filter={showFilters}
+                filterPlaceholder="Filter by Code"
+                sortable
+              />
               <Column header="Actions" body={actionsTemplate} />
             </TreeTable>
             <Paginator
