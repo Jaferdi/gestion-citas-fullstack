@@ -80,7 +80,7 @@ export default function OfficesContainer() {
 
   const loadOffices = async (pageToLoad: number = 1) => {
     try {
-      await fetchOffices(pageToLoad, 10);
+      await fetchOffices(pageToLoad, 20);
       setCurrentPage(pageToLoad);
     } catch (error) {
       console.error("Error fetching Offices:", error);
@@ -175,7 +175,11 @@ export default function OfficesContainer() {
               className="p-6 shadow-lg"
             >
               <div className="space-y-4">
+             
                 <div>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  Name
+                </label>
                   <InputText
                     id="name"
                     placeholder="Office Name"
@@ -186,6 +190,9 @@ export default function OfficesContainer() {
                 </div>
 
                 <div>
+                <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+                  Description
+                </label>
                   <InputText
                     id="description"
                     placeholder="Description"
@@ -196,6 +203,9 @@ export default function OfficesContainer() {
                 </div>
 
                 <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                  Phone
+                </label>
                   <InputText
                     id="phone"
                     placeholder="Phone Number"
@@ -204,6 +214,9 @@ export default function OfficesContainer() {
                     onChange={handleChange}
                   />
                 </div>
+                <label htmlFor="floor" className="block text-sm font-medium text-gray-700 mb-1">
+                  Floor
+                </label>
                 <div>
                   <InputText
                     id="floor"

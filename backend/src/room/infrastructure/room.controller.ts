@@ -42,13 +42,22 @@ export class RoomController {
     return this.createRoomCase.execute(roomDto);
   }
 
-  @Get()
+  @Get("all")
   @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiOperation({ summary: 'Get all rooms' })
   getAllRoom(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoom();
+  }
+
+  @Get("paginated")
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @ApiOperation({ summary: 'Get all rooms paginated' })
+  getAllRoomPaginated(@Query('page', ParseIntPipe) page: number, @Query('limit', ParseIntPipe) limit: number): Promise<{ data: RoomEntity[]; total: number; page: number; lastPage: number }> {
+    return this.roomRepository.getAllRoomPaginated(page, limit);
   }
 
   @Get('with-relations')

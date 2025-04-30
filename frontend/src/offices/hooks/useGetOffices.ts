@@ -12,7 +12,7 @@ export const useGetOffices = () => {
     fetchOffices(1);
   }, []);
 
-  const fetchOffices = async (page: number = 1, limit: number = 10): Promise<Office[]> => {
+  const fetchOffices = async (page: number = 1, limit: number = 20): Promise<Office[]> => {
     try {
       setLoading(true);
       setError(null);

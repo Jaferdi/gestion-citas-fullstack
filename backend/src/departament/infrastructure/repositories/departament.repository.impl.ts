@@ -31,6 +31,15 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     lastPage: number;
   }> {
     const [data, total] = await this.departmentRepository.findAndCount({
+      relations: [
+        'subdepartments',
+        'staff',
+        'procedures',
+        'appointments',
+        'offices',
+        'offices.location',
+        'offices.location.room',
+      ],
       skip: (page - 1) * limit,
       take: limit,
     });
@@ -44,8 +53,10 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   }
 
   getAllDepartment(): Promise<DepartmentEntity[]> {
-    return this.departmentRepository.find();
+    return this.departmentRepository.find({
+    });
   }
+  
   //Get all Departments with relations
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({

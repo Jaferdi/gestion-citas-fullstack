@@ -4,6 +4,6 @@ export interface Office {
   description: string;
   phone: string;
   floor: string;
-  location: number;
+  location: Location | number | string | null;
   department: number;
 }

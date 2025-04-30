@@ -16,4 +16,13 @@ export interface RoomRepository {
   getAllRoomWithStaff(): Promise<RoomEntity[]>;
   getRoomByIdWithAppointments(id: number): Promise<RoomEntity | null>;
   getAllRoomWithAppointments(): Promise<RoomEntity[]>;
+  getAllRoomPaginated(
+    page,
+    limit,
+  ): Promise<{
+    data: RoomEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
 }
