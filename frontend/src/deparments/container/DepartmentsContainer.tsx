@@ -25,7 +25,7 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
 import { TreeNode } from "@/domain/interfaces/TreeNode";
-import { Location } from "@/domain/entities/LocationEntity";
+import Link from "next/link";
 
 export default function DepartmentsContainer() {
   const {
@@ -517,7 +517,6 @@ export default function DepartmentsContainer() {
               first={(currentPage - 1) * 10}
               rows={10}
               totalRecords={total}
-              rowsPerPageOptions={[10, 20, 30]}
               onPageChange={(e) => {
                 const newPage = Math.floor(e.first / e.rows) + 1;
                 loadDepartments(newPage);

@@ -33,7 +33,7 @@ export class UsersEntity {
   phoneNumber?: string;
 
   @Column({ default: 'ciudadano' })
-  role: 'ciudadano' | 'administrador';
+  role: 'ciudadano';
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;

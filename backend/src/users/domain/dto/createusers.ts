@@ -56,11 +56,4 @@ export class CreateUserDto {
   })
   phoneNumber?: string;
 
-  @IsIn(['ciudadano', 'administrador'])
-  @ApiProperty({
-    description: 'The role of the user',
-    example: 'ciudadano',
-    enum: ['ciudadano', 'administrador'],
-  })
-  role?: 'ciudadano' | 'administrador';
 }
