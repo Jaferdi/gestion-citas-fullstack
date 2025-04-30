@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
 import { CreateUserUseCase } from '../application/uses-cases/createUserCase.usecases';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -27,9 +28,12 @@ export class UserController {
   @ApiResponse({ status: 200, description: 'Users found' })
   @ApiResponse({ status: 404, description: 'Users not found' })
   @ApiOperation({ summary: 'Get all users' })
-  async getAllUsers() {
-    return this.userRepository.getAllUsers();
-  }
+    getAllSubDepartment(
+      @Query('page') page: number = 1,
+      @Query('limit') limit: number = 10
+    ) {
+      return this.userRepository.getAllUsers(page, limit);
+    }
   //Get User by Id
   @Get('/:id')
   @ApiResponse({ status: 200, description: 'User found' })
