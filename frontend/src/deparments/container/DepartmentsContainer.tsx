@@ -18,6 +18,8 @@ import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
+import { filterTreeNodes, expandAllNodes, collapseAllNodes } from "@/utils/treeUtils";
+
 
 export default function DepartmentsContainer() {
   const {
@@ -205,50 +207,7 @@ export default function DepartmentsContainer() {
     }
   }, [departmentList, total]);
 
-  const handleSearch = async (query: string) => {
-    if (
-      query.trim() !== "" &&
-      (!allDepartments.length || allDepartments.length < total)
-    ) {
-      await loadAllDepartmentsForSearch();
-    }
 
-    if (query.trim() === "") {
-      setTreeNodes(createTreeNodes(departmentList));
-    } else {
-      const dataToSearch = allDepartments.length
-        ? allDepartments
-        : departmentList;
-      const filtered = dataToSearch.filter((dept) => {
-        let match = false;
-        Object.keys(dept).forEach((key) => {
-          const value = dept[key as keyof Department];
-          if (
-            typeof value === "string" &&
-            value?.toLowerCase().includes(query.toLowerCase())
-          ) {
-            match = true;
-          } else if (Array.isArray(value)) {
-            value.forEach((item: any) => {
-              if (typeof item === "object") {
-                Object.keys(item).forEach((subKey) => {
-                  if (
-                    typeof item[subKey] === "string" &&
-                    item[subKey]?.toLowerCase().includes(query.toLowerCase())
-                  ) {
-                    match = true;
-                  }
-                });
-              }
-            });
-          }
-        });
-
-        return match;
-      });
-      setTreeNodes(createTreeNodes(filtered));
-    }
-  };
 
   const confirmDelete = (id: string) => {
     Swal.fire({
@@ -269,6 +228,20 @@ export default function DepartmentsContainer() {
       }
     });
   };
+
+  const handleSearch = (query: string) => {
+    if (query.trim() === "") {
+      setTreeNodes(createTreeNodes(departmentList));
+      setExpandedKeys(collapseAllNodes());
+    } else {
+      const originalNodes = createTreeNodes(departmentList);
+      const newExpanded: Record<string, boolean> = {};
+      const filtered = filterTreeNodes(originalNodes, query, newExpanded);
+      setTreeNodes(filtered);
+      setExpandedKeys(newExpanded);
+    }
+  };
+  
 
   const handleEdit = (department: Department) => {
     setVisible(true);
