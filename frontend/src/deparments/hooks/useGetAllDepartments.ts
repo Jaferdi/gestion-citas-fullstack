@@ -11,7 +11,7 @@ export const useGetAllDepartments = () => {
     fetchDepartments();
   }, []);
 
-  const fetchDepartments= async (): Promise<Location[]> => {
+  const fetchDepartments= async (): Promise<Department[]> => {
     try {
       setLoading(true);
       setError(null);
@@ -28,7 +28,7 @@ export const useGetAllDepartments = () => {
         error.response?.data?.message ??
         error.message ??
         "Unknown error occurred";
-      console.error("Error fetching locations:", errorMessage, error);
+      console.error("Error fetching departments:", errorMessage, error);
       setError(errorMessage);
       setDepartmentList([]);
       return [];
