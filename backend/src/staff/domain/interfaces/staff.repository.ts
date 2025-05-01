@@ -10,4 +10,13 @@ export interface StaffRepository {
   deleteStaffById(id: number): Promise<void>;
   getStaffByEmail(email: string): Promise<StaffEntity | null>;
   getStaffByPosition(position: string): Promise<StaffEntity[]>;
+  getAllStaffPaginated(
+    page,
+    limit,
+  ): Promise<{
+    data: StaffEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
 }

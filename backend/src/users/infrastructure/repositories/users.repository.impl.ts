@@ -60,9 +60,4 @@ export class UserRepositoryImpl implements UserRepository {
   getUserByDni(dni: string): Promise<UsersEntity | null> {
     return this.usersRepository.findOne({ where: { dni } });
   }
-  getAllUsersByRole(
-    role: 'ciudadano' | 'administrador',
-  ): Promise<UsersEntity[] | null> {
-    return this.usersRepository.find({ where: { role } });
-  }
 }

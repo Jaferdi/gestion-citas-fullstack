@@ -43,7 +43,7 @@ export class SubDepartamentController {
     return this.createSubDepartmentUseCase.execute(subdepartmentDto);
   }
 
-  // Get all Subdepartment members
+  // Get all Subdepartment members paginated
   @Get()
   @Roles('admin','staff')
   @ApiBearerAuth()
@@ -52,12 +52,26 @@ export class SubDepartamentController {
   @ApiResponse({ status: 200, description: 'List of all department' })
   @ApiResponse({ status: 404, description: 'No department found' })
   @ApiResponse({ status: 500, description: 'Internal server error' })
-  getAllSubDepartment(
+  getAllSubDepartmentPaginated(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10
   ) {
-    return this.subDepartamentRepository.getAllSubDepartment(page, limit);
+    return this.subDepartamentRepository.getAllSubDepartmentPaginated(page, limit);
   }
+
+  @Get('/all')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @ApiOperation({ summary: 'Get all department members' })
+  @ApiResponse({ status: 200, description: 'List of all department' })
+  @ApiResponse({ status: 404, description: 'No department found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  getAllSubDepartment(
+  ) {
+    return this.subDepartamentRepository.getAllSubDepartment();
+  }
+
 
   //Get Subdepartment By Id
   @Get('/:id')

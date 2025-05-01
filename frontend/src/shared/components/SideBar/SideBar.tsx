@@ -170,59 +170,64 @@ const SidebarMenu = () => {
 
   return (
     <>
-      <CustomButton
-        icon="pi pi-bars"
-        onClick={() => setVisible(true)}
-        className="p-button-rounded p-button-text"
-        aria-label="Menú"
-      />
-      <Sidebar
-        visible={visible}
-        onHide={() => setVisible(false)}
-        position="left"
-        className="p-sidebar-md w-full sm:w-[300px]"
-        modal
-        showCloseIcon={false}
+      <div
+        onMouseEnter={() => setVisible(true)}
+        onMouseLeave={() => setVisible(false)}
+        className="relative"
       >
-        <div className="flex flex-col h-full">
-          <div className="p-4 border-b flex items-center justify-between">
-            <h2 className="text-xl font-semibold m-0">Hacienda</h2>
-            <img
-              src="./logo.png"
-              alt="Logo"
-              className="w-[50px] h-[50px] object-cover"
-            />
-          </div>
+        <CustomButton
+          icon="pi pi-bars"
+          className="p-button-rounded p-button-text"
+          aria-label="Menú"
+        />
+        <Sidebar
+          visible={visible}
+          onHide={() => setVisible(false)}
+          position="left"
+          className="p-sidebar-md w-full sm:w-[300px]"
+          modal={false}
+          showCloseIcon={false}
+        >
+          <div className="flex flex-col h-full">
+            <div className="p-4 border-b flex items-center justify-between">
+              <h2 className="text-xl font-semibold m-0">Hacienda</h2>
+              <img
+                src="./logo.png"
+                alt="Logo"
+                className="w-[50px] h-[50px] object-cover"
+              />
+            </div>
 
-          <nav className="flex-1 overflow-y-auto">
-            {menuItems.map((item) => (
-              <SubMenu key={item.label} item={item} />
-            ))}
-          </nav>
+            <nav className="flex-1 overflow-y-auto">
+              {menuItems.map((item) => (
+                <SubMenu key={item.label} item={item} />
+              ))}
+            </nav>
 
-          <div className="p-4 border-t">
-            <CustomButton
-              icon="pi pi-sign-out"
-              iconPos="right"
-              className="w-full "
-              label="Logout"
-              severity="danger"
-              onClick={() => {
-                logout.logout()
-              }}
-            />
-          </div>
+            <div className="p-4 border-t">
+              <CustomButton
+                icon="pi pi-sign-out"
+                iconPos="right"
+                className="w-full "
+                label="Logout"
+                severity="danger"
+                onClick={() => {
+                  logout.logout();
+                }}
+              />
+            </div>
 
-          <div className="border-t p-3 flex items-center gap-2">
-            <Avatar
-              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9QohJgESfFMM0Ew3lBhP_Ua4L7vbgFVNCWQ&s"
-              size="normal"
-              shape="circle"
-            />
-            <span className="font-semibold text-sm"> "Usuario"</span>
+            <div className="border-t p-3 flex items-center gap-2">
+              <Avatar
+                image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9QohJgESfFMM0Ew3lBhP_Ua4L7vbgFVNCWQ&s"
+                size="normal"
+                shape="circle"
+              />
+              <span className="font-semibold text-sm"> "Usuario"</span>
+            </div>
           </div>
-        </div>
-      </Sidebar>
+        </Sidebar>
+      </div>
     </>
   );
 };

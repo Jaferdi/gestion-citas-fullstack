@@ -8,6 +8,7 @@ import {
   Delete,
   Put,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { CreateStaffDto } from './dto/create-staff.dto';
 import { UpdateStaffDto } from './dto/update-staff.dto';
@@ -44,7 +45,7 @@ export class StaffController {
   }
 
   // Get all staff members
-  @Get()
+  @Get("/all")
   @Roles('admin','staff')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard,RolesGuard) 
@@ -54,6 +55,15 @@ export class StaffController {
     return this.staffRepository.getAllStaff();
   }
 
+  @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @ApiOperation({ summary: 'Get all staff members' })
+  @ApiResponse({ status: 200, description: 'List of all staff' })
+  getAllStaffPaginated(@Query('page') page: number, @Query('limit') limit: number) {
+    return this.staffRepository.getAllStaffPaginated(page, limit);
+  }
   // Get staff member by position
   @Get('/staff/:position')
   @Roles('admin','staff')
