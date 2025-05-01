@@ -11,12 +11,12 @@ export const useAddStaff = () => {
         password: staff.password,
         phoneNumber: staff.phoneNumber,
         photo: staff.photo,
-        status: staff.status,
         startTime: staff.startTime,
         endTime: staff.endTime,
         workDays: staff.workDays,
-        departmentId: staff.departmentId,
-        subdepartmentId: staff.subdepartmentId,
+        department: staff.department,
+        subdepartment: staff.subdepartment,
+        rooms: staff.rooms,
       };
 
       const res = await axiosInstance.post('/v1/staff/create', staffData, {

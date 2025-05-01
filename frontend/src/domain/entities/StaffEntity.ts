@@ -6,10 +6,10 @@ export interface Staff {
   password: string;
   phoneNumber: string;
   photo: string;
-  status: "active" | "inactive" | "suspended" | "retired";
   startTime: string;
   endTime: string;
   workDays: string[];
-  departmentId: number;
-  subdepartmentId: number;
+  department?: number;
+  subdepartment?: number;
+  rooms?: number[];
 }

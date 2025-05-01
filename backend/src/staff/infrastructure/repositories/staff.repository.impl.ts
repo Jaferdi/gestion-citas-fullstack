@@ -37,6 +37,29 @@ export class StaffRepositoryImpl implements StaffRepository {
     return this.staffRepository.save(staffEntity);
   }
 
+  async getAllStaffPaginated(
+     page: number = 1,
+     limit: number = 10,
+   ): Promise<{
+     data: StaffEntity[];
+     total: number;
+     page: number;
+     lastPage: number;
+   }> {
+     const [data, total] = await this.staffRepository.findAndCount({
+       relations: ['department', 'subdepartment', 'rooms'],
+       skip: (page - 1) * limit,
+       take: limit,
+     });
+ 
+     return {
+       data,
+       total,
+       page,
+       lastPage: Math.ceil(total / limit),
+     };
+   }
+
   getAllStaff(): Promise<StaffEntity[]> {
     return this.staffRepository.find({
       relations: ['department', 'subdepartment', 'rooms'],

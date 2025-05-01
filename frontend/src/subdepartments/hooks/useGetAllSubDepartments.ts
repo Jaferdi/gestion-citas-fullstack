@@ -8,10 +8,10 @@ export const useGetAllSubSubdepartment = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchSubdepartment();
+    fetchSubdepartments();
   }, []);
 
-  const fetchSubdepartment= async (): Promise<SubDepartment[]> => {
+  const fetchSubdepartments = async (): Promise<SubDepartment[]> => {
     try {
       setLoading(true);
       setError(null);
@@ -38,7 +38,7 @@ export const useGetAllSubSubdepartment = () => {
   };
 
   return {
-    fetchSubdepartment,
+    fetchSubdepartments,
     subdepartmentList,
     loading,
     error,
