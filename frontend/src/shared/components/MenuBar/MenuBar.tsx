@@ -13,10 +13,10 @@ export default function MenuBar() {
                 <div>
                     <CustomButton
                         className="text-black hover:text-gray-300 flex items-center text-lg"
-                        onClick={() => router.push("/dashboard")}
+                        onClick={() => router.push("/")}
                     >
                         <i className="pi pi-home mr-2"></i>
-                        Dashboard
+                       Home
                     </CustomButton>
                 </div>
                 <div className="flex-grow flex justify-center">

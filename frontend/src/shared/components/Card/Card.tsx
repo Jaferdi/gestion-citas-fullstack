@@ -7,7 +7,7 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   footer?: React.ReactNode;
   title?: string;
   subTitle?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const Card: React.FC<CardProps> = ({
