@@ -7,13 +7,17 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateUserUseCase } from '../application/uses-cases/createUserCase.usecases';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
 import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
 import { DeleteUserCase } from '../application/uses-cases/deleteUserCase.usecase';
+import { Roles } from 'src/auth/application/roles.decorator';
+import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/application/guards/roles.guard';
 
 @Controller('users')
 export class UserController {
@@ -25,10 +29,13 @@ export class UserController {
   ) {}
   //Get all users
   @Get()
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiResponse({ status: 200, description: 'Users found' })
   @ApiResponse({ status: 404, description: 'Users not found' })
   @ApiOperation({ summary: 'Get all users' })
-    getAllSubDepartment(
+    getAllUsers(
       @Query('page') page: number = 1,
       @Query('limit') limit: number = 10
     ) {
@@ -36,6 +43,9 @@ export class UserController {
     }
   //Get User by Id
   @Get('/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiResponse({ status: 200, description: 'User found' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Get user by ID' })
@@ -44,6 +54,9 @@ export class UserController {
   }
   //Create User
   @Post('/create')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiResponse({ status: 200, description: 'User created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Email exists' })
@@ -53,6 +66,9 @@ export class UserController {
   }
   //Update User
   @Put('/update/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiResponse({ status: 200, description: 'User updated' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -62,6 +78,9 @@ export class UserController {
   }
   //Delete User
   @Delete('/delete/:id')
+  @Roles('admin','staff')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard,RolesGuard) 
   @ApiResponse({ status: 200, description: 'User deleted' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Delete user by ID' })
