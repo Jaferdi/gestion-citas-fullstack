@@ -33,7 +33,6 @@ const LoginFormContainer = () => {
           setRefreshToken(response.token.refreshToken);
         }
 
-        // Obtener el rol del usuario y redirigir según el rol
         const role = getUserRole();
         if (role === 'admin') {
           router.push('/'); 
