@@ -25,7 +25,6 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
 import { TreeNode } from "@/domain/interfaces/TreeNode";
-import Link from "next/link";
 
 export default function DepartmentsContainer() {
   const {
@@ -142,7 +141,7 @@ export default function DepartmentsContainer() {
                         rooms:
                         office.location &&
                         typeof office.location === "object" &&
-                        Array.isArray(office.location.room)
+                        office.location && 'room' in office.location && Array.isArray((office.location as any).room)
                           ? office.location.room
                           : [],
                   },

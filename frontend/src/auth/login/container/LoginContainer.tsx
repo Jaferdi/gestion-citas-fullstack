@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 const LoginFormContainer = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { setAccessToken, setRefreshToken } = useAuthStore();
+  const { setAccessToken, setRefreshToken, getUserRole } = useAuthStore(); // Añadido getUserRole
   const { login } = useLoginAuth();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -32,10 +32,17 @@ const LoginFormContainer = () => {
         if (response.token.refreshToken) {
           setRefreshToken(response.token.refreshToken);
         }
-        
-        router.push('/departments');
-      }
-      else {
+
+        // Obtener el rol del usuario y redirigir según el rol
+        const role = getUserRole();
+        if (role === 'admin') {
+          router.push('/'); 
+        } else if (role === 'staff') {
+          router.push('/staff/dashboard');
+        } else {
+          router.push('/login'); 
+        }
+      } else {
         setError("No se pudo iniciar sesión. Por favor, intente nuevamente.");
       }
     } catch (err: any) {

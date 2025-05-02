@@ -1,13 +1,13 @@
-import React from 'react';
-import SidebarMenu from '@/shared/components/SideBar/SideBar';
-import MenuBar from '@/shared/components/MenuBar/MenuBar';
-import Footer from '@/shared/components/Footer/Footer';
-import AuthGuard from '@/shared/components/Auth/AuthGuard';
-import RoomContainer from '@/room/container/RoomContainer';
+import React from "react";
+import SidebarMenu from "@/shared/components/SideBar/SideBar";
+import MenuBar from "@/shared/components/MenuBar/MenuBar";
+import Footer from "@/shared/components/Footer/Footer";
+import RoomContainer from "@/room/container/RoomContainer";
+import RoleGuard from "@/shared/components/Auth/RoleGuard";
 
 const RoomPage = () => {
   return (
-    <AuthGuard>
+    <RoleGuard allowedRoles="admin">
       <div className="flex flex-col min-h-screen">
         <div className="flex flex-1">
           <SidebarMenu />
@@ -23,7 +23,7 @@ const RoomPage = () => {
         </div>
         <Footer />
       </div>
-    </AuthGuard>
+    </RoleGuard>
   );
 };
 
