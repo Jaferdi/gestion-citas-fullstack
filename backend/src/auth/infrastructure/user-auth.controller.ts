@@ -6,6 +6,9 @@ import {
   Post,
   Res,
   UnauthorizedException,
+  Get,
+  UseGuards,
+  SetMetadata,
 } from '@nestjs/common';
 import {
   ApiOperation,

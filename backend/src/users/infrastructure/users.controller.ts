@@ -16,8 +16,7 @@ import { UserRepositoryImpl } from './repositories/users.repository.impl';
 import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
 import { DeleteUserCase } from '../application/uses-cases/deleteUserCase.usecase';
 import { Roles } from 'src/auth/application/roles.decorator';
-import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 
 @Controller('users')
 export class UserController {
@@ -31,7 +30,7 @@ export class UserController {
   @Get()
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiResponse({ status: 200, description: 'Users found' })
   @ApiResponse({ status: 404, description: 'Users not found' })
   @ApiOperation({ summary: 'Get all users' })
@@ -45,7 +44,7 @@ export class UserController {
   @Get('/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiResponse({ status: 200, description: 'User found' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Get user by ID' })
@@ -56,7 +55,7 @@ export class UserController {
   @Post('/create')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiResponse({ status: 200, description: 'User created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Email exists' })
@@ -68,7 +67,7 @@ export class UserController {
   @Put('/update/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiResponse({ status: 200, description: 'User updated' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -80,7 +79,7 @@ export class UserController {
   @Delete('/delete/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiResponse({ status: 200, description: 'User deleted' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Delete user by ID' })

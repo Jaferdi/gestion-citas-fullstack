@@ -26,8 +26,7 @@ import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartment
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
 import { DepartmentEntity } from './entities/departament.entity';
-import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @Controller('department')
@@ -41,11 +40,11 @@ export class DepartamentController {
     private readonly getDepartmentByIdCaseWithRelations: GetDepartmentByIdWithRelationsUseCase,
     private readonly getAllDepartmentWithRelation: GetAllDepartmentWithRelationsUseCase,
   ) {}
-  //Create Department
+
   @Post('/create')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new department' })
   @ApiResponse({ status: 200, description: 'Department created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -54,11 +53,10 @@ export class DepartamentController {
     return this.createDepartmentUseCase.execute(departmentDto);
   }
 
-  // Get all Department paginated
   @Get()
-  @Roles('admin', 'staff')
+  @Roles( 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllSubDepartment(
@@ -68,35 +66,30 @@ export class DepartamentController {
     return this.departamentRepository.getAllDepartmentPaginated(page, limit);
   }
 
-
-  // Get all Department
   @Get('/all')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllDepartment() {
     return this.departamentRepository.getAllDepartment();
   }
 
-
-  // Get all Department  with relations
   @Get('all/relations')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department with relations' })
   @ApiResponse({ status: 200, description: 'List of all department with relations' })
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.getAllDepartmentWithRelation.execute();
   }
 
-  //Get Department By Id
   @Get('/:id')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get department by ID' })
   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
   @ApiResponse({ status: 200, description: 'Department found' })
@@ -105,11 +98,10 @@ export class DepartamentController {
     return this.getDepartmentByIdCase.execute(id);
   }
 
-  //Get Department By Id with relations
   @Get('/:id')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get department by ID with relations' })
   @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
   @ApiResponse({ status: 200, description: 'Department found' })
@@ -117,11 +109,11 @@ export class DepartamentController {
   getDepartmentByIdWithRelations(@Param('id') id: number) {
     return this.getDepartmentByIdCaseWithRelations.execute(id);
   }
-  //Update Department by Id
+
   @Put('/update/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Update an existing department ' })
   @ApiParam({
     name: 'id',
@@ -136,11 +128,11 @@ export class DepartamentController {
   ) {
     return this.updateDepartmentCase.execute(id, updatedepartment);
   }
-  // Delete Department By Id
+
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Delete a Department' })
   @ApiParam({
     name: 'id',

@@ -17,8 +17,7 @@ import { CreateLocationCase } from '../application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from '../application/updateLocationCase.usecase';
 import { DeleteLocationCase } from '../application/deleteLocationCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @ApiTags('Location')
@@ -35,7 +34,7 @@ export class LocationController {
   @Post('/create')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Create a new location' })
   @ApiResponse({ status: 200, description: 'Location created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -47,7 +46,7 @@ export class LocationController {
   @Get()
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })
   getAllLocationPaginated(
@@ -60,7 +59,7 @@ export class LocationController {
   @Get("all")
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all location' })
   @ApiResponse({ status: 200, description: 'List of all location' })
   getAllLocation(
@@ -72,7 +71,7 @@ export class LocationController {
   @Get('/postalCode/:postalCode')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get location by postalcode' })
   @ApiParam({
     name: 'postalCode',
@@ -88,7 +87,7 @@ export class LocationController {
   @Get('/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get Location by ID' })
   @ApiParam({ name: 'id', description: 'ID of the Location', type: Number })
   @ApiResponse({ status: 200, description: 'Location found' })
@@ -101,7 +100,7 @@ export class LocationController {
   @Put('/update/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Update an existing location' })
   @ApiParam({
     name: 'id',
@@ -118,7 +117,7 @@ export class LocationController {
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Delete a Location' })
   @ApiParam({
     name: 'id',

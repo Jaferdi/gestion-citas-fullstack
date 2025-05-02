@@ -17,8 +17,7 @@ import { CreateStaffCase } from '../application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from '../application/updateStaffCase.usecase';
 import { DeleteStaffCase } from '../application/deleteStaffCase.usecase';
 import { ApiResponse, ApiTags, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @ApiTags('Staff')
@@ -35,7 +34,7 @@ export class StaffController {
   @Post('/create')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Create a new staff member' }) 
   @ApiResponse({ status: 200, description: 'Staff created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -48,7 +47,7 @@ export class StaffController {
   @Get("/all")
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all staff members' })
   @ApiResponse({ status: 200, description: 'List of all staff' })
   getAllStaff() {
@@ -58,7 +57,7 @@ export class StaffController {
   @Get()
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all staff members' })
   @ApiResponse({ status: 200, description: 'List of all staff' })
   getAllStaffPaginated(@Query('page') page: number, @Query('limit') limit: number) {
@@ -68,7 +67,7 @@ export class StaffController {
   @Get('/staff/:position')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get staff by position' })
   @ApiParam({
     name: 'position',
@@ -83,7 +82,7 @@ export class StaffController {
   @Get('/room/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get staff room' })
   @ApiResponse({ status: 200, description: 'Staff room' })
   getRoomWithStaff(@Param('id') id: number) {
@@ -94,7 +93,7 @@ export class StaffController {
   @Get('/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get staff by ID' })
   @ApiParam({ name: 'id', description: 'ID of the staff member', type: Number })
   @ApiResponse({ status: 200, description: 'Staff found' })
@@ -107,7 +106,7 @@ export class StaffController {
   @Put('/update/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Update an existing staff member' })
   @ApiParam({
     name: 'id',
@@ -124,7 +123,7 @@ export class StaffController {
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Delete a staff member' })
   @ApiParam({
     name: 'id',
