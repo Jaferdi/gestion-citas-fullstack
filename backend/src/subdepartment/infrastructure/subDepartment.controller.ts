@@ -17,8 +17,7 @@ import { CreateSubDepartmentDto } from './dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from './dto/update-subdepartment.dto';
 import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
-import { JwtAuthGuard } from 'src/auth/application/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/auth/application/guards/roles.guard';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @Controller('subDepartment')
@@ -34,7 +33,7 @@ export class SubDepartamentController {
   @Post('/create')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Create a new Subdepartment member' })
   @ApiResponse({ status: 200, description: 'Subdepartment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -47,7 +46,7 @@ export class SubDepartamentController {
   @Get()
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   @ApiResponse({ status: 404, description: 'No department found' })
@@ -62,7 +61,7 @@ export class SubDepartamentController {
   @Get('/all')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   @ApiResponse({ status: 404, description: 'No department found' })
@@ -77,7 +76,7 @@ export class SubDepartamentController {
   @Get('/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Get Subdepartment by ID' })
   @ApiParam({
     name: 'id',
@@ -93,7 +92,7 @@ export class SubDepartamentController {
   @Put('/update/:id')
   @Roles('admin','staff')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Update an existing Subdepartment ' })
   @ApiParam({
     name: 'id',
@@ -112,7 +111,7 @@ export class SubDepartamentController {
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard,RolesGuard) 
+  @UseGuards(UnifiedAuthGuard) 
   @ApiOperation({ summary: 'Delete a Subdepartment' })
   @ApiParam({
     name: 'id',
