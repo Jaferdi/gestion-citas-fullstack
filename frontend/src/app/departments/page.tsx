@@ -5,7 +5,6 @@ import MenuBar from '@/shared/components/MenuBar/MenuBar';
 import DepartmentsContainer from '@/deparments/container/DepartmentsContainer';
 import Footer from '@/shared/components/Footer/Footer';
 import RoleGuard from '@/shared/components/Auth/RoleGuard';
-
 const DepartmentsPage = () => {
   return (
    <RoleGuard allowedRoles="admin">
