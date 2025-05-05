@@ -25,15 +25,18 @@ export class ProceduresEntity {
   @Column({ default: '' })
   description: string;
 
-  @Column({ default: 'pending' })
-  status: string;
+  @Column({ type: 'enum', enum: ['low', 'medium', 'high'], default: 'medium' })
+  priority: string;
 
   @Column({ type: 'json', nullable: true })
   requiredFiles?: string[];
 
-  @Column({ type: 'json', nullable: true })
-  uploadedFiles: string[];
+  @Column({ type: 'decimal', precision: 10, scale: 2, nullable: true })
+  cost: number;
 
+  @Column({ type: 'enum', enum: ['active', 'inactive', 'draft'], default: 'active' })
+  availability: string;
+  
   @ManyToOne(() => DepartmentEntity, (department) => department.procedures)
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
@@ -47,10 +50,6 @@ export class ProceduresEntity {
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.procedure)
   appointments: AppointmentEntity[];
-
-  @ManyToOne(() => UsersEntity, (user) => user.procedures)
-  @JoinColumn({ name: 'user_id' })
-  user: UsersEntity;
 
   @ManyToOne(() => StaffEntity, (staff) => staff.procedures)
   @JoinColumn({ name: 'staff_id' })
