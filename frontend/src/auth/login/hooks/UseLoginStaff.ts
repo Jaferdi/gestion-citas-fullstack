@@ -10,7 +10,7 @@ interface LoginResponse {
   };
 }
 
-const useLoginAuth = () => {
+const useLoginAuthStaff = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
   const { setAccessToken } = useAuthStore();
@@ -31,7 +31,7 @@ const useLoginAuth = () => {
       if (data?.accessToken) {
         setIsAuthenticated(true);
         setAccessToken(data.accessToken);
-        router.push('/departments');
+        router.push('/dashboard'); 
         return {
           token: {
             accessToken: data.accessToken,
@@ -43,7 +43,7 @@ const useLoginAuth = () => {
       }
     } catch (error: any) {
       console.error('Login failed:', error);
-      const errorMessage = error?.response?.data?.message || 
+      const errorMessage = error?.response?.data?.message ??
                           (error?.response?.status === 404 ? 'API endpoint not found' : 'Login failed');
       throw new Error(errorMessage);
     }
@@ -52,4 +52,4 @@ const useLoginAuth = () => {
   return { login, isAuthenticated };
 };
 
-export default useLoginAuth;
+export default useLoginAuthStaff;

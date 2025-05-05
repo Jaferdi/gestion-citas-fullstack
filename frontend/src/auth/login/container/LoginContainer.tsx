@@ -3,14 +3,18 @@
 import { useState } from "react";
 import LoginForm from "../components/LoginForm";
 import { useAuthStore } from "@/store/useAuth";
-import useLoginAuth from "../hooks/UseLogin";
+import useLoginAuthStaff from "../hooks/UseLoginStaff";
+import useLoginAuthUsers from "../hooks/UseLoginUsers";
 import { useRouter } from 'next/navigation';
+
 
 const LoginFormContainer = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { setAccessToken, setRefreshToken, getUserRole } = useAuthStore(); // Añadido getUserRole
-  const { login } = useLoginAuth();
+  const [isStaffLogin, setIsStaffLogin] = useState(true);
+  const { setAccessToken, setRefreshToken, getUserRole } = useAuthStore();
+  const { login: loginStaff } = useLoginAuthStaff(); 
+  const { login: loginUser } = useLoginAuthUsers();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
@@ -18,11 +22,12 @@ const LoginFormContainer = () => {
     e.preventDefault();
 
     if (!email || !password) {
-      setError("Email y contraseña son obligatorios");
+      setError(isStaffLogin ? "DNI and password are required" : "Email and password are required");
       return;
     }
 
     try {
+      const login = isStaffLogin ? loginUser : loginStaff;
       const response = await login(email, password);
       console.log("Response:", response);
       
@@ -34,31 +39,32 @@ const LoginFormContainer = () => {
         }
 
         const role = getUserRole();
-        if (role === 'admin') {
-          router.push('/'); 
-        } else if (role === 'staff') {
-          router.push('/staff/dashboard');
-        } else {
-          router.push('/login'); 
-        }
+        const routes: Record<string, string> = {
+          admin: '/',
+          staff: '/staff/dashboard',
+          ciudadano: '/user/dashboard',
+        };
+        router.push(role && routes[role] ? routes[role] : '/login');
       } else {
-        setError("No se pudo iniciar sesión. Por favor, intente nuevamente.");
+        setError("Login failed. Please try again.");
       }
     } catch (err: any) {
-      setError("Credenciales incorrectas. Por favor, intente nuevamente.");
+      setError("Invalid credentials. Please try again.");
       console.log("Error:", err);
     }
   };
 
   return (
-    <LoginForm
-      email={email}
-      password={password}
-      setEmail={setEmail}
-      setPassword={setPassword}
-      onSubmit={handleSubmit}
-      error={error}
-    />
+      <LoginForm
+        email={email}
+        password={password}
+        setEmail={setEmail}
+        setPassword={setPassword}
+        onSubmit={handleSubmit}
+        error={error}
+        isStaffLogin={isStaffLogin}
+        setIsStaffLogin={setIsStaffLogin}
+      />
   );
 };
 
