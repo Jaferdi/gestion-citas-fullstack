@@ -25,9 +25,33 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   getAllProcedures(): Promise<ProceduresEntity[]> {
     return this.proceduresRepository.find();
   }
+
+  async getAllProceduresPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: ProceduresEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.proceduresRepository.findAndCount({
+      relations: ['department', 'subdepartment'],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
+
   getAllProceduresWithAllRelations(): Promise<ProceduresEntity[]> {
     return this.proceduresRepository.find({
-      relations: ['department', 'subdepartment', 'user', 'staff'],
+      relations: ['department', 'subdepartment'],
     });
   }
   getProcedureById(id: number): Promise<ProceduresEntity | null> {
@@ -40,7 +64,7 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   ): Promise<ProceduresEntity | null> {
     return this.proceduresRepository.findOne({
       where: { id },
-      relations: ['department', 'subdepartment', 'user', 'staff'],
+      relations: ['department', 'subdepartment'],
     });
   }
   async updateProcedures(
