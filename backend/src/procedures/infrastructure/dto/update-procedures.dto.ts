@@ -5,6 +5,7 @@ import {
   IsArray,
   IsNumber,
   IsEnum,
+  IsDecimal,
 } from 'class-validator';
 
 export class UpdateProcedureDto {
@@ -25,12 +26,20 @@ export class UpdateProcedureDto {
   description?: string;
 
   @ApiProperty({
-    example: 'in progress',
-    description: 'Updated procedure status (pending, in progress, completed)',
+    example: 'medium',
+    description: 'Priority level of the procedure (low, medium, high)',
   })
   @IsOptional()
-  @IsEnum(['pending', 'in progress', 'completed'])
-  status?: string;
+  @IsEnum(['low', 'medium', 'high'])
+  priority?: string;
+
+  @ApiProperty({
+    example: 'active',
+    description: 'Procedure availability status (active, inactive, draft)',
+  })
+  @IsOptional()
+  @IsEnum(['active', 'inactive', 'draft'])
+  availability?: string;
 
   @ApiProperty({
     example: ['Passport', 'Residence Permit'],
@@ -42,12 +51,12 @@ export class UpdateProcedureDto {
   requiredFiles?: string[];
 
   @ApiProperty({
-    description: 'Updated list of files uploaded by the user',
+    example: "150.00",
+    description: 'Cost of the procedure',
   })
   @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  uploadedFiles?: string[];
+  @IsDecimal({ decimal_digits: '2' })
+  cost?: number;
 
   @ApiProperty({ example: 2, description: 'Updated department ID' })
   @IsOptional()
@@ -58,20 +67,4 @@ export class UpdateProcedureDto {
   @IsOptional()
   @IsNumber()
   subdepartment?: number;
-
-  @ApiProperty({
-    example: 10,
-    description: 'Updated user ID requesting the procedure',
-  })
-  @IsOptional()
-  @IsNumber()
-  user?: number;
-
-  @ApiProperty({
-    example: 6,
-    description: 'Updated staff ID managing the procedure',
-  })
-  @IsOptional()
-  @IsNumber()
-  staff?: number;
 }

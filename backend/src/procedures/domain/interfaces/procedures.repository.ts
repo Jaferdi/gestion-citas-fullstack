@@ -15,4 +15,13 @@ export interface ProceduresRepository {
     Procedures: UpdateProcedureDto,
   ): Promise<ProceduresEntity | null>;
   deleteProceduresById(id: number): Promise<void>;
+  getAllProceduresPaginated(
+    page,
+    limit,
+  ): Promise<{
+    data: ProceduresEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
 }
