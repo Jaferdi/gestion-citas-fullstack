@@ -36,7 +36,7 @@ export class ProceduresEntity {
 
   @Column({ type: 'enum', enum: ['active', 'inactive', 'draft'], default: 'active' })
   availability: string;
-  
+
   @ManyToOne(() => DepartmentEntity, (department) => department.procedures)
   @JoinColumn({ name: 'department_id' })
   department: DepartmentEntity;
@@ -50,10 +50,6 @@ export class ProceduresEntity {
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.procedure)
   appointments: AppointmentEntity[];
-
-  @ManyToOne(() => StaffEntity, (staff) => staff.procedures)
-  @JoinColumn({ name: 'staff_id' })
-  staff: StaffEntity;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;

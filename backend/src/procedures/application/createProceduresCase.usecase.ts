@@ -23,12 +23,6 @@ export class CreateProcedureCase {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
-
-    const staff = await this.staffRepository.getStaffById(procedureDto.staff);
-    if (!staff) {
-      throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
-    }
-
     const subdepartment =
       await this.subDepartmentRepository.getSubDepartmentById(
         procedureDto.subdepartment,
@@ -44,20 +38,9 @@ export class CreateProcedureCase {
       );
     }
 
-    if (
-      staff.department?.id !== department.id ||
-      staff.subdepartment?.id !== subdepartment.id
-    ) {
-      throw new HttpException(
-        'Staff does not belong to the specified department or subdepartment',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-
     const procedure = await this.procedureRepository.createProcedures({
       ...procedureDto,
       department: department.id,
-      staff: staff.id,
       subdepartment: subdepartment.id,
     });
 

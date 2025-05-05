@@ -67,12 +67,4 @@ export class UpdateProcedureDto {
   @IsOptional()
   @IsNumber()
   subdepartment?: number;
-
-  @ApiProperty({
-    example: 6,
-    description: 'Updated staff ID managing the procedure',
-  })
-  @IsOptional()
-  @IsNumber()
-  staff?: number;
 }

@@ -11,7 +11,6 @@ import { UpdateProcedureDto } from '../infrastructure/dto/update-procedures.dto'
 export class UpdateProcedureUseCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
-    private readonly userRepository: UserRepositoryImpl,
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
@@ -51,30 +50,15 @@ export class UpdateProcedureUseCase {
       }
     }
 
-    if (procedureDto.user) {
-      const user = await this.userRepository.getUserById(procedureDto.user);
-      if (!user) {
-        throw new HttpException('User not found', HttpStatus.NOT_FOUND);
-      }
-    }
-
-    if (procedureDto.staff) {
-      const staff = await this.staffRepository.getStaffById(procedureDto.staff);
-      if (!staff) {
-        throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
-      }
-    }
-
     const updatedData = {
       title: procedureDto.title ?? procedure.title,
       description: procedureDto.description ?? procedure.description,
-      status: procedureDto.status ?? procedure.status,
+      priority: procedureDto.priority ?? procedure.priority,
+      availability: procedureDto.availability ?? procedure.availability,
       requiredFiles: procedureDto.requiredFiles ?? procedure.requiredFiles,
-      uploadedFiles: procedureDto.uploadedFiles ?? procedure.uploadedFiles,
+      cost: procedureDto.cost ?? procedure.cost,
       department: procedureDto.department ?? procedure.department?.id,
       subdepartment: procedureDto.subdepartment ?? procedure.subdepartment?.id,
-      user: procedureDto.user ?? procedure.user?.id,
-      staff: procedureDto.staff ?? procedure.staff?.id,
     };
 
     const updatedProcedure = await this.procedureRepository.updateProcedures(
