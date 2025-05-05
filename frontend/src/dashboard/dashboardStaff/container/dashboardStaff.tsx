@@ -1,14 +1,14 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation'; // Use `next/navigation` for client components
-import Card from '../../shared/components/Card/Card';
+import { useRouter } from 'next/navigation'; 
+import Card from '@/shared/components/Card/Card';
 
 const DashboardStaff = () => {
     const router = useRouter();
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
-        setIsLoaded(true); // Trigger animation after component mounts
+        setIsLoaded(true); 
     }, []);
 
     const handleCardClick = (route: string) => {

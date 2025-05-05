@@ -2,7 +2,7 @@ import React from "react";
 import SidebarMenu from "@/shared/components/SideBar/SideBar";
 import MenuBar from "@/shared/components/MenuBar/MenuBar";
 import Footer from "@/shared/components/Footer/Footer";
-import DashboardStaff from "@/dashboardStaff/container/dashboardStaff";
+import DashboardStaff from "@/dashboard/dashboardStaff/container/dashboardStaff";
 import RoleGuard from "@/shared/components/Auth/RoleGuard";
 const DashBoardPage = () => {
   return (
