@@ -1,0 +1,439 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { DataTable } from "primereact/datatable";
+import { Column } from "primereact/column";
+import { useGetPaginatedProcedure } from "../hooks/useGetPaginatedProcedures";
+import { useDeleteProcedure } from "../hooks/UseDeleteProcedure";
+import { useAddProcedures } from "../hooks/UseAddProcedure";
+import { useUpdateProcedure } from "../hooks/UseUpdateProcedure";
+import CustomButton from "@/shared/components/Button/Button";
+import SearchComponent from "@/shared/components/Search/SearchComponent";
+import InputText from "@/shared/components/InputText/InputText";
+import { Dialog } from "primereact/dialog";
+import { useEntityActions } from "@/utils/useEntityActions";
+import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { Department } from "@/domain/entities/DepartmentEntity";
+import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetAllSubSubdepartment } from "@/subdepartments/hooks/useGetAllSubDepartments";
+import Card from "@/shared/components/Card/Card";
+import Swal from "sweetalert2";
+import { ProgressSpinner } from "primereact/progressspinner";
+import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
+
+export default function ProceduresContainer() {
+  const { fetchProcedures, procedureList, loading, total } =
+    useGetPaginatedProcedure();
+  const { deleteProcedure } = useDeleteProcedure();
+  const { addProcedures } = useAddProcedures();
+  const { updateProcedure } = useUpdateProcedure();
+  const { fetchDepartments } = useGetAllDepartments();
+  const { fetchSubdepartments } = useGetAllSubSubdepartment();
+
+  const {
+    newEntity,
+    handleChange,
+    handleSave,
+    handleDelete,
+    handleUpdate,
+    handleCancel,
+    setNewEntity,
+  } = useEntityActions<Procedures>(
+    addProcedures,
+    deleteProcedure,
+    updateProcedure,
+    {
+      id: "",
+      title: "",
+      description: "",
+      requiredFiles: [],
+      priority: "",
+      cost: "",
+      availability: "",
+      department: 0,
+      subdepartment: 0,
+      createdAt: "",
+      updatedAt: "",
+    },
+    async () => {
+      await loadProcedures();
+      setVisible(false);
+    },
+    async () => {
+      setVisible(false);
+      setIsEditing(false);
+      setNewEntity({
+        id: "",
+        title: "",
+        description: "",
+        requiredFiles: [],
+        priority: "",
+        cost: "",
+        availability: "",
+        department: 0,
+        subdepartment: 0,
+        createdAt: "",
+        updatedAt: "",
+      });
+    }
+  );
+
+  const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
+    []
+  );
+  const [visible, setVisible] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [departments, setDepartments] = useState<Department[]>([]);
+  const [subdepartment, setSubDepartment] = useState<SubDepartment[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const loadProcedures = async (pageToLoad: number = 1) => {
+    try {
+      await fetchProcedures(pageToLoad, 10);
+      setCurrentPage(pageToLoad);
+    } catch (error) {
+      console.error("Error fetching procedures:", error);
+    }
+  };
+
+  const loadDepartments = async () => {
+    try {
+      const data = await fetchDepartments();
+      setDepartments(data);
+
+      console.log("Departments loaded:", data);
+    } catch (error) {
+      console.error("Error fetching departments:", error);
+    }
+  };
+  const loadSubDepartments = async () => {
+    try {
+      const data = await fetchSubdepartments();
+      setSubDepartment(data);
+      console.log("SubDepartments loaded:", data);
+    } catch (error) {
+      console.error("Error fetching subdepartments:", error);
+    }
+  };
+
+  useEffect(() => {
+    loadProcedures(1);
+    loadDepartments();
+    loadSubDepartments();
+  }, []);
+
+  const handleSearch = (query: string) => {
+    if (query.trim() === "") {
+      setFilteredProcedures(procedureList);
+    } else {
+      const filtered = procedureList.filter(
+        (procedure) =>
+          procedure.title.toLowerCase().includes(query.toLowerCase()) ??
+          (procedure.description ?? "")
+            .toLowerCase()
+            .includes(query.toLowerCase()) ??
+          procedure.priority?.toLowerCase().includes(query.toLowerCase()) ??
+          procedure.cost?.toString().includes(query)
+      );
+      setFilteredProcedures(filtered);
+    }
+  };
+
+  const confirmDelete = (id: string) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this action",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        await handleDelete(id);
+        await loadProcedures(currentPage);
+        Swal.fire("Deleted!", "The subdepartment has been deleted.", "success");
+      }
+    });
+  };
+  const handleEdit = (procedures: Procedures) => {
+    // If it's an object, extract its id; if it's a string or number, convert it to number
+    const departmentId =
+      typeof procedures.department === "object" &&
+      procedures.department !== null
+        ? Number((procedures.department as Department).id)
+        : Number(procedures.department);
+    const subdepartmentId =
+      typeof procedures.subdepartment === "object" &&
+      procedures.subdepartment !== null
+        ? Number((procedures.subdepartment as SubDepartment).id)
+        : Number(procedures.subdepartment);
+    setVisible(true);
+    setIsEditing(true);
+    setNewEntity({
+      ...procedures,
+      department: departmentId,
+      subdepartment: subdepartmentId,
+    });
+  };
+
+  const handleCancelAction = (): void => {
+    handleCancel();
+  };
+
+  const handleDepartmentChange = (e: DropdownChangeEvent) => {
+    setNewEntity((prev) => ({
+      ...prev,
+      department: e.value,
+    }));
+    console.log("Selected department ID:", e.value);
+  };
+
+  const departmentOptionTemplate = (option: Department) => {
+    return (
+      <div className="flex align-items-center">
+        <span>{option.name}</span>
+      </div>
+    );
+  };
+
+  const handleSubDepartmentChange = (e: DropdownChangeEvent) => {
+    setNewEntity((prev) => ({
+      ...prev,
+      subdepartment: e.value,
+    }));
+    console.log("Selected subdepartment ID:", e.value);
+  };
+
+  const subDepartmentOptionTemplate = (option: SubDepartment) => {
+    return (
+      <div className="flex align-items-center">
+        <span>{option.name}</span>
+      </div>
+    );
+  };
+  return (
+    <div>
+      <div className="flex justify-between mb-4">
+        <CustomButton
+          label="Add SubDepartment"
+          icon="pi pi-plus"
+          onClick={() => {
+            setIsEditing(false);
+            setVisible(true);
+            setNewEntity({
+              id: "",
+              title: "",
+              description: "",
+              requiredFiles: [],
+              priority: "",
+              cost: "",
+              availability: "",
+              department: 0,
+              subdepartment: 0,
+              createdAt: "",
+              updatedAt: "",
+            });
+          }}
+          className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
+        />
+        <Dialog visible={visible} modal onHide={() => setVisible(false)}>
+          <div className="max-w-md mx-auto">
+            <Card
+              title={isEditing ? "Edit Procedure" : "Add New Procedure"}
+              className="p-6 shadow-lg"
+            >
+              <div className="space-y-4">
+                <div>
+                  <InputText
+                    id="title"
+                    placeholder="Procedure Title"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newEntity.title}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="description"
+                    placeholder="Description"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newEntity.description}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="priority"
+                    placeholder="Priority"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newEntity.priority}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="cost"
+                    placeholder="Cost"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newEntity.cost}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <InputText
+                    id="availability"
+                    placeholder="Availability"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    value={newEntity.availability}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="department"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Department
+                  </label>
+                  <Dropdown
+                    id="department"
+                    value={newEntity.department}
+                    options={departments}
+                    onChange={handleDepartmentChange}
+                    optionLabel="name"
+                    optionValue="id"
+                    placeholder="Select a Department"
+                    itemTemplate={departmentOptionTemplate}
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="subdepartment"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Subdepartment
+                  </label>
+                  <Dropdown
+                    id="subdepartment"
+                    value={newEntity.subdepartment}
+                    options={subdepartment}
+                    onChange={handleSubDepartmentChange}
+                    optionLabel="name"
+                    optionValue="id"
+                    placeholder="Select a Subdepartment"
+                    itemTemplate={subDepartmentOptionTemplate}
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-4 mt-6">
+                <CustomButton
+                  label={isEditing ? "Update" : "Save"}
+                  icon="pi pi-check"
+                  onClick={
+                    isEditing
+                      ? async () => {
+                          await handleUpdate();
+                          setVisible(false);
+                        }
+                      : handleSave
+                  }
+                  className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
+                />
+                <CustomButton
+                  label="Cancel"
+                  icon="pi pi-times"
+                  onClick={handleCancelAction}
+                  className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
+                />
+              </div>
+            </Card>
+          </div>
+        </Dialog>
+
+        <SearchComponent onSearch={handleSearch} />
+      </div>
+      <div className="card">
+        {loading ? (
+          <div className="flex justify-center items-center">
+            <ProgressSpinner
+              style={{ width: "50px", height: "50px" }}
+              strokeWidth="8"
+              fill="var(--surface-ground)"
+              animationDuration=".5s"
+            />
+          </div>
+        ) : (
+          <>
+            <DataTable
+              value={filteredProcedures}
+              paginator
+              rows={10}
+              paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+              lazy
+              totalRecords={total}
+              first={(currentPage - 1) * 10}
+              onPage={(e) => {
+                console.log("Page event:", e);
+                const newPage = Math.floor(e.first / e.rows) + 1;
+                console.log("Navigating to page:", newPage);
+                loadProcedures(newPage);
+              }}
+            >
+              <Column field="id" header="ID" sortable></Column>
+              <Column field="title" header="Title" sortable></Column>
+              <Column
+                field="description"
+                header="Description"
+                sortable
+              ></Column>
+              <Column field="priority" header="Priority" sortable></Column>
+              <Column field="cost" header="Cost" sortable></Column>
+              <Column
+                field="availability"
+                header="Availability"
+                sortable
+              ></Column>
+              <Column
+                field="department.name"
+                header="Department"
+                body={(rowData) => rowData.department?.name}
+              />
+              <Column
+                field="subdepartment.name"
+                header="Subdepartment"
+                body={(rowData) => rowData.subdepartment?.name}
+              />
+              <Column
+                field="actions"
+                header="Actions"
+                body={(rowData) => (
+                  <>
+                    <CustomButton
+                      icon="pi pi-pencil"
+                      onClick={() => handleEdit(rowData)}
+                    />
+                    <CustomButton
+                      icon="pi pi-trash"
+                      onClick={() => confirmDelete(rowData.id)}
+                    />
+                  </>
+                )}
+              ></Column>
+            </DataTable>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

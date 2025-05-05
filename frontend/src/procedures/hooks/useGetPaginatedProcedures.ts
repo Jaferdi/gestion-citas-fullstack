@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
-import { ProceduresEntity } from '@/domain/entities/ProceduresEntity';
+import { Procedures } from '@/domain/entities/ProceduresEntity';
 
 export const useGetPaginatedProcedure = () => {
-  const [procedureList, setProcedureList] = useState<ProceduresEntity[]>([]);
+  const [procedureList, setProcedureList] = useState<Procedures[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [total, setTotal] = useState<number>(0);
@@ -12,7 +12,7 @@ export const useGetPaginatedProcedure = () => {
     fetchProcedures(1);
   }, []);
 
-  const fetchProcedures = async (page: number = 1, limit: number = 10): Promise<ProceduresEntity[]> => {
+  const fetchProcedures = async (page: number = 1, limit: number = 10): Promise<Procedures[]> => {
     try {
       setLoading(true);
       setError(null);

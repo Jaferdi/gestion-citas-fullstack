@@ -1,8 +1,8 @@
 import axiosInstance from '@/utils/axiosInstance';
-import { ProceduresEntity } from '@/domain/entities/ProceduresEntity';
+import { Procedures } from '@/domain/entities/ProceduresEntity';
 
 export const useAddProcedures = () => {
-  const addProcedures = async (procedures: ProceduresEntity) => {
+  const addProcedures = async (procedures: Procedures) => {
     try {
       const proceduresData = {
         name: procedures.title,

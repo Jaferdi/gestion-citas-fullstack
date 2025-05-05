@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import axiosInstance from "@/utils/axiosInstance";
-import { ProceduresEntity } from "@/domain/entities/ProceduresEntity";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
 
 export const useGetAllProcedures = () => {
-  const [proceduresList, setProceduresList] = useState<ProceduresEntity[]>([]);
+  const [proceduresList, setProceduresList] = useState<Procedures[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -11,7 +11,7 @@ export const useGetAllProcedures = () => {
     fetchProcedures();
   }, []);
 
-  const fetchProcedures = async (): Promise<ProceduresEntity[]> => {
+  const fetchProcedures = async (): Promise<Procedures[]> => {
     try {
       setLoading(true);
       setError(null);

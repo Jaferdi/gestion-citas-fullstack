@@ -1,4 +1,4 @@
-export interface ProceduresEntity {
+export interface Procedures {
     id: string;
     title: string;
     description: string;
