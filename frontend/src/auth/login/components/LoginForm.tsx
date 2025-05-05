@@ -145,7 +145,8 @@ const LoginForm = ({
             </CustomButton>
           </div>
         </form>
-        <div className="flex flex-col items-center pt-4 border-t border-gray-200 space-y-2">
+        <div className="flex flex-col items-center pt-2 space-y-2">
+          <div className="w-full border-t border-gray-200"></div>
           <CustomButton
             label={
               currentMode ? "Switch to Staff Login" : "Switch to User Login"
