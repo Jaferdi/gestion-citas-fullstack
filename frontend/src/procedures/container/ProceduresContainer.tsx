@@ -17,6 +17,7 @@ import { Department } from "@/domain/entities/DepartmentEntity";
 import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
 import { useGetAllSubSubdepartment } from "@/subdepartments/hooks/useGetAllSubDepartments";
 import Card from "@/shared/components/Card/Card";
+import { Chips } from "primereact/chips";
 import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
@@ -84,13 +85,14 @@ export default function ProceduresContainer() {
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
-  const [subdepartment, setSubDepartment] = useState<SubDepartment[]>([]);
+  const [subDepartment, setSubDepartment] = useState<SubDepartment[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const loadProcedures = async (pageToLoad: number = 1) => {
     try {
       await fetchProcedures(pageToLoad, 10);
       setCurrentPage(pageToLoad);
+      console.log("Procedures loaded:", procedureList);
     } catch (error) {
       console.error("Error fetching procedures:", error);
     }
@@ -121,6 +123,10 @@ export default function ProceduresContainer() {
     loadDepartments();
     loadSubDepartments();
   }, []);
+
+  useEffect(() => {
+    setFilteredProcedures(procedureList);
+  }, [procedureList]);
 
   const handleSearch = (query: string) => {
     if (query.trim() === "") {
@@ -217,7 +223,7 @@ export default function ProceduresContainer() {
     <div>
       <div className="flex justify-between mb-4">
         <CustomButton
-          label="Add SubDepartment"
+          label="Add Procedure"
           icon="pi pi-plus"
           onClick={() => {
             setIsEditing(false);
@@ -284,6 +290,46 @@ export default function ProceduresContainer() {
                     onChange={handleChange}
                   />
                 </div>
+                <div className="mb-3">
+                  <label
+                    htmlFor="requiredFiles"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Required Files
+                  </label>
+                  <div className="p-input-filled">
+                    <Chips
+                      id="requiredFiles"
+                      value={newEntity.requiredFiles}
+                      onChange={(e) => {
+                        // Trim values and filter out empty strings
+                        const cleanedValues = e.value 
+                          ? e.value.map(v => v.trim()).filter(v => v !== '')
+                          : [];
+                        
+                        setNewEntity((prev) => ({
+                          ...prev,
+                          requiredFiles: cleanedValues,
+                        }));
+                      }}
+                      placeholder="Add file name and press Enter"
+                      className="w-full p-chips-custom"
+                      max={10}
+                      tooltip="Add documents required for this procedure"
+                      style={{
+                        boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+                        borderRadius: "0.5rem",
+                        padding: "0.5rem",
+                        border: "1px solid #e5e7eb",
+                      }}
+                      separator=","
+                      allowDuplicate={false}
+                    />
+                  </div>
+                  <small className="text-gray-500 mt-1 block">
+                    Example: "ID Card", "Passport", "Birth Certificate" (press Enter or comma after each)
+                  </small>
+                </div>
 
                 <div>
                   <InputText
@@ -325,7 +371,7 @@ export default function ProceduresContainer() {
                   <Dropdown
                     id="subdepartment"
                     value={newEntity.subdepartment}
-                    options={subdepartment}
+                    options={subDepartment}
                     onChange={handleSubDepartmentChange}
                     optionLabel="name"
                     optionValue="id"

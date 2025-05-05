@@ -16,7 +16,7 @@ export const useGetPaginatedProcedure = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axiosInstance.get('/v1/procedures', {
+      const res = await axiosInstance.get('/v1/procedures/paginated', {
         params: { page, limit }
       });
       setProcedureList(res.data.data);

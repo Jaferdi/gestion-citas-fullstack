@@ -21,7 +21,7 @@ import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 
 @ApiTags('Procedures')
-@Controller('procedure')
+@Controller('procedures')
 export class ProcedureController {
   constructor(
     private readonly createProcedureCase: CreateProcedureCase,

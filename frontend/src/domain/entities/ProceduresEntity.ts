@@ -2,12 +2,12 @@ export interface Procedures {
     id: string;
     title: string;
     description: string;
-    requiredFiles: string[];
+    requiredFiles?: string[];
     priority: string;
     cost: string;
-    availability: string;
-    department: number;
-    subdepartment: number;
+    availability?: string;
+    department?: number;
+    subdepartment?: number;
     createdAt: string;
     updatedAt: string;
 }
