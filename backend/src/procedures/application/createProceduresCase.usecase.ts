@@ -3,7 +3,6 @@ import { CreateProcedureDto } from '../infrastructure/dto/create-procedures.dto'
 import { ProceduresRepositoryImpl } from '../infrastructure/repositories/procedures.repository.impl';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
-import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { ProceduresEntity } from '../infrastructure/entities/procedures.entity';
 import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 
@@ -11,7 +10,6 @@ import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff
 export class CreateProcedureCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
-    private readonly userRepository: UserRepositoryImpl,
     private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
@@ -25,10 +23,6 @@ export class CreateProcedureCase {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
-    const user = await this.userRepository.getUserById(procedureDto.user);
-    if (!user) {
-      throw new HttpException('User not found', HttpStatus.NOT_FOUND);
-    }
 
     const staff = await this.staffRepository.getStaffById(procedureDto.staff);
     if (!staff) {
@@ -63,7 +57,6 @@ export class CreateProcedureCase {
     const procedure = await this.procedureRepository.createProcedures({
       ...procedureDto,
       department: department.id,
-      user: user?.id,
       staff: staff.id,
       subdepartment: subdepartment.id,
     });
