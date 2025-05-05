@@ -19,8 +19,6 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       ...procedures,
       department: { id: procedures.department },
       subdepartment: { id: procedures.subdepartment },
-      user: { id: procedures.user },
-      staff: { id: procedures.staff },
     });
     return this.proceduresRepository.save(prodecuresEntity);
   }
@@ -59,17 +57,16 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
     const updatedData = {
       title: procedureDto.title ?? procedure.title,
       description: procedureDto.description ?? procedure.description,
-      status: procedureDto.status ?? procedure.status,
+      priority: procedureDto.priority ?? procedure.priority,
+      availability: procedureDto.availability ?? procedure.availability,
+      cost: procedureDto.cost ?? procedure.cost,
       requiredFiles: procedureDto.requiredFiles ?? procedure?.requiredFiles,
-      uploadedFiles: procedureDto.uploadedFiles ?? procedure?.uploadedFiles,
       department: procedureDto.department
         ? { id: procedureDto.department }
         : procedure.department,
       subdepartment: procedureDto.subdepartment
         ? { id: procedureDto.subdepartment }
         : procedure.subdepartment,
-      user: procedureDto.user ? { id: procedureDto.user } : procedure.user,
-      staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
     };
 
     await this.proceduresRepository.update(id, updatedData);

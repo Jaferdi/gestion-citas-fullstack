@@ -85,8 +85,6 @@ export class StaffEntity {
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
 
-  @OneToMany(() => ProceduresEntity, (procedures) => procedures.staff,{ onDelete: 'CASCADE' })
-  procedures: ProceduresEntity[];
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
   appointments: AppointmentEntity[];

@@ -10,8 +10,6 @@ import {
 } from 'typeorm';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
-import { UsersEntity } from 'src/users/domain/entities/user.entity';
-import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 
 @Entity('procedures')
