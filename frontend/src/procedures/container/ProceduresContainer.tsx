@@ -169,7 +169,9 @@ export default function ProceduresContainer() {
       ...procedures,
       department: departmentId,
       subdepartment: subdepartmentId,
+      cost: procedures.cost ?? 0,
     });
+    console.log("Editing procedure:", procedures);
   };
 
   const handleCancelAction = (): void => {
@@ -234,8 +236,6 @@ export default function ProceduresContainer() {
         ...prev,
         cost: Number(prev.cost),
       }));
-
-      console.log("Data being sent:", newEntity);
       handleSave();
       setVisible(false);
     }
@@ -269,6 +269,12 @@ export default function ProceduresContainer() {
               className="p-6 shadow-lg"
             >
               <div className="space-y-4">
+                <label
+                  htmlFor="title"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
+                  Title
+                </label>
                 <div>
                   <InputText
                     id="title"
@@ -278,7 +284,12 @@ export default function ProceduresContainer() {
                     onChange={handleChange}
                   />
                 </div>
-
+                <label
+                  htmlFor="description"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
+                  Description
+                </label>
                 <div>
                   <InputText
                     id="description"
@@ -314,7 +325,14 @@ export default function ProceduresContainer() {
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
                   />
                 </div>
-
+                    <div>
+                      <label
+                        htmlFor="cost"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                      >
+                        Cost
+                      </label>
+                    </div>
                 <div>
                   <InputNumber
                     id="cost"
@@ -339,34 +357,28 @@ export default function ProceduresContainer() {
                   >
                     Required Files
                   </label>
-                  <div className="p-input-filled">
+                    <div
+                    className="p-input-filled"
+                    >
                     <Chips
                       id="requiredFiles"
                       value={newEntity.requiredFiles}
                       onChange={(e) => {
-                        const cleanedValues = e.value
-                          ? e.value.map((v) => v.trim()).filter((v) => v !== "")
-                          : [];
+                      const cleanedValues = e.value
+                        ? e.value.map((v) => v.trim()).filter((v) => v !== "")
+                        : [];
 
-                        setNewEntity((prev) => ({
-                          ...prev,
-                          requiredFiles: cleanedValues,
-                        }));
+                      setNewEntity((prev) => ({
+                        ...prev,
+                        requiredFiles: cleanedValues,
+                      }));
                       }}
-                      placeholder="Add file name and press Enter"
-                      className="w-full p-chips-custom"
+                      className="w-full p-chips-custom boxShadowrounded-lg shadow-sm"
                       max={10}
-                      tooltip="Add documents required for this procedure"
-                      style={{
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
-                        borderRadius: "0.5rem",
-                        padding: "0.5rem",
-                        border: "1px solid #e5e7eb",
-                      }}
                       separator=","
                       allowDuplicate={false}
                     />
-                  </div>
+                    </div>
                   <small className="text-gray-500 mt-1 block">
                     Example: "ID Card", "Passport", "Birth Certificate" (press
                     Enter or comma after each)
