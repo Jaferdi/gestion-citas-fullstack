@@ -90,7 +90,6 @@ export default function ProceduresContainer() {
     try {
       await fetchProcedures(pageToLoad, 10);
       setCurrentPage(pageToLoad);
-      console.log("Procedures loaded:", procedureList);
     } catch (error) {
       console.error("Error fetching procedures:", error);
     }
@@ -100,8 +99,6 @@ export default function ProceduresContainer() {
     try {
       const data = await fetchDepartments();
       setDepartments(data);
-
-      console.log("Departments loaded:", data);
     } catch (error) {
       console.error("Error fetching departments:", error);
     }
@@ -169,9 +166,7 @@ export default function ProceduresContainer() {
       ...procedures,
       department: departmentId,
       subdepartment: subdepartmentId,
-      cost: procedures.cost ?? 0,
     });
-    console.log("Editing procedure:", procedures);
   };
 
   const handleCancelAction = (): void => {
