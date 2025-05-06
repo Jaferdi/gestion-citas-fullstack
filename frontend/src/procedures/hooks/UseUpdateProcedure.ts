@@ -5,7 +5,7 @@ export const useUpdateProcedure = () => {
   const updateProcedure = async (procedure: Procedures) => {
     try {
       const procedureData = {
-        name: procedure.title,
+        title: procedure.title,
         description: procedure.description,
         requiredFiles: procedure.requiredFiles,
         priority: procedure.priority,
