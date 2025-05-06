@@ -5,12 +5,11 @@ export const useAddProcedures = () => {
   const addProcedures = async (procedures: Procedures) => {
     try {
       const proceduresData = {
-        name: procedures.title,
+        title: procedures.title,
         description: procedures.description,
         requiredFiles: procedures.requiredFiles,
         priority: procedures.priority,
-        cost: procedures.cost,
-        availability: procedures.availability,
+        cost: Number(procedures.cost),
         subdepartment: procedures.subdepartment,
         department: procedures.department,
       };

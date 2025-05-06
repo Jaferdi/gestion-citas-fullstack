@@ -15,12 +15,12 @@ import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
-import { useGetAllSubSubdepartment } from "@/subdepartments/hooks/useGetAllSubDepartments";
 import Card from "@/shared/components/Card/Card";
 import { Chips } from "primereact/chips";
 import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
+import { InputNumber } from "primereact/inputnumber";
 
 export default function ProceduresContainer() {
   const { fetchProcedures, procedureList, loading, total } =
@@ -29,7 +29,6 @@ export default function ProceduresContainer() {
   const { addProcedures } = useAddProcedures();
   const { updateProcedure } = useUpdateProcedure();
   const { fetchDepartments } = useGetAllDepartments();
-  const { fetchSubdepartments } = useGetAllSubSubdepartment();
 
   const {
     newEntity,
@@ -49,12 +48,10 @@ export default function ProceduresContainer() {
       description: "",
       requiredFiles: [],
       priority: "",
-      cost: "",
+      cost: 0,
       availability: "",
       department: 0,
       subdepartment: 0,
-      createdAt: "",
-      updatedAt: "",
     },
     async () => {
       await loadProcedures();
@@ -69,12 +66,10 @@ export default function ProceduresContainer() {
         description: "",
         requiredFiles: [],
         priority: "",
-        cost: "",
+        cost: 0,
         availability: "",
         department: 0,
         subdepartment: 0,
-        createdAt: "",
-        updatedAt: "",
       });
     }
   );
@@ -82,10 +77,13 @@ export default function ProceduresContainer() {
   const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
     []
   );
+
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
-  const [subDepartment, setSubDepartment] = useState<SubDepartment[]>([]);
+  const [filteredSubDepartments, setFilteredSubDepartments] = useState<
+    SubDepartment[]
+  >([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const loadProcedures = async (pageToLoad: number = 1) => {
@@ -108,20 +106,10 @@ export default function ProceduresContainer() {
       console.error("Error fetching departments:", error);
     }
   };
-  const loadSubDepartments = async () => {
-    try {
-      const data = await fetchSubdepartments();
-      setSubDepartment(data);
-      console.log("SubDepartments loaded:", data);
-    } catch (error) {
-      console.error("Error fetching subdepartments:", error);
-    }
-  };
 
   useEffect(() => {
     loadProcedures(1);
     loadDepartments();
-    loadSubDepartments();
   }, []);
 
   useEffect(() => {
@@ -192,10 +180,14 @@ export default function ProceduresContainer() {
     setNewEntity((prev) => ({
       ...prev,
       department: e.value,
+      subdepartment: 0,
     }));
+    const selectedDepartment = departments.find((dep) => dep.id === e.value);
+
+    setFilteredSubDepartments(selectedDepartment?.subdepartments || []);
+
     console.log("Selected department ID:", e.value);
   };
-
   const departmentOptionTemplate = (option: Department) => {
     return (
       <div className="flex align-items-center">
@@ -219,6 +211,35 @@ export default function ProceduresContainer() {
       </div>
     );
   };
+
+  const validateForm = () => {
+    if (
+      !newEntity.title ||
+      !newEntity.description ||
+      !newEntity.department ||
+      !newEntity.subdepartment
+    ) {
+      Swal.fire({
+        title: "Missing Information",
+        text: "Please fill in all required fields",
+        icon: "warning",
+      });
+      return false;
+    }
+    return true;
+  };
+  const handleSaveWithValidation: () => void = () => {
+    if (validateForm()) {
+      setNewEntity((prev) => ({
+        ...prev,
+        cost: Number(prev.cost),
+      }));
+
+      console.log("Data being sent:", newEntity);
+      handleSave();
+      setVisible(false);
+    }
+  };
   return (
     <div>
       <div className="flex justify-between mb-4">
@@ -234,12 +255,9 @@ export default function ProceduresContainer() {
               description: "",
               requiredFiles: [],
               priority: "",
-              cost: "",
-              availability: "",
+              cost: 0,
               department: 0,
               subdepartment: 0,
-              createdAt: "",
-              updatedAt: "",
             });
           }}
           className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
@@ -272,22 +290,46 @@ export default function ProceduresContainer() {
                 </div>
 
                 <div>
-                  <InputText
+                  <label
+                    htmlFor="priority"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Priority
+                  </label>
+                  <Dropdown
                     id="priority"
-                    placeholder="Priority"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={newEntity.priority}
-                    onChange={handleChange}
+                    options={[
+                      { label: "Low", value: "low" },
+                      { label: "Medium", value: "medium" },
+                      { label: "High", value: "high" },
+                    ]}
+                    onChange={(e) =>
+                      setNewEntity((prev) => ({
+                        ...prev,
+                        priority: e.value,
+                      }))
+                    }
+                    placeholder="Select Priority"
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <InputText
+                  <InputNumber
                     id="cost"
                     placeholder="Cost"
                     className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={newEntity.cost}
-                    onChange={handleChange}
+                    onValueChange={(e) => {
+                      setNewEntity((prev) => ({
+                        ...prev,
+                        cost: e.value ?? 0,
+                      }));
+                    }}
+                    mode="decimal"
+                    minFractionDigits={2}
+                    maxFractionDigits={2}
                   />
                 </div>
                 <div className="mb-3">
@@ -302,11 +344,10 @@ export default function ProceduresContainer() {
                       id="requiredFiles"
                       value={newEntity.requiredFiles}
                       onChange={(e) => {
-                        // Trim values and filter out empty strings
-                        const cleanedValues = e.value 
-                          ? e.value.map(v => v.trim()).filter(v => v !== '')
+                        const cleanedValues = e.value
+                          ? e.value.map((v) => v.trim()).filter((v) => v !== "")
                           : [];
-                        
+
                         setNewEntity((prev) => ({
                           ...prev,
                           requiredFiles: cleanedValues,
@@ -327,20 +368,10 @@ export default function ProceduresContainer() {
                     />
                   </div>
                   <small className="text-gray-500 mt-1 block">
-                    Example: "ID Card", "Passport", "Birth Certificate" (press Enter or comma after each)
+                    Example: "ID Card", "Passport", "Birth Certificate" (press
+                    Enter or comma after each)
                   </small>
                 </div>
-
-                <div>
-                  <InputText
-                    id="availability"
-                    placeholder="Availability"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.availability}
-                    onChange={handleChange}
-                  />
-                </div>
-
                 <div>
                   <label
                     htmlFor="department"
@@ -371,7 +402,7 @@ export default function ProceduresContainer() {
                   <Dropdown
                     id="subdepartment"
                     value={newEntity.subdepartment}
-                    options={subDepartment}
+                    options={filteredSubDepartments}
                     onChange={handleSubDepartmentChange}
                     optionLabel="name"
                     optionValue="id"
@@ -392,7 +423,9 @@ export default function ProceduresContainer() {
                           await handleUpdate();
                           setVisible(false);
                         }
-                      : handleSave
+                      : async () => {
+                          handleSaveWithValidation();
+                        }
                   }
                   className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
                 />
@@ -420,64 +453,56 @@ export default function ProceduresContainer() {
             />
           </div>
         ) : (
-          <>
-            <DataTable
-              value={filteredProcedures}
-              paginator
-              rows={10}
-              paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
-              lazy
-              totalRecords={total}
-              first={(currentPage - 1) * 10}
-              onPage={(e) => {
-                console.log("Page event:", e);
-                const newPage = Math.floor(e.first / e.rows) + 1;
-                console.log("Navigating to page:", newPage);
-                loadProcedures(newPage);
-              }}
-            >
-              <Column field="id" header="ID" sortable></Column>
-              <Column field="title" header="Title" sortable></Column>
-              <Column
-                field="description"
-                header="Description"
-                sortable
-              ></Column>
-              <Column field="priority" header="Priority" sortable></Column>
-              <Column field="cost" header="Cost" sortable></Column>
-              <Column
-                field="availability"
-                header="Availability"
-                sortable
-              ></Column>
-              <Column
-                field="department.name"
-                header="Department"
-                body={(rowData) => rowData.department?.name}
-              />
-              <Column
-                field="subdepartment.name"
-                header="Subdepartment"
-                body={(rowData) => rowData.subdepartment?.name}
-              />
-              <Column
-                field="actions"
-                header="Actions"
-                body={(rowData) => (
-                  <>
-                    <CustomButton
-                      icon="pi pi-pencil"
-                      onClick={() => handleEdit(rowData)}
-                    />
-                    <CustomButton
-                      icon="pi pi-trash"
-                      onClick={() => confirmDelete(rowData.id)}
-                    />
-                  </>
-                )}
-              ></Column>
-            </DataTable>
-          </>
+          <DataTable
+            value={filteredProcedures}
+            paginator
+            rows={10}
+            paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+            lazy
+            totalRecords={total}
+            first={(currentPage - 1) * 10}
+            onPage={(e) => {
+              const newPage = Math.floor(e.first / e.rows) + 1;
+              loadProcedures(newPage);
+            }}
+          >
+            <Column field="id" header="ID" sortable></Column>
+            <Column field="title" header="Title" sortable></Column>
+            <Column field="description" header="Description" sortable></Column>
+            <Column field="priority" header="Priority" sortable></Column>
+            <Column field="cost" header="Cost" sortable></Column>
+            <Column
+              field="availability"
+              header="Availability"
+              sortable
+            ></Column>
+            <Column
+              field="department.name"
+              header="Department"
+              body={(rowData) => rowData.department?.name}
+            />
+            <Column
+              field="subdepartment.name"
+              header="Subdepartment"
+              body={(rowData) => rowData.subdepartment?.name}
+            />
+            <Column
+              field="actions"
+              header="Actions"
+              body={(rowData) => (
+                <>
+                  <CustomButton
+                    icon="pi pi-pencil"
+                    onClick={() => handleEdit(rowData)}
+                  />
+                  <CustomButton
+                    icon="pi pi-trash"
+                    onClick={() => confirmDelete(rowData.id)}
+                  />
+                </>
+              )}
+            ></Column>
+          </DataTable>
         )}
       </div>
     </div>

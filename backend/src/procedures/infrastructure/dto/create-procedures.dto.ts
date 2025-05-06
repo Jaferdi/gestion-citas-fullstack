@@ -47,7 +47,7 @@ export class CreateProcedureDto {
     description: 'Cost of the procedure',
   })
   @IsOptional()
-  @IsDecimal({ decimal_digits: '2' })
+  @IsNumber()
   cost: number;
 
   @ApiProperty({ example: 1, description: 'Department ID' })
