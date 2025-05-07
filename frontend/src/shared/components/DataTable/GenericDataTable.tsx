@@ -1,5 +1,5 @@
 // src/shared/components/DataTable/GenericDataTable.tsx
-import React from "react";
+import React, { useState } from "react";
 import { DataTable, DataTableValue } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { ProgressSpinner } from "primereact/progressspinner";
@@ -22,6 +22,8 @@ interface GenericDataTableProps<T extends DataTableValue> {
   paginatorTemplate?: string;
   lazy?: boolean;
   className?: string;
+  expandable?: boolean;
+  expansionTemplate?: (data: T) => React.ReactNode;
 }
 
 function GenericDataTable<T extends DataTableValue>({
@@ -35,7 +37,10 @@ function GenericDataTable<T extends DataTableValue>({
   paginatorTemplate = "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
   lazy = true,
   className = "",
+  expandable = false,
+  expansionTemplate,
 }: GenericDataTableProps<T>) {
+  const [expandedRows, setExpandedRows] = useState<any>(null);
   return (
     <div className={`card ${className}`}>
       {loading ? (
@@ -60,7 +65,11 @@ function GenericDataTable<T extends DataTableValue>({
             const newPage = Math.floor(e.first / e.rows) + 1;
             onPageChange(newPage);
           }}
+          expandedRows={expandable ? expandedRows : undefined}
+          onRowToggle={expandable ? (e) => setExpandedRows(e.data) : undefined}
+          rowExpansionTemplate={expandable && expansionTemplate ? expansionTemplate : undefined}
         >
+          {expandable && <Column expander style={{ width: '3em' }} />}
           {columns.map((col, i) => (
             <Column
               key={i}

@@ -1,3 +1,7 @@
+import { Department } from "./DepartmentEntity";
+import { Room } from "./RoomEntity";
+import { SubDepartment } from "./SubdepartmentEntity";
+
 export interface Staff {
   id: string;
   name: string;
@@ -9,7 +13,7 @@ export interface Staff {
   startTime: string;
   endTime: string;
   workDays: string[];
-  department?: number;
-  subdepartment?: number;
-  rooms?: number[];
+  department?: number | Department;
+  subdepartment?: number | SubDepartment;
+  rooms?: number[] | Room;
 }
