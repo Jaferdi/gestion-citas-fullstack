@@ -1,12 +1,11 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useGetPaginatedProcedure } from "../hooks/useGetPaginatedProcedures";
 import { useDeleteProcedure } from "../hooks/UseDeleteProcedure";
 import { useAddProcedures } from "../hooks/UseAddProcedure";
 import { useUpdateProcedure } from "../hooks/UseUpdateProcedure";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
-import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
@@ -14,20 +13,17 @@ import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
 import Card from "@/shared/components/Card/Card";
-import { Chips } from "primereact/chips";
-import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
-import { InputNumber } from "primereact/inputnumber";
+import { DropdownChangeEvent } from "primereact/dropdown";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
-import {
-  departmentOptionTemplate,
-  subDepartmentOptionTemplate,
-} from "@/shared/templates/OptionTemplates";
 import GenericDataTable, {
   ColumnConfig,
 } from "@/shared/components/DataTable/GenericDataTable";
 import { useSearch } from "@/shared/hooks/UseSearch";
-
+import FormActions from "@/shared/components/FormActions/FormActions";
+import ProcedureForm from "../components/ProceduresForm";
+import { Toast } from "primereact/toast";
 export default function ProceduresContainer() {
+  const toast = useRef<Toast>(null);
   const { fetchProcedures, procedureList, loading, total } =
     useGetPaginatedProcedure();
   const { deleteProcedure } = useDeleteProcedure();
@@ -57,16 +53,7 @@ export default function ProceduresContainer() {
     addProcedures,
     deleteProcedure,
     updateProcedure,
-    initialState,
-    async () => {
-      await loadProcedures();
-      setVisible(false);
-    },
-    async () => {
-      setVisible(false);
-      setIsEditing(false);
-      setNewEntity(initialState);
-    }
+    initialState
   );
 
   const [visible, setVisible] = useState(false);
@@ -83,6 +70,11 @@ export default function ProceduresContainer() {
       setCurrentPage(pageToLoad);
     } catch (error) {
       console.error("Error fetching procedures:", error);
+      toast.current?.show({
+        severity: "error",
+        summary: "Error",
+        detail: "Failed to load procedures. Please try again.",
+      });
     }
   };
 
@@ -100,11 +92,15 @@ export default function ProceduresContainer() {
     loadDepartments();
   }, []);
 
-
-  const { filteredItems, handleSearch } = useSearch<Procedures>(
-    procedureList,
-    ["title", "description", "priority", "cost", "availability", "department", "subdepartment"]
-  );
+  const { filteredItems, handleSearch } = useSearch<Procedures>(procedureList, [
+    "title",
+    "description",
+    "priority",
+    "cost",
+    "availability",
+    "department",
+    "subdepartment",
+  ]);
 
   const { confirmDelete } = useConfirmDelete(
     handleDelete,
@@ -217,182 +213,21 @@ export default function ProceduresContainer() {
               title={isEditing ? "Edit Procedure" : "Add New Procedure"}
               className="p-6 shadow-lg"
             >
-              <div className="space-y-4">
-                <label
-                  htmlFor="title"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Title
-                </label>
-                <div>
-                  <InputText
-                    id="title"
-                    placeholder="Procedure Title"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.title}
-                    onChange={handleChange}
-                  />
-                </div>
-                <label
-                  htmlFor="description"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Description
-                </label>
-                <div>
-                  <InputText
-                    id="description"
-                    placeholder="Description"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.description}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="priority"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Priority
-                  </label>
-                  <Dropdown
-                    id="priority"
-                    value={newEntity.priority}
-                    options={[
-                      { label: "Low", value: "low" },
-                      { label: "Medium", value: "medium" },
-                      { label: "High", value: "high" },
-                    ]}
-                    onChange={(e) =>
-                      setNewEntity((prev) => ({
-                        ...prev,
-                        priority: e.value,
-                      }))
-                    }
-                    placeholder="Select Priority"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="cost"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Cost
-                  </label>
-                </div>
-                <div>
-                  <InputNumber
-                    id="cost"
-                    placeholder="Cost"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.cost}
-                    onValueChange={(e) => {
-                      setNewEntity((prev) => ({
-                        ...prev,
-                        cost: e.value ?? 0,
-                      }));
-                    }}
-                    mode="decimal"
-                    minFractionDigits={2}
-                    maxFractionDigits={2}
-                  />
-                </div>
-                <div className="mb-3">
-                  <label
-                    htmlFor="requiredFiles"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Required Files
-                  </label>
-                  <div className="p-input-filled">
-                    <Chips
-                      id="requiredFiles"
-                      value={newEntity.requiredFiles}
-                      onChange={(e) => {
-                        const cleanedValues = e.value
-                          ? e.value.map((v) => v.trim()).filter((v) => v !== "")
-                          : [];
-
-                        setNewEntity((prev) => ({
-                          ...prev,
-                          requiredFiles: cleanedValues,
-                        }));
-                      }}
-                      className="w-full p-chips-custom boxShadowrounded-lg shadow-sm"
-                      max={10}
-                      separator=","
-                      allowDuplicate={false}
-                    />
-                  </div>
-                  <small className="text-gray-500 mt-1 block">
-                    Example: "ID Card", "Passport", "Birth Certificate" (press
-                    Enter or comma after each)
-                  </small>
-                </div>
-                <div>
-                  <label
-                    htmlFor="department"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Department
-                  </label>
-                  <Dropdown
-                    id="department"
-                    value={newEntity.department}
-                    options={departments}
-                    onChange={handleDepartmentChange}
-                    optionLabel="name"
-                    optionValue="id"
-                    placeholder="Select a Department"
-                    itemTemplate={departmentOptionTemplate}
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subdepartment"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Subdepartment
-                  </label>
-                  <Dropdown
-                    id="subdepartment"
-                    value={newEntity.subdepartment}
-                    options={filteredSubDepartments}
-                    onChange={handleSubDepartmentChange}
-                    optionLabel="name"
-                    optionValue="id"
-                    placeholder="Select a Subdepartment"
-                    itemTemplate={subDepartmentOptionTemplate}
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
-                  />
-                </div>
-              </div>
-
+              <ProcedureForm
+                newEntity={newEntity}
+                setNewEntity={setNewEntity}
+                handleChange={handleChange}
+                departments={departments}
+                filteredSubDepartments={filteredSubDepartments}
+                handleDepartmentChange={handleDepartmentChange}
+                handleSubDepartmentChange={handleSubDepartmentChange}
+              />
               <div className="flex justify-end gap-4 mt-6">
-                <CustomButton
-                  label={isEditing ? "Update" : "Save"}
-                  icon="pi pi-check"
-                  onClick={
-                    isEditing
-                      ? async () => {
-                          await handleUpdate();
-                          setVisible(false);
-                        }
-                      : async () => {
-                          handleSave();
-                        }
-                  }
-                  className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
-                />
-                <CustomButton
-                  label="Cancel"
-                  icon="pi pi-times"
-                  onClick={handleCancelAction}
-                  className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
+                <FormActions
+                  isEditing={isEditing}
+                  onSave={handleSave}
+                  onUpdate={handleUpdate}
+                  onCancel={handleCancelAction}
                 />
               </div>
             </Card>

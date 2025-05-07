@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect , useRef } from "react";
 import { useGetUsers } from "../hooks/UseGetUsers";
 import { useDeleteUsers } from "../hooks/UseDeleteUsers";
 import { useAddusers } from "../hooks/UseAddUsers";
@@ -17,8 +17,9 @@ import GenericDataTable, {
 import { useSearch } from "@/shared/hooks/UseSearch";
 import UserForm from "../components/UseForm";
 import FormActions from "@/shared/components/FormActions/FormActions";
-
+import { Toast } from "primereact/toast";
 export default function UsersContainer() {
+  const toast = useRef<Toast>(null);
   const {
     fetchUsers,
     users,
@@ -50,15 +51,6 @@ export default function UsersContainer() {
     deleteUsers,
     updateUsers,
     initialUsers,
-    async () => {
-      await loadUsers();
-      setVisible(false);
-    },
-    async () => {
-      setVisible(false);
-      setIsEditing(false);
-      setNewEntity(initialUsers);
-    }
   );
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -70,6 +62,7 @@ export default function UsersContainer() {
       setCurrentPage(pageToLoad);
     } catch (error) {
       console.error("Error fetching users:", error);
+      toast.current?.show({severity: 'error', summary: 'Error', detail: "Failed to load users. Please try again."});
     }
   };
 
