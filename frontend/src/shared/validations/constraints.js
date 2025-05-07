@@ -35,6 +35,30 @@ export const constraints = {
             message: 'can only contain letters, numbers, and spaces'
         }
     },
+    title : {
+        presence: { presence:true, message: '^Title is required' },
+        length: {
+            minimum: 2, 
+            maximum: 50, 
+            message: 'must be between 2 and 50 characters'
+        },
+        format: {
+            pattern: '^[a-zA-Z0-9 ]+$',
+            message: 'can only contain letters, numbers, and spaces'
+        }
+    },
+
+    cost : {
+        presence: { presence:true, message: '^Cost is required' },
+        numericality: {
+            greaterThan: 0,
+            message: 'must be a positive number'
+        },
+        format : {
+            pattern: '^[0-9]+$',
+            message: 'can only contain digits'
+        }
+    },
     email: {
         presence: { presence:true, message: '^Email is required' },
         email: { message: '^Email is not valid' },
@@ -111,10 +135,9 @@ export const constraints = {
     },
     postalCode: {
         presence: { presence:true, message: '^Postal code is required' },
-        length: {
-            minimum: 5, 
-            maximum: 10, 
-            message: 'must be between 5 and 10 characters'
+        numericality: {
+            greaterThan: 0,
+            message: 'must be a positive number'
         },
         format : {
             pattern: '^[0-9]+$',
@@ -136,10 +159,9 @@ export const constraints = {
 
     floor: {
         presence: { presence:true, message: '^Floor is required' },
-        length: {
-            minimum: 1, 
-            maximum: 10, 
-            message: 'must be between 1 and 10 characters'
+        numericality: {
+            greaterThanOrEqualTo: 0,
+            message: 'must be a positive number or zero'
         },
         format : {
             pattern: '^[a-zA-Z0-9 ]+$',

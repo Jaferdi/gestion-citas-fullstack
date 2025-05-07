@@ -22,6 +22,7 @@ import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import GenericDataTable from "@/shared/components/DataTable/GenericDataTable";
 import StaffForm from "../components/StaffForm";
+import { error } from "console";
 
 export default function StaffContainer() {
   const { fetchStaff, staffList, loading, total } = useGetStaff();
@@ -53,6 +54,7 @@ export default function StaffContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors,
   } = useEntityActions<Staff>(addStaff, deleteStaff, updateStaff, initialStaff);
 
   const [visible, setVisible] = useState(false);
@@ -252,6 +254,7 @@ export default function StaffContainer() {
                 handleSubDepartmentChange={handleSubDepartmentChange}
                 handleRoomChange={handleRoomChange}
                 setNewEntity={setNewEntity}
+                errors={errors}
               />
 
               <div className="flex justify-end gap-4 mt-6">

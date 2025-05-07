@@ -45,6 +45,7 @@ export default function OfficesContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors,
   } = useEntityActions<Office>(
     addOffice,
     deleteOffice,
@@ -167,7 +168,7 @@ export default function OfficesContainer() {
                 locations={locations}
                 departments={departmentList}
                 setNewEntity={setNewEntity}
-                error={error ?? undefined}
+                errors={errors}
               />
 
               <div className="flex justify-end gap-4 mt-6">

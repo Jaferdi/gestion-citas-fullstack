@@ -19,6 +19,7 @@ import GenericDataTable, {
   ColumnConfig,
 } from "@/shared/components/DataTable/GenericDataTable";
 import RoomForm from "../components/RoomForm";
+import { error } from "console";
 export default function RoomContainer() {
   const { fetchRooms, roomsList, loading, total } = useGetRoomPaginated();
   const { deleteRoom } = useDeleteRoom();
@@ -39,6 +40,7 @@ export default function RoomContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors,
   } = useEntityActions<Room>(addRoom, deleteRoom, updateRoom, initialRoom);
 
   const [visible, setVisible] = useState(false);
@@ -150,6 +152,7 @@ export default function RoomContainer() {
                 handleChange={handleChange}
                 locations={location}
                 setNewEntity={setNewEntity}
+                errors={errors}
               />
 
               <div className="flex justify-end gap-4 mt-6">

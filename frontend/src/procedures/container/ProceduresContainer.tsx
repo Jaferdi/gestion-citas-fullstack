@@ -22,6 +22,7 @@ import { useSearch } from "@/shared/hooks/UseSearch";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import ProcedureForm from "../components/ProceduresForm";
 import { Toast } from "primereact/toast";
+import { error } from "console";
 export default function ProceduresContainer() {
   const toast = useRef<Toast>(null);
   const { fetchProcedures, procedureList, loading, total } =
@@ -49,6 +50,7 @@ export default function ProceduresContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors,
   } = useEntityActions<Procedures>(
     addProcedures,
     deleteProcedure,
@@ -221,6 +223,7 @@ export default function ProceduresContainer() {
                 filteredSubDepartments={filteredSubDepartments}
                 handleDepartmentChange={handleDepartmentChange}
                 handleSubDepartmentChange={handleSubDepartmentChange}
+                errors={errors}
               />
               <div className="flex justify-end gap-4 mt-6">
                 <FormActions

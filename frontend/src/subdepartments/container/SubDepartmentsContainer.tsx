@@ -42,6 +42,7 @@ export default function SubDepartmentsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors
   } = useEntityActions<SubDepartment>(
     addSubDepartment,
     deleteSubDepartment,
@@ -164,6 +165,7 @@ export default function SubDepartmentsContainer() {
                 handleChange={handleChange}
                 handleDepartmentChange={handleDepartmentChange}
                 departments={departments}
+                errors={errors}
               />
               <div className="flex justify-end gap-4 mt-6">
                 <FormActions

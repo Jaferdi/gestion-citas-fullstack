@@ -11,6 +11,7 @@ interface SubDepartmentFormProps {
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleDepartmentChange: (e: DropdownChangeEvent) => void;
   departments: Department[];
+  errors?: Record<string, string[]>; 
 }
 
 const SubDepartmentForm: React.FC<SubDepartmentFormProps> = ({
@@ -18,6 +19,7 @@ const SubDepartmentForm: React.FC<SubDepartmentFormProps> = ({
   handleChange,
   handleDepartmentChange,
   departments,
+  errors = {},
 }) => {
   return (
     <div className="space-y-4">
@@ -35,6 +37,10 @@ const SubDepartmentForm: React.FC<SubDepartmentFormProps> = ({
           value={newEntity.name}
           onChange={handleChange}
         />
+         {errors.name && errors.name.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
+
       </div>
 
       <div>
@@ -51,6 +57,9 @@ const SubDepartmentForm: React.FC<SubDepartmentFormProps> = ({
           value={newEntity.description}
           onChange={handleChange}
         />
+          {errors.description && errors.description.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          ))}
       </div>
 
       <div>
@@ -67,6 +76,9 @@ const SubDepartmentForm: React.FC<SubDepartmentFormProps> = ({
           value={newEntity.phoneNumber}
           onChange={handleChange}
         />
+          {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          ))}
       </div>
       <div>
         <label

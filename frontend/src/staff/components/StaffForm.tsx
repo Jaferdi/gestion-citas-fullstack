@@ -22,6 +22,7 @@ interface StaffFormProps {
   handleSubDepartmentChange: (e: DropdownChangeEvent) => void;
   handleRoomChange: (e: DropdownChangeEvent) => void;
   setNewEntity: React.Dispatch<React.SetStateAction<Staff>>;
+  errors?: Record<string, string[]>; // Optional errors prop for validation messages
 }
 
 const StaffForm: React.FC<StaffFormProps> = ({
@@ -34,6 +35,7 @@ const StaffForm: React.FC<StaffFormProps> = ({
   handleSubDepartmentChange,
   handleRoomChange,
   setNewEntity,
+  errors = {}, 
 }) => {
   const formatTime = (date: Date) => {
     if (date instanceof Date && !isNaN(date.getTime())) {
@@ -56,6 +58,9 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.name}
           onChange={handleChange}
         />
+         {errors.name && errors.name.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -66,6 +71,9 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.position}
           onChange={handleChange}
         />
+          {errors.position && errors.position.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          ))}
       </div>
 
       <div>
@@ -76,6 +84,9 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.email}
           onChange={handleChange}
         />
+          {errors.email && errors.email.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          ))}
       </div>
 
       <div>
@@ -87,6 +98,9 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.password}
           onChange={handleChange}
         />
+          {errors.password && errors.password.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          ))}
       </div>
 
       <div>
@@ -97,6 +111,9 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.phoneNumber}
           onChange={handleChange}
         />
+        {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -145,6 +162,7 @@ const StaffForm: React.FC<StaffFormProps> = ({
         timeOnly
         className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
       />
+          
 
       <div>
         <label

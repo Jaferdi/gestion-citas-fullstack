@@ -9,6 +9,7 @@ interface RoomFormProps {
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   locations: Location[];
   setNewEntity: React.Dispatch<React.SetStateAction<Room>>;
+  errors?: Record<string, string[]>;
 }
 
 const RoomForm: React.FC<RoomFormProps> = ({
@@ -16,6 +17,7 @@ const RoomForm: React.FC<RoomFormProps> = ({
   handleChange,
   locations,
   setNewEntity,
+  errors={},
 }) => {
   return (
     <div className="space-y-4">
@@ -33,6 +35,9 @@ const RoomForm: React.FC<RoomFormProps> = ({
           value={newEntity.name || ""}
           onChange={handleChange}
         />
+         {errors.name && errors.name.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -49,6 +54,9 @@ const RoomForm: React.FC<RoomFormProps> = ({
           value={newEntity.address || ""}
           onChange={handleChange}
         />
+        {errors.address && errors.address.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
       
       <div>

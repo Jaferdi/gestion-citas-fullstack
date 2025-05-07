@@ -11,7 +11,7 @@ interface OfficeFormProps {
   locations: Location[];
   departments: Department[];
   setNewEntity: React.Dispatch<React.SetStateAction<Office>>;
-  error?: string;
+  errors?: Record<string, string[]>; // Optional errors prop
 }
 
 const OfficeForm: React.FC<OfficeFormProps> = ({
@@ -20,7 +20,7 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
   locations,
   departments,
   setNewEntity,
-  error,
+  errors = {},
 }) => {
   return (
     <div className="space-y-4">
@@ -38,6 +38,9 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
           value={newEntity.name || ""}
           onChange={handleChange}
         />
+         {errors.name && errors.name.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -54,6 +57,9 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
           value={newEntity.description || ""}
           onChange={handleChange}
         />
+        {errors.description && errors.description.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -70,6 +76,9 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
           value={newEntity.phone || ""}
           onChange={handleChange}
         />
+        {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -86,6 +95,9 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
           value={newEntity.floor || ""}
           onChange={handleChange}
         />
+        {errors.floor && errors.floor.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -95,7 +107,6 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
         >
           Location
         </label>
-        {error && <div className="text-red-500 text-sm mb-1">{error}</div>}
         <Dropdown
           id="location"
           value={newEntity.location}
@@ -120,7 +131,6 @@ const OfficeForm: React.FC<OfficeFormProps> = ({
         >
           Department
         </label>
-        {error && <div className="text-red-500 text-sm mb-1">{error}</div>}
         <Dropdown
           id="department"
           value={newEntity.department}

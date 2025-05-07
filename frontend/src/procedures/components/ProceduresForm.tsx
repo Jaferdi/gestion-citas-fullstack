@@ -20,6 +20,7 @@ interface ProcedureFormProps {
   filteredSubDepartments: SubDepartment[];
   handleDepartmentChange: (e: DropdownChangeEvent) => void;
   handleSubDepartmentChange: (e: DropdownChangeEvent) => void;
+  errors?: Record<string, string[]>; 
 }
 
 const ProcedureForm: React.FC<ProcedureFormProps> = ({
@@ -30,6 +31,7 @@ const ProcedureForm: React.FC<ProcedureFormProps> = ({
   filteredSubDepartments,
   handleDepartmentChange,
   handleSubDepartmentChange,
+  errors = {},
 }) => {
   return (
     <div className="space-y-4">
@@ -47,6 +49,9 @@ const ProcedureForm: React.FC<ProcedureFormProps> = ({
           value={newEntity.title}
           onChange={handleChange}
         />
+        {errors.title && errors.title.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> // Display all errors
+        ))}
       </div>
       
       <label
@@ -63,6 +68,9 @@ const ProcedureForm: React.FC<ProcedureFormProps> = ({
           value={newEntity.description}
           onChange={handleChange}
         />
+        {errors.description && errors.description.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> // Display all errors
+        ))}
       </div>
 
       <div>
@@ -115,6 +123,9 @@ const ProcedureForm: React.FC<ProcedureFormProps> = ({
           minFractionDigits={2}
           maxFractionDigits={2}
         />
+        {errors.cost && errors.cost.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> // Display all errors
+        ))}
       </div>
       
       <div className="mb-3">
