@@ -80,7 +80,7 @@ export default function SubDepartmentsContainer() {
     try {
       await fetchSubDepartments(pageToLoad, 10);
       setCurrentPage(pageToLoad);;
-      
+      console.log("SubDepartments loaded:", subDepartmentList);
     } catch (error) {
       console.error("Error fetching subdepartments:", error);
     }
