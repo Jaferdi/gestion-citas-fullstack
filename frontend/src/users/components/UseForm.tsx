@@ -7,12 +7,14 @@ interface UserFormProps {
   newEntity: UsersEntity;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   isEditing: boolean;
+  errors?: Record<string, string[]>; 
 }
 
 const UserForm: React.FC<UserFormProps> = ({
   newEntity,
   handleChange,
   isEditing,
+  errors = {},
 }) => {
   return (
     <div className="space-y-4">
@@ -30,6 +32,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.firstname}
           onChange={handleChange}
         />
+        {errors.firstname && errors.firstname.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -46,6 +51,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.lastname}
           onChange={handleChange}
         />
+         {errors.lastname && errors.lastname.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -62,6 +70,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.email}
           onChange={handleChange}
         />
+        {errors.email && errors.email.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -78,6 +89,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.phoneNumber}
           onChange={handleChange}
         />
+        {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -94,6 +108,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.dni}
           onChange={handleChange}
         />
+        {errors.dni && errors.dni.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -111,6 +128,9 @@ const UserForm: React.FC<UserFormProps> = ({
           value={newEntity.password}
           onChange={handleChange}
         />
+        {errors.password && errors.password.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
     </div>
   );

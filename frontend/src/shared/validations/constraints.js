@@ -11,6 +11,30 @@ export const constraints = {
             message: 'can only contain letters, numbers, and spaces'
         }
     },
+    firstname: {
+        presence: { presence:true, message: '^Firstname is required' },
+        length: {
+            minimum: 2, 
+            maximum: 50, 
+            message: 'must be between 2 and 50 characters'
+        },
+        format: {
+            pattern: '^[a-zA-Z0-9 ]+$',
+            message: 'can only contain letters, numbers, and spaces'
+        }
+    },
+    lastname: {
+        presence: { presence:true, message: '^Lastname is required' },
+        length: {
+            minimum: 2, 
+            maximum: 50, 
+            message: 'must be between 2 and 50 characters'
+        },
+        format: {
+            pattern: '^[a-zA-Z0-9 ]+$',
+            message: 'can only contain letters, numbers, and spaces'
+        }
+    },
     email: {
         presence: { presence:true, message: '^Email is required' },
         email: { message: '^Email is not valid' },

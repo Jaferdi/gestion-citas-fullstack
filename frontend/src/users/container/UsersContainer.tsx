@@ -18,6 +18,7 @@ import { useSearch } from "@/shared/hooks/UseSearch";
 import UserForm from "../components/UseForm";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import { Toast } from "primereact/toast";
+
 export default function UsersContainer() {
   const toast = useRef<Toast>(null);
   const {
@@ -46,6 +47,7 @@ export default function UsersContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors
   } = useEntityActions<UsersEntity>(
     addUsers,
     deleteUsers,
@@ -143,6 +145,7 @@ export default function UsersContainer() {
                 newEntity={newEntity}
                 handleChange={handleChange}
                 isEditing={isEditing}
+                errors={errors}
               />
               <FormActions
                 isEditing={isEditing}
