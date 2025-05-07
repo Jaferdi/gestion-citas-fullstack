@@ -171,9 +171,7 @@ export default function SubDepartmentsContainer() {
                   onSave={handleSave}
                   onUpdate={handleUpdate}
                   onCancel={handleCancelAction}
-                  saveLabel="Save"
-                  updateLabel="Update"
-                  cancelLabel="Cancel"
+                  closeModal={() => setVisible(false)}
                 />
               </div>
             </Card>

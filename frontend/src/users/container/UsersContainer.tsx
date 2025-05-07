@@ -149,6 +149,7 @@ export default function UsersContainer() {
                 onSave={handleSave}
                 onUpdate={handleUpdate}
                 onCancel={handleCancelAction}
+                closeModal={() => setVisible(false)}
               />
             </Card>
           </div>

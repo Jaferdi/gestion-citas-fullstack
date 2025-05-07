@@ -228,6 +228,7 @@ export default function ProceduresContainer() {
                   onSave={handleSave}
                   onUpdate={handleUpdate}
                   onCancel={handleCancelAction}
+                  closeModal={() => setVisible(false)}
                 />
               </div>
             </Card>
