@@ -26,7 +26,6 @@ import GenericDataTable, {
   ColumnConfig,
 } from "@/shared/components/DataTable/GenericDataTable";
 import { useSearch } from "@/shared/hooks/UseSearch";
-import { init } from "next/dist/compiled/webpack/webpack";
 
 export default function ProceduresContainer() {
   const { fetchProcedures, procedureList, loading, total } =

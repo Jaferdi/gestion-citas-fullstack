@@ -27,10 +27,8 @@ export function useSearch<T>(
             return value.toString().includes(query);
           } else if (typeof value === "object") {
             return Object.values(value).some(
-              (nestedValue) => 
-                nestedValue !== null && 
-                nestedValue !== undefined && 
-                nestedValue.toString().toLowerCase().includes(query.toLowerCase())
+              (objectvalue) => 
+                objectvalue?.toString().toLowerCase().includes(query.toLowerCase())
             );
           }
           return false;
