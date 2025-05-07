@@ -159,17 +159,14 @@ export default function UsersContainer() {
         <SearchComponent onSearch={handleSearch} />
       </div>
       <div className="card">
-        <GenericDataTable<UsersEntity>
+        <GenericDataTable
           data={filteredItems}
           columns={usersColumns}
           loading={fetchLoading}
           totalRecords={totalUsers}
           currentPage={currentPage}
           rowsPerPage={10}
-          onPageChange={(page) => {
-            loadUsers(page);
-            setCurrentPage(page);
-          }}
+          onPageChange={(page) => loadUsers(page)}
         />
       </div>
     </div>
