@@ -5,12 +5,16 @@ import { Location } from "@/domain/entities/LocationEntity";
 interface LocationFormProps {
   newEntity: Location;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  errors?: Record<string, string[]>; 
 }
 
 const LocationForm: React.FC<LocationFormProps> = ({
   newEntity,
   handleChange,
+  errors = {},
 }) => {
+
+  
   return (
     <div className="space-y-4">
       <div>
@@ -27,6 +31,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.name || ""}
           onChange={handleChange}
         />
+         {errors.name && (
+          <small className="text-red-500 block mt-1">{errors.name[0]}</small>
+        )}
       </div>
 
       <div>
@@ -43,6 +50,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.postalCode || ""}
           onChange={handleChange}
         />
+         {errors.postalCode && (
+          <small className="text-red-500 block mt-1">{errors.postalCode[0]}</small> //hacer foreach para mostrar todos los errores
+        )}
       </div>
 
       <div>
@@ -59,6 +69,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.autonomous_community || ""}
           onChange={handleChange}
         />
+          {errors.autonomous_community && (
+            <small className="text-red-500 block mt-1">{errors.autonomous_community[0]}</small>
+          )}
       </div>
     </div>
   );

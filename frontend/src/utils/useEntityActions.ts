@@ -1,5 +1,7 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
+import validate from "validate.js";
+import {constraints} from "@/shared/validations/constraints"
 
 export const useEntityActions = <T extends { id: string }>(
   addFn: (entity: T) => Promise<any>,
@@ -10,14 +12,38 @@ export const useEntityActions = <T extends { id: string }>(
   onCancel?: () => void
 ) => {
   const [newEntity, setNewEntity] = useState<T>(initialEntity);
+  const [errors, setErrors] = useState<Record<string, string[]>>({});
+
+
+  const validateEntity = (entity: T): boolean => {
+    const errors = constraints ? validate(entity, constraints) : null;
+    setErrors(errors ?? {});
+    return !errors;
+  };
+  
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
-    setNewEntity((prev) => ({ ...prev, [id]: value }));
+    const updatedEntity = { ...newEntity, [id]: value };
+    setNewEntity(updatedEntity);
+  
+    if (constraints?.[id as keyof typeof constraints]) {
+      const fieldErrors = validate({ [id]: value }, { [id]: constraints[id as keyof typeof constraints] });
+      setErrors(prev => {
+        const newErrors = { ...prev };
+        newErrors[id] = fieldErrors?.[id];
+        return newErrors;
+      });
+    }
   };
+  
 
   const handleSave = async () => {
     console.log("Trying to save:", newEntity);
+    if (!validateEntity(newEntity)) {
+      Swal.fire("Validation Error", "Please fix the form errors before saving", "error");
+      return; 
+    }
     try {
       await addFn(newEntity);
       Swal.fire("Success", "Entity created successfully", "success");
@@ -66,5 +92,7 @@ export const useEntityActions = <T extends { id: string }>(
     handleUpdate,
     handleDelete,
     handleCancel,
+    errors,
+    validateEntity,
   };
 };

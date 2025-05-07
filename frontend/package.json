@@ -24,6 +24,7 @@
     "react-dom": "^19.0.0",
     "sass": "^1.87.0",
     "sweetalert2": "^11.19.1",
+    "validate.js": "^0.13.1",
     "zustand": "^5.0.3"
   },
   "devDependencies": {

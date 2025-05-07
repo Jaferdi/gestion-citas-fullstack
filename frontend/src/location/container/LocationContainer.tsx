@@ -32,7 +32,6 @@ export default function LocationsContainer() {
     postalCode: "",
     autonomous_community: "",
   };
-
   const {
     newEntity,
     handleChange,
@@ -41,6 +40,7 @@ export default function LocationsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors,
   } = useEntityActions<Location>(
     addLocation,
     deleteLocation,
@@ -118,18 +118,20 @@ export default function LocationsContainer() {
           onClick={() => {
             setIsEditing(false);
             setVisible(true);
+            setNewEntity(initialLocation);
           }}
           className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
         />
         <Dialog visible={visible} modal onHide={() => setVisible(false)}>
           <div className="max-w-md mx-auto">
             <Card
-              title={isEditing ? "Edit Department" : "Add New Department"}
+              title={isEditing ? "Edit Location" : "Add New Location"}
               className="p-6 shadow-lg"
             >
               <LocationForm
                 newEntity={newEntity}
                 handleChange={handleChange}
+                errors={errors}
               />
 
               <div className="flex justify-end gap-4 mt-6">
