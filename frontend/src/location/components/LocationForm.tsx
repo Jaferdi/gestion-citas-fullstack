@@ -31,9 +31,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.name || ""}
           onChange={handleChange}
         />
-         {errors.name && (
-          <small className="text-red-500 block mt-1">{errors.name[0]}</small>
-        )}
+          {errors.name && errors.name.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -50,9 +50,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.postalCode || ""}
           onChange={handleChange}
         />
-         {errors.postalCode && (
-          <small className="text-red-500 block mt-1">{errors.postalCode[0]}</small> //hacer foreach para mostrar todos los errores
-        )}
+         {errors.postalCode && errors.postalCode.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
 
       <div>
@@ -69,9 +69,9 @@ const LocationForm: React.FC<LocationFormProps> = ({
           value={newEntity.autonomous_community || ""}
           onChange={handleChange}
         />
-          {errors.autonomous_community && (
-            <small className="text-red-500 block mt-1">{errors.autonomous_community[0]}</small>
-          )}
+           {errors.autonomous_community && errors.autonomous_community.map((error, index) => (
+          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        ))}
       </div>
     </div>
   );
