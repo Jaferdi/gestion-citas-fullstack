@@ -150,6 +150,7 @@ export default function UsersContainer() {
                 onUpdate={handleUpdate}
                 onCancel={handleCancelAction}
                 closeModal={() => setVisible(false)}
+                reload={loadUsers}
               />
             </Card>
           </div>

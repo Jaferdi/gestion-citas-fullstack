@@ -13,6 +13,7 @@ interface FormActionsProps {
   saveIcon?: string;
   cancelIcon?: string;
   isSaving?: boolean;
+  reload?: () => void; // Prop para recargar la tabla
 }
 
 const FormActions: React.FC<FormActionsProps> = ({
@@ -27,15 +28,26 @@ const FormActions: React.FC<FormActionsProps> = ({
   saveIcon = "pi pi-check",
   cancelIcon = "pi pi-times",
   isSaving = false,
+  reload,
 }) => {
-  const handleSave = () => {
-    onSave();
-    if (closeModal) closeModal();
+  const handleSave = async () => {
+    try {
+      await onSave();
+      if (reload) reload();
+      if (closeModal) closeModal();
+    } catch (error) {
+      console.error("Error saving:", error);
+    }
   };
 
-  const handleUpdate = () => {
-    onUpdate();
-    if (closeModal) closeModal();
+  const handleUpdate = async () => {
+    try {
+      await onUpdate();
+      if (reload) reload();
+      if (closeModal) closeModal();
+    } catch (error) {
+      console.error("Error updating:", error);
+    }
   };
 
   const handleCancel = () => {

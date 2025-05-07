@@ -159,6 +159,7 @@ export default function RoomContainer() {
                   onUpdate={handleUpdate}
                   onCancel={handleCancelAction}
                   closeModal={() => setVisible(false)}
+                  reload={loadRooms}
                 />
               </div>
             </Card>

@@ -172,6 +172,7 @@ export default function SubDepartmentsContainer() {
                   onUpdate={handleUpdate}
                   onCancel={handleCancelAction}
                   closeModal={() => setVisible(false)}
+                  reload={loadSubDepartments}
                 />
               </div>
             </Card>

@@ -261,6 +261,7 @@ export default function StaffContainer() {
                   onUpdate={handleUpdate}
                   onCancel={handleCancelAction}
                   closeModal={() => setVisible(false)}
+                  reload={loadStaff}
                 />
               </div>
             </Card>
