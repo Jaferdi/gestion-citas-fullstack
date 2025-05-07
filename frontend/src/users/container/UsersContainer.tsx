@@ -94,7 +94,7 @@ export default function UsersContainer() {
     handleCancel();
   };
 
-  const procedureColumns: ColumnConfig<UsersEntity>[] = [
+  const usersColumns: ColumnConfig<UsersEntity>[] = [
     { field: "id", header: "ID", sortable: true },
     { field: "firstname", header: "Firstname", sortable: true },
     { field: "lastname", header: "Last Name", sortable: true },
@@ -105,7 +105,7 @@ export default function UsersContainer() {
       field: "actions",
       header: "Actions",
       sortable: false,
-      body: (rowData) => (
+      body: (rowData : UsersEntity) => (
         <>
           <CustomButton
             icon="pi pi-pencil"
@@ -159,7 +159,7 @@ export default function UsersContainer() {
       <div className="card">
         <GenericDataTable<UsersEntity>
           data={filteredItems}
-          columns={procedureColumns}
+          columns={usersColumns}
           loading={fetchLoading}
           totalRecords={totalUsers}
           currentPage={currentPage}

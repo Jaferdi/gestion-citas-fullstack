@@ -179,7 +179,7 @@ export default function ProceduresContainer() {
       field: "actions",
       header: "Actions",
       sortable: false,
-      body: (rowData) => (
+      body: (rowData : Procedures) => (
         <>
           <CustomButton
             icon="pi pi-pencil"
