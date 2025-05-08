@@ -144,7 +144,6 @@ export default function UsersContainer() {
               <UserForm
                 newEntity={newEntity}
                 handleChange={handleChange}
-                isEditing={isEditing}
                 errors={errors}
               />
               <FormActions

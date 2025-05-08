@@ -6,14 +6,12 @@ import InputText from "@/shared/components/InputText/InputText";
 interface UserFormProps {
   newEntity: UsersEntity;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  isEditing: boolean;
   errors?: Record<string, string[]>; 
 }
 
 const UserForm: React.FC<UserFormProps> = ({
   newEntity,
   handleChange,
-  isEditing,
   errors = {},
 }) => {
   return (

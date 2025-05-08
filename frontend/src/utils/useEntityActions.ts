@@ -16,9 +16,18 @@ export const useEntityActions = <T extends { id: string }>(
 
 
   const validateEntity = (entity: T): boolean => {
-    const errors = constraints ? validate(entity, constraints) : null;
-    setErrors(errors ?? {});
-    return !errors;
+    const relevantConstraints: Record<string, any> = {};
+    Object.keys(entity).forEach(key => {
+      if (constraints?.[key as keyof typeof constraints]) {
+        relevantConstraints[key] = constraints[key as keyof typeof constraints];
+      }
+    });
+    
+    const validationErrors = Object.keys(relevantConstraints).length > 0 
+      ? validate(entity, relevantConstraints) 
+      : null;
+    setErrors(validationErrors ?? {});
+    return !validationErrors;
   };
   
 
@@ -26,17 +35,19 @@ export const useEntityActions = <T extends { id: string }>(
     const { id, value } = e.target;
     const updatedEntity = { ...newEntity, [id]: value };
     setNewEntity(updatedEntity);
-  
     if (constraints?.[id as keyof typeof constraints]) {
       const fieldErrors = validate({ [id]: value }, { [id]: constraints[id as keyof typeof constraints] });
       setErrors(prev => {
         const newErrors = { ...prev };
-        newErrors[id] = fieldErrors?.[id];
+        if (fieldErrors?.[id]) {
+          newErrors[id] = fieldErrors[id];
+        } else {
+          delete newErrors[id];
+        }
         return newErrors;
       });
     }
   };
-  
 
   const handleSave = async () => {
     console.log("Trying to save:", newEntity);
@@ -57,6 +68,17 @@ export const useEntityActions = <T extends { id: string }>(
 
   const handleUpdate = async () => {
     console.log("Trying to update:", newEntity);
+    if (!validateEntity(newEntity)) {
+      const errorDetails = Object.entries(errors)
+      .map(([field, messages]) => `• ${field}: ${messages?.join(', ')}`)
+      .join('<br>');
+      Swal.fire({
+        title: "Validation Error",
+        html: errorDetails ? `Please fix the following errors:<br>${errorDetails}` : "Please fix the form errors before saving",
+        icon: "error"
+      });
+      return; ; 
+    }
     try {
       await updateFn(newEntity);
       Swal.fire("Success", "Entity updated successfully", "success");
