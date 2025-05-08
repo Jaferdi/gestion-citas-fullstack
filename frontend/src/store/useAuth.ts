@@ -25,8 +25,6 @@ interface AuthState {
   autoRefreshToken: () => Promise<boolean>;
 }
 
-
-
 export const useAuthStore = create<AuthState>((set, get) => ({
   accessToken: typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null,
   refreshToken: typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : null,

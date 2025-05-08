@@ -4,5 +4,6 @@ export interface UserJwtPayload {
   lastname: string;
   email: string;
   dni: string;
+  phoneNumber: string;
   role: string;
 }

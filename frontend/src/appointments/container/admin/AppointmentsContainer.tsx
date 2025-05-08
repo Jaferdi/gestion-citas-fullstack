@@ -84,10 +84,7 @@ export default function AppointmentsContainer() {
   const [departmentsOptions, setDepartmentsOptions] = useState<Department[]>([]);
   const [subdepartmentOptions, setSubdepartmentOptions] = useState<SubDepartment[]>([]);
   const [roomOptions, setRoomOptions] = useState<Room[]>([]);
-  const token = localStorage.getItem('accessToken');
-if (token) {
-  console.log(JSON.parse(atob(token.split('.')[1])));
-}
+
   const loadAppointments = async (pageToLoad: number = 1) => {
     try {
       await fetchAppointments(pageToLoad, 10);
