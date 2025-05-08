@@ -20,7 +20,6 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       department: { id: appointment.department },
       subdepartment: { id: appointment.subdepartment },
       user: { id: appointment.user },
-      staff: { id: appointment.staff },
       procedure: { id: appointment.procedure },
       room: { id: appointment.room },
     });
@@ -28,11 +27,11 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     return this.appointmentRepository.save(appointmentEntity);
   }
 
-  async getAllAppointment(): Promise<AppointmentEntity[]> {
+  async getAllAppointments(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find();
   }
 
-    async getAllAppointmentPaginated(
+    async getAllAppointmentsPaginated(
       page: number = 1,
       limit: number = 10,
     ): Promise<{

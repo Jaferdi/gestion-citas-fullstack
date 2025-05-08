@@ -56,11 +56,6 @@ export class CreateAppointmentDto {
   @IsNumber()
   user: number;
 
-  @ApiProperty({ description: 'Staff ID', example: 1 })
-  @IsNotEmpty()
-  @IsNumber()
-  staff: number;
-
   @ApiProperty({ description: 'Procedure ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()

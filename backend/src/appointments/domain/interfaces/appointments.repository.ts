@@ -6,7 +6,7 @@ export interface AppointmentRepository {
   createAppointment(
     appointment: CreateAppointmentDto,
   ): Promise<AppointmentEntity>;
-  getAllAppointment(): Promise<AppointmentEntity[]>;
+  getAllAppointments(): Promise<AppointmentEntity[]>;
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]>;
   getAppointmentById(id: number): Promise<AppointmentEntity | null>;
   getAppointmentByIdWithAllRelations(
@@ -19,7 +19,7 @@ export interface AppointmentRepository {
   deleteAppointmentById(id: number): Promise<void>;
   getAppointmentByCode(code: string): Promise<AppointmentEntity | null>;
   findOne(options: object): Promise<AppointmentEntity | null>;
-  getAllAppointmentPaginated(
+  getAllAppointmentsPaginated(
     page,
     limit,
   ): Promise<{

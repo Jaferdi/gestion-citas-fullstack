@@ -28,7 +28,7 @@ import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 
 @ApiTags('Appointments')
-@Controller('appointment')
+@Controller('appointments')
 export class AppointmentsController {
   constructor(
     private readonly createAppointmentCase: CreateAppointmentCase,
@@ -56,20 +56,20 @@ export class AppointmentsController {
   @ApiOperation({ summary: 'Get all appointments' })
   @ApiResponse({ status: 200, description: 'List of all appointments' })
   getAllAppointments() {
-    return this.appointmentRepository.getAllAppointment();
+    return this.appointmentRepository.getAllAppointments();
   }
 
   @Get('/paginated')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
-  @ApiOperation({ summary: 'Get all department ' })
-  @ApiResponse({ status: 200, description: 'List of all department' })
+  @ApiOperation({ summary: 'Get all appointments paginated' })
+  @ApiResponse({ status: 200, description: 'List of all appointments paginated' })
   getAllSubDepartment(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
   ) {
-    return this.appointmentRepository.getAllAppointmentPaginated(page, limit);
+    return this.appointmentRepository.getAllAppointmentsPaginated(page, limit);
   }
 
   //Get all appointments with relations

@@ -5,7 +5,6 @@ import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/reposi
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { AppointmentEntity } from '../infrastructure/entities/appointment.entity';
-import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
@@ -15,7 +14,6 @@ export class CreateAppointmentCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly userRepository: UserRepositoryImpl,
-    private readonly staffRepository: StaffRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
@@ -36,11 +34,6 @@ export class CreateAppointmentCase {
     const user = await this.userRepository.getUserById(appointmentDto.user);
     if (!user) {
       throw new HttpException('User not found', HttpStatus.NOT_FOUND);
-    }
-
-    const staff = await this.staffRepository.getStaffById(appointmentDto.staff);
-    if (!staff) {
-      throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
     }
 
     const subdepartment =
@@ -70,16 +63,6 @@ export class CreateAppointmentCase {
       );
     }
 
-    if (
-      staff.department?.id !== department.id ||
-      staff.subdepartment?.id !== subdepartment.id
-    ) {
-      throw new HttpException(
-        'Staff does not belong to the specified department or subdepartment',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-
     const code =
       await this.codeGenerationService.generateUniqueCode('appointment');
 
@@ -88,7 +71,6 @@ export class CreateAppointmentCase {
       code,
       department: department.id,
       user: user?.id,
-      staff: staff.id,
       subdepartment: subdepartment.id,
       procedure: procedure.id,
       room: room.id,
