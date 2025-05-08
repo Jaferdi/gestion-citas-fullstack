@@ -19,4 +19,13 @@ export interface AppointmentRepository {
   deleteAppointmentById(id: number): Promise<void>;
   getAppointmentByCode(code: string): Promise<AppointmentEntity | null>;
   findOne(options: object): Promise<AppointmentEntity | null>;
+  getAllAppointmentPaginated(
+    page,
+    limit,
+  ): Promise<{
+    data: AppointmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
 }

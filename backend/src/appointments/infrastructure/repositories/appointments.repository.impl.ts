@@ -32,6 +32,29 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     return this.appointmentRepository.find();
   }
 
+    async getAllAppointmentPaginated(
+      page: number = 1,
+      limit: number = 10,
+    ): Promise<{
+      data: AppointmentEntity[];
+      total: number;
+      page: number;
+      lastPage: number;
+    }> {
+      const [data, total] = await this.appointmentRepository.findAndCount({
+        skip: (page - 1) * limit,
+        take: limit,
+      });
+  
+      return {
+        data,
+        total,
+        page,
+        lastPage: Math.ceil(total / limit),
+      };
+    }
+  
+
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
       relations: [
