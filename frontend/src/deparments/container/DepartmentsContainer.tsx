@@ -20,24 +20,31 @@ import { Department } from "@/domain/entities/DepartmentEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import Card from "@/shared/components/Card/Card";
-import Swal from "sweetalert2";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { TreeTable } from "primereact/treetable";
 import { Paginator } from "primereact/paginator";
 import { TreeNode } from "@/domain/interfaces/TreeNode";
+import { nameTreeNodeTemplate } from "@/shared/templates/OptionTemplates";
+import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
+
 
 export default function DepartmentsContainer() {
   const {
     fetchDepartments,
     departmentList,
-    error,
     loading: fetchLoading,
     total,
   } = useGetDepartment();
   const { deleteDepartment } = useDeleteDepartment();
   const { addDepartment } = useAddDepartment();
   const { updateDepartment } = useUpdateDepartment();
-  console.log("Department List:", departmentList);
+  const initialDepartment = {
+    id: "",
+    name: "",
+    description: "",
+    phoneNumber: "",
+    code: "",
+  };
   const {
     newEntity,
     handleChange,
@@ -50,22 +57,7 @@ export default function DepartmentsContainer() {
     addDepartment,
     deleteDepartment,
     updateDepartment,
-    { id: "", name: "", description: "", phoneNumber: "", code: "" },
-    async () => {
-      await loadDepartments();
-      setVisible(false);
-    },
-    async () => {
-      setVisible(false);
-      setIsEditing(false);
-      setNewEntity({
-        id: "",
-        name: "",
-        description: "",
-        phoneNumber: "",
-        code: "",
-      });
-    }
+    initialDepartment,
   );
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -154,52 +146,6 @@ export default function DepartmentsContainer() {
     }));
   }, []);
 
-  const nodeTypeTemplate = (node: TreeNode) => {
-    const nodeType = node.data.nodeType;
-
-    switch (nodeType) {
-      case "department":
-        return <i className="pi pi-building mr-2 text-blue-500"></i>;
-      case "subdepartment":
-        return <i className="pi pi-sitemap mr-2 text-green-500"></i>;
-      case "category":
-        return <i className="pi pi-folder mr-2 text-orange-500"></i>;
-      case "office":
-        return <i className="pi pi-home mr-2 text-purple-500"></i>;
-      case "staff":
-        return <i className="pi pi-user mr-2 text-indigo-500"></i>;
-      case "procedure":
-        return <i className="pi pi-file mr-2 text-pink-500"></i>;
-      default:
-        return <i className="pi pi-circle-fill mr-2 text-gray-500"></i>;
-    }
-  };
-  const nameTemplate = (node: TreeNode) => {
-    return (
-      <div className="flex flex-col">
-        <div className="flex items-center">
-          {nodeTypeTemplate(node)}
-          <span>{node.data.name}</span>
-        </div>
-        {node.data.nodeType === "office" && node.data.location && (
-          <div className="ml-6 mt-1 text-xs text-gray-500">
-            <b>Location:</b> {node.data.location}
-            {node.data.rooms && node.data.rooms.length > 0 && (
-              <div className="mt-1">
-                <b>Rooms:</b>{" "}
-                {node.data.rooms.map((room: any, idx: number) => (
-                  <span key={room.id}>
-                    {room.name || `Room ${room.id}`}
-                    {idx < node.data.rooms.length - 1 ? ", " : ""}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    );
-  };
 
   const loadDepartments = async (pageToLoad: number = 1) => {
     try {
@@ -323,25 +269,11 @@ export default function DepartmentsContainer() {
     [allDepartments, departmentList, createTreeNodes, total]
   );
 
-  const confirmDelete = (id: string) => {
-    Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert this action",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
-      confirmButtonText: "Yes, delete it",
-      cancelButtonText: "Cancel",
-    }).then(async (result) => {
-      if (result.isConfirmed) {
-        await handleDelete(id);
-        await loadDepartments(currentPage);
-        setTreeNodes((prev) => prev.filter((node) => node.data.id !== id));
-        Swal.fire("Deleted!", "The department has been deleted.", "success");
-      }
-    });
-  };
+  const { confirmDelete } = useConfirmDelete(
+    handleDelete,
+    loadDepartments,
+    "The department has been deleted.",
+  );
 
   const handleEdit = (department: Department) => {
     setVisible(true);
@@ -484,7 +416,7 @@ export default function DepartmentsContainer() {
               <Column
                 field="name"
                 header="Name"
-                body={nameTemplate}
+                body={nameTreeNodeTemplate}
                 filter={showFilters}
                 filterPlaceholder="Filter by Name"
                 sortable

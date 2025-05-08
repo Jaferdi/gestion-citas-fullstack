@@ -1,3 +1,5 @@
+import { Location } from "./LocationEntity";
+import { Department } from "./DepartmentEntity";
 export interface Office {
   id: string;
   name: string;
@@ -5,5 +7,5 @@ export interface Office {
   phone: string;
   floor: string;
   location: Location | number | string | null;
-  department: number;
+  department: number | Department;
 }
