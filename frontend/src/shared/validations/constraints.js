@@ -158,9 +158,10 @@ export const constraints = {
 
     floor: {
         presence: { presence:true, message: '^Floor is required' },
-        numericality: {
-            greaterThanOrEqualTo: 0,
-            message: 'must be a positive number or zero'
+        length: {
+            minimum: 2, 
+            maximum: 50, 
+            message: 'must be between 2 and 50 characters'
         },
         format : {
             pattern: '^[a-zA-Z0-9 ]+$',
