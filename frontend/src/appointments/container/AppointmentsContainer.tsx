@@ -23,13 +23,19 @@ import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import AppointmentForm from "../components/AppointmentForm";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
+import { Staff } from "@/domain/entities/StaffEntity";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { Department } from "@/domain/entities/DepartmentEntity";
+import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
+import { Room } from "@/domain/entities/RoomEntity";
 
 export default function AppointmentsContainer() {
-  const { fetchAppointments, appointmentList, loading, total } = useGetPaginatedAppointments();
+  const { fetchAppointments, appointmentList, loading, total } =
+    useGetPaginatedAppointments();
   const { deleteAppointment } = useDeleteAppointment();
   const { addAppointment } = useAddAppointment();
   const { updateAppointment } = useUpdateAppointment();
-  
+
   // Fetch related data
   const { fetchUsers } = useGetUsers();
   const { fetchStaff } = useGetStaff();
@@ -37,7 +43,7 @@ export default function AppointmentsContainer() {
   const { fetchDepartments } = useGetDepartment();
   const { fetchSubDepartments } = useGetSubDepartment();
   const { fetchRooms } = useGetAllRooms();
-  
+
   const initialAppointment: Appointment = {
     id: "",
     description: "",
@@ -61,25 +67,23 @@ export default function AppointmentsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
-    errors
+    errors,
   } = useEntityActions<Appointment>(
     addAppointment,
     deleteAppointment,
     updateAppointment,
     initialAppointment
   );
-  
+
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
-  
-  // State for related entity options
-  const [userOptions, setUserOptions] = useState<Array<{ value: number; label: string }>>([]);
-  const [staffOptions, setStaffOptions] = useState<Array<{ value: number; label: string }>>([]);
-  const [procedureOptions, setProcedureOptions] = useState<Array<{ value: number; label: string }>>([]);
-  const [departmentOptions, setDepartmentOptions] = useState<Array<{ value: number; label: string }>>([]);
-  const [subdepartmentOptions, setSubdepartmentOptions] = useState<Array<{ value: number; label: string }>>([]);
-  const [roomOptions, setRoomOptions] = useState<Array<{ value: number; label: string }>>([]);
+  const [userOptions, setUserOptions] = useState<UsersEntity[]>([]);
+  const [staffOptions, setStaffOptions] = useState<Staff[]>([]);
+  const [procedureOptions, setProcedureOptions] = useState<Procedures[]>([]);
+  const [departmentsOptions, setDepartmentsOptions] = useState<Department[]>([]);
+  const [subdepartmentOptions, setSubdepartmentOptions] = useState<SubDepartment[]>([]);
+  const [roomOptions, setRoomOptions] = useState<Room[]>([]);
 
   const loadAppointments = async (pageToLoad: number = 1) => {
     try {
@@ -92,29 +96,19 @@ export default function AppointmentsContainer() {
 
   const loadRelatedData = async () => {
     try {
-      // Load users
-      const users = await fetchUsers();
-      setUserOptions(users.map(user => ({ value: user.id, label: `${user.firstName} ${user.lastName}` })));
-      
-      // Load staff
-      const staff = await fetchStaff();
-      setStaffOptions(staff.map(s => ({ value: s.id, label: `${s.firstName} ${s.lastName}` })));
-      
-      // Load procedures
-      const procedures = await fetchProcedures();
-      setProcedureOptions(procedures.map(proc => ({ value: proc.id, label: proc.name })));
-      
-      // Load departments
-      const departments = await fetchDepartments();
-      setDepartmentOptions(departments.map(dept => ({ value: dept.id, label: dept.name })));
-      
-      // Load subdepartments
-      const subdepartments = await fetchSubDepartments();
-      setSubdepartmentOptions(subdepartments.map(subdept => ({ value: subdept.id, label: subdept.name })));
-      
-      // Load rooms
-      const rooms = await fetchRooms();
-      setRoomOptions(rooms.map(room => ({ value: room.id, label: room.name })));
+        const users = await fetchUsers();
+        const staff = await fetchStaff();
+        const procedures = await fetchProcedures();
+        const depts = await fetchDepartments();
+        const subdepts = await fetchSubDepartments();
+        const rooms = await fetchRooms();
+        
+        setUserOptions(users);
+        setStaffOptions(staff);
+        setProcedureOptions(procedures);
+        setDepartmentsOptions(depts);
+        setSubdepartmentOptions(subdepts);
+        setRoomOptions(rooms);
     } catch (error) {
       console.error("Error fetching related data:", error);
     }
@@ -129,7 +123,7 @@ export default function AppointmentsContainer() {
     appointmentList,
     ["description", "code", "status"]
   );
-  
+
   const { confirmDelete } = useConfirmDelete(
     handleDelete,
     loadAppointments,
@@ -139,62 +133,79 @@ export default function AppointmentsContainer() {
   const handleEdit = (appointment: Appointment) => {
     setVisible(true);
     setIsEditing(true);
-    
-    // Format the appointment data for the form
+
     const formattedAppointment = {
       ...appointment,
-      user: typeof appointment.user === "object" ? appointment.user.id : appointment.user,
-      staff: typeof appointment.staff === "object" ? appointment.staff?.id : appointment.staff,
-      procedure: typeof appointment.procedure === "object" ? appointment.procedure.id : appointment.procedure,
-      department: typeof appointment.department === "object" ? appointment.department.id : appointment.department,
-      subdepartment: typeof appointment.subdepartment === "object" ? appointment.subdepartment.id : appointment.subdepartment,
-      room: typeof appointment.room === "object" ? appointment.room.id : appointment.room,
+      user:
+        typeof appointment.user === "object" && appointment.user !== null
+          ? (appointment.user as { id: number }).id
+          : appointment.user,
+      staff:
+        typeof appointment.staff === "object" && appointment.staff !== null
+          ? (appointment.staff as { id: number }).id
+          : appointment.staff,
+      procedure:
+        typeof appointment.procedure === "object" &&
+        appointment.procedure !== null
+          ? (appointment.procedure as { id: number }).id
+          : appointment.procedure,
+      department:
+        typeof appointment.department === "object" &&
+        appointment.department !== null
+          ? (appointment.department as { id: number }).id
+          : appointment.department,
+      subdepartment:
+        typeof appointment.subdepartment === "object" &&
+        appointment.subdepartment !== null
+          ? (appointment.subdepartment as { id: number }).id
+          : appointment.subdepartment,
+      room:
+        typeof appointment.room === "object" && appointment.room !== null
+          ? (appointment.room as { id: number }).id
+          : appointment.room,
     };
-    
+
     setNewEntity(formattedAppointment);
   };
-  
+
   const handleCancelAction = (): void => {
     handleCancel();
   };
-  
-  const handleDateChange = (date: Date) => {
-    setNewEntity(prev => ({
+
+  const handleDropdownChange = (e: DropdownChangeEvent) => {
+    const { id, value } = e.target;
+    setNewEntity((prev) => ({
       ...prev,
-      date
-    }));
-  };
-  
-  const handleDropdownChange = (field: string, value: any) => {
-    setNewEntity(prev => ({
-      ...prev,
-      [field]: value
+      [id]: value,
     }));
   };
 
   const appointmentColumns = [
     { field: "description", header: "Description" },
-    { 
-      field: "date", 
+    {
+      field: "date",
       header: "Date & Time",
       body: (rowData: Appointment) => {
         const date = new Date(rowData.date);
         return date.toLocaleString();
-      }
+      },
     },
     { field: "status", header: "Status" },
     { field: "code", header: "Code" },
-    { 
-      field: "isCita", 
+    {
+      field: "isCita",
       header: "In-Person",
-      body: (rowData: Appointment) => (rowData.isCita ? "Yes" : "No")
+      body: (rowData: Appointment) => (rowData.isCita ? "Yes" : "No"),
     },
     {
       field: "user.name",
       header: "User",
       body: (rowData: Appointment) =>
-        typeof rowData.user === "object" && rowData.user !== null ? 
-          `${(rowData.user as UsersEntity).firstname || ''} ${(rowData.user as UsersEntity).lastname || ''}` : "",
+        typeof rowData.user === "object" && rowData.user !== null
+          ? `${(rowData.user as UsersEntity).firstname || ""} ${
+              (rowData.user as UsersEntity).lastname || ""
+            }`
+          : "",
     },
     {
       field: "actions",
@@ -238,13 +249,12 @@ export default function AppointmentsContainer() {
               <AppointmentForm
                 newEntity={newEntity}
                 handleChange={handleChange}
-                handleDateChange={handleDateChange}
                 handleDropdownChange={handleDropdownChange}
                 errors={errors}
                 userOptions={userOptions}
                 staffOptions={staffOptions}
                 procedureOptions={procedureOptions}
-                departmentOptions={departmentOptions}
+                departmentsOptions={departmentsOptions}
                 subdepartmentOptions={subdepartmentOptions}
                 roomOptions={roomOptions}
               />

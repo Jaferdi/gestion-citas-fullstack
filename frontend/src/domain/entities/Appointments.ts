@@ -1,5 +1,5 @@
 export interface Appointment {
-    id?: string;
+    id: string;
     description: string;
     date: Date;
     status: 'pending' | 'in_progress' | 'completed' | 'declined';

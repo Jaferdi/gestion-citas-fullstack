@@ -5,6 +5,7 @@ import { Location } from "@/domain/entities/LocationEntity";
 import { TreeNode } from "primereact/treenode";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { Staff } from "@/domain/entities/StaffEntity";
 
 
 export const departmentOptionTemplate = (option: Department) => (
@@ -36,8 +37,14 @@ export const roomOptionTemplate = (option: any) => (
     <span>{option.name || `Room ${option.id}`}</span>
   </div>
 );
-// Template para ubicaciones
+
 export const locationOptionTemplate = (option: Location) => (
+  <div className="flex align-items-center">
+    <span>{option.name}</span>
+  </div>
+);
+
+export const staffOptionTemplate = (option: Staff) => (
   <div className="flex align-items-center">
     <span>{option.name}</span>
   </div>
