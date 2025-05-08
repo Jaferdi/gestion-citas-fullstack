@@ -19,7 +19,6 @@ import GenericDataTable, {
   ColumnConfig,
 } from "@/shared/components/DataTable/GenericDataTable";
 import RoomForm from "../components/RoomForm";
-import { error } from "console";
 export default function RoomContainer() {
   const { fetchRooms, roomsList, loading, total } = useGetRoomPaginated();
   const { deleteRoom } = useDeleteRoom();
