@@ -2,7 +2,7 @@
 import React from 'react';
 import SidebarMenu from '@/shared/components/SideBar/SideBar';
 import MenuBar from '@/shared/components/MenuBar/MenuBar';
-import AppointmentsContainer from '@/appointments/container/AppointmentsContainer';
+import AppointmentsContainer from '@/appointments/container/admin/AppointmentsContainer';
 import Footer from '@/shared/components/Footer/Footer';
 import RoleGuard from '@/shared/components/Auth/RoleGuard';
 const DepartmentsPage = () => {

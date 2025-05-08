@@ -1,3 +1,5 @@
+import { UsersEntity } from "./UsersEntity";
+
 export interface Appointment {
     id: string;
     description: string;
@@ -5,7 +7,7 @@ export interface Appointment {
     status: 'pending' | 'in_progress' | 'completed' | 'declined';
     code?: string;
     isCita: boolean;
-    user: number;
+    user: number | UsersEntity;
     staff?: number;
     procedure: number;
     department: number;

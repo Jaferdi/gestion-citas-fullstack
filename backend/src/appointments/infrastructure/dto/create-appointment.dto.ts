@@ -30,15 +30,6 @@ export class CreateAppointmentDto {
   @Type(() => Date)
   date: Date;
 
-  @ApiProperty({
-    description: 'Appointment status',
-    example: 'pending',
-    enum: ['pending', 'in_progress', 'completed', 'declined'],
-  })
-  @IsNotEmpty()
-  @IsEnum(['pending', 'in_progress', 'completed', 'declined'])
-  status: 'pending' | 'in_progress' | 'completed' | 'declined';
-
   @IsOptional()
   @IsString()
   code?: string;

@@ -41,6 +41,14 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       lastPage: number;
     }> {
       const [data, total] = await this.appointmentRepository.findAndCount({
+        relations: [
+          'department',
+          'subdepartment',
+          'staff',
+          'user',
+          'procedure',
+          'room',
+        ],
         skip: (page - 1) * limit,
         take: limit,
       });

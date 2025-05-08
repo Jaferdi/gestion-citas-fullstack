@@ -1,9 +1,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { useGetPaginatedAppointments } from "../hooks/UseGetPaginatedAppointments";
-import { useDeleteAppointment } from "../hooks/UseDeleteAppointment";
-import { useAddAppointment } from "../hooks/UseAddAppointments";
-import { useUpdateAppointment } from "../hooks/UseUpdateAppointment";
+import { useGetPaginatedAppointments } from "@/appointments/hooks/UseGetPaginatedAppointments";
+import { useDeleteAppointment } from "@/appointments/hooks/UseDeleteAppointment";
+import { useAddAppointment } from "@/appointments/hooks/UseAddAppointments";
+import { useUpdateAppointment } from "@/appointments/hooks/UseUpdateAppointment";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import { Dialog } from "primereact/dialog";
@@ -21,7 +21,7 @@ import { DropdownChangeEvent } from "primereact/dropdown";
 import { useSearch } from "@/shared/hooks/UseSearch";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
-import AppointmentForm from "../components/AppointmentForm";
+import AppointmentForm from "@/appointments/components/AppointmentForm";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
@@ -84,7 +84,10 @@ export default function AppointmentsContainer() {
   const [departmentsOptions, setDepartmentsOptions] = useState<Department[]>([]);
   const [subdepartmentOptions, setSubdepartmentOptions] = useState<SubDepartment[]>([]);
   const [roomOptions, setRoomOptions] = useState<Room[]>([]);
-
+  const token = localStorage.getItem('accessToken');
+if (token) {
+  console.log(JSON.parse(atob(token.split('.')[1])));
+}
   const loadAppointments = async (pageToLoad: number = 1) => {
     try {
       await fetchAppointments(pageToLoad, 10);
@@ -123,6 +126,7 @@ export default function AppointmentsContainer() {
     appointmentList,
     ["description", "code", "status"]
   );
+  console.log("Filtered Items:", filteredItems);
 
   const { confirmDelete } = useConfirmDelete(
     handleDelete,
@@ -134,11 +138,13 @@ export default function AppointmentsContainer() {
     setVisible(true);
     setIsEditing(true);
 
+    const appointmentDate = appointment.date ? new Date(appointment.date) : new Date();
+
     const formattedAppointment = {
       ...appointment,
       user:
         typeof appointment.user === "object" && appointment.user !== null
-          ? (appointment.user as { id: number }).id
+          ? Number(appointment.user.id)
           : appointment.user,
       staff:
         typeof appointment.staff === "object" && appointment.staff !== null
@@ -163,6 +169,7 @@ export default function AppointmentsContainer() {
         typeof appointment.room === "object" && appointment.room !== null
           ? (appointment.room as { id: number }).id
           : appointment.room,
+        date: appointmentDate
     };
 
     setNewEntity(formattedAppointment);
@@ -178,7 +185,18 @@ export default function AppointmentsContainer() {
       ...prev,
       [id]: value,
     }));
+    
+    if (id === "department") {
+      setNewEntity((prev) => ({
+        ...prev,
+        subdepartment: 0,
+      }));
+      const selectedDepartment = departmentsOptions.find((dep) => dep.id === value);
+      setSubdepartmentOptions(selectedDepartment?.subdepartments || []);
+      console.log("Selected department ID:", value);
+    }
   };
+  
 
   const appointmentColumns = [
     { field: "description", header: "Description" },
@@ -205,6 +223,47 @@ export default function AppointmentsContainer() {
           ? `${(rowData.user as UsersEntity).firstname || ""} ${
               (rowData.user as UsersEntity).lastname || ""
             }`
+          : "",
+    },
+    {
+        field: "staff.name",
+        header: "Staff",
+        body: (rowData: Appointment) =>
+          typeof rowData.staff === "object" && rowData.staff !== null
+          ? (rowData.staff as Staff).name || ""
+          : ""
+      },
+    {
+      field: "procedure.name",
+      header: "Procedure",
+      body: (rowData: Appointment) =>
+        typeof rowData.procedure === "object" && rowData.procedure !== null
+          ? (rowData.procedure as Procedures).title || ""
+          : "",
+    },
+    {
+      field: "department.name",
+      header: "Department",
+      body: (rowData: Appointment) =>
+        typeof rowData.department === "object" && rowData.department !== null
+          ? (rowData.department as Department).name || ""
+          : "",
+    },
+    {
+      field: "subdepartment.name",
+      header: "Subdepartment",
+      body: (rowData: Appointment) =>
+        typeof rowData.subdepartment === "object" &&
+        rowData.subdepartment !== null
+          ? (rowData.subdepartment as SubDepartment).name || ""
+          : "",
+    },
+    {
+      field: "room.name",
+      header: "Room",
+      body: (rowData: Appointment) =>
+        typeof rowData.room === "object" && rowData.room !== null
+          ? (rowData.room as Room).name || ""
           : "",
     },
     {

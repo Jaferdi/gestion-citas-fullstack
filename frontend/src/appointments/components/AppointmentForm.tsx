@@ -1,7 +1,7 @@
 import React from "react";
 import InputText from "@/shared/components/InputText/InputText";
 import { Appointment } from "@/domain/entities/Appointments";
-import { Calendar as DatePicker } from "primereact/calendar";
+import { Calendar } from "primereact/calendar";
 import { Dropdown, DropdownChangeEvent } from "primereact/dropdown";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
@@ -43,12 +43,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
   subdepartmentOptions = [],
   roomOptions = [],
 }) => {
-  const statusOptions = [
-    { value: "pending", label: "Pending" },
-    { value: "in_progress", label: "In Progress" },
-    { value: "completed", label: "Completed" },
-    { value: "declined", label: "Declined" },
-  ];
 
   return (
     <div className="space-y-4">
@@ -81,19 +75,14 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
         >
           Date and Time
         </label>
-        <DatePicker
+        <Calendar
           id="date"
           value={newEntity.date}
           onChange={handleDropdownChange}
+          minDate={new Date()} 
           showTime
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
         />
-        {errors.date &&
-          errors.date.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -105,23 +94,19 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
         </label>
         <Dropdown
           id="status"
-          options={statusOptions}
-          value={statusOptions.find(
-            (option) => option.value === newEntity.status
-          )}
+          options={[
+        { label: "Pending", id: "pending" },
+        { label: "In Progress", id: "in_progress" },
+        { label: "Completed", id: "completed" },
+        { label: "Cancelled", id: "cancelled" }
+          ]}
+          value={newEntity.status}
           onChange={handleDropdownChange}
-          optionLabel="name"
+          optionLabel="label"
           optionValue="id"
           placeholder="Select a Status"
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-          itemTemplate={departmentOptionTemplate}
         />
-        {errors.status &&
-          errors.status.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div className="flex items-center">
@@ -143,12 +128,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
         <label htmlFor="isCita" className="ml-2 block text-sm text-gray-900">
           In-Person Appointment
         </label>
-        {errors.isCita &&
-          errors.isCita.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -163,18 +142,12 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           options={userOptions}
           value={newEntity.user}
           onChange={handleDropdownChange}
-          optionLabel="name"
+          optionLabel="dni"
           optionValue="id"
           placeholder="Select a User"
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={userOptionTemplate}
         />
-        {errors.user &&
-          errors.user.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -195,12 +168,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={staffOptionTemplate}
         />
-        {errors.staff &&
-          errors.staff.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -221,12 +188,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={procedureOptionTemplate}
         />
-        {errors.procedure &&
-          errors.procedure.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -247,12 +208,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={departmentOptionTemplate}
         />
-        {errors.department &&
-          errors.department.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -273,12 +228,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={subDepartmentOptionTemplate}
         />
-        {errors.subdepartment &&
-          errors.subdepartment.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
 
       <div>
@@ -299,12 +248,6 @@ const AppointmentForm: React.FC<AppointmentFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           itemTemplate={roomOptionTemplate}
         />
-        {errors.room &&
-          errors.room.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">
-              {error}
-            </small>
-          ))}
       </div>
     </div>
   );

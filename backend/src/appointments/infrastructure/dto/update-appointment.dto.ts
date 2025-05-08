@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   IsOptional,
   IsString,
@@ -23,6 +24,7 @@ export class UpdateAppointmentDto {
   })
   @IsOptional()
   @IsDate()
+  @Type(() => Date)
   date?: Date;
 
   @ApiProperty({
