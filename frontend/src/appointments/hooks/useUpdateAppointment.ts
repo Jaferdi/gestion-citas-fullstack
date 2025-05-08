@@ -2,7 +2,7 @@ import axiosInstance from '@/utils/axiosInstance';
 import { Appointment } from '@/domain/entities/Appointments';
 
 export const useUpdateAppointment= () => {
-  const updateSubDepartment = async (appointment: Appointment) => {
+  const updateAppointment = async (appointment: Appointment) => {
     try {
       const appointmentData = {
         description: appointment.description,
@@ -37,6 +37,6 @@ export const useUpdateAppointment= () => {
   };
 
   return {
-    updateSubDepartment,
+    updateAppointment,
   };
 };
