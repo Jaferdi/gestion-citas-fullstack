@@ -9,6 +9,7 @@ import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Location } from "@/domain/entities/LocationEntity";
+import { Office } from "@/domain/entities/OfficesEntity";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -18,14 +19,17 @@ interface SteppedAppointmentFormProps {
   subdepartments?: SubDepartment[];
   procedure?: Procedures[];
   locations?: Location[];
+  offices?: Office[];
   selectedDepartment?: Department | null;
   selectedSubDepartment?: SubDepartment | null;
   selectedProcedure?: Procedures | null;
   selectedLocation?: Location | null;
+  selectedOffice?: Office | null;
   handleDepartmentChange?: (e: any) => void;
   handleSubDepartmentChange?: (e: any) => void;
   handleProcedureChange?: (e: any) => void;
   handleLocationChange?: (e: any) => void;
+  handleOfficeChange?: (e: any) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -36,14 +40,17 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   subdepartments = [],
   procedure = [],
   locations = [],
+  offices = [],
   selectedDepartment,
   selectedSubDepartment,
   selectedProcedure,
   selectedLocation,
+  selectedOffice,
   handleDepartmentChange,
   handleSubDepartmentChange,
   handleProcedureChange,
   handleLocationChange,
+  handleOfficeChange,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -55,9 +62,8 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
     []
   );
-  const [filteredLocations, setFilteredLocations] = useState<Location[]>(
-    []
-  );
+  const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
+  const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
 
   const searchDepartments = (event: { query: string }) => {
     const query = event.query.toLowerCase();
@@ -90,7 +96,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     setFilteredLocations(filtered);
   };
 
-
+  const searchOffices = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = offices?.filter((office) =>
+      office.name.toLowerCase().includes(query)
+    );
+    setFilteredOffices(filtered);
+  };
   const userInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
@@ -309,7 +321,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               htmlFor="location"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
-                <i className="pi pi-map-marker text-indigo-600"></i>
+              <i className="pi pi-map-marker text-indigo-600"></i>
               Location
             </label>
             <div className="relative group">
@@ -324,36 +336,46 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 placeholder="Select a location"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
               />
+              {(!selectedDepartment || departments.length === 0) && (
+                <div className="absolute inset-0 bg-white bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                  <div className="bg-indigo-50 px-4 py-2 rounded-lg shadow-sm flex items-center">
+                    <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                    <span className="text-indigo-600 text-sm font-medium">
+                      Select a department first
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           <div className="space-y-4">
             <label
-              htmlFor="subdepartment"
+              htmlFor="office"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-folder text-indigo-600"></i>
-              Subdepartment
+              Office
             </label>
             <div className="relative group">
               <AutoComplete
-                id="subdepartment"
+                id="office"
                 field="name"
-                value={selectedSubDepartment}
-                suggestions={filteredSubDepartments}
-                completeMethod={searchSubDepartments}
-                onChange={handleSubDepartmentChange}
+                value={offices}
+                suggestions={filteredOffices}
+                completeMethod={searchOffices}
+                onChange={handleOfficeChange}
                 dropdown
-                placeholder="Select a subdepartment"
+                placeholder="Select an office"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
-                disabled={!selectedDepartment || subdepartments.length === 0}
+                disabled={!selectedLocation || locations.length === 0}
               />
-              {(!selectedDepartment || subdepartments.length === 0) && (
+              {(!selectedLocation || locations.length === 0) && (
                 <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
                   <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                     <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
                     <span className="text-gray-600 text-sm font-medium">
-                      Select a department first
+                      Select a location first
                     </span>
                   </div>
                 </div>

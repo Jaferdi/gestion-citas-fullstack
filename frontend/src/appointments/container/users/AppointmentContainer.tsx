@@ -6,6 +6,7 @@ import { useGetLocationsById } from "@/deparments/hooks/useGetLocationsById";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Location } from "@/domain/entities/LocationEntity";
+import { Office } from "@/domain/entities/OfficesEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
 
 export default function AppointmentsContainer() {
@@ -16,12 +17,14 @@ export default function AppointmentsContainer() {
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
   const [procedures, setProcedures] = useState([]);
   const [locations, setLocations] = useState<Location[]>([]);
+  const [offices, setOffices] = useState<Office[]>([]);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [selectedProcedure, setSelectedProcedure] = useState(null);
   const [selectedDepartment, setSelectedDepartment] =
     useState<Department | null>(null);
   const [selectedSubDepartment, setSelectedSubDepartment] =
     useState<SubDepartment | null>(null);
+  const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
   const { fetchDepartments } = useGetAllDepartments();
   const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
 
@@ -49,16 +52,15 @@ export default function AppointmentsContainer() {
   const loadDepartments = async () => {
     try {
       const departments = await fetchDepartments();
-      console.log("Departments loaded:", departments);
       setDepartments(departments);
     } catch (error) {
       console.error("Error loading departments:", error);
     }
   };
-  const loadLocations = async (departmentId: number | string) => {
+  const loadLocations = async () => {
     try {
       const locations = await fetchLocations();
-      console.log("Locations loaded:", locations);
+
       setLocations(locations);
     } catch (error) {
       console.error("Error loading locations:", error);
@@ -69,18 +71,22 @@ export default function AppointmentsContainer() {
     const dept = e.value;
     setSelectedDepartment(dept);
     if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
-      console.log("Setting subdepartments:", dept.subdepartments);
       setSubDepartments(dept.subdepartments);
+    } else if (dept && dept.offices && dept.offices.length > 0) {
+      setOffices(dept.offices);
+      console.log(dept.offices);
     } else {
       setSubDepartments([]);
+      setOffices([]);
     }
     setSelectedSubDepartment(null);
+    setSelectedLocation(null);
   };
   const handleSubDepartmentChange = (e: any) => {
     const subDept = e.value;
     setSelectedSubDepartment(subDept);
     if (subDept && subDept.procedures && subDept.procedures.length > 0) {
-      console.log("Setting procedures:", subDept.procedures);
+
       setProcedures(subDept.procedures);
     } else {
       setProcedures([]);
@@ -94,15 +100,17 @@ export default function AppointmentsContainer() {
   const handleLocationChange = (e: any) => {
     setSelectedLocation(e.value);
   };
+
+  const handleOfficeChange = (e: any) => {
+    setSelectedOffice(e.value);
+  }
   useEffect(() => {
     getUserDataFromToken();
     loadDepartments();
   }, []);
 
   useEffect(() => {
-    if (selectedDepartment) {
-      loadLocations(selectedDepartment.id);
-    }
+      loadLocations();
   }, [selectedDepartment]);
 
   if (loading) {
@@ -131,6 +139,9 @@ export default function AppointmentsContainer() {
       locations={locations}
       selectedLocation={selectedLocation}
       handleLocationChange={handleLocationChange}
+      offices={offices}
+      selectedOffice={selectedOffice}
+      handleOfficeChange={handleOfficeChange}
       errors={{}}
     />
   );
