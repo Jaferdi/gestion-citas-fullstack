@@ -67,7 +67,7 @@ export class DepartamentController {
   }
 
   @Get('/all')
-  @Roles('admin', 'staff')
+  @Roles('admin', 'staff' , 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })

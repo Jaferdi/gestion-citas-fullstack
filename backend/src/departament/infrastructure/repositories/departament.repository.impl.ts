@@ -56,6 +56,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     return this.departmentRepository.find({
       relations: [
       'subdepartments',
+      'subdepartments.procedures',
       ]
     });
   }
