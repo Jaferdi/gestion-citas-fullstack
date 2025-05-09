@@ -7,6 +7,7 @@ import { UsersEntity } from "@/domain/entities/UsersEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { ProgressSpinner } from "primereact/progressspinner";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -48,7 +49,6 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     []
   );
 
-
   const searchDepartments = (event: { query: string }) => {
     const query = event.query.toLowerCase();
     const filtered = departments.filter((dept) =>
@@ -70,138 +70,173 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
       proc.title.toLowerCase().includes(query)
     );
     setFilteredProcedures(filtered);
-  }
+  };
 
   const userInformationStep = (
-    <div className="flex flex-col space-y-6 p-4 bg-white rounded-lg shadow-sm">
-      <div className="border-b pb-3">
-        <h3 className="text-xl font-semibold text-gray-800">
-          User Information
-        </h3>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col space-y-2">
-          <label htmlFor="name" className="text-sm font-medium text-gray-700">
-            User Name
-          </label>
-          <InputText
-            id="name"
-            value={user.firstname ?? ""}
-            disabled
-            className="p-2 bg-gray-50 border border-gray-200 rounded-md"
-          />
+    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 border border-gray-100 mx-8">
+      <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-3">
+            <label 
+              htmlFor="name" 
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+                <i className="pi pi-user text-indigo-600"></i>
+              User Name
+            </label>
+            <div className="relative">
+              <InputText
+                id="name"
+                value={user.firstname ?? ""}
+                disabled
+                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-700"
+              />
+            </div>
+          </div>
+  
+          <div className="space-y-3">
+            <label 
+              htmlFor="email" 
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+                <i className="pi pi-envelope text-indigo-600"></i>
+              Email
+            </label>
+            <div className="relative">
+              <InputText
+                id="email"
+                value={user.email ?? ""}
+                disabled
+                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-700"
+              />
+            </div>
+          </div>
+  
+          <div className="space-y-3">
+            <label 
+              htmlFor="phoneNumber" 
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+              <i className="pi pi-phone text-indigo-600"></i>
+              Phone Number
+            </label>
+            <div className="relative">
+              <InputText
+                id="phoneNumber"
+                value={user.phoneNumber ?? ""}
+                disabled
+                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-700"
+              />
+            </div>
+          </div>
+  
+          <div className="space-y-3">
+            <label 
+              htmlFor="dni" 
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+                <i className="pi pi-id-card text-indigo-600 "></i>
+              DNI
+            </label>
+            <div className="relative">
+              <InputText
+                id="dni"
+                value={user.dni ?? ""}
+                disabled
+                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-700"
+              />
+            </div>
+          </div>
         </div>
-
-        <div className="flex flex-col space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-gray-700">
-            Email
-          </label>
-          <InputText
-            id="email"
-            value={user.email ?? ""}
-            disabled
-            className="p-2 bg-gray-50 border border-gray-200 rounded-md"
-          />
-        </div>
-
-        <div className="flex flex-col space-y-2">
-          <label
-            htmlFor="phoneNumber"
-            className="text-sm font-medium text-gray-700"
-          >
-            Phone Number
-          </label>
-          <InputText
-            id="phoneNumber"
-            value={user.phoneNumber ?? ""}
-            disabled
-            className="p-2 bg-gray-50 border border-gray-200 rounded-md"
-          />
-        </div>
-        <div className="flex flex-col space-y-2">
-          <label htmlFor="dni" className="text-sm font-medium text-gray-700">
-            Dni
-          </label>
-          <InputText
-            id="dni"
-            value={user.dni ?? ""}
-            disabled
-            className="p-2 bg-gray-50 border border-gray-200 rounded-md"
-          />
+  
+        <div className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+          <div className="flex items-start">
+            <i className="pi pi-info-circle text-blue-500 text-xl mr-3 mt-0.5"></i>
+            <div>
+              <p className="text-sm text-blue-800 font-medium">User Information</p>
+              <p className="text-xs text-blue-600 mt-1">
+                This information is retrieved from your account. To update it, please visit your profile settings.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 
   const ProcedureInformationStep = (
-    <div className="flex flex-col space-y-6 p-4 bg-white rounded-lg shadow-sm">
-      <div className="border-b pb-3">
-        <h3 className="text-xl font-semibold text-gray-800">
-          Procedure Information
-        </h3>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col space-y-2">
-          <label
-            htmlFor="department"
-            className="text-sm font-medium text-gray-700"
-          >
-            Department
-          </label>
-          <div className="p-fluid">
-            <AutoComplete
-              id="department"
-              field="name"
-              value={selectedDepartment}
-              suggestions={filteredDepartments}
-              completeMethod={searchDepartments}
-              onChange={handleDepartmentChange}
-              dropdown
-              placeholder="Select a department"
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            />
+    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 border border-gray-100">
+      <div className="p-8 space-y-10 bg-gradient-to-b from-gray-50 to-white">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <label
+              htmlFor="department"
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+              <i className="pi pi-building text-indigo-600"></i>
+              Department
+            </label>
+            <div className="relative group">
+              <AutoComplete
+                id="department"
+                field="name"
+                value={selectedDepartment}
+                suggestions={filteredDepartments}
+                completeMethod={searchDepartments}
+                onChange={handleDepartmentChange}
+                dropdown
+                placeholder="Select a department"
+                className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+              />
+            </div>
           </div>
-          {errors.department && (
-            <small className="text-red-500">{errors.department[0]}</small>
-          )}
+
+          <div className="space-y-4">
+            <label
+              htmlFor="subdepartment"
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+              <i className="pi pi-folder text-indigo-600"></i>
+              Subdepartment
+            </label>
+            <div className="relative group">
+              <AutoComplete
+                id="subdepartment"
+                field="name"
+                value={selectedSubDepartment}
+                suggestions={filteredSubDepartments}
+                completeMethod={searchSubDepartments}
+                onChange={handleSubDepartmentChange}
+                dropdown
+                placeholder="Select a subdepartment"
+                className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                disabled={!selectedDepartment || subdepartments.length === 0}
+              />
+              {(!selectedDepartment || subdepartments.length === 0) && (
+                <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                  <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+                    <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                    <span className="text-gray-600 text-sm font-medium">
+                      Select a department first
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-col space-y-2">
-          <label
-            htmlFor="subdepartment"
-            className="text-sm font-medium text-gray-700"
-          >
-            Subdepartment
-          </label>
-          <div className="p-fluid">
-            <AutoComplete
-              id="subdepartment"
-              field="name"
-              value={selectedSubDepartment}
-              suggestions={filteredSubDepartments}
-              completeMethod={searchSubDepartments}
-              onChange={handleSubDepartmentChange}
-              dropdown
-              placeholder="Select a subdepartment"
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-              disabled={!selectedDepartment || subdepartments.length === 0}
-            />
-          </div>
-          {errors.subdepartment && (
-            <small className="text-red-500">{errors.subdepartment[0]}</small>
-          )}
-        </div>
-
-        <div className="flex flex-col space-y-2">
+        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="procedures"
-            className="text-sm font-medium text-gray-700"
+            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
-            Procedures
+            <i className="pi pi-file-o text-indigo-600"></i>
+            <span className="text-gray-600 text-sm font-medium">
+              Procedures
+            </span>
           </label>
-          <div className="p-fluid">
+          <div className="relative group">
             <AutoComplete
               id="procedures"
               field="title"
@@ -211,14 +246,34 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               onChange={handleProcedureChange}
               dropdown
               placeholder="Select a Procedure"
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full p-3 bg-white border border-indigo-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
               disabled={!procedure || procedure.length === 0}
             />
+            {(!procedure || procedure.length === 0) && (
+              <div className="absolute inset-0 bg-white bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                <div className="bg-indigo-50 px-4 py-2 rounded-lg shadow-sm flex items-center">
+                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                  <span className="text-indigo-600 text-sm font-medium">
+                    Select a subdepartment first
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
-          {errors.procedure && (
-            <small className="text-red-500">{errors.procedure[0]}</small>
-          )}
         </div>
+        {filteredDepartments.length === 0 && (
+          <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
+            <ProgressSpinner
+              style={{ width: "36px", height: "36px" }}
+              strokeWidth="4"
+              fill="var(--surface-ground)"
+              animationDuration=".5s"
+            />
+            <span className="text-gray-500 text-sm font-medium">
+              Loading available options...
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -227,7 +282,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     {
       header: "User Details",
       content: userInformationStep,
-      hideBackButton: true,
+      hideNextButton: false,
     },
     {
       header: "Procedure Selection",

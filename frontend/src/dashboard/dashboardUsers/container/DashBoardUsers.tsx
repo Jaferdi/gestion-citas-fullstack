@@ -44,7 +44,7 @@ const DashboardUsers = () => {
                                 Access <i className={`${PrimeIcons.ARROW_RIGHT} ml-2`}></i>
                             </div>
                         }
-                        onClick={() => handleCardClick('/user/procedures')}
+                        onClick={() => handleCardClick('/users/procedures')}
                         className="group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
                         style={{
                             backgroundImage: 'radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 250px)'

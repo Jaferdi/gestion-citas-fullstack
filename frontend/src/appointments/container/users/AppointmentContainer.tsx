@@ -94,11 +94,9 @@ export default function AppointmentsContainer() {
       />
     );
   }
-  
+
   return (
-    <div className="p-4">
-      <div className="bg-white rounded-lg shadow p-6">
-        <h2 className="text-xl font-bold mb-4">User Information</h2>
+    
         <SteppedAppointmentForm
           users={userData}
           departments={departments}
@@ -112,7 +110,6 @@ export default function AppointmentsContainer() {
           handleProcedureChange={handleProcedureChange}
           errors={{}}
         />
-      </div>
-    </div>
+   
   );
 }
