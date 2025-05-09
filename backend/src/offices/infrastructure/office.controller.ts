@@ -28,7 +28,7 @@ import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @ApiTags('Office')
-@Controller('office')
+@Controller('offices')
 export class OfficeController {
   constructor(
     private readonly createOfficeCase: CreateOfficeCase,
@@ -48,9 +48,19 @@ export class OfficeController {
   create(@Body() createOfficeDto: CreateOfficeDto) {
     return this.createOfficeCase.execute(createOfficeDto);
   }
-
-  // Get all Office
+   // Get all Office 
   @Get()
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get all Office' })
+  @ApiResponse({ status: 200, description: 'List of all Office' })
+  getAlloffices() {
+    return this.officeRepository.getAllOffice();
+  }
+
+  // Get all Office paginated
+  @Get('/paginated')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
@@ -72,11 +82,10 @@ export class OfficeController {
   })
   getAllOfficeWithRelations(
     @Query('page') page: number = 1,
-    @Query('limit') limit: number = 10
+    @Query('limit') limit: number = 10,
   ) {
     return this.officeRepository.getAllOfficeWithRelations(page, limit);
   }
-  
 
   // Get Office with relations by ID
   @Get('/with-relations/:id')

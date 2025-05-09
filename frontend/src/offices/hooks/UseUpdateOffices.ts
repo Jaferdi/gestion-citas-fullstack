@@ -14,7 +14,7 @@ export const useUpdateOffice = () => {
 
       }
       
-      const res = await axiosInstance.put(`/v1/office/update/${office.id}`, officeData, {
+      const res = await axiosInstance.put(`/v1/offices/update/${office.id}`, officeData, {
         headers: {
           'Content-Type': 'application/json',
         },

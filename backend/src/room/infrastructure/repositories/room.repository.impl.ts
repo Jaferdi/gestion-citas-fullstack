@@ -5,7 +5,6 @@ import { RoomRepository } from 'src/room/domain/interfaces/room.repository';
 import { CreateRoomDto } from 'src/room/infrastructure/dto/create-room.dto';
 import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 import { UpdateRoomDto } from 'src/room/infrastructure/dto/update-room.dto';
-import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
 
 @Injectable()
 export class RoomRepositoryImpl implements RoomRepository {
@@ -29,7 +28,7 @@ export class RoomRepositoryImpl implements RoomRepository {
       limit: number = 10,
     ): Promise<{ data: RoomEntity[]; total: number; page: number; lastPage: number }> {
       const [data, total] = await this.roomRepository.findAndCount({
-        relations: ['offices'],
+        relations: ['office'],
         skip: (page - 1) * limit,
         take: limit,
       });
@@ -65,12 +64,12 @@ export class RoomRepositoryImpl implements RoomRepository {
   getRoomByIdWithAllRelations(id: number): Promise<RoomEntity | null> {
     return this.roomRepository.findOne({
       where: { id },
-      relations: ['offices', 'staff', 'appointments'],
+      relations: ['office', 'staff', 'appointments'],
     });
   }
   getAllRoomWithAllRelations(): Promise<RoomEntity[]> {
     return this.roomRepository.find({
-      relations: ['offices', 'staff', 'appointments'],
+      relations: ['office', 'staff', 'appointments'],
     });
   }
 

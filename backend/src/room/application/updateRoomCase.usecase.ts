@@ -31,7 +31,7 @@ export class UpdateRoomUseCase {
 
     const updatedData = {
       ...roomDto,
-      offices: roomDto.office ?? room.office?.id,
+      office: roomDto.office ?? room.office?.id,
     };
 
     const updatedRoom = await this.roomRepository.updateRoom(id, updatedData);
