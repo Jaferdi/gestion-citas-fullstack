@@ -54,8 +54,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
       relations: [
       'subdepartments',
       'subdepartments.procedures',
-      'offices',
-      'offices.location',
+
       ]
     });
   }
@@ -107,7 +106,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   async getLocationsByDepartmentId(departmentId: number) {
     const department = await this.departmentRepository.findOne({
       where: { id: departmentId },
-      relations: ['offices', 'offices.location' , 'offices.location.'],
+      relations: ['offices', 'offices.location' , 'offices.room'],
     });
   
     return department?.offices.map(office => office.location) || [];
