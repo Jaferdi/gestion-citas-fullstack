@@ -8,6 +8,7 @@ import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
+import { Location } from "@/domain/entities/LocationEntity";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -16,12 +17,15 @@ interface SteppedAppointmentFormProps {
   departments?: Department[];
   subdepartments?: SubDepartment[];
   procedure?: Procedures[];
+  locations?: Location[];
   selectedDepartment?: Department | null;
   selectedSubDepartment?: SubDepartment | null;
   selectedProcedure?: Procedures | null;
+  selectedLocation?: Location | null;
   handleDepartmentChange?: (e: any) => void;
   handleSubDepartmentChange?: (e: any) => void;
   handleProcedureChange?: (e: any) => void;
+  handleLocationChange?: (e: any) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -31,12 +35,15 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   departments = [],
   subdepartments = [],
   procedure = [],
+  locations = [],
   selectedDepartment,
   selectedSubDepartment,
   selectedProcedure,
+  selectedLocation,
   handleDepartmentChange,
   handleSubDepartmentChange,
   handleProcedureChange,
+  handleLocationChange,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -46,6 +53,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     SubDepartment[]
   >([]);
   const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
+    []
+  );
+  const [filteredLocations, setFilteredLocations] = useState<Location[]>(
     []
   );
 
@@ -72,16 +82,25 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     setFilteredProcedures(filtered);
   };
 
+  const searchLocations = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = locations?.filter((loc) =>
+      loc.name.toLowerCase().includes(query)
+    );
+    setFilteredLocations(filtered);
+  };
+
+
   const userInformationStep = (
-    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 border border-gray-100 mx-8">
+    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-3">
-            <label 
-              htmlFor="name" 
+            <label
+              htmlFor="name"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
-                <i className="pi pi-user text-indigo-600"></i>
+              <i className="pi pi-user text-indigo-600"></i>
               User Name
             </label>
             <div className="relative">
@@ -93,13 +112,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               />
             </div>
           </div>
-  
+
           <div className="space-y-3">
-            <label 
-              htmlFor="email" 
+            <label
+              htmlFor="email"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
-                <i className="pi pi-envelope text-indigo-600"></i>
+              <i className="pi pi-envelope text-indigo-600"></i>
               Email
             </label>
             <div className="relative">
@@ -111,10 +130,10 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               />
             </div>
           </div>
-  
+
           <div className="space-y-3">
-            <label 
-              htmlFor="phoneNumber" 
+            <label
+              htmlFor="phoneNumber"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-phone text-indigo-600"></i>
@@ -129,13 +148,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               />
             </div>
           </div>
-  
+
           <div className="space-y-3">
-            <label 
-              htmlFor="dni" 
+            <label
+              htmlFor="dni"
               className="block text-sm font-medium text-gray-700 flex items-center gap-2"
             >
-                <i className="pi pi-id-card text-indigo-600 "></i>
+              <i className="pi pi-id-card text-indigo-600 "></i>
               DNI
             </label>
             <div className="relative">
@@ -148,14 +167,17 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </div>
           </div>
         </div>
-  
+
         <div className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl">
           <div className="flex items-start">
             <i className="pi pi-info-circle text-blue-500 text-xl mr-3 mt-0.5"></i>
             <div>
-              <p className="text-sm text-blue-800 font-medium">User Information</p>
+              <p className="text-sm text-blue-800 font-medium">
+                User Information
+              </p>
               <p className="text-xs text-blue-600 mt-1">
-                This information is retrieved from your account. To update it, please visit your profile settings.
+                This information is retrieved from your account. To update it,
+                please request a change through the support team.
               </p>
             </div>
           </div>
@@ -165,9 +187,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   );
 
   const ProcedureInformationStep = (
-    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 border border-gray-100">
-      <div className="p-8 space-y-10 bg-gradient-to-b from-gray-50 to-white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
+      <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <label
               htmlFor="department"
@@ -270,7 +292,121 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               animationDuration=".5s"
             />
             <span className="text-gray-500 text-sm font-medium">
-              Loading available options...
+              Loading available options... Write a department name
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const locationInformationStep = (
+    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
+      <div className="p-8 space-y-10 bg-gradient-to-b from-gray-50 to-white">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <label
+              htmlFor="location"
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+                <i className="pi pi-map-marker text-indigo-600"></i>
+              Location
+            </label>
+            <div className="relative group">
+              <AutoComplete
+                id="location"
+                field="name"
+                value={selectedLocation}
+                suggestions={filteredLocations}
+                completeMethod={searchLocations}
+                onChange={handleLocationChange}
+                dropdown
+                placeholder="Select a location"
+                className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <label
+              htmlFor="subdepartment"
+              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            >
+              <i className="pi pi-folder text-indigo-600"></i>
+              Subdepartment
+            </label>
+            <div className="relative group">
+              <AutoComplete
+                id="subdepartment"
+                field="name"
+                value={selectedSubDepartment}
+                suggestions={filteredSubDepartments}
+                completeMethod={searchSubDepartments}
+                onChange={handleSubDepartmentChange}
+                dropdown
+                placeholder="Select a subdepartment"
+                className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                disabled={!selectedDepartment || subdepartments.length === 0}
+              />
+              {(!selectedDepartment || subdepartments.length === 0) && (
+                <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                  <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+                    <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                    <span className="text-gray-600 text-sm font-medium">
+                      Select a department first
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+          <label
+            htmlFor="procedures"
+            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+          >
+            <i className="pi pi-file-o text-indigo-600"></i>
+            <span className="text-gray-600 text-sm font-medium">
+              Procedures
+            </span>
+          </label>
+          <div className="relative group">
+            <AutoComplete
+              id="procedures"
+              field="title"
+              value={selectedProcedure}
+              suggestions={filteredProcedures}
+              completeMethod={searchProcedures}
+              onChange={handleProcedureChange}
+              dropdown
+              placeholder="Select a Procedure"
+              className="w-full p-3 bg-white border border-indigo-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+              disabled={!procedure || procedure.length === 0}
+            />
+            {(!procedure || procedure.length === 0) && (
+              <div className="absolute inset-0 bg-white bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                <div className="bg-indigo-50 px-4 py-2 rounded-lg shadow-sm flex items-center">
+                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                  <span className="text-indigo-600 text-sm font-medium">
+                    Select a subdepartment first
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        {filteredDepartments.length === 0 && (
+          <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
+            <ProgressSpinner
+              style={{ width: "36px", height: "36px" }}
+              strokeWidth="4"
+              fill="var(--surface-ground)"
+              animationDuration=".5s"
+            />
+            <span className="text-gray-500 text-sm font-medium">
+              Loading available options... Write a department name
             </span>
           </div>
         )}
@@ -287,6 +423,12 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     {
       header: "Procedure Selection",
       content: ProcedureInformationStep,
+    },
+    {
+      header: "Location",
+      content: locationInformationStep,
+      hideNextButton: true,
+      hideBackButton: false,
     },
   ];
 

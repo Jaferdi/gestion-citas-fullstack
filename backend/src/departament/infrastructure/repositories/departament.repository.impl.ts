@@ -36,9 +36,6 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
         'staff',
         'procedures',
         'appointments',
-        'offices',
-        'offices.location',
-        'offices.location.room',
       ],
       skip: (page - 1) * limit,
       take: limit,
@@ -57,9 +54,12 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
       relations: [
       'subdepartments',
       'subdepartments.procedures',
+      'offices',
+      'offices.location',
       ]
     });
   }
+
   
   //Get all Departments with relations
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
@@ -103,4 +103,14 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   async findOne(options: object): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne(options);
   }
+  //Get locations by department id
+  async getLocationsByDepartmentId(departmentId: number) {
+    const department = await this.departmentRepository.findOne({
+      where: { id: departmentId },
+      relations: ['offices', 'offices.location' , 'offices.location.'],
+    });
+  
+    return department?.offices.map(office => office.location) || [];
+  }
+
 }

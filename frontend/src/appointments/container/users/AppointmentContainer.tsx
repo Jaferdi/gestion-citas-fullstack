@@ -13,6 +13,8 @@ export default function AppointmentsContainer() {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
   const [procedures, setProcedures] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [selectedLocation, setSelectedLocation] = useState(null);
   const [selectedProcedure, setSelectedProcedure] = useState(null);
   const [selectedDepartment, setSelectedDepartment] =
     useState<Department | null>(null);
@@ -45,7 +47,6 @@ export default function AppointmentsContainer() {
     try {
       const departments = await fetchDepartments();
       console.log("Departments loaded:", departments);
-
       setDepartments(departments);
     } catch (error) {
       console.error("Error loading departments:", error);

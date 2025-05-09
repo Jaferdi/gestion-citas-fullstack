@@ -53,10 +53,11 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
             separator: { 
               className: orientation === "vertical" 
               ? "color-gray-200 border-1 border-solid border-gray-200 ml-4" 
-              : "hidden"  
-            
-                
-            }
+              : "hidden"    
+            },
+           title: {
+              className: " font-semibold text-gray-800 ml-2 text-lg", 
+            },
           }}
           >
             <div className="flex flex-column">{step.content}</div>
