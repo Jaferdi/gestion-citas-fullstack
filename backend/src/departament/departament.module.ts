@@ -13,12 +13,14 @@ import { GetAllDepartmentWithRelationsUseCase } from './application/use-cases/ge
 import { GetDepartmentByIdWithRelationsUseCase } from './application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetDepartmentByIdUseCase } from './application/use-cases/getDepartmentByIdUseCase.usecase';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
+import { OfficeModule } from 'src/offices/office.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([DepartmentEntity]),
     forwardRef(() => StaffModule),
     forwardRef(() => SubDeparmentModule),
+    forwardRef(() => OfficeModule),
     AppointmentsModule,
   ],
   controllers: [DepartamentController],

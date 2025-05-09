@@ -10,7 +10,7 @@ import {
 } from 'typeorm';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
-import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
+import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
 
 @Entity('rooms')
 export class RoomEntity {
@@ -23,9 +23,9 @@ export class RoomEntity {
   @Column()
   address: string;
 
-  @ManyToOne(() => LocationEntity, (location) => location.room)
-  @JoinColumn({ name: 'location_id' })
-  location: LocationEntity;
+  @ManyToOne(() => OfficeEntity, (office) => office.room)
+  @JoinColumn({ name: 'office_id' })
+  office: OfficeEntity;
 
   @ManyToMany(() => StaffEntity, (staff) => staff.rooms, {
     onDelete: 'CASCADE',

@@ -10,12 +10,6 @@ export interface RoomRepository {
   deleteRoomById(id: number): Promise<void>;
   getRoomByIdWithAllRelations(id: number): Promise<RoomEntity | null>;
   getAllRoomWithAllRelations(): Promise<RoomEntity[]>;
-  getRoomByIdWithLocation(id: number): Promise<RoomEntity | null>;
-  getAllRoomWithLocation(): Promise<RoomEntity[]>;
-  getRoomByIdWithStaff(id: number): Promise<RoomEntity | null>;
-  getAllRoomWithStaff(): Promise<RoomEntity[]>;
-  getRoomByIdWithAppointments(id: number): Promise<RoomEntity | null>;
-  getAllRoomWithAppointments(): Promise<RoomEntity[]>;
   getAllRoomPaginated(
     page,
     limit,
