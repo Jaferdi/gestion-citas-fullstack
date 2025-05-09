@@ -2,8 +2,10 @@
 import React, { useState, useEffect } from "react";
 import SteppedAppointmentForm from "@/appointments/components/SteppedAppointmentForm";
 import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetLocationsById } from "@/deparments/hooks/useGetLocationsById";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
+import { Location } from "@/domain/entities/LocationEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
 
 export default function AppointmentsContainer() {
@@ -13,7 +15,7 @@ export default function AppointmentsContainer() {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
   const [procedures, setProcedures] = useState([]);
-  const [locations, setLocations] = useState([]);
+  const [locations, setLocations] = useState<Location[]>([]);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [selectedProcedure, setSelectedProcedure] = useState(null);
   const [selectedDepartment, setSelectedDepartment] =
@@ -21,6 +23,7 @@ export default function AppointmentsContainer() {
   const [selectedSubDepartment, setSelectedSubDepartment] =
     useState<SubDepartment | null>(null);
   const { fetchDepartments } = useGetAllDepartments();
+  const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
 
   const getUserDataFromToken = () => {
     try {
@@ -52,6 +55,15 @@ export default function AppointmentsContainer() {
       console.error("Error loading departments:", error);
     }
   };
+  const loadLocations = async (departmentId: number | string) => {
+    try {
+      const locations = await fetchLocations();
+      console.log("Locations loaded:", locations);
+      setLocations(locations);
+    } catch (error) {
+      console.error("Error loading locations:", error);
+    }
+  };
 
   const handleDepartmentChange = (e: any) => {
     const dept = e.value;
@@ -79,11 +91,19 @@ export default function AppointmentsContainer() {
   const handleProcedureChange = (e: any) => {
     setSelectedProcedure(e.value);
   };
-
+  const handleLocationChange = (e: any) => {
+    setSelectedLocation(e.value);
+  };
   useEffect(() => {
     getUserDataFromToken();
     loadDepartments();
   }, []);
+
+  useEffect(() => {
+    if (selectedDepartment) {
+      loadLocations(selectedDepartment.id);
+    }
+  }, [selectedDepartment]);
 
   if (loading) {
     return (
@@ -97,20 +117,21 @@ export default function AppointmentsContainer() {
   }
 
   return (
-    
-        <SteppedAppointmentForm
-          users={userData}
-          departments={departments}
-          subdepartments={subDepartments}
-          procedure={procedures}
-          selectedDepartment={selectedDepartment}
-          selectedSubDepartment={selectedSubDepartment}
-          selectedProcedure={selectedProcedure}
-          handleDepartmentChange={handleDepartmentChange}
-          handleSubDepartmentChange={handleSubDepartmentChange}
-          handleProcedureChange={handleProcedureChange}
-          errors={{}}
-        />
-   
+    <SteppedAppointmentForm
+      users={userData}
+      departments={departments}
+      subdepartments={subDepartments}
+      procedure={procedures}
+      selectedDepartment={selectedDepartment}
+      selectedSubDepartment={selectedSubDepartment}
+      selectedProcedure={selectedProcedure}
+      handleDepartmentChange={handleDepartmentChange}
+      handleSubDepartmentChange={handleSubDepartmentChange}
+      handleProcedureChange={handleProcedureChange}
+      locations={locations}
+      selectedLocation={selectedLocation}
+      handleLocationChange={handleLocationChange}
+      errors={{}}
+    />
   );
 }

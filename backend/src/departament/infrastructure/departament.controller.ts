@@ -110,7 +110,7 @@ export class DepartamentController {
     return this.getDepartmentByIdCaseWithRelations.execute(id);
   }
   @Get('locations/:id')
-  @Roles('admin', 'staff')
+  @Roles('admin', 'staff' , 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get department by ID with relations' })
