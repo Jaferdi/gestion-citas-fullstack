@@ -361,7 +361,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               <AutoComplete
                 id="office"
                 field="name"
-                value={offices}
+                value={selectedOffice}
                 suggestions={filteredOffices}
                 completeMethod={searchOffices}
                 onChange={handleOfficeChange}

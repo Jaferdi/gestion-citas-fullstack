@@ -106,10 +106,25 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   async getLocationsByDepartmentId(departmentId: number) {
     const department = await this.departmentRepository.findOne({
       where: { id: departmentId },
-      relations: ['offices', 'offices.location' , 'offices.room'],
+      relations: ['offices', 'offices.location', 'offices.room'],
     });
-  
-    return department?.offices.map(office => office.location) || [];
+
+    if (!department) return [];
+    const locationMap = new Map();
+    
+    department.offices.forEach(office => {
+      if (office.location) {
+        if (!locationMap.has(office.location.id)) {
+          locationMap.set(office.location.id, {
+            ...office.location,
+            offices: []
+          });
+        }
+        locationMap.get(office.location.id).offices.push(office);
+      }
+    });
+
+    return Array.from(locationMap.values());
   }
 
 }

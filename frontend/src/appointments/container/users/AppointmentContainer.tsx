@@ -60,7 +60,7 @@ export default function AppointmentsContainer() {
   const loadLocations = async () => {
     try {
       const locations = await fetchLocations();
-
+      console.log("Locations", locations);
       setLocations(locations);
     } catch (error) {
       console.error("Error loading locations:", error);
@@ -98,7 +98,14 @@ export default function AppointmentsContainer() {
     setSelectedProcedure(e.value);
   };
   const handleLocationChange = (e: any) => {
-    setSelectedLocation(e.value);
+    const selectedLocation = e.value;
+    setSelectedLocation(selectedLocation);
+    if (selectedLocation && selectedLocation.offices && selectedLocation.offices.length > 0) {
+      setOffices(selectedLocation.offices);
+    } else {
+      setOffices([]);
+    }
+    setSelectedLocation(selectedLocation);
   };
 
   const handleOfficeChange = (e: any) => {
