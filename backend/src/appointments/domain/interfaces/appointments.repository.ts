@@ -28,7 +28,10 @@ export interface AppointmentRepository {
     page: number;
     lastPage: number;
   }>;
-  getAppointmentsByUserId(
-    userId: number,
-  ): Promise<AppointmentEntity[]>;
+  getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
+
+  getAvailableTimeSlots(
+    date: Date,
+    staffId?: number,
+  ): Promise<string[]>;
 }
