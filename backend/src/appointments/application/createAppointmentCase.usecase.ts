@@ -51,11 +51,6 @@ export class CreateAppointmentCase {
       throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
     }
 
-    const room = await this.roomRepositoryImpl.getRoomById(appointmentDto.room);
-    if (!room) {
-      throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
-    }
-
     if (subdepartment.department?.id !== department.id) {
       throw new HttpException(
         'Subdepartment does not belong to the specified department',
@@ -73,7 +68,6 @@ export class CreateAppointmentCase {
       user: user?.id,
       subdepartment: subdepartment.id,
       procedure: procedure.id,
-      room: room.id,
     });
 
     if (!appointment) {
