@@ -8,27 +8,50 @@ import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Location } from "@/domain/entities/LocationEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
+import { useEntityActions } from "@/utils/useEntityActions";
+import { useAddAppointment } from "@/appointments/hooks/UseAddAppointments";
+import { Appointment } from "@/domain/entities/Appointments";
+import { UserData } from "@/domain/entities/UserData";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
 
 export default function AppointmentsContainer() {
-  const [userData, setUserData] = useState(null);
+  const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
-  const [procedures, setProcedures] = useState([]);
+  const [procedures, setProcedures] = useState<Procedures[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
   const [offices, setOffices] = useState<Office[]>([]);
-  const [selectedLocation, setSelectedLocation] = useState(null);
-  const [selectedProcedure, setSelectedProcedure] = useState(null);
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>();
+  const [selectedProcedure, setSelectedProcedure] =
+    useState<Procedures | null>();
   const [selectedDepartment, setSelectedDepartment] =
-    useState<Department | null>(null);
+    useState<Department | null>();
   const [selectedSubDepartment, setSelectedSubDepartment] =
-    useState<SubDepartment | null>(null);
-  const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
+    useState<SubDepartment | null>();
+  const [selectedOffice, setSelectedOffice] = useState<Office | null>();
   const { fetchDepartments } = useGetAllDepartments();
   const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
   const [checked, setChecked] = useState(false);
-  
+  const initialAppointment: Appointment = {
+    id: "",
+    description: "",
+    user: 0,
+    department: 0,
+    subdepartment: 0,
+    procedure: 0,
+    date: new Date(),
+    isCita: false,
+  };
+  const { addAppointment } = useAddAppointment();
+  const { newEntity, handleSave, setNewEntity } = useEntityActions<Appointment>(
+    addAppointment,
+    () => Promise.resolve(),
+    () => Promise.resolve(),
+    initialAppointment
+  );
+
   const getUserDataFromToken = () => {
     try {
       setLoading(true);
@@ -40,6 +63,7 @@ export default function AppointmentsContainer() {
       const payload = token.split(".")[1];
       const decodedData = JSON.parse(atob(payload));
       setUserData(decodedData);
+      console.log("User data extracted from token:", decodedData.id);
     } catch (err: unknown) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred";
@@ -68,52 +92,133 @@ export default function AppointmentsContainer() {
     }
   };
 
-  const handleDepartmentChange = (e: any) => {
-    const dept = e.value;
-    setSelectedDepartment(dept);
-    if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
-      setSubDepartments(dept.subdepartments);
-    } else if (dept && dept.offices && dept.offices.length > 0) {
-      setOffices(dept.offices);
-      console.log(dept.offices);
-    } else {
-      setSubDepartments([]);
-      setOffices([]);
-    }
-    setSelectedSubDepartment(null);
-    setSelectedLocation(null);
-  };
-  const handleSubDepartmentChange = (e: any) => {
-    const subDept = e.value;
-    setSelectedSubDepartment(subDept);
-    if (subDept && subDept.procedures && subDept.procedures.length > 0) {
+  const handleUnifiedChange = (e: any) => {
+    const fieldName = e.target?.id ?? e.target?.name;
 
-      setProcedures(subDept.procedures);
-    } else {
-      setProcedures([]);
+    if (fieldName === "department") {
+      const dept = e.value;
+      setSelectedDepartment(dept);
+      setNewEntity({
+        ...newEntity,
+        department: dept?.id ?? 0,
+      });
+
+      // Handle cascading updates
+      if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
+        setSubDepartments(dept.subdepartments);
+      } else if (dept && dept.offices && dept.offices.length > 0) {
+        setOffices(dept.offices);
+      } else {
+        setSubDepartments([]);
+        setOffices([]);
+      }
+      setSelectedSubDepartment(null);
+      setSelectedLocation(null);
+    } else if (fieldName === "subdepartment") {
+      const subDept = e.value;
+      setSelectedSubDepartment(subDept);
+      setNewEntity({
+        ...newEntity,
+        subdepartment: subDept?.id || 0,
+      });
+
+      if (subDept && subDept.procedures && subDept.procedures.length > 0) {
+        setProcedures(subDept.procedures);
+      } else {
+        setProcedures([]);
+      }
+      setSelectedProcedure(null);
+    } else if (fieldName === "procedures") {
+      const proc = e.value;
+      setSelectedProcedure(proc);
+      setNewEntity({
+        ...newEntity,
+        procedure: proc?.id ?? 0,
+      });
+    } else if (fieldName === "location") {
+      const selectedLoc = e.value;
+      setSelectedLocation(selectedLoc);
+
+      if (
+        selectedLoc &&
+        selectedLoc.offices &&
+        selectedLoc.offices.length > 0
+      ) {
+        setOffices(selectedLoc.offices);
+      } else {
+        setOffices([]);
+      }
+    } else if (fieldName === "office") {
+      const office = e.value;
+      setSelectedOffice(office);
+    } else if (fieldName === "isCita") {
+      const isChecked = e.checked;
+      setChecked(isChecked);
+      setNewEntity({
+        ...newEntity,
+        isCita: isChecked,
+      });
+    } else if (fieldName === "appointmentDate") {
+      console.log("Fecha y hora seleccionada:", e.value);
+
+      // Validar la hora seleccionada
+      const selectedDate = e.value as Date;
+      if (selectedDate) {
+        const hours = selectedDate.getHours();
+
+        // Si la hora está fuera del rango permitido (8 AM - 3 PM)
+        if (hours < 8 || hours >= 15) {
+          // Ajustar al horario permitido más cercano
+          const adjustedDate = new Date(selectedDate);
+          adjustedDate.setHours(hours < 8 ? 8 : 14, 30, 0);
+          setNewEntity({
+            ...newEntity,
+            date: adjustedDate,
+          });
+          return;
+        }
+      }
+
+      // Si la hora está dentro del rango permitido
+      setNewEntity({
+        ...newEntity,
+        date: selectedDate,
+      });
     }
-    setSelectedProcedure(null);
+
+    if (
+      e.target &&
+      (e.target.id === "description" || e.target.name === "description")
+    ) {
+      console.log("Actualizando descripción:", e.target.value);
+      setNewEntity({
+        ...newEntity,
+        description: e.target.value,
+      });
+      return;
+    }
   };
 
-  const handleProcedureChange = (e: any) => {
-    setSelectedProcedure(e.value);
-  };
-  const handleLocationChange = (e: any) => {
-    const selectedLocation = e.value;
-    setSelectedLocation(selectedLocation);
-    if (selectedLocation && selectedLocation.offices && selectedLocation.offices.length > 0) {
-      setOffices(selectedLocation.offices);
-    } else {
-      setOffices([]);
-    }
-    setSelectedLocation(selectedLocation);
-  };
+  const handleSaveAppointment = async () => {
+    try {
+      const userId = userData?.id ?? userData?.sub;
+      const appointmentDate = newEntity.date || new Date();
+      const cleanedEntity = {
+        id: "",
+        description: newEntity.description,
+        user: userId ? Number(userId) : 0,
+        department: Number(newEntity.department),
+        subdepartment: Number(newEntity.subdepartment),
+        procedure: Number(newEntity.procedure),
+        date: appointmentDate,
+        isCita: newEntity.isCita,
+      };
 
-  const handleOfficeChange = (e: any) => {
-    setSelectedOffice(e.value);
-  }
-  const handleCheckedChange = (e: any) => {
-    setChecked(e.checked);
+      setNewEntity(cleanedEntity);
+      await addAppointment(cleanedEntity);
+    } catch (error) {
+      console.error("Error saving appointment:", error);
+    }
   };
   useEffect(() => {
     getUserDataFromToken();
@@ -121,7 +226,7 @@ export default function AppointmentsContainer() {
   }, []);
 
   useEffect(() => {
-      loadLocations();
+    loadLocations();
   }, [selectedDepartment]);
 
   if (loading) {
@@ -144,17 +249,14 @@ export default function AppointmentsContainer() {
       selectedDepartment={selectedDepartment}
       selectedSubDepartment={selectedSubDepartment}
       selectedProcedure={selectedProcedure}
-      handleDepartmentChange={handleDepartmentChange}
-      handleSubDepartmentChange={handleSubDepartmentChange}
-      handleProcedureChange={handleProcedureChange}
       locations={locations}
       selectedLocation={selectedLocation}
-      handleLocationChange={handleLocationChange}
       offices={offices}
       selectedOffice={selectedOffice}
-      handleOfficeChange={handleOfficeChange}
       checked={checked}
-      handleCheckedChange={handleCheckedChange} 
+      handleChange={handleUnifiedChange}
+      handleSave={handleSaveAppointment}
+      newEntity={newEntity}
       errors={{}}
     />
   );

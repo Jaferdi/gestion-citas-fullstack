@@ -11,6 +11,9 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { Location } from "@/domain/entities/LocationEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
 import { Checkbox } from "primereact/checkbox";
+import CustomButton from "@/shared/components/Button/Button";
+import { Dropdown } from "primereact/dropdown";
+import { Calendar } from "primereact/calendar";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -27,12 +30,8 @@ interface SteppedAppointmentFormProps {
   selectedProcedure?: Procedures | null;
   selectedLocation?: Location | null;
   selectedOffice?: Office | null;
-  handleDepartmentChange?: (e: any) => void;
-  handleSubDepartmentChange?: (e: any) => void;
-  handleProcedureChange?: (e: any) => void;
-  handleLocationChange?: (e: any) => void;
-  handleOfficeChange?: (e: any) => void;
-  handleCheckedChange?: (e: any) => void;
+  handleSave?: () => void;
+  handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -50,12 +49,8 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   selectedProcedure,
   selectedLocation,
   selectedOffice,
-  handleDepartmentChange,
-  handleSubDepartmentChange,
-  handleProcedureChange,
-  handleLocationChange,
-  handleOfficeChange,
-  handleCheckedChange,
+  handleChange,
+  handleSave,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -222,7 +217,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 value={selectedDepartment}
                 suggestions={filteredDepartments}
                 completeMethod={searchDepartments}
-                onChange={handleDepartmentChange}
+                onChange={handleChange}
                 dropdown
                 placeholder="Select a department"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
@@ -245,7 +240,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 value={selectedSubDepartment}
                 suggestions={filteredSubDepartments}
                 completeMethod={searchSubDepartments}
-                onChange={handleSubDepartmentChange}
+                onChange={handleChange}
                 dropdown
                 placeholder="Select a subdepartment"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
@@ -282,7 +277,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               value={selectedProcedure}
               suggestions={filteredProcedures}
               completeMethod={searchProcedures}
-              onChange={handleProcedureChange}
+              onChange={handleChange}
               dropdown
               placeholder="Select a Procedure"
               className="w-full p-3 bg-white border border-indigo-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
@@ -336,7 +331,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 value={selectedLocation}
                 suggestions={filteredLocations}
                 completeMethod={searchLocations}
-                onChange={handleLocationChange}
+                onChange={handleChange}
                 dropdown
                 placeholder="Select a location"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
@@ -369,7 +364,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 value={selectedOffice}
                 suggestions={filteredOffices}
                 completeMethod={searchOffices}
-                onChange={handleOfficeChange}
+                onChange={handleChange}
                 dropdown
                 placeholder="Select an office"
                 className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
@@ -402,27 +397,79 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="relative group">
             <InputText
               id="description"
-              placeholder="Enter appointment description"
-              className="w-full p-3 bg-white border border-indigo-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+              name="description"
+              value={newEntity?.description || ""}
+              onChange={handleChange}
+              placeholder="Description"
+              className="w-full p-3 border border-gray-300 rounded-lg..."
             />
           </div>
-              <div className="mt-4">
-                <label
-                  htmlFor="isCita"
-                  className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer"
-                >
-                  <div className="p-checkbox p-component">
-                    <div className="p-checkbox-box">
-                      <Checkbox onChange={handleCheckedChange} checked={checked}></Checkbox>
-                    </div>
-                  </div>
-                  Is this an appointment?
-                </label>
-                <p className="text-xs text-gray-500 mt-1 ml-6">
-                  Check this if you want to schedule a specific appointment time
-                </p>
+          <div className="mt-4">
+            <label
+              htmlFor="isCita"
+              className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer"
+            >
+              <div className="p-checkbox p-component">
+                <div className="p-checkbox-box">
+                  <Checkbox
+                    id="isCita"
+                    name="isCita"
+                    onChange={handleChange}
+                    checked={checked}
+                  ></Checkbox>
+                </div>
               </div>
-          
+              Is this an appointment?
+            </label>
+            <p className="text-xs text-gray-500 mt-1 ml-6">
+              Check this if you want to schedule a specific appointment time
+            </p>
+          </div>
+          <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+            <label
+              htmlFor="appointmentDate"
+              className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            >
+              <i className="pi pi-calendar text-indigo-600"></i>
+              <span className="text-gray-600 text-sm font-medium">
+                Appointment Date & Time
+              </span>
+            </label>
+
+            <div className="relative group">
+              <Calendar
+                id="appointmentDate"
+                name="appointmentDate"
+                value={newEntity?.date || null}
+                onChange={handleChange}
+                showIcon
+                showTime
+                hourFormat="12"
+                stepMinute={30}
+                dateFormat="dd/mm/yy"
+                minDate={new Date()}
+                maxDate={new Date(new Date().setHours(15, 0, 0))}
+                timeOnly={false}
+                placeholder="Select Date and Time (8 AM - 3 PM)"
+                className="w-full p-3 border border-gray-300 rounded-lg"
+                disabled={!checked}
+              />
+              <p className="text-xs text-blue-600 mt-1">
+                <i className="pi pi-info-circle mr-1"></i>
+                Available only from 8:00 AM to 3:00 PM, in 30-minute intervals.
+              </p>
+              {!checked && (
+                <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                  <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+                    <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                    <span className="text-gray-600 text-sm font-medium">
+                      Mark as appointment first
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
         {filteredDepartments.length === 0 && (
           <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
@@ -437,6 +484,37 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </span>
           </div>
         )}
+        <div className="flex justify-end pt-6">
+          <CustomButton
+            type="button"
+            onClick={handleSave}
+            className={`
+                        inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
+                        text-white transition-all duration-200
+                        ${
+                          !selectedDepartment ||
+                          !selectedSubDepartment ||
+                          !selectedProcedure ||
+                          !selectedLocation ||
+                          !selectedOffice ||
+                          !newEntity?.description
+                            ? "bg-gray-400 cursor-not-allowed opacity-70" // Estilo para botón deshabilitado
+                            : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                        }
+                      `}
+            disabled={
+              !selectedDepartment ||
+              !selectedSubDepartment ||
+              !selectedProcedure ||
+              !selectedLocation ||
+              !selectedOffice ||
+              !newEntity?.description
+            }
+          >
+            <i className="pi pi-calendar-plus mr-2"></i>
+            Create Appointment
+          </CustomButton>
+        </div>
       </div>
     </div>
   );
@@ -469,5 +547,3 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
 };
 
 export default SteppedAppointmentForm;
-
-

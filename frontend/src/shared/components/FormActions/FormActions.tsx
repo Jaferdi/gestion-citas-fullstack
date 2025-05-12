@@ -32,7 +32,7 @@ const FormActions: React.FC<FormActionsProps> = ({
 }) => {
   const handleSave = async () => {
     try {
-      await onSave();
+      onSave();
       if (reload) reload();
       if (closeModal) closeModal();
     } catch (error) {
@@ -42,7 +42,7 @@ const FormActions: React.FC<FormActionsProps> = ({
 
   const handleUpdate = async () => {
     try {
-      await onUpdate();
+      onUpdate();
       if (reload) reload();
       if (closeModal) closeModal();
     } catch (error) {

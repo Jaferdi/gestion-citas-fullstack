@@ -1,5 +1,6 @@
 import axiosInstance from '@/utils/axiosInstance';
 import { Appointment } from '@/domain/entities/Appointments';
+import Swal from 'sweetalert2';
 
 export const useAddAppointment = () => {
   const addAppointment = async (appointment: Appointment) => {
@@ -21,10 +22,12 @@ export const useAddAppointment = () => {
           'Content-Type': 'application/json',
         },
       });
-      
+      Swal.fire("Success", "Appointment created successfully", "success");
+
       return res.data;
     } catch (error: any) {
       if (error.response) {
+        Swal.fire("Error", "Failed to create appointment", "error");
         console.error("Error adding appointment:", error.response.status, error.response.data);
       } else if (error.request) {
         console.error("No response received from server:", error.request);

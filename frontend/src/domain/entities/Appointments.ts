@@ -4,7 +4,7 @@ export interface Appointment {
     id: string;
     description: string;
     date: Date;
-    status: 'pending' | 'in_progress' | 'completed' | 'declined';
+    status?: 'pending' | 'in_progress' | 'completed' | 'declined';
     code?: string;
     isCita: boolean;
     user: number | UsersEntity;
@@ -12,5 +12,5 @@ export interface Appointment {
     procedure: number;
     department: number;
     subdepartment: number;
-    room: number;
+    room?: number;
   }
