@@ -419,10 +419,10 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                   ></Checkbox>
                 </div>
               </div>
-              Is this an appointment?
+              Is this an in-person appointment?
             </label>
             <p className="text-xs text-gray-500 mt-1 ml-6">
-              Check this if you want to schedule a specific appointment time
+              Check this if you want to schedule a specific in-person appointment time
             </p>
           </div>
           <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
@@ -463,7 +463,8 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                   <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                     <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
                     <span className="text-gray-600 text-sm font-medium">
-                      Mark as appointment first
+                      Check 'Is this an in-person appointment?' to enable date
+                      selection
                     </span>
                   </div>
                 </div>
