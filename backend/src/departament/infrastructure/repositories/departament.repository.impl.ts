@@ -102,6 +102,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   async findOne(options: object): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne(options);
   }
+  
   //Get locations by department id
   async getLocationsByDepartmentId(departmentId: number) {
     const department = await this.departmentRepository.findOne({

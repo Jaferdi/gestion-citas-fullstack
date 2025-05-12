@@ -10,6 +10,7 @@ import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Location } from "@/domain/entities/LocationEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
+import { Checkbox } from "primereact/checkbox";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -20,6 +21,7 @@ interface SteppedAppointmentFormProps {
   procedure?: Procedures[];
   locations?: Location[];
   offices?: Office[];
+  checked?: boolean;
   selectedDepartment?: Department | null;
   selectedSubDepartment?: SubDepartment | null;
   selectedProcedure?: Procedures | null;
@@ -30,6 +32,7 @@ interface SteppedAppointmentFormProps {
   handleProcedureChange?: (e: any) => void;
   handleLocationChange?: (e: any) => void;
   handleOfficeChange?: (e: any) => void;
+  handleCheckedChange?: (e: any) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -41,6 +44,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   procedure = [],
   locations = [],
   offices = [],
+  checked = false,
   selectedDepartment,
   selectedSubDepartment,
   selectedProcedure,
@@ -51,6 +55,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   handleProcedureChange,
   handleLocationChange,
   handleOfficeChange,
+  handleCheckedChange,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -391,33 +396,33 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           >
             <i className="pi pi-file-o text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
-              Procedures
+              Description
             </span>
           </label>
           <div className="relative group">
-            <AutoComplete
-              id="procedures"
-              field="title"
-              value={selectedProcedure}
-              suggestions={filteredProcedures}
-              completeMethod={searchProcedures}
-              onChange={handleProcedureChange}
-              dropdown
-              placeholder="Select a Procedure"
+            <InputText
+              id="description"
+              placeholder="Enter appointment description"
               className="w-full p-3 bg-white border border-indigo-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
-              disabled={!procedure || procedure.length === 0}
             />
-            {(!procedure || procedure.length === 0) && (
-              <div className="absolute inset-0 bg-white bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
-                <div className="bg-indigo-50 px-4 py-2 rounded-lg shadow-sm flex items-center">
-                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
-                  <span className="text-indigo-600 text-sm font-medium">
-                    Select a subdepartment first
-                  </span>
-                </div>
-              </div>
-            )}
           </div>
+              <div className="mt-4">
+                <label
+                  htmlFor="isCita"
+                  className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer"
+                >
+                  <div className="p-checkbox p-component">
+                    <div className="p-checkbox-box">
+                      <Checkbox onChange={handleCheckedChange} checked={checked}></Checkbox>
+                    </div>
+                  </div>
+                  Is this an appointment?
+                </label>
+                <p className="text-xs text-gray-500 mt-1 ml-6">
+                  Check this if you want to schedule a specific appointment time
+                </p>
+              </div>
+          
         </div>
         {filteredDepartments.length === 0 && (
           <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
@@ -464,3 +469,5 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
 };
 
 export default SteppedAppointmentForm;
+
+

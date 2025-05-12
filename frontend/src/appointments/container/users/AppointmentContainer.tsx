@@ -27,7 +27,8 @@ export default function AppointmentsContainer() {
   const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
   const { fetchDepartments } = useGetAllDepartments();
   const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
-
+  const [checked, setChecked] = useState(false);
+  
   const getUserDataFromToken = () => {
     try {
       setLoading(true);
@@ -111,6 +112,9 @@ export default function AppointmentsContainer() {
   const handleOfficeChange = (e: any) => {
     setSelectedOffice(e.value);
   }
+  const handleCheckedChange = (e: any) => {
+    setChecked(e.checked);
+  };
   useEffect(() => {
     getUserDataFromToken();
     loadDepartments();
@@ -149,6 +153,8 @@ export default function AppointmentsContainer() {
       offices={offices}
       selectedOffice={selectedOffice}
       handleOfficeChange={handleOfficeChange}
+      checked={checked}
+      handleCheckedChange={handleCheckedChange} 
       errors={{}}
     />
   );
