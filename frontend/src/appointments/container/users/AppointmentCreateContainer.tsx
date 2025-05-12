@@ -14,7 +14,7 @@ import { Appointment } from "@/domain/entities/Appointments";
 import { UserData } from "@/domain/entities/UserData";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 
-export default function AppointmentsContainer() {
+export default function AppointmentsCreateContainer() {
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export default function AppointmentsContainer() {
     isCita: false,
   };
   const { addAppointment } = useAddAppointment();
-  const { newEntity, handleSave, setNewEntity } = useEntityActions<Appointment>(
+  const { newEntity,setNewEntity } = useEntityActions<Appointment>(
     addAppointment,
     () => Promise.resolve(),
     () => Promise.resolve(),

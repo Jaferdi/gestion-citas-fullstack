@@ -1,9 +1,9 @@
 
 import React from 'react';
 import MenuBar from '@/shared/components/MenuBar/MenuBar';
-import AppointmentsContainer from '@/appointments/container/users/AppointmentContainer';
 import Footer from '@/shared/components/Footer/Footer';
 import RoleGuard from '@/shared/components/Auth/RoleGuard';
+import AppointmentsCreateContainer from '@/appointments/container/users/AppointmentCreateContainer';
 const DepartmentsPage = () => {
   return (
    <RoleGuard allowedRoles="ciudadano">
@@ -12,7 +12,7 @@ const DepartmentsPage = () => {
             <MenuBar />
             <main className="flex-1 p-8">
               <div className="bg-white shadow-md rounded-lg p-6">
-                <AppointmentsContainer />
+                <AppointmentsCreateContainer />
               </div>
             </main>
           </div>
