@@ -26,40 +26,39 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     return this.appointmentRepository.save(appointmentEntity);
   }
 
-  async getAllAppointments(): Promise<AppointmentEntity[]> {
+  getAllAppointments(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find();
   }
 
-    async getAllAppointmentsPaginated(
-      page: number = 1,
-      limit: number = 10,
-    ): Promise<{
-      data: AppointmentEntity[];
-      total: number;
-      page: number;
-      lastPage: number;
-    }> {
-      const [data, total] = await this.appointmentRepository.findAndCount({
-        relations: [
-          'department',
-          'subdepartment',
-          'staff',
-          'user',
-          'procedure',
-          'room',
-        ],
-        skip: (page - 1) * limit,
-        take: limit,
-      });
-  
-      return {
-        data,
-        total,
-        page,
-        lastPage: Math.ceil(total / limit),
-      };
-    }
-  
+  async getAllAppointmentsPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: AppointmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.appointmentRepository.findAndCount({
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
 
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
@@ -122,10 +121,24 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async deleteAppointmentById(id: number): Promise<void> {
     await this.appointmentRepository.delete(id);
   }
-  async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
+  getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });
   }
   async findOne(options: object): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne(options);
+  }
+
+  getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
+    return this.appointmentRepository.find({
+      where: { user: { id: userId } },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+    });
   }
 }

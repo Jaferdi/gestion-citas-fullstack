@@ -64,7 +64,10 @@ export class AppointmentsController {
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all appointments paginated' })
-  @ApiResponse({ status: 200, description: 'List of all appointments paginated' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all appointments paginated',
+  })
   getAllSubDepartment(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
@@ -106,6 +109,20 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentById(@Param('id') id: number) {
     return this.appointmentRepository.getAppointmentById(id);
+  }
+  //Get appointment By User ID
+  @Get('/user/:id')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get appointment by User ID' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the user',
+    type: Number,
+  })
+  getAppointmentByUserId(@Param('id') id: number) {
+    return this.appointmentRepository.getAppointmentsByUserId(id);
   }
   // Update appointment by Id
   @Put('/update/:id')
