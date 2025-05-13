@@ -31,12 +31,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     lastPage: number;
   }> {
     const [data, total] = await this.departmentRepository.findAndCount({
-      relations: [
-        'subdepartments',
-        'staff',
-        'procedures',
-        'appointments',
-      ],
+      relations: ['subdepartments', 'staff', 'procedures', 'appointments'],
       skip: (page - 1) * limit,
       take: limit,
     });
@@ -51,15 +46,10 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
 
   getAllDepartment(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
-      relations: [
-      'subdepartments',
-      'subdepartments.procedures',
-
-      ]
+      relations: ['subdepartments', 'subdepartments.procedures'],
     });
   }
 
-  
   //Get all Departments with relations
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
@@ -98,21 +88,20 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne({ where: { code } });
   }
-  getDepartmentByIds(
-    ids: number[],
-  ): Promise<DepartmentEntity[] | null> {
+  getDepartmentByIds(ids: number[]): Promise<DepartmentEntity[] | null> {
     return this.departmentRepository.findBy({ id: In(ids) });
   }
   //Get One for CodeGenerationServices
   async findOne(options: object): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne(options);
   }
-  
+
   //Get locations by department id
   async getLocationsByDepartmentId(departmentId: number) {
-    return this.departmentRepository.find({
+    const department = await this.departmentRepository.findOne({
       where: { id: departmentId },
       relations: ['locations', 'locations.offices', 'locations.offices.room'],
     });
+    return department ? department.locations : [];
   }
 }

@@ -85,7 +85,6 @@ export default function AppointmentsCreateContainer() {
   const loadLocations = async () => {
     try {
       const locations = await fetchLocations();
-      console.log("Locations", locations);
       setLocations(locations);
     } catch (error) {
       console.error("Error loading locations:", error);
@@ -93,112 +92,88 @@ export default function AppointmentsCreateContainer() {
   };
 
   const handleUnifiedChange = (e: any) => {
-    const fieldName = e.target?.id ?? e.target?.name;
+  const fieldName = e.target?.id ?? e.target?.name;
 
-    if (fieldName === "department") {
-      const dept = e.value;
-      setSelectedDepartment(dept);
+  if (fieldName === "department") {
+    const dept = e.value;
+    setSelectedDepartment(dept);
+    setNewEntity({
+      ...newEntity,
+      department: dept?.id ?? 0,
+    });
+    setSelectedSubDepartment(null);
+    setSelectedLocation(null);
+    setSelectedOffice(null);
+    setSubDepartments([]); 
+    setOffices([]);
+    if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
+      setSubDepartments(dept.subdepartments);
+    }
+  } 
+  else if (fieldName === "subdepartment") {
+    const subDept = e.value;
+    setSelectedSubDepartment(subDept);
+    setNewEntity({
+      ...newEntity,
+      subdepartment: subDept?.id || 0,
+    });
+
+    if (subDept && subDept.procedures && subDept.procedures.length > 0) {
+      setProcedures(subDept.procedures);
+    } else {
+      setProcedures([]);
+    }
+    setSelectedProcedure(null);
+  } 
+  else if (fieldName === "procedures") {
+    const proc = e.value;
+    setSelectedProcedure(proc);
+    setNewEntity({
+      ...newEntity,
+      procedure: proc?.id ?? 0,
+    });
+  } 
+  else if (fieldName === "location") {
+    const selectedLoc = e.value;
+    setSelectedLocation(selectedLoc);
+    setSelectedOffice(null);
+    
+    if (selectedLoc && selectedLoc.offices && selectedLoc.offices.length > 0) {
+      setOffices(selectedLoc.offices);
+      console.log("Offices loaded from location:", selectedLoc.offices);
+    } else {
+      setOffices([]);
+      console.log("No offices found in selected location");
+    }
+  } 
+  else if (fieldName === "office") {
+    const office = e.value;
+    setSelectedOffice(office);
+    
+ 
+    if (office && office.room) {
       setNewEntity({
         ...newEntity,
-        department: dept?.id ?? 0,
+        room: office.room[0]?.id || 0,
       });
-
-      // Handle cascading updates
-      if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
-        setSubDepartments(dept.subdepartments);
-      } else if (dept && dept.offices && dept.offices.length > 0) {
-        setOffices(dept.offices);
-      } else {
-        setSubDepartments([]);
-        setOffices([]);
-      }
-      setSelectedSubDepartment(null);
-      setSelectedLocation(null);
-    } else if (fieldName === "subdepartment") {
-      const subDept = e.value;
-      setSelectedSubDepartment(subDept);
-      setNewEntity({
-        ...newEntity,
-        subdepartment: subDept?.id || 0,
-      });
-
-      if (subDept && subDept.procedures && subDept.procedures.length > 0) {
-        setProcedures(subDept.procedures);
-      } else {
-        setProcedures([]);
-      }
-      setSelectedProcedure(null);
-    } else if (fieldName === "procedures") {
-      const proc = e.value;
-      setSelectedProcedure(proc);
-      setNewEntity({
-        ...newEntity,
-        procedure: proc?.id ?? 0,
-      });
-    } else if (fieldName === "location") {
-      const selectedLoc = e.value;
-      setSelectedLocation(selectedLoc);
-
-      if (
-        selectedLoc &&
-        selectedLoc.offices &&
-        selectedLoc.offices.length > 0
-      ) {
-        setOffices(selectedLoc.offices);
-      } else {
-        setOffices([]);
-      }
-    } else if (fieldName === "office") {
-      const office = e.value;
-      setSelectedOffice(office);
-    } else if (fieldName === "isCita") {
+    }
+  }else if (fieldName === "isCita") {
       const isChecked = e.checked;
       setChecked(isChecked);
       setNewEntity({
         ...newEntity,
         isCita: isChecked,
       });
-    } else if (fieldName === "appointmentDate") {
-      console.log("Fecha y hora seleccionada:", e.value);
+    } 
 
-      // Validar la hora seleccionada
-      const selectedDate = e.value as Date;
-      if (selectedDate) {
-        const hours = selectedDate.getHours();
-
-        // Si la hora está fuera del rango permitido (8 AM - 3 PM)
-        if (hours < 8 || hours >= 15) {
-          // Ajustar al horario permitido más cercano
-          const adjustedDate = new Date(selectedDate);
-          adjustedDate.setHours(hours < 8 ? 8 : 14, 30, 0);
-          setNewEntity({
-            ...newEntity,
-            date: adjustedDate,
-          });
-          return;
-        }
-      }
-
-      // Si la hora está dentro del rango permitido
-      setNewEntity({
-        ...newEntity,
-        date: selectedDate,
-      });
-    }
-
-    if (
-      e.target &&
-      (e.target.id === "description" || e.target.name === "description")
-    ) {
-      console.log("Actualizando descripción:", e.target.value);
-      setNewEntity({
-        ...newEntity,
-        description: e.target.value,
-      });
-      return;
-    }
-  };
-
+     if (e.target && fieldName === "description") {
+    setNewEntity({
+      ...newEntity,
+      description: e.target.value
+    });
+    return;
+  }  
+};
   const handleSaveAppointment = async () => {
     try {
       const userId = userData?.id ?? userData?.sub;

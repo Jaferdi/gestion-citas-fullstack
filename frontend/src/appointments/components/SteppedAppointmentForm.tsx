@@ -529,6 +529,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     {
       header: "Procedure Selection",
       content: ProcedureInformationStep,
+      nextButtonDisabled: !selectedDepartment || !selectedSubDepartment || !selectedProcedure
     },
     {
       header: "Location",

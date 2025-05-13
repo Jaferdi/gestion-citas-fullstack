@@ -12,6 +12,7 @@ export interface StepItem {
   nextButtonLabel?: string;
   onNext?: () => void;
   onBack?: () => void;
+  nextButtonDisabled?: boolean;
 }
 
 interface CustomStepperProps {
@@ -19,6 +20,7 @@ interface CustomStepperProps {
   orientation?: "horizontal" | "vertical";
   className?: string;
   style?: React.CSSProperties;
+  nextButtonDisabled?: boolean;
 }
 
 const CustomStepper: React.FC<CustomStepperProps> = ({
@@ -28,37 +30,51 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
   style = {},
 }) => {
   const stepperRef = useRef(null);
-
-  const handleNext = (step: StepItem) => {
-    if (step.onNext) {
-      step.onNext();
-    }
-    stepperRef.current?.nextCallback();
-  };
+  const [activeIndex, setActiveIndex] = React.useState(0);
 
   const handleBack = (step: StepItem) => {
     if (step.onBack) {
       step.onBack();
     }
+    setActiveIndex(activeIndex - 1);
     stepperRef.current?.prevCallback();
   };
 
+  const nextStep = () => {
+    if (steps[activeIndex].onNext) {
+      steps[activeIndex].onNext();
+    }
+
+    if (activeIndex < steps.length - 1) {
+      setActiveIndex(activeIndex + 1);
+      stepperRef.current?.nextCallback();
+    }
+  };
 
   return (
-    <div className={`flex flex-column ${className}`}>	
-      <Stepper ref={stepperRef} orientation={orientation} style={style}
-       >
+    <div className={`flex flex-column ${className}`}>
+      <Stepper
+        linear={true}
+        ref={stepperRef}
+        orientation={orientation}
+        style={style}
+        activeStep={activeIndex}
+      >
         {steps.map((step, index) => (
-          <StepperPanel key={index} header={step.header}  pt={{ 
-            separator: { 
-              className: orientation === "vertical" 
-              ? "color-gray-200 border-1 border-solid border-gray-200 ml-4" 
-              : "hidden"    
-            },
-           title: {
-              className: " font-semibold text-gray-800 ml-2 text-lg", 
-            },
-          }}
+          <StepperPanel
+            key={index}
+            header={step.header}
+            pt={{
+              separator: {
+                className:
+                  orientation === "vertical"
+                    ? "color-gray-200 border-1 border-solid border-gray-200 ml-4"
+                    : "hidden",
+              },
+              title: {
+                className: " font-semibold text-gray-800 ml-2 text-lg",
+              },
+            }}
           >
             <div className="flex flex-column">{step.content}</div>
             <div className="flex py-4 gap-2">
@@ -71,13 +87,18 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
                   className="px-5 py-2 rounded-xl hover:bg-gray-200 text-gray-800"
                 />
               )}
-              {!step.hideNextButton && index < steps.length - 1 && (
+              {!step.hideNextButton && (
                 <CustomButton
-                  label={step.nextButtonLabel || "Next"}
+                  label={activeIndex === steps.length - 1 ? "Finish" : "Next"}
                   icon="pi pi-arrow-right"
                   iconPos="right"
-                  onClick={() => handleNext(step)}
-                  className="px-5 py-2 rounded-xl hover:bg-gray-200 text-gray-800 bg"
+                  onClick={nextStep}
+                  disabled={step.nextButtonDisabled}
+                  className={
+                    step.nextButtonDisabled
+                      ? "p-button-secondary opacity-50"
+                      : "p-button-primary"
+                  }
                 />
               )}
             </div>

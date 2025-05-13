@@ -169,9 +169,9 @@ const dialogFooter = (
                 <div className="p-4">
                   <div className="flex justify-between items-center mb-2">
                     <h3 className="font-medium text-gray-800 truncate text-sm">
-                      {appointment.procedure?.title
-                        ? appointment.procedure.title
-                        : "Untitled Procedure"}
+                      {typeof appointment.procedure === 'object' ? 
+                        appointment.procedure?.title ?? "Untitled Procedure" : 
+                        "Untitled Procedure"}
                     </h3>
                     <Badge
                       value={appointment.isCita ? "In-person" : "Remote"}
@@ -224,7 +224,7 @@ const dialogFooter = (
         header={
           <div className="flex items-center">
             <i className="pi pi-calendar-plus mr-2 text-blue-500"></i>
-            <span className="font-medium">{selectedAppointment?.procedure?.title || "Appointment Details"}</span>
+            <span className="font-medium">{typeof selectedAppointment?.procedure === 'object' ? selectedAppointment.procedure?.title ?? "Appointment Details" : "Appointment Details"}</span>
           </div>
         }
         visible={detailsDialogVisible}

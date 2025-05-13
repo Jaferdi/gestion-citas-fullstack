@@ -28,9 +28,8 @@ const AppointmentsConsultContainer = () => {
     loading,
     error,
     refreshAppointments,
-    updateAppointment,
+    fetchAppointments,
   } = useGetAppointmentsByUserId();
-
   // Opciones de filtro para el estado
   const statusFilterOptions = [
     { label: "All Appointments", value: "all" },
@@ -62,12 +61,10 @@ const AppointmentsConsultContainer = () => {
       );
   }, [appointments, searchTerm, selectedFilter]);
 
-  // Calculamos las citas paginadas
   const paginatedAppointments = useMemo(() => {
     return filteredAppointments.slice(first, first + rows);
   }, [filteredAppointments, first, rows]);
 
-  // Formateador de fechas
   const formatDate = (date: string | Date) => {
     return new Date(date).toLocaleString(undefined, {
       year: "numeric",
@@ -113,7 +110,7 @@ const AppointmentsConsultContainer = () => {
   const handleSaveEdit = async () => {
     if (selectedAppointment && newDate) {
       try {
-        await updateAppointment(selectedAppointment.id, { date: newDate });
+        await fetchAppointments();
         setIsEditingDate(false);
         await refreshAppointments();
 

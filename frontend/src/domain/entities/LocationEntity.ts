@@ -1,4 +1,5 @@
 import { Department } from "./DepartmentEntity";
+import { Office } from "./OfficesEntity";
 
 export interface Location {
   id: string;
@@ -6,4 +7,5 @@ export interface Location {
   postalCode: string;
   autonomous_community: string;
   departments: number[] | Department[]; 
+   offices?: Office[];
 }

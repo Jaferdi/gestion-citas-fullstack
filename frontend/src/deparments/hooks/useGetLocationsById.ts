@@ -20,6 +20,15 @@ const [locationsList, setLocationsList] = useState<Location[]>([]);
           "Content-Type": "application/json",
         },
       });
+       if (res.data && res.data.locations && Array.isArray(res.data.locations)) {
+        return res.data.locations.map((location: Location) => ({
+          id: location.id,
+          name: location.name,
+          postalCode: location.postalCode,
+          autonomous_community: location.autonomous_community,
+          offices: location.offices ?? []
+        }));
+      }
 
       setLocationsList(res.data ?? []);
       return res.data ?? [];
@@ -36,6 +45,10 @@ const [locationsList, setLocationsList] = useState<Location[]>([]);
       setLoading(false);
     }
   };
+  
+    useEffect(() => {
+    fetchLocations();
+  }, [departmentId]);
 
   return {
     fetchLocations,
