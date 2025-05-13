@@ -65,4 +65,11 @@ export class LocationRepositoryImpl implements LocationRepository {
       where: { postalCode: postalCode },
     });
   }
+
+  getLocationByIdWithDepartments(id: number): Promise<LocationEntity | null> {
+    return this.locationRepository.findOne({
+      where: { id },
+      relations: ['departments'],
+    });
+  }
 }
