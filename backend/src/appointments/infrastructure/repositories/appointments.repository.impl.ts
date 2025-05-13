@@ -23,6 +23,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       subdepartment: { id: appointment.subdepartment },
       user: { id: appointment.user },
       procedure: { id: appointment.procedure },
+      staff: appointment.staff ? { id: appointment.staff } : undefined,
+      room: appointment.room ? { id: appointment.room } : undefined,
     });
 
     return this.appointmentRepository.save(appointmentEntity);

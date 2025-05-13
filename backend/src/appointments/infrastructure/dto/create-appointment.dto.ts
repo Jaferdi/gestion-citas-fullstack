@@ -61,4 +61,18 @@ export class CreateAppointmentDto {
   @IsNotEmpty()
   @IsNumber()
   subdepartment: number;
+
+  @IsOptional()
+  @IsNumber()
+  @ApiProperty({
+    description: 'The ID of the staff member',
+    example: 1,
+    required: false,
+  })
+  staff?: number;
+  
+  @ApiProperty({ description: 'Room/Office ID', example: 1 })
+  @IsNotEmpty()
+  @IsNumber()
+  room: number;
 }

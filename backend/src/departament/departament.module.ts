@@ -14,6 +14,7 @@ import { GetDepartmentByIdWithRelationsUseCase } from './application/use-cases/g
 import { GetDepartmentByIdUseCase } from './application/use-cases/getDepartmentByIdUseCase.usecase';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { OfficeModule } from 'src/offices/office.module';
+import { LocationModule } from 'src/location/location.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { OfficeModule } from 'src/offices/office.module';
     forwardRef(() => StaffModule),
     forwardRef(() => SubDeparmentModule),
     forwardRef(() => OfficeModule),
+    forwardRef(() => LocationModule),
     AppointmentsModule,
   ],
   controllers: [DepartamentController],

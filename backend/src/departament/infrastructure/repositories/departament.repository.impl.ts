@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DepartamentRepository } from 'src/departament/domian/interfaces/departament.repository';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
-import { Repository } from 'typeorm';
+import { Repository, In } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
 import { UpdateDepartamentDto } from 'src/departament/infrastructure/dto/update-departament.dto';
@@ -97,6 +97,11 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   //Get Deparment by Code
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null> {
     return this.departmentRepository.findOne({ where: { code } });
+  }
+  getDepartmentByIds(
+    ids: number[],
+  ): Promise<DepartmentEntity[] | null> {
+    return this.departmentRepository.findBy({ id: In(ids) });
   }
   //Get One for CodeGenerationServices
   async findOne(options: object): Promise<DepartmentEntity | null> {

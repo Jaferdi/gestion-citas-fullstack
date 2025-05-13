@@ -12,8 +12,11 @@ export class LocationRepositoryImpl implements LocationRepository {
     @InjectRepository(LocationEntity)
     private readonly locationRepository: Repository<LocationEntity>,
   ) {}
-  createLocation(location: CreateLocationDto): Promise<LocationEntity> {
-    const newLocation = this.locationRepository.create(location);
+  async createLocation(location: CreateLocationDto): Promise<LocationEntity> {
+    const newLocation = this.locationRepository.create({
+      ...location,
+      departments: location.departments ? location.departments.map(id => ({ id })) : undefined
+    });
     return this.locationRepository.save(newLocation);
   }
   async getAllLocationpaginated(
@@ -46,9 +49,13 @@ export class LocationRepositoryImpl implements LocationRepository {
   }
   updateLocation(
     id: number,
-    Location: UpdateLocationDto,
+    location: UpdateLocationDto,
   ): Promise<LocationEntity | null> {
-    return this.locationRepository.save({ ...Location, id });
+    return this.locationRepository.save({
+      ...location,
+      id,
+      departments: location.departments ? location.departments.map(id => ({ id })) : undefined
+    });
   }
   async deleteLocationById(id: number): Promise<void> {
     await this.locationRepository.delete(id);
