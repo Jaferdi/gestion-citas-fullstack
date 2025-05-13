@@ -8,6 +8,7 @@ export const useUpdateLocation = () => {
         name: location.name,
         postalCode: location.postalCode,
         autonomous_community: location.autonomous_community,
+        departments: location.departments,
       }
       
       const res = await axiosInstance.put(`/v1/location/update/${location.id}`, locationData, {

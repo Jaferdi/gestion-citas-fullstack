@@ -29,6 +29,7 @@ export class LocationRepositoryImpl implements LocationRepository {
     lastPage: number;
   }> {
     const [data, total] = await this.locationRepository.findAndCount({
+      relations: ['departments'],
       skip: (page - 1) * limit,
       take: limit,
     });

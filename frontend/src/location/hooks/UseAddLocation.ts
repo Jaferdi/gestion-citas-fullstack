@@ -8,6 +8,7 @@ export const useAddLocation = () => {
         name: location.name,
         postalCode: location.postalCode,
         autonomous_community: location.autonomous_community,
+        departments: location.departments,
       }
       
       const res = await axiosInstance.post('/v1/location/create', locationData, {
