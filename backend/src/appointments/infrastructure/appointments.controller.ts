@@ -10,6 +10,7 @@ import {
   UseGuards,
   Query,
   BadRequestException,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
@@ -28,7 +29,7 @@ import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { GetAppointmentByCodeUseCase } from '../application/getAppointmentByCode.usecase';
 import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
-
+import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
@@ -38,6 +39,7 @@ export class AppointmentsController {
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
     private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
+    private readonly getAvailableStaffUseCase: GetAvailableStaffUseCase,
   ) {}
 
   // Create a new appointment
@@ -88,58 +90,40 @@ export class AppointmentsController {
     return this.appointmentRepository.getAllAppointmentWithAllRelations();
   }
 
-  // Move specific routes before parameterized routes
-  @Get('/available-slots')
+  @Get('available-staff')
   @Roles('admin', 'staff', 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
-  @ApiQuery({
-    name: 'date',
-    description: 'Date for the available slots (YYYY-MM-DD)',
-    type: String,
-    required: true,
+  @ApiOperation({
+    summary: 'Get available staff for a specific time slot and room',
   })
-  @ApiQuery({
-    name: 'staffId',
-    description: 'ID of staff member (optional)',
-    type: Number,
-    required: false,
-  })
-  @ApiOperation({ summary: 'Get available time slots' })
+  @ApiQuery({ name: 'date', type: String, example: '2025-05-20' })
+  @ApiQuery({ name: 'timeSlot', type: String, example: '10:30' })
+  @ApiQuery({ name: 'roomId', type: Number })
   @ApiResponse({
     status: 200,
-    description: 'List of available time slots',
+    description: 'Returns the list of available staff members',
   })
-  @ApiResponse({ status: 404, description: 'No available slots found' })
-  @ApiResponse({ status: 400, description: 'Invalid date format' })
-  async getAvailableSlots(
-    @Query('date') dateStr: string,
-    @Query('staffId') staffIdStr?: string,
-  ): Promise<string[]> {
-    try {
-      const date = new Date(dateStr);
-      if (isNaN(date.getTime())) {
-        throw new BadRequestException('Invalid date format');
-      }
+  async getAvailableStaff(
+    @Query('date') dateString: string,
+    @Query('timeSlot') timeSlot: string,
+    @Query('roomId', ParseIntPipe) roomId: number,
+  ) {
+    const date = new Date(dateString);
 
-      let staffId: number | undefined;
+    const availableStaff = await this.getAvailableStaffUseCase.execute(
+      date,
+      timeSlot,
+      roomId,
+    );
 
-      if (staffIdStr !== undefined && staffIdStr.trim() !== '') {
-        const parsed = parseInt(staffIdStr, 10);
-        if (isNaN(parsed)) {
-          throw new BadRequestException('Invalid staffId');
-        }
-        staffId = parsed;
-      }
-
-      return this.appointmentRepository.getAvailableTimeSlots(date, staffId);
-    } catch (error) {
-      throw new BadRequestException(
-        `Error getting available slots: ${error.message}`,
-      );
-    }
+    return {
+      success: true,
+      data: availableStaff,
+      message: 'Available staff retrieved successfully',
+    };
   }
-  
+
   //Get appointment By User ID
   @Get('/user/:id')
   @Roles('admin', 'staff', 'ciudadano')
@@ -159,7 +143,7 @@ export class AppointmentsController {
     return this.appointmentRepository.getAppointmentsByUserId(id);
   }
 
-  // Get appointment by ID with relations 
+  // Get appointment by ID with relations
   @Get('/:id/with-relations')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
@@ -176,7 +160,7 @@ export class AppointmentsController {
     return this.appointmentRepository.getAppointmentByIdWithAllRelations(id);
   }
 
-  // Get appointment by ID 
+  // Get appointment by ID
   @Get('/:id')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
@@ -192,7 +176,7 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentById(id);
   }
-  
+
   // Update appointment by Id
   @Put('/update/:id')
   @Roles('admin', 'staff')

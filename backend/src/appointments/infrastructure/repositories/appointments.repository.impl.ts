@@ -1,15 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
-import { MoreThanOrEqual, Repository,Between } from 'typeorm';
+import { MoreThanOrEqual, Repository, Between, EntityManager } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
 import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 @Injectable()
 export class AppointmentRepositoryImpl implements AppointmentRepository {
   constructor(
     @InjectRepository(AppointmentEntity)
     private readonly appointmentRepository: Repository<AppointmentEntity>,
+    private readonly entityManager: EntityManager,
   ) {}
 
   async createAppointment(
@@ -128,13 +130,13 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     return this.appointmentRepository.findOne(options);
   }
 
-   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
+  getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
     const currentDate = new Date();
-    
+
     return this.appointmentRepository.find({
-      where: { 
+      where: {
         user: { id: userId },
-        date: MoreThanOrEqual(currentDate) 
+        date: MoreThanOrEqual(currentDate),
       },
       relations: [
         'department',
@@ -145,57 +147,45 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         'room',
       ],
       order: {
-        date: 'ASC' 
-      }
+        date: 'ASC',
+      },
     });
   }
-  async getAvailableTimeSlots(
-  date: Date, 
-  staffId?: number, 
-): Promise<string[]> {
-  const startOfDay = new Date(date);
-  startOfDay.setHours(0, 0, 0, 0);
-  
-  const endOfDay = new Date(date);
-  endOfDay.setHours(23, 59, 59, 999);
+  async getAvailableStaffForTimeSlot(
+    date: Date,
+    timeSlot: string,
+    roomId: number,
+  ): Promise<StaffEntity[]> {
+    const [hours, minutes] = timeSlot.split(':').map(Number);
+    const appointmentDateTime = new Date(date);
+    appointmentDateTime.setHours(hours, minutes, 0, 0);
 
-  const whereClause: any = {
-    date: Between(startOfDay, endOfDay),
-  };
-  
-  if (staffId) {
-    whereClause.staff = { id: staffId };
-  }
-  
-  const existingAppointments = await this.appointmentRepository.find({
-    where: whereClause,
-    select: ['date'],
-  });
+    const slotEnd = new Date(appointmentDateTime);
+    slotEnd.setMinutes(slotEnd.getMinutes() + 30);
 
-  const workingHours = {
-    start: 9,
-    end: 15,  
-  };
-  const slotDuration = 30;
-  
-  const allTimeSlots = Array.from(
-    { length: (workingHours.end - workingHours.start) * (60 / slotDuration) },
-    (_, index) => {
-      const totalMinutes = (workingHours.start * 60) + (index * slotDuration);
-      const hours = Math.floor(totalMinutes / 60);
-      const minutes = totalMinutes % 60;
-      return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    const staffInRoom = await this.entityManager
+      .createQueryBuilder(StaffEntity, 'staff')
+      .innerJoin('staff.rooms', 'room')
+      .where('room.id = :roomId', { roomId })
+      .getMany();
+
+    if (!staffInRoom.length) {
+      return [];
     }
-  );
-  
 
-  const occupiedSlotsSet = new Set(existingAppointments.map(app => {
-    const appDate = new Date(app.date);
-    return `${appDate.getHours().toString().padStart(2, '0')}:${appDate.getMinutes().toString().padStart(2, '0')}`;
-  }));
-  
-  return allTimeSlots.filter(slot => !occupiedSlotsSet.has(slot));
-}
-  
-}
+    const staffIdsWithConflict = await this.appointmentRepository
+      .createQueryBuilder('appointment')
+      .innerJoin('appointment.staff', 'staff')
+      .select('staff.id')
+      .where('appointment.date BETWEEN :start AND :end', {
+        start: appointmentDateTime,
+        end: slotEnd,
+      })
+      .getMany()
+      .then((appointments) => appointments.map((a) => a.staff.id));
 
+    return staffInRoom.filter(
+      (staff) => !staffIdsWithConflict.includes(staff.id),
+    );
+  }
+}
