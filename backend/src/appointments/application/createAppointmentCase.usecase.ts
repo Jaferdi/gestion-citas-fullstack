@@ -8,6 +8,7 @@ import { AppointmentEntity } from '../infrastructure/entities/appointment.entity
 import { ProceduresRepositoryImpl } from 'src/procedures/infrastructure/repositories/procedures.repository.impl';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
+import { StaffRepositoryImpl } from 'src/staff/infrastructure/repositories/staff.repository.impl';
 
 @Injectable()
 export class CreateAppointmentCase {
@@ -19,6 +20,7 @@ export class CreateAppointmentCase {
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly roomRepositoryImpl: RoomRepositoryImpl,
     private readonly codeGenerationService: CodeGenerationService,
+    private readonly staffRepository: StaffRepositoryImpl,
   ) {}
 
   async execute(
@@ -58,6 +60,29 @@ export class CreateAppointmentCase {
       );
     }
 
+    if (appointmentDto.staff) {
+      const staff = await this.staffRepository.getStaffById(
+        appointmentDto.staff,
+      );
+      if (!staff) {
+        throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
+      }
+    }
+    if(appointmentDto.room) {
+      const room = await this.roomRepositoryImpl.getRoomById(
+        appointmentDto.room,
+      );
+      if (!room) {
+        throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
+      }
+    }
+    
+    if (appointmentDto.isCita && !appointmentDto.staff) {
+      throw new HttpException(
+        'Staff is required for in-person appointments',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
     const code =
       await this.codeGenerationService.generateUniqueCode('appointment');
 

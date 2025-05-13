@@ -1,3 +1,4 @@
+import { Room } from "./RoomEntity";
 import { UsersEntity } from "./UsersEntity";
 
 export interface Appointment {
@@ -12,5 +13,5 @@ export interface Appointment {
     procedure: number;
     department: number;
     subdepartment: number;
-    room?: number;
+    room?: number ;
   }

@@ -14,6 +14,8 @@ import { Appointment } from "@/domain/entities/Appointments";
 import { UserData } from "@/domain/entities/UserData";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Room } from "@/domain/entities/RoomEntity";
+import { Staff } from "@/domain/entities/StaffEntity";
+import { useAvailableStaff } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 
 export default function AppointmentsCreateContainer() {
   const [userData, setUserData] = useState<UserData | null>(null);
@@ -37,6 +39,12 @@ export default function AppointmentsCreateContainer() {
   const { fetchDepartments } = useGetAllDepartments();
   const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
   const [checked, setChecked] = useState(false);
+  const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
+  const {
+    fetchAvailableStaff,
+    loading: loadingStaff,
+    error: staffError,
+  } = useAvailableStaff();
   const initialAppointment: Appointment = {
     id: "",
     description: "",
@@ -46,6 +54,7 @@ export default function AppointmentsCreateContainer() {
     procedure: 0,
     date: new Date(),
     isCita: false,
+    room: 0,
   };
   const { addAppointment } = useAddAppointment();
   const { newEntity, setNewEntity } = useEntityActions<Appointment>(
@@ -159,10 +168,16 @@ export default function AppointmentsCreateContainer() {
     } else if (fieldName === "room") {
       const selectedRoom = e.value;
       setSelectedRoom(selectedRoom);
+      const roomId = selectedRoom?.id ? Number(selectedRoom.id) : undefined;
+
       setNewEntity({
         ...newEntity,
-        room: selectedRoom?.id ?? 0,
+        room: roomId,
       });
+
+      if (roomId && newEntity.date) {
+        assignAvailableStaff(roomId);
+      }
     } else if (fieldName === "isCita") {
       const isChecked = e.checked;
       setChecked(isChecked);
@@ -180,6 +195,34 @@ export default function AppointmentsCreateContainer() {
       return;
     }
   };
+  const assignAvailableStaff = async (roomId: number) => {
+    if (!newEntity.date) return;
+    const hours = newEntity.date.getHours();
+    const minutes = newEntity.date.getMinutes();
+    const timeSlot = `${hours}:${minutes < 10 ? "0" + minutes : minutes}`;
+
+    try {
+      const staffList = await fetchAvailableStaff(
+        newEntity.date,
+        timeSlot,
+        roomId
+      );
+
+      if (staffList && staffList.length > 0) {
+        setSelectedStaff(staffList[0]);
+
+        setNewEntity({
+          ...newEntity,
+          staff: staffList[0].id,
+          room: roomId,
+        });
+      } else {
+        setError("No hay personal disponible para esta sala y horario");
+      }
+    } catch (error) {
+      console.error("Error al asignar personal:", error);
+    }
+  };
   const handleSaveAppointment = async () => {
     try {
       const userId = userData?.id ?? userData?.sub;
@@ -192,13 +235,11 @@ export default function AppointmentsCreateContainer() {
         subdepartment: Number(newEntity.subdepartment),
         procedure: Number(newEntity.procedure),
         date: appointmentDate,
-        room: Number(newEntity.room),
+        room: newEntity.room,
         isCita: newEntity.isCita,
+        staff: newEntity.staff ? Number(newEntity.staff) : undefined,
       };
-      if (newEntity.room) {
-        cleanedEntity.room = Number(newEntity.room);
-      }
-
+      console.log("Cleaned entity:", cleanedEntity);
       setNewEntity(cleanedEntity);
       await addAppointment(cleanedEntity);
     } catch (error) {
@@ -244,6 +285,9 @@ export default function AppointmentsCreateContainer() {
       handleChange={handleUnifiedChange}
       handleSave={handleSaveAppointment}
       newEntity={newEntity}
+      selectedStaff={selectedStaff}
+      staffLoading={loadingStaff}
+      staffError={staffError}
       errors={{}}
     />
   );

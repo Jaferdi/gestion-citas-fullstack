@@ -15,7 +15,7 @@ export const useAvailableStaff = () => {
       
       console.log("Fetching available staff with:", { date: formattedDate, timeSlot, roomId });
       
-      const response = await axiosInstance.get('/appointments/available-staff', { 
+      const response = await axiosInstance.get('/v1/appointments/available-staff', { 
         params: { 
           date: formattedDate,
           timeSlot,

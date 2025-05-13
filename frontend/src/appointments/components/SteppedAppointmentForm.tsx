@@ -15,6 +15,8 @@ import CustomButton from "@/shared/components/Button/Button";
 import { Dropdown } from "primereact/dropdown";
 import { Calendar } from "primereact/calendar";
 import { Room } from "@/domain/entities/RoomEntity";
+import { Staff } from "@/domain/entities/StaffEntity";
+import { Message } from "primereact/message";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -33,6 +35,9 @@ interface SteppedAppointmentFormProps {
   selectedLocation?: Location | null;
   selectedOffice?: Office | null;
   selectedRoom?: Room | null;
+  selectedStaff?: Staff | null;
+  staffLoading?: boolean;
+  staffError?: string | null;
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
 }
@@ -54,6 +59,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   selectedLocation,
   selectedOffice,
   selectedRoom,
+  selectedStaff,
+  staffLoading = false,
+  staffError = null,
   handleChange,
   handleSave,
 }) => {
@@ -419,8 +427,6 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             />
           </div>
         </div>
-        
-       
 
         <div className="mt-4">
           <label
@@ -440,10 +446,11 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             Is this an in-person appointment?
           </label>
           <p className="text-xs text-gray-500 mt-1 ml-6">
-            Check this if you want to schedule a specific in-person appointment time
+            Check this if you want to schedule a specific in-person appointment
+            time
           </p>
         </div>
-        
+
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="appointmentDate"
@@ -467,7 +474,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               stepMinute={30}
               dateFormat="dd/mm/yy"
               minDate={new Date()}
-              maxDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}
+              maxDate={
+                new Date(new Date().setFullYear(new Date().getFullYear() + 1))
+              }
               timeOnly={false}
               placeholder="Select Date and Time (8 AM - 3 PM)"
               className="w-full p-3 border border-gray-300 rounded-lg"
@@ -490,7 +499,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             )}
           </div>
         </div>
-         <div className="space-y-4">
+        <div className="space-y-4">
           <label
             htmlFor="room"
             className="block text-sm font-medium text-gray-700 flex items-center gap-2"
@@ -511,18 +520,46 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
               disabled={!checked || !selectedOffice || offices.length === 0}
             />
-              {(!checked || offices.length === 0)&& (
+            {(!checked || offices.length === 0) && (
               <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
                 <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                   <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
-                    <span className="text-gray-600 text-sm font-medium">
-                    Check 'Is this an in-person appointment?' and select an office to enable room selection
-                    </span>
+                  <span className="text-gray-600 text-sm font-medium">
+                    Check 'Is this an in-person appointment?' and select an
+                    office to enable room selection
+                  </span>
                 </div>
               </div>
             )}
           </div>
         </div>
+        {selectedRoom && (
+          <div className="field mt-3">
+            <h3>Personal asignado</h3>
+            {staffLoading ? (
+              <ProgressSpinner style={{ width: "30px", height: "30px" }} />
+            ) : selectedStaff ? (
+              <div className="p-card p-3 bg-primary-50">
+                <div className="flex align-items-center">
+                  <i
+                    className="pi pi-user mr-2"
+                    style={{ fontSize: "1.2rem" }}
+                  ></i>
+                  <span className="font-bold">{selectedStaff.name}</span>
+                </div>
+                {selectedStaff.position && (
+                  <div className="text-sm mt-1">{selectedStaff.position}</div>
+                )}
+              </div>
+            ) : (
+              <Message
+                severity="info"
+                text="No hay personal disponible para esta sala y horario"
+              />
+            )}
+            {staffError && <Message severity="error" text={staffError} />}
+          </div>
+        )}
 
         {filteredDepartments.length === 0 && (
           <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
@@ -537,7 +574,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </span>
           </div>
         )}
-        
+
         <div className="flex justify-end pt-6">
           <CustomButton
             type="button"
@@ -552,7 +589,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 !selectedLocation ||
                 !selectedOffice ||
                 !newEntity?.description
-                  ? "bg-gray-400 cursor-not-allowed opacity-70" 
+                  ? "bg-gray-400 cursor-not-allowed opacity-70"
                   : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
               }
             `}
@@ -582,7 +619,8 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
     {
       header: "Procedure Selection",
       content: ProcedureInformationStep,
-      nextButtonDisabled: !selectedDepartment || !selectedSubDepartment || !selectedProcedure
+      nextButtonDisabled:
+        !selectedDepartment || !selectedSubDepartment || !selectedProcedure,
     },
     {
       header: "Location",

@@ -15,6 +15,7 @@ export const useAddAppointment = () => {
         department: appointment.department,
         subdepartment: appointment.subdepartment,
         room: appointment.room,
+        staff: appointment.staff,
       };
 
       const res = await axiosInstance.post('/v1/appointments/create', appointmentData, {

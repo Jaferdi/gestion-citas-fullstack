@@ -74,5 +74,5 @@ export class CreateAppointmentDto {
   @ApiProperty({ description: 'Room/Office ID', example: 1 })
   @IsOptional()
   @IsNumber()
-  room: number;
+  room?: number;
 }
