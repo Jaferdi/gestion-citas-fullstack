@@ -13,6 +13,7 @@ import { useAddAppointment } from "@/appointments/hooks/UseAddAppointments";
 import { Appointment } from "@/domain/entities/Appointments";
 import { UserData } from "@/domain/entities/UserData";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { Room } from "@/domain/entities/RoomEntity";
 
 export default function AppointmentsCreateContainer() {
   const [userData, setUserData] = useState<UserData | null>(null);
@@ -23,6 +24,8 @@ export default function AppointmentsCreateContainer() {
   const [procedures, setProcedures] = useState<Procedures[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
   const [offices, setOffices] = useState<Office[]>([]);
+  const [room, setRoom] = useState<Room[]>([]);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<Location | null>();
   const [selectedProcedure, setSelectedProcedure] =
     useState<Procedures | null>();
@@ -45,7 +48,7 @@ export default function AppointmentsCreateContainer() {
     isCita: false,
   };
   const { addAppointment } = useAddAppointment();
-  const { newEntity,setNewEntity } = useEntityActions<Appointment>(
+  const { newEntity, setNewEntity } = useEntityActions<Appointment>(
     addAppointment,
     () => Promise.resolve(),
     () => Promise.resolve(),
@@ -92,88 +95,91 @@ export default function AppointmentsCreateContainer() {
   };
 
   const handleUnifiedChange = (e: any) => {
-  const fieldName = e.target?.id ?? e.target?.name;
+    const fieldName = e.target?.id ?? e.target?.name;
 
-  if (fieldName === "department") {
-    const dept = e.value;
-    setSelectedDepartment(dept);
-    setNewEntity({
-      ...newEntity,
-      department: dept?.id ?? 0,
-    });
-    setSelectedSubDepartment(null);
-    setSelectedLocation(null);
-    setSelectedOffice(null);
-    setSubDepartments([]); 
-    setOffices([]);
-    if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
-      setSubDepartments(dept.subdepartments);
-    }
-  } 
-  else if (fieldName === "subdepartment") {
-    const subDept = e.value;
-    setSelectedSubDepartment(subDept);
-    setNewEntity({
-      ...newEntity,
-      subdepartment: subDept?.id || 0,
-    });
-
-    if (subDept && subDept.procedures && subDept.procedures.length > 0) {
-      setProcedures(subDept.procedures);
-    } else {
-      setProcedures([]);
-    }
-    setSelectedProcedure(null);
-  } 
-  else if (fieldName === "procedures") {
-    const proc = e.value;
-    setSelectedProcedure(proc);
-    setNewEntity({
-      ...newEntity,
-      procedure: proc?.id ?? 0,
-    });
-  } 
-  else if (fieldName === "location") {
-    const selectedLoc = e.value;
-    setSelectedLocation(selectedLoc);
-    setSelectedOffice(null);
-    
-    if (selectedLoc && selectedLoc.offices && selectedLoc.offices.length > 0) {
-      setOffices(selectedLoc.offices);
-      console.log("Offices loaded from location:", selectedLoc.offices);
-    } else {
-      setOffices([]);
-      console.log("No offices found in selected location");
-    }
-  } 
-  else if (fieldName === "office") {
-    const office = e.value;
-    setSelectedOffice(office);
-    
- 
-    if (office && office.room) {
+    if (fieldName === "department") {
+      const dept = e.value;
+      setSelectedDepartment(dept);
       setNewEntity({
         ...newEntity,
-        room: office.room[0]?.id || 0,
+        department: dept?.id ?? 0,
       });
-    }
-  }else if (fieldName === "isCita") {
+      setSelectedSubDepartment(null);
+      setSelectedLocation(null);
+      setSelectedOffice(null);
+      setSubDepartments([]);
+      setOffices([]);
+      if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
+        setSubDepartments(dept.subdepartments);
+      }
+    } else if (fieldName === "subdepartment") {
+      const subDept = e.value;
+      setSelectedSubDepartment(subDept);
+      setNewEntity({
+        ...newEntity,
+        subdepartment: subDept?.id || 0,
+      });
+
+      if (subDept && subDept.procedures && subDept.procedures.length > 0) {
+        setProcedures(subDept.procedures);
+      } else {
+        setProcedures([]);
+      }
+      setSelectedProcedure(null);
+    } else if (fieldName === "procedures") {
+      const proc = e.value;
+      setSelectedProcedure(proc);
+      setNewEntity({
+        ...newEntity,
+        procedure: proc?.id ?? 0,
+      });
+    } else if (fieldName === "location") {
+      const selectedLoc = e.value;
+      setSelectedLocation(selectedLoc);
+      setSelectedOffice(null);
+
+      if (
+        selectedLoc &&
+        selectedLoc.offices &&
+        selectedLoc.offices.length > 0
+      ) {
+        setOffices(selectedLoc.offices);
+      } else {
+        setOffices([]);
+      }
+    } else if (fieldName === "office") {
+      const office = e.value;
+      setSelectedOffice(office);
+
+      if (office && office.room) {
+        setRoom(office.room);
+      } else {
+        setRoom([]);
+      }
+    } else if (fieldName === "room") {
+      const selectedRoom = e.value;
+      setSelectedRoom(selectedRoom);
+      setNewEntity({
+        ...newEntity,
+        room: selectedRoom?.id ?? 0,
+      });
+    } else if (fieldName === "isCita") {
       const isChecked = e.checked;
       setChecked(isChecked);
       setNewEntity({
         ...newEntity,
         isCita: isChecked,
       });
-    } 
+    }
 
-     if (e.target && fieldName === "description") {
-    setNewEntity({
-      ...newEntity,
-      description: e.target.value
-    });
-    return;
-  }  
-};
+    if (e.target && fieldName === "description") {
+      setNewEntity({
+        ...newEntity,
+        description: e.target.value,
+      });
+      return;
+    }
+  };
   const handleSaveAppointment = async () => {
     try {
       const userId = userData?.id ?? userData?.sub;
@@ -186,8 +192,12 @@ export default function AppointmentsCreateContainer() {
         subdepartment: Number(newEntity.subdepartment),
         procedure: Number(newEntity.procedure),
         date: appointmentDate,
+        room: Number(newEntity.room),
         isCita: newEntity.isCita,
       };
+      if (newEntity.room) {
+        cleanedEntity.room = Number(newEntity.room);
+      }
 
       setNewEntity(cleanedEntity);
       await addAppointment(cleanedEntity);
@@ -228,6 +238,8 @@ export default function AppointmentsCreateContainer() {
       selectedLocation={selectedLocation}
       offices={offices}
       selectedOffice={selectedOffice}
+      rooms={room}
+      selectedRoom={selectedRoom}
       checked={checked}
       handleChange={handleUnifiedChange}
       handleSave={handleSaveAppointment}

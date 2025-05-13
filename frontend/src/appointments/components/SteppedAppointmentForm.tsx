@@ -14,6 +14,7 @@ import { Checkbox } from "primereact/checkbox";
 import CustomButton from "@/shared/components/Button/Button";
 import { Dropdown } from "primereact/dropdown";
 import { Calendar } from "primereact/calendar";
+import { Room } from "@/domain/entities/RoomEntity";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -24,12 +25,14 @@ interface SteppedAppointmentFormProps {
   procedure?: Procedures[];
   locations?: Location[];
   offices?: Office[];
+  rooms?: Room[];
   checked?: boolean;
   selectedDepartment?: Department | null;
   selectedSubDepartment?: SubDepartment | null;
   selectedProcedure?: Procedures | null;
   selectedLocation?: Location | null;
   selectedOffice?: Office | null;
+  selectedRoom?: Room | null;
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
 }
@@ -43,12 +46,14 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   procedure = [],
   locations = [],
   offices = [],
+  rooms = [],
   checked = false,
   selectedDepartment,
   selectedSubDepartment,
   selectedProcedure,
   selectedLocation,
   selectedOffice,
+  selectedRoom,
   handleChange,
   handleSave,
 }) => {
@@ -64,6 +69,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   );
   const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
   const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
+  const [filteredRooms, setFilteredRooms] = useState<Room[]>([]);
 
   const searchDepartments = (event: { query: string }) => {
     const query = event.query.toLowerCase();
@@ -102,6 +108,14 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
       office.name.toLowerCase().includes(query)
     );
     setFilteredOffices(filtered);
+  };
+
+  const searchRooms = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = rooms?.filter((room) =>
+      room.name.toLowerCase().includes(query)
+    );
+    setFilteredRooms(filtered);
   };
   const userInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
@@ -314,7 +328,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
 
   const locationInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
-      <div className="p-8 space-y-10 bg-gradient-to-b from-gray-50 to-white">
+      <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-4">
             <label
@@ -386,7 +400,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
 
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
-            htmlFor="procedures"
+            htmlFor="description"
             className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-file-o text-indigo-600"></i>
@@ -404,74 +418,112 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               className="w-full p-3 border border-gray-300 rounded-lg..."
             />
           </div>
-          <div className="mt-4">
-            <label
-              htmlFor="isCita"
-              className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer"
-            >
-              <div className="p-checkbox p-component">
-                <div className="p-checkbox-box">
-                  <Checkbox
-                    id="isCita"
-                    name="isCita"
-                    onChange={handleChange}
-                    checked={checked}
-                  ></Checkbox>
+        </div>
+        
+       
+
+        <div className="mt-4">
+          <label
+            htmlFor="isCita"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer"
+          >
+            <div className="p-checkbox p-component">
+              <div className="p-checkbox-box">
+                <Checkbox
+                  id="isCita"
+                  name="isCita"
+                  onChange={handleChange}
+                  checked={checked}
+                ></Checkbox>
+              </div>
+            </div>
+            Is this an in-person appointment?
+          </label>
+          <p className="text-xs text-gray-500 mt-1 ml-6">
+            Check this if you want to schedule a specific in-person appointment time
+          </p>
+        </div>
+        
+        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+          <label
+            htmlFor="appointmentDate"
+            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+          >
+            <i className="pi pi-calendar text-indigo-600"></i>
+            <span className="text-gray-600 text-sm font-medium">
+              Appointment Date & Time
+            </span>
+          </label>
+
+          <div className="relative group">
+            <Calendar
+              id="appointmentDate"
+              name="appointmentDate"
+              value={newEntity?.date || null}
+              onChange={handleChange}
+              showIcon
+              showTime
+              hourFormat="12"
+              stepMinute={30}
+              dateFormat="dd/mm/yy"
+              minDate={new Date()}
+              maxDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}
+              timeOnly={false}
+              placeholder="Select Date and Time (8 AM - 3 PM)"
+              className="w-full p-3 border border-gray-300 rounded-lg"
+              disabled={!checked}
+            />
+            <p className="text-xs text-blue-600 mt-1">
+              <i className="pi pi-info-circle mr-1"></i>
+              Available only from 8:00 AM to 3:00 PM, in 30-minute intervals.
+            </p>
+            {!checked && (
+              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                  <span className="text-gray-600 text-sm font-medium">
+                    Check 'Is this an in-person appointment?' to enable date
+                    selection
+                  </span>
                 </div>
               </div>
-              Is this an in-person appointment?
-            </label>
-            <p className="text-xs text-gray-500 mt-1 ml-6">
-              Check this if you want to schedule a specific in-person appointment time
-            </p>
-          </div>
-          <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
-            <label
-              htmlFor="appointmentDate"
-              className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
-            >
-              <i className="pi pi-calendar text-indigo-600"></i>
-              <span className="text-gray-600 text-sm font-medium">
-                Appointment Date & Time
-              </span>
-            </label>
-
-            <div className="relative group">
-              <Calendar
-                id="appointmentDate"
-                name="appointmentDate"
-                value={newEntity?.date || null}
-                onChange={handleChange}
-                showIcon
-                showTime
-                hourFormat="12"
-                stepMinute={30}
-                dateFormat="dd/mm/yy"
-                minDate={new Date()}
-                maxDate={new Date(new Date().setHours(15, 0, 0))}
-                timeOnly={false}
-                placeholder="Select Date and Time (8 AM - 3 PM)"
-                className="w-full p-3 border border-gray-300 rounded-lg"
-                disabled={!checked}
-              />
-              <p className="text-xs text-blue-600 mt-1">
-                <i className="pi pi-info-circle mr-1"></i>
-                Available only from 8:00 AM to 3:00 PM, in 30-minute intervals.
-              </p>
-              {!checked && (
-                <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
-                  <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
-                    <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
-                    <span className="text-gray-600 text-sm font-medium">
-                      Check 'Is this an in-person appointment?' to enable date
-                      selection
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
+            )}
           </div>
         </div>
+         <div className="space-y-4">
+          <label
+            htmlFor="room"
+            className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+          >
+            <i className="pi pi-folder text-indigo-600"></i>
+            Room
+          </label>
+          <div className="relative group">
+            <AutoComplete
+              id="room"
+              field="name"
+              value={selectedRoom}
+              suggestions={filteredRooms}
+              completeMethod={searchRooms}
+              onChange={handleChange}
+              dropdown
+              placeholder="Select a room"
+              className="w-full p-3 border border-gray-200 rounded-xl shadow-sm group-hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+              disabled={!checked || !selectedOffice || offices.length === 0}
+            />
+              {(!checked || offices.length === 0)&& (
+              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
+                    <span className="text-gray-600 text-sm font-medium">
+                    Check 'Is this an in-person appointment?' and select an office to enable room selection
+                    </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
         {filteredDepartments.length === 0 && (
           <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
             <ProgressSpinner
@@ -485,24 +537,25 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </span>
           </div>
         )}
+        
         <div className="flex justify-end pt-6">
           <CustomButton
             type="button"
             onClick={handleSave}
             className={`
-                        inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
-                        text-white transition-all duration-200
-                        ${
-                          !selectedDepartment ||
-                          !selectedSubDepartment ||
-                          !selectedProcedure ||
-                          !selectedLocation ||
-                          !selectedOffice ||
-                          !newEntity?.description
-                            ? "bg-gray-400 cursor-not-allowed opacity-70" // Estilo para botón deshabilitado
-                            : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                        }
-                      `}
+              inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
+              text-white transition-all duration-200
+              ${
+                !selectedDepartment ||
+                !selectedSubDepartment ||
+                !selectedProcedure ||
+                !selectedLocation ||
+                !selectedOffice ||
+                !newEntity?.description
+                  ? "bg-gray-400 cursor-not-allowed opacity-70" 
+                  : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              }
+            `}
             disabled={
               !selectedDepartment ||
               !selectedSubDepartment ||
