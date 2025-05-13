@@ -190,4 +190,81 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       (staff) => !staffIdsWithConflict.includes(staff.id),
     );
   }
+async getAvailableTimeSlots(
+  date: Date,
+  roomId: number,
+  staffId?: number
+): Promise<{ time: string; available: boolean }[]> {
+  const slotDuration = 30;
+  const workStart = 8;
+  const workEnd = 15;
+  const slots: { time: string; available: boolean }[] = [];
+
+  for (let hour = workStart; hour <= workEnd; hour++) {
+    for (let minute = 0; minute < 60; minute += slotDuration) {
+      if (hour === workEnd && minute > 0) continue;
+      slots.push({
+        time: `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`,
+        available: true,
+      });
+    }
+  }
+
+  const startOfDay = new Date(date);
+  startOfDay.setHours(0, 0, 0, 0);
+  const endOfDay = new Date(date);
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const qb = this.appointmentRepository
+    .createQueryBuilder('appointment')
+    .innerJoin('appointment.staff', 'staff')
+    .innerJoin('appointment.room', 'room')
+    .where('appointment.date BETWEEN :start AND :end', { start: startOfDay, end: endOfDay })
+    .andWhere('room.id = :roomId', { roomId });
+
+  if (staffId) {
+    qb.andWhere('staff.id = :staffId', { staffId });
+  }
+
+  const appointments = await qb.getMany();
+
+  let staffInRoom: StaffEntity[] = [];
+  if (!staffId) {
+    staffInRoom = await this.entityManager
+      .createQueryBuilder(StaffEntity, 'staff')
+      .innerJoin('staff.rooms', 'room')
+      .where('room.id = :roomId', { roomId })
+      .getMany();
+
+    if (staffInRoom.length === 0) {
+      return slots.map(slot => ({ ...slot, available: false }));
+    }
+  }
+
+  return slots.map(slot => {
+    const [hours, minutes] = slot.time.split(':').map(Number);
+    const slotStart = new Date(date);
+    slotStart.setHours(hours, minutes, 0, 0);
+    const slotEnd = new Date(slotStart);
+    slotEnd.setMinutes(slotEnd.getMinutes() + slotDuration);
+
+    if (staffId) {
+      const hasConflict = appointments.some(app => {
+        const appTime = new Date(app.date);
+        return appTime >= slotStart && appTime < slotEnd;
+      });
+      return { ...slot, available: !hasConflict };
+    }
+
+    const availableStaff = staffInRoom.filter(staff => {
+      return !appointments.some(app => {
+        const appTime = new Date(app.date);
+        return app.staff?.id === staff.id && appTime >= slotStart && appTime < slotEnd;
+      });
+    });
+
+    return { ...slot, available: availableStaff.length > 0 };
+  });
+}
+
 }

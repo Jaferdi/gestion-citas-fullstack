@@ -239,7 +239,6 @@ export default function AppointmentsCreateContainer() {
         isCita: newEntity.isCita,
         staff: newEntity.staff ? Number(newEntity.staff) : undefined,
       };
-      console.log("Cleaned entity:", cleanedEntity);
       setNewEntity(cleanedEntity);
       await addAppointment(cleanedEntity);
     } catch (error) {

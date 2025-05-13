@@ -123,6 +123,31 @@ export class AppointmentsController {
       message: 'Available staff retrieved successfully',
     };
   }
+  @Get('available-slots')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiQuery({ name: 'date', type: String, example: '2025-05-20' })
+  @ApiQuery({ name: 'staffId', type: Number, example: '1' })
+  @ApiQuery({ name: 'roomId', type: Number , example: '1'})
+  async getAvailableTimeSlots(
+    @Query('date') dateStr: string,
+    @Query('roomId') roomId: number,
+    @Query('staffId') staffId?: number,
+  ) {
+    const date = new Date(dateStr);
+    const slots = await this.appointmentRepository.getAvailableTimeSlots(
+      date,
+      roomId,
+      staffId,
+    );
+
+    return {
+      success: true,
+      data: slots,
+      message: 'Available time slots retrieved successfully',
+    };
+  }
 
   //Get appointment By User ID
   @Get('/user/:id')
