@@ -160,6 +160,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         'user',
         'procedure',
         'room',
+        'room.office',
+        'room.office.location',
       ],
       order: {
         date: 'ASC',

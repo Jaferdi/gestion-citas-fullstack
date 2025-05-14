@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import ShowAppointments from "@/appointments/components/ShowAppointments";
 import { useGetAppointmentsByUserId } from "@/appointments/hooks/UseGetAppointmentsByUserId";
 import Swal from "sweetalert2";
@@ -25,28 +25,20 @@ const AppointmentsConsultContainer = () => {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
   const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null);
 
-  const { changeAppointmentStatus } =
-    useChangeAppointmentStatus();
-  const {
-    appointments,
-    loading,
-    error,
-    refreshAppointments,
-  } = useGetAppointmentsByUserId();
+  const { changeAppointmentStatus } = useChangeAppointmentStatus();
+  const { appointments, loading, error, refreshAppointments } =
+    useGetAppointmentsByUserId();
 
   const { updateAppointment } = useUpdateAppointment();
 
   const { staffAvailability, fetchAvailableStaff } =
     useAvailableStaffTimeSlots();
 
-  // Opciones de filtro para el estado
   const statusFilterOptions = [
     { label: "All Appointments", value: "all" },
     { label: "In-person Only", value: "in-person" },
     { label: "Remote Only", value: "remote" },
   ];
-
-  // Filtramos las citas según los criterios de búsqueda y filtro
   const filteredAppointments = useMemo(() => {
     return appointments
       .filter((app) =>
@@ -55,9 +47,11 @@ const AppointmentsConsultContainer = () => {
             app.procedure?.title
               ?.toLowerCase()
               .includes(searchTerm.toLowerCase()) ||
-            (typeof app.department === 'object' ? 
-              app.department?.name?.toLowerCase().includes(searchTerm.toLowerCase()) :
-              app.department?.toString().includes(searchTerm)) ||
+            (typeof app.department === "object"
+              ? app.department?.name
+                  ?.toLowerCase()
+                  .includes(searchTerm.toLowerCase())
+              : app.department?.toString().includes(searchTerm)) ||
             app.id?.toString().includes(searchTerm)
           : true
       )
@@ -98,7 +92,7 @@ const AppointmentsConsultContainer = () => {
   };
 
   const cancelAppointment = async (id: string | number) => {
-    await changeAppointmentStatus(Number(id), 'declined');
+    await changeAppointmentStatus(Number(id), "declined");
   };
 
   const { confirmCancel } = useConfirmCancelAppointment(
@@ -181,40 +175,39 @@ const AppointmentsConsultContainer = () => {
   };
 
   return (
-        <ShowAppointments
-          appointments={filteredAppointments}
-          paginatedAppointments={paginatedAppointments}
-          loading={loading}
-          error={error}
-          onViewDetails={handleViewDetails}
-          onCancelAppointment={confirmCancel}
-          onSearch={setSearchTerm}
-          onRefresh={refreshAppointments}
-          selectedFilter={selectedFilter}
-          statusFilterOptions={statusFilterOptions}
-          formatDate={formatDate}
-          first={first}
-          rows={rows}
-          onFilterByStatus={setSelectedFilter}
-          onPageChange={handlePageChange}
-          detailsDialogVisible={detailsDialogVisible}
-          setDetailsDialogVisible={setDetailsDialogVisible}
-          selectedAppointment={selectedAppointment}
-          newDate={newDate}
-          setNewDate={(date) => {
-            setNewDate(date);
-            if (date && selectedAppointment) {
-              loadStaffAvailability(date, selectedAppointment.room?.id);
-            }
-          }}
-          isEditingDate={isEditingDate}
-          toggleEditDate={toggleEditDate}
-          handleSaveEdit={handleSaveEdit}
-          staffAvailability={staffAvailability}
-          selectedTimeSlot={selectedTimeSlot}
-          onSelectTime={handleStaffAndTimeSelect}
-        />
-     
+    <ShowAppointments
+      appointments={filteredAppointments}
+      paginatedAppointments={paginatedAppointments}
+      loading={loading}
+      error={error}
+      onViewDetails={handleViewDetails}
+      onCancelAppointment={confirmCancel}
+      onSearch={setSearchTerm}
+      onRefresh={refreshAppointments}
+      selectedFilter={selectedFilter}
+      statusFilterOptions={statusFilterOptions}
+      formatDate={formatDate}
+      first={first}
+      rows={rows}
+      onFilterByStatus={setSelectedFilter}
+      onPageChange={handlePageChange}
+      detailsDialogVisible={detailsDialogVisible}
+      setDetailsDialogVisible={setDetailsDialogVisible}
+      selectedAppointment={selectedAppointment}
+      newDate={newDate}
+      setNewDate={(date) => {
+        setNewDate(date);
+        if (date && selectedAppointment) {
+          loadStaffAvailability(date, selectedAppointment.room?.id);
+        }
+      }}
+      isEditingDate={isEditingDate}
+      toggleEditDate={toggleEditDate}
+      handleSaveEdit={handleSaveEdit}
+      staffAvailability={staffAvailability}
+      selectedTimeSlot={selectedTimeSlot}
+      onSelectTime={handleStaffAndTimeSelect}
+    />
   );
 };
 
