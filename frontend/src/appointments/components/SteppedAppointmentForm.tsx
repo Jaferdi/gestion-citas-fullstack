@@ -17,7 +17,7 @@ import { Room } from "@/domain/entities/RoomEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
-import { useSearch } from "@/shared/hooks/UseSearch";
+import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -85,52 +85,52 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
   const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
   const [filteredRooms, setFilteredRooms] = useState<Room[]>([]);
-const searchDepartments = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = departments.filter((dept) =>
-dept.name.toLowerCase().includes(query)
-);
-setFilteredDepartments(filtered);
-};
+  const searchDepartments = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = departments.filter((dept) =>
+      dept.name.toLowerCase().includes(query)
+    );
+    setFilteredDepartments(filtered);
+  };
 
-const searchSubDepartments = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = subdepartments.filter((subdept) =>
-subdept.name.toLowerCase().includes(query)
-);
-setFilteredSubDepartments(filtered);
-};
-const searchProcedures = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = procedure.filter((proc) =>
-proc.title.toLowerCase().includes(query)
-);
-setFilteredProcedures(filtered);
-};
+  const searchSubDepartments = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = subdepartments.filter((subdept) =>
+      subdept.name.toLowerCase().includes(query)
+    );
+    setFilteredSubDepartments(filtered);
+  };
+  const searchProcedures = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = procedure.filter((proc) =>
+      proc.title.toLowerCase().includes(query)
+    );
+    setFilteredProcedures(filtered);
+  };
 
-const searchLocations = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = locations?.filter((loc) =>
-loc.name.toLowerCase().includes(query)
-);
-setFilteredLocations(filtered);
-};
+  const searchLocations = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = locations?.filter((loc) =>
+      loc.name.toLowerCase().includes(query)
+    );
+    setFilteredLocations(filtered);
+  };
 
-const searchOffices = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = offices?.filter((office) =>
-office.name.toLowerCase().includes(query)
-);
-setFilteredOffices(filtered);
-};
+  const searchOffices = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = offices?.filter((office) =>
+      office.name.toLowerCase().includes(query)
+    );
+    setFilteredOffices(filtered);
+  };
 
-const searchRooms = (event: { query: string }) => {
-const query = event.query.toLowerCase();
-const filtered = rooms?.filter((room) =>
-room.name.toLowerCase().includes(query)
-);
-setFilteredRooms(filtered);
-};
+  const searchRooms = (event: { query: string }) => {
+    const query = event.query.toLowerCase();
+    const filtered = rooms?.filter((room) =>
+      room.name.toLowerCase().includes(query)
+    );
+    setFilteredRooms(filtered);
+  };
 
   const userInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
@@ -485,16 +485,27 @@ setFilteredRooms(filtered);
               className="w-full p-3 border border-gray-300 rounded-lg"
               disabled={!checked}
             />
-            {!checked && (
-              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
-                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
-                  <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
-                  <span className="text-gray-600 text-sm font-medium">
-                    Check 'Is this an in-person appointment?' to enable date
-                    selection
-                  </span>
-                </div>
-              </div>
+            {!checked && newEntity?.date && (
+              <TimeSlotSelector
+                selectedDate={newEntity?.date}
+                timeSlots={[
+                  "08:00", "08:30",
+                  "09:00", "09:30",
+                  "10:00", "10:30",
+                  "11:00", "11:30",
+                  "12:00", "12:30",
+                  "13:00", "13:30",
+                  "14:00", "14:30",
+                  "15:00",
+                ]}
+                onChange={(date) => 
+                handleChange({
+                  target: { id: "date", name: "date" },
+                  value: date,
+                })
+                }
+                variant="success"
+              />
             )}
           </div>
         </div>

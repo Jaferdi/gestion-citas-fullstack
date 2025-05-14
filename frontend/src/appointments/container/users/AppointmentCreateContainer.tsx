@@ -290,73 +290,83 @@ export default function AppointmentsCreateContainer() {
     });
   };
 
- const handleSaveAppointment = async () => {
-  try {
-    const userId = userData?.id ?? userData?.sub;
-    
-    if (
-      !newEntity.department ||
-      !newEntity.subdepartment ||
-      !newEntity.procedure 
-    ) {
-      setError("Por favor complete los campos básicos (departamento, subdepartamento y procedimiento)");
-      return;
-    }
+  // Actualiza el handleSaveAppointment para permitir guardar citas remotas con fecha/hora
 
-    if (newEntity.isCita) {
-      if (!selectedTimeSlot) {
-        setError("Para una cita, debe seleccionar un horario disponible");
+  const handleSaveAppointment = async () => {
+    try {
+      const userId = userData?.id ?? userData?.sub;
+
+      if (
+        !newEntity.department ||
+        !newEntity.subdepartment ||
+        !newEntity.procedure
+      ) {
+        setError(
+          "Por favor complete los campos básicos (departamento, subdepartamento y procedimiento)"
+        );
         return;
       }
-      
-      if (!newEntity.room) {
-        setError("Para una cita, debe seleccionar una sala");
+
+      // Validaciones específicas para citas presenciales
+      if (newEntity.isCita) {
+        if (!selectedTimeSlot) {
+          setError(
+            "Para una cita presencial, debe seleccionar un horario disponible"
+          );
+          return;
+        }
+
+        if (!newEntity.room) {
+          setError("Para una cita presencial, debe seleccionar una sala");
+          return;
+        }
+
+        if (!newEntity.staff) {
+          setError("Para una cita presencial, debe seleccionar un profesional");
+          return;
+        }
+      } else {
+        // Para citas remotas, necesitamos al menos una fecha y hora
+        if (!newEntity.date) {
+          setError("Debe seleccionar una fecha y hora para la cita remota");
+          return;
+        }
+      }
+
+      // Descripción siempre requerida
+      if (!newEntity.description) {
+        setError("Por favor, añada una descripción");
         return;
       }
-      
-      if (!newEntity.staff) {
-        setError("Para una cita, debe seleccionar un profesional");
-        return;
-      }
-    }
 
-    // Descripción siempre requerida
-    if (!newEntity.description) {
-      setError("Por favor, añada una descripción");
-      return;
-    }
+      const appointmentDate = newEntity.date || new Date();
+      const cleanedEntity: any = {
+        id: "",
+        description: newEntity.description,
+        user: userId ? Number(userId) : 0,
+        department: Number(newEntity.department),
+        subdepartment: Number(newEntity.subdepartment),
+        procedure: Number(newEntity.procedure),
+        date: appointmentDate,
+        isCita: newEntity.isCita,
+        ...(newEntity.isCita && {
+          room: newEntity.room ? Number(newEntity.room) : undefined,
+          staff: newEntity.staff ? Number(newEntity.staff) : undefined,
+        }),
+      };
 
-    const appointmentDate = newEntity.date || new Date();
-    const cleanedEntity: any = {
-      id: "",
-      description: newEntity.description,
-      user: userId ? Number(userId) : 0,
-      department: Number(newEntity.department),
-      subdepartment: Number(newEntity.subdepartment),
-      procedure: Number(newEntity.procedure),
-      date: appointmentDate,
-      isCita: newEntity.isCita,
-    };
-    if (newEntity.isCita) {
-      cleanedEntity.staff = newEntity.staff 
-        ? Number(newEntity.staff) 
-        : undefined;
-      cleanedEntity.room = newEntity.room 
-        ? Number(newEntity.room) 
-        : undefined;
+      console.log("Saving appointment:", cleanedEntity);
+      await addAppointment(cleanedEntity);
+      setError(null);
+
+      setTimeout(() => {
+        router.push("/users/appointments/consult");
+      }, 2000);
+    } catch (error) {
+      console.error("Error saving appointment:", error);
+      setError("Error al guardar la cita");
     }
-    
-    await addAppointment(cleanedEntity);
-    setError(null); // Limpiar mensajes de error previos
-    
-    setTimeout(() => {
-      router.push("/users/appointments/consult");
-    }, 2000);
-  } catch (error) {
-    console.error("Error saving appointment:", error);
-    setError("Error al guardar la cita");
-  }
-};
+  };
 
   // Efectos
   useEffect(() => {

@@ -74,6 +74,13 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
               title: {
                 className: " font-semibold text-gray-800 ml-2 text-lg",
               },
+              transition: {
+                timeout: 300,
+                enterFromClass: 'fade-in',
+                enterActiveClass: 'transition-all transition-duration-300',
+                leaveToClass: 'fade-out',
+                leaveActiveClass: 'transition-all transition-duration-300'
+              },
             }}
           >
             <div className="flex flex-column">{step.content}</div>
