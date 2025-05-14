@@ -84,13 +84,13 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
                   }
                   disabled={!slot.available}
                   className={`
-                    w-full p-3 rounded-lg text-white font-medium transition-all
+                    w-full p-3 rounded-lg font-medium transition-all
                     ${
                       !slot.available
-                        ? "bg-red-500 cursor-not-allowed opacity-70"
+                        ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
                         : selectedTime === slot.time
-                        ? "bg-green-700 ring-2 ring-offset-2 ring-green-700"
-                        : "bg-green-500 hover:bg-green-600"
+                        ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
+                        : "bg-green-500 text-white hover:bg-green-600"
                     }
                   `}
                 >
