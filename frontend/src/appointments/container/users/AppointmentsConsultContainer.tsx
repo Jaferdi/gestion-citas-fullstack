@@ -4,7 +4,7 @@ import ShowAppointments from "@/appointments/components/ShowAppointments";
 import { useGetAppointmentsByUserId } from "@/appointments/hooks/UseGetAppointmentsByUserId";
 import Swal from "sweetalert2";
 import { useConfirmCancelAppointment } from "@/shared/hooks/useConfirmCancelAppointment";
-import { useUpdateAppointment } from "@/appointments/hooks/UseUpdateAppointment";
+import { useUpdateAppointment } from "@/appointments/hooks/useUpdateAppointment";
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { Appointment } from "@/domain/entities/Appointments";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
@@ -155,6 +155,7 @@ const AppointmentsConsultContainer = () => {
       await updateAppointment(appointmentToUpdate as Appointment);
 
       setIsEditingDate(false);
+      setDetailsDialogVisible(false);
       await refreshAppointments();
 
       Swal.fire({
