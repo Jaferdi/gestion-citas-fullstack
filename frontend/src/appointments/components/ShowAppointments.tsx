@@ -195,6 +195,26 @@ const dialogFooter = (
                     <i className="pi pi-file-edit text-gray-400 mr-2 mt-0.5 text-orange-500"></i>
                     <span>{appointment.description || "No description provided"}</span>
                     </p>
+                    <div className="mb-3 flex items-center">
+                      <div className={`flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                        appointment.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
+                        appointment.status === 'completed' ? 'bg-green-100 text-green-800' :
+                        appointment.status === 'declined' ? 'bg-red-100 text-red-800' :
+                        appointment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>
+                        <i className={`mr-1.5 ${
+                          appointment.status === 'in_progress' ? 'pi pi-clock' :
+                          appointment.status === 'completed' ? 'pi pi-check-circle' :
+                          appointment.status === 'declined' ? 'pi pi-times-circle' :
+                          appointment.status === 'pending' ? 'pi pi-hourglass' :
+                          'pi pi-question-circle'
+                        }`}></i>
+                        <span className="capitalize">
+                          {appointment.status?.replace('_', ' ') || "No status"}
+                        </span>
+                      </div>
+                    </div>
                   <div className="flex items-center text-xs text-gray-500 mb-3 bg-gray-50 px-2 py-1.5 rounded">
                     <i className="pi pi-calendar mr-2 text-gray-400"></i>
                     <span>{formatDate(appointment.date)}</span>

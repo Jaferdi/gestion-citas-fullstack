@@ -7,6 +7,7 @@ import { useConfirmCancelAppointment } from "@/shared/hooks/useConfirmCancelAppo
 import { useUpdateAppointment } from "@/appointments/hooks/UseUpdateAppointment";
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { Appointment } from "@/domain/entities/Appointments";
+import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 
 const AppointmentsConsultContainer = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -24,6 +25,8 @@ const AppointmentsConsultContainer = () => {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
   const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null);
 
+  const { changeAppointmentStatus } =
+    useChangeAppointmentStatus();
   const {
     appointments,
     loading,
@@ -52,9 +55,9 @@ const AppointmentsConsultContainer = () => {
             app.procedure?.title
               ?.toLowerCase()
               .includes(searchTerm.toLowerCase()) ||
-            app.department?.name
-              ?.toLowerCase()
-              .includes(searchTerm.toLowerCase()) ||
+            (typeof app.department === 'object' ? 
+              app.department?.name?.toLowerCase().includes(searchTerm.toLowerCase()) :
+              app.department?.toString().includes(searchTerm)) ||
             app.id?.toString().includes(searchTerm)
           : true
       )
@@ -95,8 +98,7 @@ const AppointmentsConsultContainer = () => {
   };
 
   const cancelAppointment = async (id: string | number) => {
-    // Lógica para cancelar la cita en el backend
-    // await appointmentsService.cancel(id);
+    await changeAppointmentStatus(Number(id), 'declined');
   };
 
   const { confirmCancel } = useConfirmCancelAppointment(
