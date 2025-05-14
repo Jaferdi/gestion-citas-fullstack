@@ -1,15 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
-import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
+import { StaffWithAvailability } from '../domain/interfaces/staffWithAvailability.repository';
 
 @Injectable()
 export class GetAvailableStaffUseCase {
   constructor(private readonly appointmentRepository: AppointmentRepositoryImpl) {}
 
-  async execute(date: Date, timeSlot: string, roomId: number): Promise<StaffEntity[]> {
-    return this.appointmentRepository.getAvailableStaffForTimeSlot(
+  async execute(date: Date, roomId: number): Promise<StaffWithAvailability[]> {
+    return this.appointmentRepository.getStaffWithAvailabilityByRoom(
       date,
-      timeSlot,
       roomId,
     );
   }

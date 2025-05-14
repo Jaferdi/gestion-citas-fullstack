@@ -1,53 +1,50 @@
 import { useState } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
-import { Staff } from '@/domain/entities/StaffEntity';
 
-export const useAvailableStaff = () => {
-  const [availableStaff, setAvailableStaff] = useState<Staff[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+export interface TimeSlot {
+  time: string;
+  available: boolean;
+}
+
+export interface StaffWithAvailability {
+  id: number;
+  name: string;
+  position: string;
+  email?: string;
+  photo?: string;
+  availableSlots: TimeSlot[];
+}
+
+export const useStaffAvailability = () => {
+  const [staffAvailability, setStaffAvailability] = useState<StaffWithAvailability[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchAvailableStaff = async (date: Date, timeSlot: string, roomId: number) => {
+  const fetchStaffAvailability = async (date: Date, roomId: number) => {
     try {
       setLoading(true);
       setError(null);
+      
       const formattedDate = date.toISOString().split('T')[0];
       
-      console.log("Fetching available staff with:", { date: formattedDate, timeSlot, roomId });
-      
-      const response = await axiosInstance.get('/v1/appointments/available-staff', { 
-        params: { 
-          date: formattedDate,
-          timeSlot,
-          roomId
-        }
+      const response = await axiosInstance.get('/v1/appointments/available-staff', {
+        params: { date: formattedDate, roomId }
       });
       
-      console.log("API Response:", response.data);
-      
       if (response.data.success) {
-        setAvailableStaff(response.data.data);
+        setStaffAvailability(response.data.data);
         return response.data.data;
       } else {
-        setError('No se pudo obtener el personal disponible');
-        return [];
+        throw new Error(response.data.message ?? 'Error getting availability');
       }
     } catch (error: any) {
-      console.error("Error fetching available staff:", error);
-      console.error("Response data:", error.response?.data);
-      
-      const errorMessage = error.response?.data?.message ?? 'Error al obtener el personal disponible';
-      setError(errorMessage);
+      console.error('Error fetching staff availability:', error);
+      setError(error.response?.data?.message ?? 'Error while getting availability');
       return [];
     } finally {
       setLoading(false);
     }
   };
 
-  return {
-    availableStaff,
-    loading,
-    error,
-    fetchAvailableStaff
-  };
+  return { staffAvailability, loading, error, fetchStaffAvailability };
 };

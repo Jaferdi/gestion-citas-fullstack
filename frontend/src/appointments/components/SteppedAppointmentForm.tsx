@@ -464,21 +464,17 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
 
           <div className="relative group">
             <Calendar
-              id="appointmentDate"
-              name="appointmentDate"
+              id="date"
+              name="date"
               value={newEntity?.date || null}
               onChange={handleChange}
               showIcon
-              showTime
-              hourFormat="12"
-              stepMinute={30}
               dateFormat="dd/mm/yy"
               minDate={new Date()}
               maxDate={
                 new Date(new Date().setFullYear(new Date().getFullYear() + 1))
               }
-              timeOnly={false}
-              placeholder="Select Date and Time (8 AM - 3 PM)"
+              placeholder="Select Date"
               className="w-full p-3 border border-gray-300 rounded-lg"
               disabled={!checked}
             />

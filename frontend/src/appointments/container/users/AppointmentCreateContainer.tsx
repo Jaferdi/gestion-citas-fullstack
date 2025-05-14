@@ -15,36 +15,50 @@ import { UserData } from "@/domain/entities/UserData";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Room } from "@/domain/entities/RoomEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
-import { useAvailableStaff } from "@/appointments/hooks/useAvailableStaffTimeSlots";
+import { useStaffAvailability } from "@/appointments/hooks/useAvailableStaffTimeSlots";
+import StaffAvailabilitySelector from "@/appointments/components/StaffAvailibiltySelector";
 
 export default function AppointmentsCreateContainer() {
+  // Estado de usuario y autenticación
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  
+  // Estados para entidades seleccionadas
+  const [selectedDepartment, setSelectedDepartment] = useState<Department | null>(null);
+  const [selectedSubDepartment, setSelectedSubDepartment] = useState<SubDepartment | null>(null);
+  const [selectedProcedure, setSelectedProcedure] = useState<Procedures | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
+  const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
+  
+  // Estados para las listas de opciones
   const [departments, setDepartments] = useState<Department[]>([]);
   const [subDepartments, setSubDepartments] = useState<SubDepartment[]>([]);
   const [procedures, setProcedures] = useState<Procedures[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
   const [offices, setOffices] = useState<Office[]>([]);
   const [room, setRoom] = useState<Room[]>([]);
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [selectedLocation, setSelectedLocation] = useState<Location | null>();
-  const [selectedProcedure, setSelectedProcedure] =
-    useState<Procedures | null>();
-  const [selectedDepartment, setSelectedDepartment] =
-    useState<Department | null>();
-  const [selectedSubDepartment, setSelectedSubDepartment] =
-    useState<SubDepartment | null>();
-  const [selectedOffice, setSelectedOffice] = useState<Office | null>();
+  
+  // Estado para el botón de tipo de cita
+  const [checked, setChecked] = useState(false);
+  
+  // Estados para la selección de horario
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+  const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null);
+  
+  // Hooks
   const { fetchDepartments } = useGetAllDepartments();
   const { fetchLocations } = useGetLocationsById(selectedDepartment?.id ?? 0);
-  const [checked, setChecked] = useState(false);
-  const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
-  const {
-    fetchAvailableStaff,
-    loading: loadingStaff,
-    error: staffError,
-  } = useAvailableStaff();
+  const { 
+    staffAvailability, 
+    loading: loadingStaffAvailability, 
+    error: staffAvailabilityError, 
+    fetchStaffAvailability 
+  } = useStaffAvailability();
+  
+  // Estado de la entidad principal
   const initialAppointment: Appointment = {
     id: "",
     description: "",
@@ -56,6 +70,7 @@ export default function AppointmentsCreateContainer() {
     isCita: false,
     room: 0,
   };
+  
   const { addAppointment } = useAddAppointment();
   const { newEntity, setNewEntity } = useEntityActions<Appointment>(
     addAppointment,
@@ -64,6 +79,7 @@ export default function AppointmentsCreateContainer() {
     initialAppointment
   );
 
+  // Obtener datos del usuario desde el token
   const getUserDataFromToken = () => {
     try {
       setLoading(true);
@@ -75,7 +91,6 @@ export default function AppointmentsCreateContainer() {
       const payload = token.split(".")[1];
       const decodedData = JSON.parse(atob(payload));
       setUserData(decodedData);
-      console.log("User data extracted from token:", decodedData.id);
     } catch (err: unknown) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred";
@@ -86,26 +101,35 @@ export default function AppointmentsCreateContainer() {
     }
   };
 
+  // Cargar departamentos iniciales
   const loadDepartments = async () => {
     try {
       const departments = await fetchDepartments();
       setDepartments(departments);
     } catch (error) {
       console.error("Error loading departments:", error);
+      setError("Error al cargar departamentos");
     }
   };
+  
+  // Cargar ubicaciones basadas en el departamento seleccionado
   const loadLocations = async () => {
+    if (!selectedDepartment?.id) return;
+    
     try {
       const locations = await fetchLocations();
       setLocations(locations);
     } catch (error) {
       console.error("Error loading locations:", error);
+      setError("Error al cargar ubicaciones");
     }
   };
 
+  // Manejar cambios en los campos del formulario
   const handleUnifiedChange = (e: any) => {
     const fieldName = e.target?.id ?? e.target?.name;
 
+    // Manejo de departamento
     if (fieldName === "department") {
       const dept = e.value;
       setSelectedDepartment(dept);
@@ -113,15 +137,25 @@ export default function AppointmentsCreateContainer() {
         ...newEntity,
         department: dept?.id ?? 0,
       });
+      
+      // Resetear dependencias
       setSelectedSubDepartment(null);
       setSelectedLocation(null);
       setSelectedOffice(null);
+      setSelectedRoom(null);
+      setSelectedStaff(null);
+      setSelectedTimeSlot(null);
       setSubDepartments([]);
       setOffices([]);
+      setRoom([]);
+      
+      // Cargar subdepartamentos si existen
       if (dept && dept.subdepartments && dept.subdepartments.length > 0) {
         setSubDepartments(dept.subdepartments);
       }
-    } else if (fieldName === "subdepartment") {
+    } 
+    // Manejo de subdepartamento
+    else if (fieldName === "subdepartment") {
       const subDept = e.value;
       setSelectedSubDepartment(subDept);
       setNewEntity({
@@ -129,43 +163,55 @@ export default function AppointmentsCreateContainer() {
         subdepartment: subDept?.id || 0,
       });
 
+      // Cargar procedimientos si existen
       if (subDept && subDept.procedures && subDept.procedures.length > 0) {
         setProcedures(subDept.procedures);
       } else {
         setProcedures([]);
       }
       setSelectedProcedure(null);
-    } else if (fieldName === "procedures") {
+    } 
+    // Manejo de procedimientos
+    else if (fieldName === "procedures") {
       const proc = e.value;
       setSelectedProcedure(proc);
       setNewEntity({
         ...newEntity,
         procedure: proc?.id ?? 0,
       });
-    } else if (fieldName === "location") {
+    } 
+    // Manejo de ubicación
+    else if (fieldName === "location") {
       const selectedLoc = e.value;
       setSelectedLocation(selectedLoc);
       setSelectedOffice(null);
+      setSelectedRoom(null);
+      setSelectedStaff(null);
 
-      if (
-        selectedLoc &&
-        selectedLoc.offices &&
-        selectedLoc.offices.length > 0
-      ) {
+      // Cargar oficinas si existen
+      if (selectedLoc && selectedLoc.offices && selectedLoc.offices.length > 0) {
         setOffices(selectedLoc.offices);
       } else {
         setOffices([]);
       }
-    } else if (fieldName === "office") {
+      setRoom([]);
+    } 
+    // Manejo de oficina
+    else if (fieldName === "office") {
       const office = e.value;
       setSelectedOffice(office);
+      setSelectedRoom(null);
+      setSelectedStaff(null);
 
+      // Cargar salas si existen
       if (office && office.room) {
         setRoom(office.room);
       } else {
         setRoom([]);
       }
-    } else if (fieldName === "room") {
+    } 
+    // Manejo de sala
+    else if (fieldName === "room") {
       const selectedRoom = e.value;
       setSelectedRoom(selectedRoom);
       const roomId = selectedRoom?.id ? Number(selectedRoom.id) : undefined;
@@ -175,10 +221,14 @@ export default function AppointmentsCreateContainer() {
         room: roomId,
       });
 
+      // Si hay sala y fecha, cargar disponibilidad de personal
       if (roomId && newEntity.date) {
-        assignAvailableStaff(roomId);
+        // Cargar disponibilidad de personal
+        fetchStaffAvailability(newEntity.date, roomId);
       }
-    } else if (fieldName === "isCita") {
+    } 
+    // Manejo de tipo de cita
+    else if (fieldName === "isCita") {
       const isChecked = e.checked;
       setChecked(isChecked);
       setNewEntity({
@@ -186,47 +236,79 @@ export default function AppointmentsCreateContainer() {
         isCita: isChecked,
       });
     }
-
-    if (e.target && fieldName === "description") {
+    // Manejo de descripción
+    else if (e.target && fieldName === "description") {
       setNewEntity({
         ...newEntity,
         description: e.target.value,
       });
-      return;
     }
-  };
-  const assignAvailableStaff = async (roomId: number) => {
-    if (!newEntity.date) return;
-    const hours = newEntity.date.getHours();
-    const minutes = newEntity.date.getMinutes();
-    const timeSlot = `${hours}:${minutes < 10 ? "0" + minutes : minutes}`;
-
-    try {
-      const staffList = await fetchAvailableStaff(
-        newEntity.date,
-        timeSlot,
-        roomId
-      );
-
-      if (staffList && staffList.length > 0) {
-        setSelectedStaff(staffList[0]);
-
-        setNewEntity({
-          ...newEntity,
-          staff: staffList[0].id,
-          room: roomId,
-        });
-      } else {
-        setError("No hay personal disponible para esta sala y horario");
+    // Manejo de fecha
+    else if (fieldName === "date") {
+      const selectedDate = e.value;
+      setNewEntity({
+        ...newEntity,
+        date: selectedDate,
+      });
+      
+      // Si hay sala seleccionada, actualizar disponibilidad con la nueva fecha
+      if (newEntity.room) {
+        fetchStaffAvailability(selectedDate, newEntity.room);
       }
-    } catch (error) {
-      console.error("Error al asignar personal:", error);
     }
   };
+
+  // Manejar selección de personal y horario
+  const handleStaffAndTimeSelect = (staffId: number, time: string) => {
+    setSelectedStaffId(staffId);
+    setSelectedTimeSlot(time);
+    
+    // Actualizar la fecha con la hora seleccionada
+    const [hours, minutes] = time.split(':').map(Number);
+    const appointmentDate = new Date(newEntity.date);
+    appointmentDate.setHours(hours, minutes, 0, 0);
+    
+    const selectedStaffMember: Staff | undefined = staffAvailability.find((staff: Staff) => Number(staff.id) === staffId);
+    
+    setNewEntity({
+      ...newEntity,
+      date: appointmentDate,
+      staff: staffId
+    });
+    setSelectedStaff(selectedStaffMember || null);
+  };
+
+
   const handleSaveAppointment = async () => {
     try {
       const userId = userData?.id ?? userData?.sub;
+      
+      // Verificar datos requeridos
+      if (!newEntity.department || !newEntity.subdepartment || !newEntity.procedure || !newEntity.room) {
+        setError("Por favor, complete todos los campos requeridos");
+        return;
+      }
+      
+      // Si no hay horario seleccionado, mostrar error
+      if (!selectedTimeSlot) {
+        setError("Por favor, seleccione un horario disponible");
+        return;
+      }
+      
       const appointmentDate = newEntity.date || new Date();
+      
+      console.log("Guardando cita con los siguientes datos:", {
+        userId,
+        department: newEntity.department,
+        subdepartment: newEntity.subdepartment,
+        procedure: newEntity.procedure,
+        date: appointmentDate,
+        room: newEntity.room,
+        staff: newEntity.staff,
+        description: newEntity.description,
+        isCita: newEntity.isCita
+      });
+      
       const cleanedEntity = {
         id: "",
         description: newEntity.description,
@@ -239,12 +321,15 @@ export default function AppointmentsCreateContainer() {
         isCita: newEntity.isCita,
         staff: newEntity.staff ? Number(newEntity.staff) : undefined,
       };
-      setNewEntity(cleanedEntity);
+      
       await addAppointment(cleanedEntity);
     } catch (error) {
       console.error("Error saving appointment:", error);
+      setError("Error al guardar la cita");
     }
   };
+
+  // Efectos
   useEffect(() => {
     getUserDataFromToken();
     loadDepartments();
@@ -254,6 +339,7 @@ export default function AppointmentsCreateContainer() {
     loadLocations();
   }, [selectedDepartment]);
 
+  // Mostrar spinner mientras carga
   if (loading) {
     return (
       <ProgressSpinner
@@ -265,29 +351,46 @@ export default function AppointmentsCreateContainer() {
     );
   }
 
+  // Renderizar el formulario
   return (
-    <SteppedAppointmentForm
-      users={userData}
-      departments={departments}
-      subdepartments={subDepartments}
-      procedure={procedures}
-      selectedDepartment={selectedDepartment}
-      selectedSubDepartment={selectedSubDepartment}
-      selectedProcedure={selectedProcedure}
-      locations={locations}
-      selectedLocation={selectedLocation}
-      offices={offices}
-      selectedOffice={selectedOffice}
-      rooms={room}
-      selectedRoom={selectedRoom}
-      checked={checked}
-      handleChange={handleUnifiedChange}
-      handleSave={handleSaveAppointment}
-      newEntity={newEntity}
-      selectedStaff={selectedStaff}
-      staffLoading={loadingStaff}
-      staffError={staffError}
-      errors={{}}
-    />
+    <>
+      <SteppedAppointmentForm
+        users={userData}
+        departments={departments}
+        subdepartments={subDepartments}
+        procedure={procedures}
+        selectedDepartment={selectedDepartment}
+        selectedSubDepartment={selectedSubDepartment}
+        selectedProcedure={selectedProcedure}
+        locations={locations}
+        selectedLocation={selectedLocation}
+        offices={offices}
+        selectedOffice={selectedOffice}
+        rooms={room}
+        selectedRoom={selectedRoom}
+        checked={checked}
+        handleChange={handleUnifiedChange}
+        handleSave={handleSaveAppointment}
+        newEntity={newEntity}
+        selectedStaff={selectedStaff}
+        staffLoading={loadingStaffAvailability}
+        staffError={staffAvailabilityError}
+        errors={{}}
+      />
+      
+      {/* Mostrar selector de disponibilidad de personal cuando se selecciona sala */}
+      {selectedRoom && newEntity.date && (
+        <div className="mt-4">
+          <StaffAvailabilitySelector
+            staffList={staffAvailability}
+            loading={loadingStaffAvailability}
+            error={staffAvailabilityError}
+            selectedStaff={selectedStaffId}
+            selectedTime={selectedTimeSlot}
+            onSelectStaffAndTime={handleStaffAndTimeSelect}
+          />
+        </div>
+      )}
+    </>
   );
 }

@@ -11,6 +11,8 @@ import {
   Query,
   BadRequestException,
   ParseIntPipe,
+  HttpException,
+  HttpStatus,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
@@ -98,55 +100,34 @@ export class AppointmentsController {
     summary: 'Get available staff for a specific time slot and room',
   })
   @ApiQuery({ name: 'date', type: String, example: '2025-05-20' })
-  @ApiQuery({ name: 'timeSlot', type: String, example: '10:30' })
   @ApiQuery({ name: 'roomId', type: Number })
   @ApiResponse({
     status: 200,
     description: 'Returns the list of available staff members',
   })
   async getAvailableStaff(
-    @Query('date') dateString: string,
-    @Query('timeSlot') timeSlot: string,
-    @Query('roomId', ParseIntPipe) roomId: number,
-  ) {
-    const date = new Date(dateString);
-
-    const availableStaff = await this.getAvailableStaffUseCase.execute(
-      date,
-      timeSlot,
-      roomId,
-    );
-
-    return {
-      success: true,
-      data: availableStaff,
-      message: 'Available staff retrieved successfully',
-    };
-  }
-  @Get('available-slots')
-  @Roles('admin', 'staff', 'ciudadano')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard)
-  @ApiQuery({ name: 'date', type: String, example: '2025-05-20' })
-  @ApiQuery({ name: 'staffId', type: Number, example: '1' })
-  @ApiQuery({ name: 'roomId', type: Number , example: '1'})
-  async getAvailableTimeSlots(
     @Query('date') dateStr: string,
     @Query('roomId') roomId: number,
-    @Query('staffId') staffId?: number,
   ) {
-    const date = new Date(dateStr);
-    const slots = await this.appointmentRepository.getAvailableTimeSlots(
-      date,
-      roomId,
-      staffId,
-    );
+    try {
+      const date = new Date(dateStr);
+      const staffWithAvailability =
+        await this.appointmentRepository.getStaffWithAvailabilityByRoom(
+          date,
+          roomId,
+        );
 
-    return {
-      success: true,
-      data: slots,
-      message: 'Available time slots retrieved successfully',
-    };
+      return {
+        success: true,
+        data: staffWithAvailability,
+        message: 'Staff availability retrieved successfully',
+      };
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error retrieving staff availability',
+        error.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 
   //Get appointment By User ID

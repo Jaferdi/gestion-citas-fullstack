@@ -2,6 +2,7 @@ import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { CreateAppointmentDto } from '../../infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from '../../infrastructure/dto/update-appointment.dto';
 import { AppointmentEntity } from '../../infrastructure/entities/appointment.entity';
+import { StaffWithAvailability } from './staffWithAvailability.repository';
 
 export interface AppointmentRepository {
   createAppointment(
@@ -31,9 +32,8 @@ export interface AppointmentRepository {
   }>;
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
 
-  getAvailableStaffForTimeSlot(
+  getStaffWithAvailabilityByRoom(
     date: Date,
-    timeSlot: string,
-    roomId: number
-  ): Promise<StaffEntity[]>;
+    roomId: number,
+  ): Promise<StaffWithAvailability[]>;
 }
