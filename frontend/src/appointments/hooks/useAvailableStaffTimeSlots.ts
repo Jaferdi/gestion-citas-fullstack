@@ -25,7 +25,7 @@ export const useAvailableStaffTimeSlots = () => {
       setLoading(true);
       setError(null);
       
-      const formattedDate = date.toISOString().split('T')[0];
+      const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
       
       const response = await axiosInstance.get('/v1/appointments/available-staff', {
         params: { date: formattedDate, roomId }
