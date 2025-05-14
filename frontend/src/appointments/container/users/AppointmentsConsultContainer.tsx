@@ -4,32 +4,38 @@ import ShowAppointments from "@/appointments/components/ShowAppointments";
 import { useGetAppointmentsByUserId } from "@/appointments/hooks/UseGetAppointmentsByUserId";
 import Swal from "sweetalert2";
 import { useConfirmCancelAppointment } from "@/shared/hooks/useConfirmCancelAppointment";
+import { useUpdateAppointment } from "@/appointments/hooks/UseUpdateAppointment";
+import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
+import { Appointment } from "@/domain/entities/Appointments";
 
 const AppointmentsConsultContainer = () => {
-  // Estados para búsqueda y filtrado
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("all");
 
-  // Estados para paginación
   const [first, setFirst] = useState(0);
   const [rows, setRows] = useState(6);
 
-  // Estados para el diálogo de detalles
   const [detailsDialogVisible, setDetailsDialogVisible] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState<any>(null);
 
-  // Estados para edición de fecha
   const [newDate, setNewDate] = useState<Date | null>(null);
   const [isEditingDate, setIsEditingDate] = useState(false);
 
-  // Obtenemos las citas del hook
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+  const [selectedStaffId, setSelectedStaffId] = useState<number | null>(null);
+
   const {
     appointments,
     loading,
     error,
     refreshAppointments,
-    fetchAppointments,
   } = useGetAppointmentsByUserId();
+
+  const { updateAppointment } = useUpdateAppointment();
+
+  const { staffAvailability, fetchAvailableStaff } =
+    useAvailableStaffTimeSlots();
+
   // Opciones de filtro para el estado
   const statusFilterOptions = [
     { label: "All Appointments", value: "all" },
@@ -81,7 +87,6 @@ const AppointmentsConsultContainer = () => {
     setRows(event.rows);
   };
 
-  // Ver detalles de una cita
   const handleViewDetails = (appointment: any) => {
     setSelectedAppointment(appointment);
     setNewDate(new Date(appointment.date));
@@ -94,48 +99,86 @@ const AppointmentsConsultContainer = () => {
     // await appointmentsService.cancel(id);
   };
 
-  // Cancelar una cita usando SweetAlert2
   const { confirmCancel } = useConfirmCancelAppointment(
     cancelAppointment,
-    refreshAppointments,
+    async () => {
+      refreshAppointments();
+    },
     "Your appointment has been successfully cancelled."
   );
 
-  // Alternar modo de edición de fecha
   const toggleEditDate = () => {
-    setIsEditingDate(!isEditingDate);
+    const newEditingState = !isEditingDate;
+    setIsEditingDate(newEditingState);
+    if (newEditingState && selectedAppointment && newDate) {
+      loadStaffAvailability(newDate, selectedAppointment.room?.id);
+    }
   };
 
-  // Guardar edición de fecha
-  const handleSaveEdit = async () => {
-    if (selectedAppointment && newDate) {
-      try {
-        await fetchAppointments();
-        setIsEditingDate(false);
-        await refreshAppointments();
-
-        // Mensaje de éxito con SweetAlert2
-        Swal.fire({
-          title: "Success!",
-          text: "Appointment date updated successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
-      } catch (error) {
-        // Mensaje de error con SweetAlert2
-        Swal.fire({
-          title: "Error!",
-          text: "Failed to update appointment date",
-          icon: "error",
-        });
+  const loadStaffAvailability = async (
+    date: Date,
+    roomId?: number | string
+  ) => {
+    if (!date) return;
+    try {
+      if (selectedAppointment.isCita && roomId) {
+        await fetchAvailableStaff(date, Number(roomId));
       }
+    } catch (error) {
+      console.error("Error loading staff availability:", error);
+      Swal.fire({
+        title: "Error",
+        text: "Could not load staff availability. Please try again.",
+        icon: "error",
+      });
+    }
+  };
+  const handleStaffAndTimeSelect = (time: string, staffId: number) => {
+    setSelectedTimeSlot(time);
+    setSelectedStaffId(staffId);
+    if (newDate) {
+      const [hours, minutes] = time.split(":").map(Number);
+      const updatedDate = new Date(newDate);
+      updatedDate.setHours(hours, minutes, 0, 0);
+      setNewDate(updatedDate);
+    }
+  };
+
+  const handleSaveEdit = async () => {
+    if (!selectedAppointment || !newDate) return;
+    try {
+      const appointmentToUpdate = {
+        id: selectedAppointment.id,
+        staff: selectedStaffId,
+        date: newDate,
+      };
+      if (selectedStaffId) {
+        appointmentToUpdate.staff = selectedStaffId;
+      }
+
+      await updateAppointment(appointmentToUpdate as Appointment);
+
+      setIsEditingDate(false);
+      await refreshAppointments();
+
+      Swal.fire({
+        title: "Success!",
+        text: "Appointment updated successfully",
+        icon: "success",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+    } catch (error) {
+      console.error("Error updating appointment:", error);
+      Swal.fire({
+        title: "Error!",
+        text: "Failed to update appointment",
+        icon: "error",
+      });
     }
   };
 
   return (
-    <div className="p-4 bg-gray-50 min-h-screen">
-      <div className="max-w-6xl mx-auto">
         <ShowAppointments
           appointments={filteredAppointments}
           paginatedAppointments={paginatedAppointments}
@@ -156,13 +199,20 @@ const AppointmentsConsultContainer = () => {
           setDetailsDialogVisible={setDetailsDialogVisible}
           selectedAppointment={selectedAppointment}
           newDate={newDate}
-          setNewDate={setNewDate}
+          setNewDate={(date) => {
+            setNewDate(date);
+            if (date && selectedAppointment) {
+              loadStaffAvailability(date, selectedAppointment.room?.id);
+            }
+          }}
           isEditingDate={isEditingDate}
           toggleEditDate={toggleEditDate}
           handleSaveEdit={handleSaveEdit}
+          staffAvailability={staffAvailability}
+          selectedTimeSlot={selectedTimeSlot}
+          onSelectTime={handleStaffAndTimeSelect}
         />
-      </div>
-    </div>
+     
   );
 };
 

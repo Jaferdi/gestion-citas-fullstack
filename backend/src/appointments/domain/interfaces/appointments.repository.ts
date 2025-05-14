@@ -31,9 +31,12 @@ export interface AppointmentRepository {
   }>;
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
 
-
   getStaffWithAvailabilityByRoom(
     date: Date,
     roomId: number,
   ): Promise<StaffWithAvailability[]>;
+  changeStatusById(
+    id: number,
+    status: 'pending' | 'in_progress' | 'completed' | 'declined',
+  ): Promise<AppointmentEntity | null>;
 }

@@ -185,7 +185,7 @@ export class AppointmentsController {
 
   // Update appointment by Id
   @Put('/update/:id')
-  @Roles('admin', 'staff')
+  @Roles('admin', 'staff' , 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Update a appointment' })
@@ -244,5 +244,36 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentByCode(@Param('code') code: string) {
     return this.getAppointmentByCodeCase.execute(code);
+  }
+
+  //Change appointment status
+  @Patch('/status/:id')
+  @Roles('admin', 'staff' ,'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Change appointment status' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the appointment',
+    type: Number,
+  })
+   @ApiParam({
+    name: 'status',
+    description: 'Status of the appointment',
+    enum: ['pending', 'in_progress', 'completed', 'declined'],
+    type: String,
+  })
+  @ApiResponse({ status: 200, description: 'Appointment status changed' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  async changeAppointmentStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body('status') status: string,
+  ) {
+    return this.appointmentRepository.changeStatusById(
+      id, 
+      status as 'pending' | 'in_progress' | 'completed' | 'declined'
+    );
   }
 }

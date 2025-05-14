@@ -14,7 +14,6 @@ import { Appointment } from "@/domain/entities/Appointments";
 import { UserData } from "@/domain/entities/UserData";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Room } from "@/domain/entities/RoomEntity";
-import { Staff } from "@/domain/entities/StaffEntity";
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { useRouter } from "next/navigation";
 

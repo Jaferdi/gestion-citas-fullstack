@@ -132,6 +132,18 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async findOne(options: object): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne(options);
   }
+  async changeStatusById(
+    id: number,
+    status: 'pending' | 'in_progress' | 'completed' | 'declined',
+  ): Promise<AppointmentEntity | null> {
+    const appointment = await this.getAppointmentById(id);
+    if (!appointment) {
+      return null;
+    }
+    appointment.status = status;
+    await this.appointmentRepository.save(appointment);
+    return appointment;
+  }
 
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
     const currentDate = new Date();

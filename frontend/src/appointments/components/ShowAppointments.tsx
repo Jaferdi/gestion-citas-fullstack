@@ -11,6 +11,9 @@ import { Dialog } from "primereact/dialog";
 import { Calendar } from "primereact/calendar";
 import { Appointment } from "@/domain/entities/Appointments";
 import { InputTextarea } from "primereact/inputtextarea";
+import { Staff } from "@/domain/entities/StaffEntity";
+import { Room } from "@/domain/entities/RoomEntity";
+import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 
 interface ShowAppointmentsProps {
   appointments: Appointment[];
@@ -36,6 +39,9 @@ interface ShowAppointmentsProps {
   isEditingDate: boolean;
   toggleEditDate: () => void;
   handleSaveEdit: () => void;
+  staffAvailability?: any[];
+  selectedTimeSlot?: string | null;
+  onSelectTime: (time: string, staffId: number) => void;
 }
 
 const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
@@ -61,7 +67,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
   setNewDate,
   isEditingDate,
   toggleEditDate,
-  handleSaveEdit
+  handleSaveEdit,
+  onSelectTime,
+  staffAvailability,
+  selectedTimeSlot,
+
 }) => {
 const dialogFooter = (
   <div className="flex justify-end gap-3 px-2 py-1"> 
@@ -104,7 +114,7 @@ const dialogFooter = (
           View and manage your scheduled appointments
         </p>
       </div>
-      <div className="flex flex-col md:flex-row gap-3 mb-5">
+      <div className="flex flex-col md:flex-row items-center gap-3 mb-5">
         <div className="flex-1">
           <SearchComponent onSearch={onSearch} />
         </div>
@@ -123,7 +133,6 @@ const dialogFooter = (
           rounded
           className="p-button-secondary"
           onClick={onRefresh}
-          tooltip="Refresh"
         />
       </div>
 
@@ -154,13 +163,12 @@ const dialogFooter = (
           />
         </div>
       ) : (
-        <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
             {paginatedAppointments.map((appointment) => (
-              <Card
+                <Card
                 key={appointment.id}
-                className="border border-gray-100 hover:shadow-md transition-all duration-200 rounded-lg overflow-hidden"
-              >
+                className="border border-gray-100 hover:shadow-md rounded-lg overflow-hidden mx-6"
+                >
                 <div
                   className={`h-1.5 w-full ${
                     appointment.isCita ? "bg-green-500" : "bg-blue-500"
@@ -179,12 +187,14 @@ const dialogFooter = (
                       className="text-xs px-2 py-1"
                     />
                   </div>
-                  <p className="text-xs text-gray-500 mb-2">
+                    <p className="text-sm mb-2 flex items-center">
+                    <i className="pi pi-building text-blue-500 mr-1"></i>
                     {appointment.department?.name || "No Department"}
-                  </p>
-                  <p className="text-sm text-gray-600 mb-3 line-clamp-2 min-h-[40px]">
-                    {appointment.description || "No description provided"}
-                  </p>
+                    </p>
+                    <p className="text-sm text-gray-600 mb-3 line-clamp-2 min-h-[40px] flex items-start">
+                    <i className="pi pi-file-edit text-gray-400 mr-2 mt-0.5 text-orange-500"></i>
+                    <span>{appointment.description || "No description provided"}</span>
+                    </p>
                   <div className="flex items-center text-xs text-gray-500 mb-3 bg-gray-50 px-2 py-1.5 rounded">
                     <i className="pi pi-calendar mr-2 text-gray-400"></i>
                     <span>{formatDate(appointment.date)}</span>
@@ -208,18 +218,14 @@ const dialogFooter = (
               </Card>
             ))}
           </div>
-
-          {/* Paginación */}
+      )}
           <Paginator
             first={first}
             rows={rows}
             totalRecords={appointments.length}
-            rowsPerPageOptions={[6, 12, 24]}
             onPageChange={onPageChange}
             className="border-t border-gray-100 pt-3"
           />
-        </>
-      )}
       <Dialog
         header={
           <div className="flex items-center">
@@ -249,11 +255,16 @@ const dialogFooter = (
                   <Calendar
                     value={newDate}
                     onChange={(e) => setNewDate(e.value as Date)}
-                    showTime
-                    hourFormat="24"
-                    className="w-full"
+                    className="w-full p-3 border border-gray-300 rounded-lg"
                     showIcon
                   />
+                  <div className="flex justify-center  mt-4">
+                    <CombinedAvailabilityGrid
+                      staffList={staffAvailability || []}
+                      selectedTime={selectedTimeSlot ?? null}
+                      onSelectTime={onSelectTime}
+                    />
+                  </div>
                 </div>
               ) : (
                 <>
@@ -341,16 +352,16 @@ const dialogFooter = (
                       />
                     </div>
                   </div>
-                  
-                  {selectedAppointment.code && (
+
+                  {selectedAppointment.staff && selectedAppointment.room && (
                     <div className="bg-slate-50 p-4 rounded-lg">
                       <div className="flex items-center mb-2">
                         <i className="pi pi-key text-orange-500 mr-2"></i>
-                        <h3 className="text-sm font-semibold text-gray-700">Appointment Code</h3>
+                        <h3 className="text-sm font-semibold text-gray-700">Staff</h3>
                       </div>
                       <div className="pl-6">
                         <div className="bg-white font-mono text-center p-2 rounded border border-gray-300 text-lg tracking-wider">
-                          {selectedAppointment.code}
+                          {typeof selectedAppointment.staff === 'object' && selectedAppointment.staff !== null ? (selectedAppointment.staff as Staff).name : selectedAppointment.staff} {typeof selectedAppointment.room === 'object' && selectedAppointment.room !== null ? (selectedAppointment.room as Room).name : selectedAppointment.room}
                         </div>
                       </div>
                     </div>
