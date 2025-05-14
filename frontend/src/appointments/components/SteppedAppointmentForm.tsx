@@ -73,44 +73,64 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   handleSave,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
-  const {
-    filteredItems: filteredDepartments,
-    handleSearch: handleSearchDepartments,
-  } = useSearch<Department>(departments, ["name"]);
+  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
+    []
+  );
+  const [filteredSubDepartments, setFilteredSubDepartments] = useState<
+    SubDepartment[]
+  >([]);
+  const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
+    []
+  );
+  const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
+  const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
+  const [filteredRooms, setFilteredRooms] = useState<Room[]>([]);
+const searchDepartments = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = departments.filter((dept) =>
+dept.name.toLowerCase().includes(query)
+);
+setFilteredDepartments(filtered);
+};
 
-  const {
-    filteredItems: filteredSubDepartments,
-    handleSearch: handleSearchSubDepartments,
-  } = useSearch<SubDepartment>(subdepartments, ["name"]);
+const searchSubDepartments = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = subdepartments.filter((subdept) =>
+subdept.name.toLowerCase().includes(query)
+);
+setFilteredSubDepartments(filtered);
+};
+const searchProcedures = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = procedure.filter((proc) =>
+proc.title.toLowerCase().includes(query)
+);
+setFilteredProcedures(filtered);
+};
 
-  const {
-    filteredItems: filteredProcedures,
-    handleSearch: handleSearchProcedures,
-  } = useSearch<Procedures>(procedure, ["title"]);
+const searchLocations = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = locations?.filter((loc) =>
+loc.name.toLowerCase().includes(query)
+);
+setFilteredLocations(filtered);
+};
 
-  const {
-    filteredItems: filteredLocations,
-    handleSearch: handleSearchLocations,
-  } = useSearch<Location>(locations || [], ["name"]);
+const searchOffices = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = offices?.filter((office) =>
+office.name.toLowerCase().includes(query)
+);
+setFilteredOffices(filtered);
+};
 
-  const { filteredItems: filteredOffices, handleSearch: handleSearchOffices } =
-    useSearch<Office>(offices || [], ["name"]);
-
-  const { filteredItems: filteredRooms, handleSearch: handleSearchRooms } =
-    useSearch<Room>(rooms || [], ["name"]);
-
-  const searchDepartments = (event: { query: string }) =>
-    handleSearchDepartments(event.query);
-  const searchSubDepartments = (event: { query: string }) =>
-    handleSearchSubDepartments(event.query);
-  const searchProcedures = (event: { query: string }) =>
-    handleSearchProcedures(event.query);
-  const searchLocations = (event: { query: string }) =>
-    handleSearchLocations(event.query);
-  const searchOffices = (event: { query: string }) =>
-    handleSearchOffices(event.query);
-  const searchRooms = (event: { query: string }) =>
-    handleSearchRooms(event.query);
+const searchRooms = (event: { query: string }) => {
+const query = event.query.toLowerCase();
+const filtered = rooms?.filter((room) =>
+room.name.toLowerCase().includes(query)
+);
+setFilteredRooms(filtered);
+};
 
   const userInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
