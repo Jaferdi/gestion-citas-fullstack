@@ -9,18 +9,18 @@ export interface TimeSlot {
 export interface StaffWithAvailability {
   id: number;
   name: string;
-  position: string;
+  position?: string;
   email?: string;
   photo?: string;
   availableSlots: TimeSlot[];
 }
 
-export const useStaffAvailability = () => {
+export const useAvailableStaffTimeSlots = () => {
   const [staffAvailability, setStaffAvailability] = useState<StaffWithAvailability[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchStaffAvailability = async (date: Date, roomId: number) => {
+  const fetchAvailableStaff = async (date: Date, roomId: number) => {
     try {
       setLoading(true);
       setError(null);
@@ -32,19 +32,25 @@ export const useStaffAvailability = () => {
       });
       
       if (response.data.success) {
+        // La respuesta contiene un array de staff con su disponibilidad
         setStaffAvailability(response.data.data);
         return response.data.data;
       } else {
-        throw new Error(response.data.message ?? 'Error getting availability');
+        throw new Error(response.data.message || 'Error obteniendo disponibilidad');
       }
     } catch (error: any) {
       console.error('Error fetching staff availability:', error);
-      setError(error.response?.data?.message ?? 'Error while getting availability');
+      setError(error.response?.data?.message || 'Error al obtener la disponibilidad');
       return [];
     } finally {
       setLoading(false);
     }
   };
 
-  return { staffAvailability, loading, error, fetchStaffAvailability };
+  return {
+    staffAvailability,
+    loading,
+    error,
+    fetchAvailableStaff
+  };
 };

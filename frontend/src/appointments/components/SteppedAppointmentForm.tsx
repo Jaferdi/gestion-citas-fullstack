@@ -12,12 +12,13 @@ import { Location } from "@/domain/entities/LocationEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
 import { Checkbox } from "primereact/checkbox";
 import CustomButton from "@/shared/components/Button/Button";
-import { Dropdown } from "primereact/dropdown";
 import { Calendar } from "primereact/calendar";
 import { Room } from "@/domain/entities/RoomEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
+import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 
+// Modifica la interfaz así:
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
   users?: UsersEntity | any;
@@ -38,8 +39,11 @@ interface SteppedAppointmentFormProps {
   selectedStaff?: Staff | null;
   staffLoading?: boolean;
   staffError?: string | null;
+  staffAvailability?: any[]; 
+  selectedTimeSlot?: string | null; 
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
+  onSelectTime: (time: string, staffId: number) => void; 
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -62,6 +66,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   selectedStaff,
   staffLoading = false,
   staffError = null,
+  staffAvailability = [],
+  selectedTimeSlot = null,
+  onSelectTime,
   handleChange,
   handleSave,
 }) => {
@@ -529,6 +536,15 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             )}
           </div>
         </div>
+        {selectedRoom && newEntity?.date && checked && (
+          <div className="mt-4">
+              <CombinedAvailabilityGrid
+                staffList={staffAvailability}
+                selectedTime={selectedTimeSlot}
+                onSelectTime={onSelectTime}
+              />
+          </div>
+        )}
         {selectedRoom && (
           <div className="field mt-3">
             <h3>Personal asignado</h3>

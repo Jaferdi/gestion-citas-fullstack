@@ -1,4 +1,3 @@
-import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { CreateAppointmentDto } from '../../infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from '../../infrastructure/dto/update-appointment.dto';
 import { AppointmentEntity } from '../../infrastructure/entities/appointment.entity';
@@ -31,6 +30,7 @@ export interface AppointmentRepository {
     lastPage: number;
   }>;
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
+
 
   getStaffWithAvailabilityByRoom(
     date: Date,
