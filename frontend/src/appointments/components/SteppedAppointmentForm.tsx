@@ -17,8 +17,8 @@ import { Room } from "@/domain/entities/RoomEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
+import { useSearch } from "@/shared/hooks/UseSearch";
 
-// Modifica la interfaz así:
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
   users?: UsersEntity | any;
@@ -39,11 +39,11 @@ interface SteppedAppointmentFormProps {
   selectedStaff?: Staff | null;
   staffLoading?: boolean;
   staffError?: string | null;
-  staffAvailability?: any[]; 
-  selectedTimeSlot?: string | null; 
+  staffAvailability?: any[];
+  selectedTimeSlot?: string | null;
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
-  onSelectTime: (time: string, staffId: number) => void; 
+  onSelectTime: (time: string, staffId: number) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -73,65 +73,45 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   handleSave,
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
-  const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
-    []
-  );
-  const [filteredSubDepartments, setFilteredSubDepartments] = useState<
-    SubDepartment[]
-  >([]);
-  const [filteredProcedures, setFilteredProcedures] = useState<Procedures[]>(
-    []
-  );
-  const [filteredLocations, setFilteredLocations] = useState<Location[]>([]);
-  const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
-  const [filteredRooms, setFilteredRooms] = useState<Room[]>([]);
+  const {
+    filteredItems: filteredDepartments,
+    handleSearch: handleSearchDepartments,
+  } = useSearch<Department>(departments, ["name"]);
 
-  const searchDepartments = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = departments.filter((dept) =>
-      dept.name.toLowerCase().includes(query)
-    );
-    setFilteredDepartments(filtered);
-  };
+  const {
+    filteredItems: filteredSubDepartments,
+    handleSearch: handleSearchSubDepartments,
+  } = useSearch<SubDepartment>(subdepartments, ["name"]);
 
-  const searchSubDepartments = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = subdepartments.filter((subdept) =>
-      subdept.name.toLowerCase().includes(query)
-    );
-    setFilteredSubDepartments(filtered);
-  };
-  const searchProcedures = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = procedure.filter((proc) =>
-      proc.title.toLowerCase().includes(query)
-    );
-    setFilteredProcedures(filtered);
-  };
+  const {
+    filteredItems: filteredProcedures,
+    handleSearch: handleSearchProcedures,
+  } = useSearch<Procedures>(procedure, ["title"]);
 
-  const searchLocations = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = locations?.filter((loc) =>
-      loc.name.toLowerCase().includes(query)
-    );
-    setFilteredLocations(filtered);
-  };
+  const {
+    filteredItems: filteredLocations,
+    handleSearch: handleSearchLocations,
+  } = useSearch<Location>(locations || [], ["name"]);
 
-  const searchOffices = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = offices?.filter((office) =>
-      office.name.toLowerCase().includes(query)
-    );
-    setFilteredOffices(filtered);
-  };
+  const { filteredItems: filteredOffices, handleSearch: handleSearchOffices } =
+    useSearch<Office>(offices || [], ["name"]);
 
-  const searchRooms = (event: { query: string }) => {
-    const query = event.query.toLowerCase();
-    const filtered = rooms?.filter((room) =>
-      room.name.toLowerCase().includes(query)
-    );
-    setFilteredRooms(filtered);
-  };
+  const { filteredItems: filteredRooms, handleSearch: handleSearchRooms } =
+    useSearch<Room>(rooms || [], ["name"]);
+
+  const searchDepartments = (event: { query: string }) =>
+    handleSearchDepartments(event.query);
+  const searchSubDepartments = (event: { query: string }) =>
+    handleSearchSubDepartments(event.query);
+  const searchProcedures = (event: { query: string }) =>
+    handleSearchProcedures(event.query);
+  const searchLocations = (event: { query: string }) =>
+    handleSearchLocations(event.query);
+  const searchOffices = (event: { query: string }) =>
+    handleSearchOffices(event.query);
+  const searchRooms = (event: { query: string }) =>
+    handleSearchRooms(event.query);
+
   const userInformationStep = (
     <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
@@ -485,10 +465,6 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               className="w-full p-3 border border-gray-300 rounded-lg"
               disabled={!checked}
             />
-            <p className="text-xs text-blue-600 mt-1">
-              <i className="pi pi-info-circle mr-1"></i>
-              Available only from 8:00 AM to 3:00 PM, in 30-minute intervals.
-            </p>
             {!checked && (
               <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
                 <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
@@ -538,11 +514,11 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         </div>
         {selectedRoom && newEntity?.date && checked && (
           <div className="mt-4">
-              <CombinedAvailabilityGrid
-                staffList={staffAvailability}
-                selectedTime={selectedTimeSlot}
-                onSelectTime={onSelectTime}
-              />
+            <CombinedAvailabilityGrid
+              staffList={staffAvailability}
+              selectedTime={selectedTimeSlot}
+              onSelectTime={onSelectTime}
+            />
           </div>
         )}
         {selectedRoom && (

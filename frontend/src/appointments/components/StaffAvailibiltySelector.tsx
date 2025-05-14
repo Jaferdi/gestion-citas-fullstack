@@ -60,11 +60,11 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
   }
 
   return (
-    <Card className="combined-availability p-0">
-      <div className="p-4 bg-indigo-50 border-bottom-1 border-indigo-100">
-        <h3 className="text-xl font-bold mb-2">Horarios Disponibles</h3>
+    <Card className="combined-availability p-0 rounded-2xl">
+      <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+        <h3 className="text-xl font-bold mb-2">Available Time Slots</h3>
         <p className="text-sm text-gray-700">
-          Seleccione un horario en verde para programar su cita
+          Select a green time slot to schedule your appointment
         </p>
       </div>
 
