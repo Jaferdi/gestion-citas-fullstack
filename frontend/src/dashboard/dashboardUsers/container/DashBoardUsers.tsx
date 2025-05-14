@@ -28,12 +28,6 @@ const DashboardUsers = () => {
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-700">
               User Portal
             </span>
-            <motion.span
-              className="absolute -top-1 -right-1 w-2 h-2 bg-blue-600 rounded-full"
-              initial={{ scale: 0 }}
-              animate={{ scale: [0, 1.5, 1] }}
-              transition={{ delay: 1.5, duration: 1 }}
-            ></motion.span>
           </h1>
           <motion.p
             className="text-gray-600 text-xl max-w-2xl mx-auto"
