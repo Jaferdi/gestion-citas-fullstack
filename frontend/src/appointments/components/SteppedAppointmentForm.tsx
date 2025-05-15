@@ -470,48 +470,52 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </span>
           </label>
 
-          <div className="relative group">
-            <Calendar
-              id="date"
-              name="date"
-              value={newEntity?.date || null}
-              onChange={handleChange}
-              showIcon
-              dateFormat="dd/mm/yy"
-              minDate={new Date()}
-              placeholder="Select Date"
-              className="p-3 border border-gray-300 rounded-lg"
-              panelClassName="text-base shadow-lg border border-gray-200 calendar-panel-with-weekdays p-3"
-              disabledDays={[0, 6]}
-            />
-            {!checked && newEntity?.date && (
-              <TimeSlotSelector
-                selectedDate={newEntity?.date}
-                timeSlots={[
-                  "08:00",
-                  "08:30",
-                  "09:00",
-                  "09:30",
-                  "10:00",
-                  "10:30",
-                  "11:00",
-                  "11:30",
-                  "12:00",
-                  "12:30",
-                  "13:00",
-                  "13:30",
-                  "14:00",
-                  "14:30",
-                  "15:00",
-                ]}
-                onChange={(date) =>
-                  handleChange({
-                    target: { id: "date", name: "date" },
-                    value: date,
-                  })
-                }
-                variant="success"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="relative group">
+              <Calendar
+                id="date"
+                name="date"
+                value={newEntity?.date || null}
+                onChange={handleChange}
+                showIcon
+                dateFormat="dd/mm/yy"
+                minDate={new Date()}
+                placeholder="Select Date"
+                className="w-full p-3 border border-gray-300 rounded-lg shadow-sm transition-all duration-200 hover:border-indigo-300"
+                panelClassName="text-base shadow-lg border border-gray-200 calendar-panel-with-weekdays p-3"
+                disabledDays={[0, 6]}
               />
+            </div>
+            {!checked && newEntity?.date && (
+              <div className="md:col-span-2 mt-2">
+                <TimeSlotSelector
+                  selectedDate={newEntity?.date}
+                  timeSlots={[
+                    "08:00",
+                    "08:30",
+                    "09:00",
+                    "09:30",
+                    "10:00",
+                    "10:30",
+                    "11:00",
+                    "11:30",
+                    "12:00",
+                    "12:30",
+                    "13:00",
+                    "13:30",
+                    "14:00",
+                    "14:30",
+                    "15:00",
+                  ]}
+                  onChange={(date) =>
+                    handleChange({
+                      target: { id: "date", name: "date" },
+                      value: date,
+                    })
+                  }
+                  variant="success"
+                />
+              </div>
             )}
           </div>
         </div>
@@ -550,7 +554,11 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           </div>
         </div>
         {selectedRoom && newEntity?.date && checked && (
-          <div className="mt-4">
+          <div className="mt-6 p-5 border border-gray-200 rounded-xl bg-white shadow-sm">
+            <h3 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
+              <i className="pi pi-users text-indigo-600 mr-2"></i>
+              Staff Availability
+            </h3>
             <CombinedAvailabilityGrid
               staffList={staffAvailability}
               selectedTime={selectedTimeSlot}
@@ -559,22 +567,35 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           </div>
         )}
         {selectedRoom && (
-          <div className="field mt-3">
-            <h3>Assigned Staff</h3>
+          <div className="mt-5 p-5 border border-gray-200 rounded-xl bg-white shadow-sm">
+            <h3 className="text-lg font-medium text-gray-800 mb-3 flex items-center">
+              <i className="pi pi-user-plus text-indigo-600 mr-2"></i>
+              Assigned Staff
+            </h3>
             {staffLoading ? (
-              <ProgressSpinner style={{ width: "30px", height: "30px" }} />
+              <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                <ProgressSpinner style={{ width: "24px", height: "24px" }} />
+                <span className="text-gray-600">
+                  Loading staff information...
+                </span>
+              </div>
             ) : selectedStaff ? (
-              <div className="p-card p-3 bg-primary-50">
-                <div className="flex align-items-center">
-                  <i
-                    className="pi pi-user mr-2"
-                    style={{ fontSize: "1.2rem" }}
-                  ></i>
-                  <span className="font-bold">{selectedStaff.name}</span>
+              <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-lg">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
+                    <i className="pi pi-user text-indigo-600"></i>
+                  </div>
+                  <div>
+                    <div className="font-bold text-gray-800">
+                      {selectedStaff.name}
+                    </div>
+                    {selectedStaff.position && (
+                      <div className="text-sm text-gray-600">
+                        {selectedStaff.position}
+                      </div>
+                    )}
+                  </div>
                 </div>
-                {selectedStaff.position && (
-                  <div className="text-sm mt-1">{selectedStaff.position}</div>
-                )}
               </div>
             ) : (
               <Message
@@ -587,15 +608,17 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         )}
 
         {filteredDepartments.length === 0 && (
-          <div className="py-6 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
-            <ProgressSpinner
-              style={{ width: "36px", height: "36px" }}
-              strokeWidth="4"
-              fill="var(--surface-ground)"
-              animationDuration=".5s"
-            />
+          <div className="p-5 flex flex-col items-center justify-center space-y-3 bg-gray-50 rounded-xl border border-gray-100">
+            <div className="w-10 h-10 relative">
+              <ProgressSpinner
+                style={{ width: "100%", height: "100%" }}
+                strokeWidth="4"
+                fill="var(--surface-ground)"
+                animationDuration=".5s"
+              />
+            </div>
             <span className="text-gray-500 text-sm font-medium">
-              Loading available options... Write a department name
+              Loading available options...
             </span>
           </div>
         )}
@@ -605,19 +628,19 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             type="button"
             onClick={handleSave}
             className={`
-              inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
-              text-white transition-all duration-200
-              ${
-                !selectedDepartment ||
-                !selectedSubDepartment ||
-                !selectedProcedure ||
-                !selectedLocation ||
-                !selectedOffice ||
-                !newEntity?.description
-                  ? "bg-gray-400 cursor-not-allowed opacity-70"
-                  : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-              }
-            `}
+      inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
+      transition-all duration-200
+      ${
+        !selectedDepartment ||
+        !selectedSubDepartment ||
+        !selectedProcedure ||
+        !selectedLocation ||
+        !selectedOffice ||
+        !newEntity?.description
+          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+          : "bg-gradient-to-r from-indigo-600 to-indigo-700 text-white hover:from-indigo-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+      }
+    `}
             disabled={
               !selectedDepartment ||
               !selectedSubDepartment ||
