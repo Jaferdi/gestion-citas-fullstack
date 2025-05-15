@@ -20,7 +20,6 @@ interface CustomStepperProps {
   orientation?: "horizontal" | "vertical";
   className?: string;
   style?: React.CSSProperties;
-  nextButtonDisabled?: boolean;
 }
 
 const CustomStepper: React.FC<CustomStepperProps> = ({
@@ -29,7 +28,7 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
   className = "",
   style = {},
 }) => {
-  const stepperRef = useRef(null);
+  const stepperRef = useRef<Stepper>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   const handleBack = (step: StepItem) => {
