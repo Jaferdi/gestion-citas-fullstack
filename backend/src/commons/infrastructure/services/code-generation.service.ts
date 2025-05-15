@@ -26,7 +26,7 @@ export class CodeGenerationService {
   }
 
   async generateUniqueCode(
-    typeRepository: 'appointment' | 'department' | 'subdepartment'
+    typeRepository: 'appointment' | 'department' | 'subdepartment',
   ): Promise<string> {
     let code: string;
     let repository: any;

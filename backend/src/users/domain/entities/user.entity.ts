@@ -7,6 +7,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  VersionColumn,
 } from 'typeorm';
 
 @Entity('users')
@@ -43,4 +44,7 @@ export class UsersEntity {
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.user)
   appointments: AppointmentEntity[];
+
+  @VersionColumn()
+  version: number;
 }

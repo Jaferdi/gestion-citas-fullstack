@@ -25,5 +25,4 @@ export class UpdateDepartamentDto {
     example: '+1234567890',
   })
   phoneNumber?: string;
-
 }

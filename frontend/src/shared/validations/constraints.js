@@ -54,10 +54,6 @@ export const constraints = {
             greaterThan: 0,
             message: 'must be a positive number'
         },
-        format : {
-            pattern: '^[0-9]+$',
-            message: 'can only contain digits'
-        }
     },
     email: {
         presence: { presence:true, message: '^Email is required' },

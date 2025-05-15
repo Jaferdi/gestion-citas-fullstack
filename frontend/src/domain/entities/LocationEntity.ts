@@ -7,5 +7,5 @@ export interface Location {
   postalCode: string;
   autonomous_community: string;
   departments: number[] | Department[]; 
-   offices?: Office[];
+  offices?: Office[];
 }

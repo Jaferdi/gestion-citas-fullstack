@@ -34,7 +34,7 @@ import { LocationModule } from 'src/location/location.module';
     CodeGenerationService,
     GetAllDepartmentWithRelationsUseCase,
     GetDepartmentByIdWithRelationsUseCase,
-    GetDepartmentByIdUseCase
+    GetDepartmentByIdUseCase,
   ],
   exports: [DepartamentRepositoryImpl, CodeGenerationService],
 })

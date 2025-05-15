@@ -7,6 +7,7 @@ import {
   OneToMany,
   ManyToOne,
   JoinColumn,
+  VersionColumn,
 } from 'typeorm';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
@@ -59,4 +60,7 @@ export class SubDepartmentEntity {
     (appointment) => appointment.subdepartment,
   )
   appointments: AppointmentEntity[];
+
+  @VersionColumn()
+  version: number;
 }

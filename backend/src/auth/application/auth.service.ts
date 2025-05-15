@@ -55,7 +55,9 @@ export class AuthService {
     return this.staffRepository.save(staff);
   }
 
-  async login(loginStaffDto: LoginStaffDto): Promise<{ accessToken: string, refreshToken: string }> {
+  async login(
+    loginStaffDto: LoginStaffDto,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const { email, password } = loginStaffDto;
 
     const staff = await this.staffRepository.findOne({ where: { email } });
@@ -90,7 +92,9 @@ export class AuthService {
     return { accessToken, refreshToken };
   }
 
-  async refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
+  async refreshAccessToken(
+    refreshToken: string,
+  ): Promise<{ accessToken: string }> {
     try {
       this.ensureSecrets();
 

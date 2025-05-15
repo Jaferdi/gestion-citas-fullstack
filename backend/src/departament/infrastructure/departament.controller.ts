@@ -54,26 +54,26 @@ export class DepartamentController {
   }
 
   @Get()
-  @Roles('admin', 'staff' )
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllSubDepartment(
     @Query('page') page: number = 1,
-    @Query('limit') limit: number = 10
+    @Query('limit') limit: number = 10,
   ) {
     return this.departamentRepository.getAllDepartmentPaginated(page, limit);
   }
 
   @Get('/all')
-  @Roles('admin', 'staff' , 'ciudadano')
+  @Roles('admin', 'staff', 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllDepartment() {
-    return this.departamentRepository.getAllDepartment();
+    return this.departamentRepository.getAllDepartments();
   }
 
   @Get('all/relations')
@@ -81,7 +81,10 @@ export class DepartamentController {
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department with relations' })
-  @ApiResponse({ status: 200, description: 'List of all department with relations' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all department with relations',
+  })
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.getAllDepartmentWithRelation.execute();
   }
@@ -110,7 +113,7 @@ export class DepartamentController {
     return this.getDepartmentByIdCaseWithRelations.execute(id);
   }
   @Get('locations/:id')
-  @Roles('admin', 'staff' , 'ciudadano')
+  @Roles('admin', 'staff', 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get department by ID with relations' })
@@ -154,6 +157,4 @@ export class DepartamentController {
   deleteDepartment(@Param('id') id: number) {
     return this.deleteDepartmentCase.execute(id);
   }
-
-
 }

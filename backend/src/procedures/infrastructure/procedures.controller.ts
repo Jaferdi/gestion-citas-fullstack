@@ -13,7 +13,13 @@ import {
 import { CreateProcedureDto } from './dto/create-procedures.dto';
 import { ProceduresRepositoryImpl } from './repositories/procedures.repository.impl';
 import { CreateProcedureCase } from '../application/createProceduresCase.usecase';
-import { ApiResponse, ApiTags, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiResponse,
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { DeleteProcedureCase } from '../application/deleteProcedureCase.usecase';
 import { UpdateProcedureUseCase } from '../application/updateProcedureCase.usecase';
 import { UpdateProcedureDto } from './dto/update-procedures.dto';
@@ -73,7 +79,6 @@ export class ProcedureController {
   ) {
     return this.procedureRepository.getAllProceduresPaginated(page, limit);
   }
-
 
   // Get all procedures with all relations
   @Get('/with-relations')

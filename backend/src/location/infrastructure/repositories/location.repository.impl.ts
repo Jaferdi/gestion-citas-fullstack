@@ -15,7 +15,9 @@ export class LocationRepositoryImpl implements LocationRepository {
   async createLocation(location: CreateLocationDto): Promise<LocationEntity> {
     const newLocation = this.locationRepository.create({
       ...location,
-      departments: location.departments ? location.departments.map(id => ({ id })) : undefined
+      departments: location.departments
+        ? location.departments.map((id) => ({ id }))
+        : undefined,
     });
     return this.locationRepository.save(newLocation);
   }
@@ -55,7 +57,9 @@ export class LocationRepositoryImpl implements LocationRepository {
     return this.locationRepository.save({
       ...location,
       id,
-      departments: location.departments ? location.departments.map(id => ({ id })) : undefined
+      departments: location.departments
+        ? location.departments.map((id) => ({ id }))
+        : undefined,
     });
   }
   async deleteLocationById(id: number): Promise<void> {

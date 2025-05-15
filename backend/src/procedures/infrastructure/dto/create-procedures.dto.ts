@@ -43,7 +43,7 @@ export class CreateProcedureDto {
   requiredFiles: string[];
 
   @ApiProperty({
-    example: "150.00",
+    example: '150.00',
     description: 'Cost of the procedure',
   })
   @IsOptional()

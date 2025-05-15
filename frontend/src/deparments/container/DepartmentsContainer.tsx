@@ -1,11 +1,5 @@
 "use client";
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useCallback,
-  useRef,
-} from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Column } from "primereact/column";
 import { useGetDepartment } from "../hooks/UseGetDepartments";
 import { useDeleteDepartment } from "../hooks/UseDeleteDepartments";
@@ -17,7 +11,7 @@ import InputText from "@/shared/components/InputText/InputText";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { Department } from "@/domain/entities/DepartmentEntity";
-import { Office } from "@/domain/entities/OfficesEntity";
+import { Location } from "@/domain/entities/LocationEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import Card from "@/shared/components/Card/Card";
 import { ProgressSpinner } from "primereact/progressspinner";
@@ -26,7 +20,10 @@ import { Paginator } from "primereact/paginator";
 import { TreeNode } from "@/domain/interfaces/TreeNode";
 import { nameTreeNodeTemplate } from "@/shared/templates/OptionTemplates";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
-
+import { Office } from "@/domain/entities/OfficesEntity";
+import { Room } from "@/domain/entities/RoomEntity";
+import DepartmentForm from "../components/DepartmentForm";
+import TreeTableData from "../components/DepartmentTreeTable";
 
 export default function DepartmentsContainer() {
   const {
@@ -53,11 +50,12 @@ export default function DepartmentsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors
   } = useEntityActions<Department>(
     addDepartment,
     deleteDepartment,
     updateDepartment,
-    initialDepartment,
+    initialDepartment
   );
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -105,47 +103,70 @@ export default function DepartmentsContainer() {
               },
             ]
           : []),
-        ...(dept.offices && dept.offices.length > 0
+        ...(Array.isArray(dept.locations) && dept.locations.length > 0
           ? [
               {
-                key: `${dept.id}_offices`,
+                key: `${dept.id}_locations`,
                 data: {
-                  name: "Offices",
+                  name: "Locations",
                   nodeType: "category",
-                  description: `${dept.offices.length} offices`,
+                  description: `${dept.locations.length} locations`,
                 },
-                children: dept.offices.map((office: Office) => ({
-                  key: `${dept.id}_office_${office.id}`,
-                  data: {
-                    ...office,
-                    nodeType: "office",
-                    name: office.name,
-                    description: office.description,
-                    phoneNumber: office.phone,
-                    location:
-                      typeof office.location === "object" &&
-                      office.location !== null &&
-                      "name" in office.location
-                        ? office.location.name
-                        : typeof office.location === "string"
-                        ? office.location
-                        : null,
-                        rooms:
-                        office.location &&
-                        typeof office.location === "object" &&
-                        office.location && 'room' in office.location && Array.isArray((office.location as any).room)
-                          ? office.location.room
-                          : [],
-                  },
-                })),
+                children: dept.locations.map((location: Location) => {
+                  const locationNode = {
+                    key: `${dept.id}_location_${location.id}`,
+                    data: {
+                      ...location,
+                      nodeType: "location",
+                      name: location.name,
+                      postalCode: location.postalCode,
+                      autonomous_community: location.autonomous_community,
+                    },
+                    children: [] as TreeNode[],
+                  };
+                  if (location.offices) {
+                    const officesArray = Array.isArray(location.offices)
+                      ? location.offices
+                      : [location.offices];
+
+                    officesArray.forEach((office: Office) => {
+                      const officeNode = {
+                        key: `${dept.id}_location_${location.id}_office_${office.id}`,
+                        data: {
+                          ...office,
+                          nodeType: "office",
+                          name: `Office: ${office.name ?? "Unnamed Office"}`,
+                          description: office.description ?? "",
+                          floor: office.floor ?? "",
+                          phone: office.phone ?? "",
+                        },
+                        children: [] as TreeNode[],
+                      };
+                      if (office.room && Array.isArray(office.room)) {
+                        (office.room as Room[]).forEach((room: Room) => {
+                          officeNode.children.push({
+                            key: `${dept.id}_location_${location.id}_office_${office.id}_room_${room.id}`,
+                            data: {
+                              ...room,
+                              nodeType: "room",
+                              name: `Room: ${room.name ?? "Unnamed Room"}`,
+                              address: room.address ?? "",
+                            },
+                          });
+                        });
+                      }
+                      locationNode.children.push(officeNode);
+                    });
+                  }
+
+                  return locationNode;
+                }),
               },
             ]
           : []),
-          
       ],
     }));
   }, []);
-
 
   const loadDepartments = async (pageToLoad: number = 1) => {
     try {
@@ -159,7 +180,7 @@ export default function DepartmentsContainer() {
   const loadAllDepartmentsForSearch = async () => {
     setIsSearching(true);
     try {
-      const response = await fetchDepartments(1, total || 1000);
+      const response = await fetchDepartments(1, total ?? 1000);
       setAllDepartments(departmentList);
     } catch (error) {
       console.error("Error fetching all departments for search:", error);
@@ -272,7 +293,7 @@ export default function DepartmentsContainer() {
   const { confirmDelete } = useConfirmDelete(
     handleDelete,
     loadDepartments,
-    "The department has been deleted.",
+    "The department has been deleted."
   );
 
   const handleEdit = (department: Department) => {
@@ -325,59 +346,19 @@ export default function DepartmentsContainer() {
           className="py-3 px-6 rounded-lg text-white transition duration-300 bg-black"
         />
         <Dialog visible={visible} modal onHide={() => setVisible(false)}>
-          <div className="max-w-md mx-auto">
-            <Card
-              title={isEditing ? "Edit Department" : "Add New Department"}
-              className="p-6 shadow-lg"
-            >
-              <div className="space-y-4">
-                <div>
-                  <InputText
-                    id="name"
-                    placeholder="Department Name"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.name}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div>
-                  <InputText
-                    id="description"
-                    placeholder="Description"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.description}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div>
-                  <InputText
-                    id="phoneNumber"
-                    placeholder="Phone Number"
-                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    value={newEntity.phoneNumber}
-                    onChange={handleChange}
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-4 mt-6">
-                <CustomButton
-                  label={isEditing ? "Update" : "Save"}
-                  icon="pi pi-check"
-                  onClick={isEditing ? handleUpdate : handleSave}
-                  className="p-button-success w-full sm:w-auto py-2 px-6 rounded-md shadow-lg transition-all focus:outline-none"
-                />
-                <CustomButton
-                  label="Cancel"
-                  icon="pi pi-times"
-                  onClick={handleCancelAction}
-                  className="p-button-secondary w-full sm:w-auto py-2 px-6 rounded-md shadow-lg text-gray-700 transition-all hover:bg-gray-300 focus:outline-none"
-                />
-              </div>
-            </Card>
-          </div>
+          <DepartmentForm
+            isEditing={isEditing}
+            newEntity={newEntity}
+            handleChange={handleChange}
+            handleSave={handleSave}
+            handleUpdate={handleUpdate}
+            errors={errors}
+            handleCancel={handleCancelAction}
+            onSuccess={() => {
+              setVisible(false);
+              loadDepartments(currentPage);
+            }}
+          />
         </Dialog>
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <SearchComponent onSearch={handleSearch} />
@@ -401,59 +382,23 @@ export default function DepartmentsContainer() {
             />
           </div>
         ) : (
-          <>
-            <TreeTable
-              value={treeNodes}
-              expandedKeys={expandedKeys}
-              onToggle={(e) => setExpandedKeys(e.value)}
-              resizableColumns
-              filterMode="lenient"
-              showGridlines
-              className="p-treetable-sm"
-              tableStyle={{ tableLayout: "auto" }}
-            >
-              <Column expander style={{ width: "3rem", minWidth: "3rem" }} />
-              <Column
-                field="name"
-                header="Name"
-                body={nameTreeNodeTemplate}
-                filter={showFilters}
-                filterPlaceholder="Filter by Name"
-                sortable
-              />
-              <Column
-                field="description"
-                header="Description"
-                filter={showFilters}
-                filterPlaceholder="Filter by Description"
-                sortable
-              />
-              <Column
-                field="phoneNumber"
-                header="Phone Number"
-                filter={showFilters}
-                filterPlaceholder="Filter by Phone"
-                sortable
-              />
-              <Column
-                field="code"
-                header="Code"
-                filter={showFilters}
-                filterPlaceholder="Filter by Code"
-                sortable
-              />
-              <Column header="Actions" body={actionsTemplate} />
-            </TreeTable>
-            <Paginator
-              first={(currentPage - 1) * 10}
-              rows={10}
-              totalRecords={total}
-              onPageChange={(e) => {
-                const newPage = Math.floor(e.first / e.rows) + 1;
-                loadDepartments(newPage);
-              }}
-            />
-          </>
+          <TreeTableData
+            treeNodes={treeNodes}
+            expandedKeys={expandedKeys}
+            setExpandedKeys={setExpandedKeys}
+            showFilters={showFilters}
+            currentPage={currentPage}
+            total={total}
+            nameTemplate={nameTreeNodeTemplate}
+            actionsTemplate={actionsTemplate}
+            onPageChange={(page) => loadDepartments(page)}
+            columnsConfig={{
+              name: { header: "Name", sortable: true },
+              description: { header: "Description", sortable: true },
+              phoneNumber: { header: "Phone Number", sortable: true },
+              code: { header: "Code", sortable: true },
+            }}
+          />
         )}
       </div>
     </div>

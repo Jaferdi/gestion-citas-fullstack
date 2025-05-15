@@ -4,7 +4,6 @@ import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class CreateDefaultStaffCase {
-
   constructor(private readonly staffRepository: StaffRepositoryImpl) {}
 
   async execute(): Promise<void> {
@@ -12,7 +11,10 @@ export class CreateDefaultStaffCase {
     const existing = await this.staffRepository.getStaffByEmail(defaultEmail);
 
     if (existing) {
-        throw new HttpException('The staff admin already exist', HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'The staff admin already exist',
+        HttpStatus.BAD_REQUEST,
+      );
     }
     const hashedPassword = await bcrypt.hash('changeme', 10);
 
@@ -24,7 +26,7 @@ export class CreateDefaultStaffCase {
       role: 'admin',
       phoneNumber: '+changeme56789',
       photo: '',
-      rooms: [], 
+      rooms: [],
     });
   }
 }

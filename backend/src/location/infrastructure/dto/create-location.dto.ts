@@ -31,7 +31,7 @@ export class CreateLocationDto {
   @ApiProperty({
     description: 'Array of department IDs this location belongs to',
     example: [1, 2],
-    type: [Number]
+    type: [Number],
   })
   departments: number[];
 }

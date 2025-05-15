@@ -6,11 +6,16 @@ export interface DepartamentRepository {
   createDepartment(
     Departament: CreateDepartamentDto,
   ): Promise<DepartmentEntity>;
-  getAllDepartment(): Promise<DepartmentEntity[]>;
+  getAllDepartments(): Promise<DepartmentEntity[]>;
   getAllDepartmentPaginated(
     page,
     limit,
-  ): Promise<{ data: DepartmentEntity[]; total: number; page: number; lastPage: number }>
+  ): Promise<{
+    data: DepartmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
   getDepartmentById(id: number): Promise<DepartmentEntity | null>;
   updateDepartment(
     id: number,
@@ -20,6 +25,5 @@ export interface DepartamentRepository {
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null>;
   findOne(options: object): Promise<DepartmentEntity | null>;
   getDepartmentByIdWithRelations(id: number): Promise<DepartmentEntity | null>;
-  getAllDepartmentWithRelations(): Promise<DepartmentEntity[]>
-
+  getAllDepartmentWithRelations(): Promise<DepartmentEntity[]>;
 }

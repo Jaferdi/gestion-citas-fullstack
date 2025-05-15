@@ -29,5 +29,4 @@ export class CreateDepartamentDto {
   @IsOptional()
   @IsString()
   code?: string;
-
 }

@@ -125,10 +125,8 @@ const UserForm: React.FC<UserFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           value={newEntity.password}
           onChange={handleChange}
+          min={8}
         />
-        {errors.password && errors.password.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
-        ))}
       </div>
     </div>
   );
