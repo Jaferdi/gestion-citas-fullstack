@@ -1,4 +1,4 @@
-import { Office } from "./OfficesEntity";
+import { Location } from "./LocationEntity";
 import { SubDepartment } from "./SubdepartmentEntity";
 
 export interface Department {
@@ -7,6 +7,6 @@ export interface Department {
     description: string;
     phoneNumber: string;
     code?: string;
-    offices?: Office[];
+    locations?: Location[];
     subdepartments?: SubDepartment[];
 }

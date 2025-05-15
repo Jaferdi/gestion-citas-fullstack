@@ -67,6 +67,10 @@ export const staffOptionTemplate = (option: Staff) => (
         return <i className="pi pi-user mr-2 text-indigo-500"></i>;
       case "procedure":
         return <i className="pi pi-file mr-2 text-pink-500"></i>;
+      case "location":
+        return <i className="pi pi-map-marker mr-2 text-red-500"></i>;
+      case "room":
+        return <i className="pi pi-door-open mr-2 text-teal-500"></i>;
       default:
         return <i className="pi pi-circle-fill mr-2 text-gray-500"></i>;
     }

@@ -77,7 +77,7 @@ export const useEntityActions = <T extends { id: string }>(
         html: errorDetails ? `Please fix the following errors:<br>${errorDetails}` : "Please fix the form errors before saving",
         icon: "error"
       });
-      return; ; 
+      return;
     }
     try {
       await updateFn(newEntity);
