@@ -6,7 +6,7 @@ export interface DepartamentRepository {
   createDepartment(
     Departament: CreateDepartamentDto,
   ): Promise<DepartmentEntity>;
-  getAllDepartment(): Promise<DepartmentEntity[]>;
+  getAllDepartments(): Promise<DepartmentEntity[]>;
   getAllDepartmentPaginated(
     page,
     limit,

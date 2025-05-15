@@ -12,6 +12,7 @@ interface DepartmentFormProps {
   handleUpdate: () => Promise<void>;
   handleCancel: () => void;
   onSuccess?: () => void;
+  errors?: Record<string, string[]>;
 }
 
 const DepartmentForm: React.FC<DepartmentFormProps> = ({
@@ -22,6 +23,7 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({
   handleUpdate,
   handleCancel,
   onSuccess,
+  errors = {},
 }) => {
   const handleSubmit = async () => {
     try {
@@ -53,6 +55,12 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({
               value={newEntity.name}
               onChange={handleChange}
             />
+            {errors.name &&
+              errors.name.map((error, index) => (
+                <small key={index} className="text-red-500 block mt-1">
+                  {error}
+                </small>
+              ))}
           </div>
 
           <div>
@@ -63,6 +71,12 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({
               value={newEntity.description}
               onChange={handleChange}
             />
+            {errors.description &&
+              errors.description.map((error, index) => (
+                <small key={index} className="text-red-500 block mt-1">
+                  {error}
+                </small>
+              ))}
           </div>
 
           <div>
@@ -73,6 +87,12 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({
               value={newEntity.phoneNumber}
               onChange={handleChange}
             />
+            {errors.phoneNumber &&
+              errors.phoneNumber.map((error, index) => (
+                <small key={index} className="text-red-500 block mt-1">
+                  {error}
+                </small>
+              ))}
           </div>
         </div>
 

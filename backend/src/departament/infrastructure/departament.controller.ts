@@ -73,7 +73,7 @@ export class DepartamentController {
   @ApiOperation({ summary: 'Get all department ' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   getAllDepartment() {
-    return this.departamentRepository.getAllDepartment();
+    return this.departamentRepository.getAllDepartments();
   }
 
   @Get('all/relations')

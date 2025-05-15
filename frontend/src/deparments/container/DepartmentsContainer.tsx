@@ -50,6 +50,7 @@ export default function DepartmentsContainer() {
     handleUpdate,
     handleCancel,
     setNewEntity,
+    errors
   } = useEntityActions<Department>(
     addDepartment,
     deleteDepartment,
@@ -351,6 +352,7 @@ export default function DepartmentsContainer() {
             handleChange={handleChange}
             handleSave={handleSave}
             handleUpdate={handleUpdate}
+            errors={errors}
             handleCancel={handleCancelAction}
             onSuccess={() => {
               setVisible(false);

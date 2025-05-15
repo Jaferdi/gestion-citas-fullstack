@@ -22,7 +22,6 @@ import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import GenericDataTable from "@/shared/components/DataTable/GenericDataTable";
 import StaffForm from "../components/StaffForm";
-import { error } from "console";
 
 export default function StaffContainer() {
   const { fetchStaff, staffList, loading, total } = useGetStaff();
@@ -168,7 +167,7 @@ export default function StaffContainer() {
   };
 
   const handleRoomChange = (e: DropdownChangeEvent) => {
-    console.log("Room selection changed:", e.value);
+
     const roomIds = Array.isArray(e.value) 
       ? e.value.map(id => typeof id === 'string' ? Number(id) : id)
       : [];
