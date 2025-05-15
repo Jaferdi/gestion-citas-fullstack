@@ -7,6 +7,7 @@ import {
   JoinColumn,
   UpdateDateColumn,
   OneToMany,
+  VersionColumn,
 } from 'typeorm';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
@@ -58,4 +59,7 @@ export class ProceduresEntity {
 
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
+
+  @VersionColumn()
+  version: number;
 }

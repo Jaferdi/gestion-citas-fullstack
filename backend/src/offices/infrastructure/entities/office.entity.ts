@@ -5,6 +5,7 @@ import {
   Column,
   ManyToOne,
   OneToMany,
+  VersionColumn,
 } from 'typeorm';
 import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
@@ -37,4 +38,7 @@ export class OfficeEntity {
 
   @OneToMany(() => RoomEntity, (room) => room.office)
   room: RoomEntity[];
+
+  @VersionColumn()
+  version: number;
 }

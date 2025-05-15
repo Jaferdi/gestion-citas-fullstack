@@ -6,6 +6,7 @@ import {
   UpdateDateColumn,
   OneToMany,
   ManyToMany,
+  VersionColumn,
 } from 'typeorm';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
@@ -60,4 +61,7 @@ export class DepartmentEntity {
 
   @ManyToMany(() => LocationEntity, (location) => location.departments)
   locations: LocationEntity[];
+
+  @VersionColumn()
+  version: number;
 }

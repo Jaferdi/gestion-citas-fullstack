@@ -4,6 +4,7 @@ import {
   Column,
   ManyToOne,
   JoinColumn,
+  VersionColumn,
 } from 'typeorm';
 import { UsersEntity } from 'src/users/domain/entities/user.entity';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
@@ -62,4 +63,7 @@ export class AppointmentEntity {
   })
   @JoinColumn({ name: 'room_id' })
   room: RoomEntity;
+
+  @VersionColumn()
+  version: number;
 }

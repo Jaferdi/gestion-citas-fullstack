@@ -7,6 +7,7 @@ import {
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
+  VersionColumn,
 } from 'typeorm';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
@@ -34,4 +35,7 @@ export class RoomEntity {
 
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.room)
   appointments?: AppointmentEntity[];
+
+  @VersionColumn()
+  version: number;
 }

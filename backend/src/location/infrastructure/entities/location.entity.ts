@@ -7,9 +7,9 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
-  ManyToOne,
   ManyToMany,
   JoinTable,
+  VersionColumn,
 } from 'typeorm';
 
 @Entity('locations')
@@ -42,4 +42,7 @@ export class LocationEntity {
 
   @OneToMany(() => OfficeEntity, (office) => office.location)
   offices: OfficeEntity[];
+
+  @VersionColumn()
+  version: number;
 }
