@@ -52,8 +52,7 @@ export class CreateStaffDto {
   @IsString()
   @ApiProperty({
     description: 'The photo  of the staff member',
-    example:
-      '',
+    example: '',
   })
   photo: string;
   @IsOptional()

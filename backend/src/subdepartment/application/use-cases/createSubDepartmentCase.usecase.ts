@@ -18,13 +18,14 @@ export class CreateSubDepartmentCase {
     const department = await this.departmentRepository.getDepartmentById(
       createSubDepartmentDto.department,
     );
-    
+
     if (!department) {
       throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
-    
+
     try {
-      const code = await this.codeGenerationService.generateUniqueCode('subdepartment');
+      const code =
+        await this.codeGenerationService.generateUniqueCode('subdepartment');
       return await this.subDepartmentRepository.createSubDepartment({
         ...createSubDepartmentDto,
         department: department.id,

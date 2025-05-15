@@ -55,5 +55,4 @@ export class CreateUserDto {
     example: '+34123456789',
   })
   phoneNumber?: string;
-
 }

@@ -85,7 +85,6 @@ export class StaffEntity {
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
 
-
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
   appointments: AppointmentEntity[];
 

@@ -7,8 +7,10 @@ import { UserJwtPayload } from '../infrastructure/user-jwt-payload.interface';
 
 @Injectable()
 export class UserAuthService {
-  private readonly JWT_SECRET = process.env.USER_JWT_SECRET || process.env.JWT_SECRET;
-  private readonly JWT_REFRESH_SECRET = process.env.USER_JWT_REFRESH_SECRET || process.env.JWT_REFRESH_SECRET;
+  private readonly JWT_SECRET =
+    process.env.USER_JWT_SECRET || process.env.JWT_SECRET;
+  private readonly JWT_REFRESH_SECRET =
+    process.env.USER_JWT_REFRESH_SECRET || process.env.JWT_REFRESH_SECRET;
   private readonly invalidatedTokens: Set<string> = new Set();
 
   constructor(
@@ -24,7 +26,9 @@ export class UserAuthService {
     }
   }
 
-  async login(loginUserDto: LoginUserDto): Promise<{ accessToken: string; refreshToken: string }> {
+  async login(
+    loginUserDto: LoginUserDto,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const { dni, password } = loginUserDto;
 
     const user = await this.userRepository.getUserByDni(dni);
@@ -68,7 +72,9 @@ export class UserAuthService {
     return { accessToken, refreshToken };
   }
 
-  async refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
+  async refreshAccessToken(
+    refreshToken: string,
+  ): Promise<{ accessToken: string }> {
     try {
       this.ensureSecrets();
 

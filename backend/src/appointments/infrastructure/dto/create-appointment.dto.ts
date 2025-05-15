@@ -70,7 +70,7 @@ export class CreateAppointmentDto {
     required: false,
   })
   staff?: number;
-  
+
   @ApiProperty({ description: 'Room/Office ID', example: 1 })
   @IsOptional()
   @IsNumber()

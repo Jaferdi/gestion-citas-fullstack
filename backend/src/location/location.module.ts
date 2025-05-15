@@ -13,7 +13,7 @@ import { DepartamentModule } from 'src/departament/departament.module';
   imports: [
     TypeOrmModule.forFeature([LocationEntity]),
     forwardRef(() => RoomModule),
-    forwardRef(() => DepartamentModule)
+    forwardRef(() => DepartamentModule),
   ],
   controllers: [LocationController],
   providers: [

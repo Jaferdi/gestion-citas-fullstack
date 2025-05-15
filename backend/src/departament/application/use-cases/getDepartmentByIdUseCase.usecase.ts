@@ -3,11 +3,13 @@ import { DepartmentEntity } from 'src/departament/infrastructure/entities/depart
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 @Injectable()
 export class GetDepartmentByIdUseCase {
-  constructor(private readonly departmentRepository: DepartamentRepositoryImpl) {}
+  constructor(
+    private readonly departmentRepository: DepartamentRepositoryImpl,
+  ) {}
 
   async execute(id: number): Promise<DepartmentEntity> {
     if (!id) {
-        throw new HttpException('Invalid department ID', HttpStatus.BAD_REQUEST);
+      throw new HttpException('Invalid department ID', HttpStatus.BAD_REQUEST);
     }
     const department = await this.departmentRepository.getDepartmentById(id);
 

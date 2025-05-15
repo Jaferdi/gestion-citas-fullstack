@@ -48,7 +48,7 @@ export class OfficeController {
   create(@Body() createOfficeDto: CreateOfficeDto) {
     return this.createOfficeCase.execute(createOfficeDto);
   }
-   // Get all Office 
+  // Get all Office
   @Get()
   @Roles('admin', 'staff')
   @ApiBearerAuth()

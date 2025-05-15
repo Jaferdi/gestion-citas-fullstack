@@ -32,7 +32,11 @@ export class ProceduresEntity {
   @Column({ type: 'decimal', precision: 10, scale: 2, nullable: true })
   cost: number;
 
-  @Column({ type: 'enum', enum: ['active', 'inactive', 'draft'], default: 'active' })
+  @Column({
+    type: 'enum',
+    enum: ['active', 'inactive', 'draft'],
+    default: 'active',
+  })
   availability: string;
 
   @ManyToOne(() => DepartmentEntity, (department) => department.procedures)

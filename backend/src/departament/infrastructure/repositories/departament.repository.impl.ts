@@ -31,7 +31,15 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     lastPage: number;
   }> {
     const [data, total] = await this.departmentRepository.findAndCount({
-      relations: ['subdepartments', 'staff', 'procedures', 'appointments' , 'locations', 'locations.offices', 'locations.offices.room'],
+      relations: [
+        'subdepartments',
+        'staff',
+        'procedures',
+        'appointments',
+        'locations',
+        'locations.offices',
+        'locations.offices.room',
+      ],
       skip: (page - 1) * limit,
       take: limit,
     });

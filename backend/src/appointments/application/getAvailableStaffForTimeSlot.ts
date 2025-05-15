@@ -4,7 +4,9 @@ import { StaffWithAvailability } from '../domain/interfaces/staffWithAvailabilit
 
 @Injectable()
 export class GetAvailableStaffUseCase {
-  constructor(private readonly appointmentRepository: AppointmentRepositoryImpl) {}
+  constructor(
+    private readonly appointmentRepository: AppointmentRepositoryImpl,
+  ) {}
 
   async execute(date: Date, roomId: number): Promise<StaffWithAvailability[]> {
     return this.appointmentRepository.getStaffWithAvailabilityByRoom(

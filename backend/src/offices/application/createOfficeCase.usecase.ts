@@ -14,29 +14,30 @@ export class CreateOfficeCase {
   ) {}
 
   async execute(officeDto: CreateOfficeDto): Promise<OfficeEntity> {
-    const location = await this.locationRepository.getLocationByIdWithDepartments(
-      officeDto.location,
-    );
-    
+    const location =
+      await this.locationRepository.getLocationByIdWithDepartments(
+        officeDto.location,
+      );
+
     if (!location) {
       throw new HttpException(
         'Location does not exist',
         HttpStatus.BAD_REQUEST,
       );
     }
-    
+
     const department = await this.departmentRepository.getDepartmentById(
       officeDto.department,
     );
-    
+
     if (!department) {
       throw new HttpException(
         'Department does not exist',
         HttpStatus.BAD_REQUEST,
       );
     }
-    
-    const departmentIds = location.departments.map(dept => dept.id);
+
+    const departmentIds = location.departments.map((dept) => dept.id);
     if (!departmentIds.includes(officeDto.department)) {
       throw new HttpException(
         'This location does not belong to the selected department',

@@ -12,7 +12,12 @@ import {
 } from '@nestjs/common';
 import { CreateSubDepartmentCase } from '../application/use-cases/createSubDepartmentCase.usecase';
 import { SubDepartmentRepositoryImpl } from './repositories/subDepartment.repository.impl';
-import { ApiOperation, ApiParam, ApiResponse,ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { CreateSubDepartmentDto } from './dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from './dto/update-subdepartment.dto';
 import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
@@ -28,12 +33,12 @@ export class SubDepartamentController {
     private readonly updateSubDepartmentCase: UpdateSubDepartmentCase,
     private readonly deleteSubDepartmentCase: DeleteSubDepartmentCase,
   ) {}
-  
+
   //Create Subdepartment
   @Post('/create')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new Subdepartment member' })
   @ApiResponse({ status: 200, description: 'Subdepartment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -44,39 +49,40 @@ export class SubDepartamentController {
 
   // Get all Subdepartment members paginated
   @Get()
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   @ApiResponse({ status: 404, description: 'No department found' })
   @ApiResponse({ status: 500, description: 'Internal server error' })
   getAllSubDepartmentPaginated(
     @Query('page') page: number = 1,
-    @Query('limit') limit: number = 10
+    @Query('limit') limit: number = 10,
   ) {
-    return this.subDepartamentRepository.getAllSubDepartmentPaginated(page, limit);
+    return this.subDepartamentRepository.getAllSubDepartmentPaginated(
+      page,
+      limit,
+    );
   }
 
   @Get('/all')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department members' })
   @ApiResponse({ status: 200, description: 'List of all department' })
   @ApiResponse({ status: 404, description: 'No department found' })
   @ApiResponse({ status: 500, description: 'Internal server error' })
-  getAllSubDepartment(
-  ) {
+  getAllSubDepartment() {
     return this.subDepartamentRepository.getAllSubDepartment();
   }
 
-
   //Get Subdepartment By Id
   @Get('/:id')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get Subdepartment by ID' })
   @ApiParam({
     name: 'id',
@@ -90,9 +96,9 @@ export class SubDepartamentController {
   }
 
   @Put('/update/:id')
-  @Roles('admin','staff')
+  @Roles('admin', 'staff')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Update an existing Subdepartment ' })
   @ApiParam({
     name: 'id',
@@ -111,7 +117,7 @@ export class SubDepartamentController {
   @Delete('/delete/:id')
   @Roles('admin')
   @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Delete a Subdepartment' })
   @ApiParam({
     name: 'id',

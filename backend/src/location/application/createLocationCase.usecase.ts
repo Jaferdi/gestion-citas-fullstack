@@ -24,17 +24,16 @@ export class CreateLocationCase {
       await this.departmentRepository.getDepartmentByIds(departments);
 
     if (!departmentsFound || departmentsFound.length === 0) {
-      throw new HttpException(
-        'Department not found',
-        HttpStatus.NOT_FOUND,
-      );
+      throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
     }
 
     const newLocation = new CreateLocationDto();
     newLocation.name = name;
     newLocation.postalCode = postalCode;
     newLocation.autonomous_community = autonomous_community;
-    newLocation.departments = departmentsFound.map(department => department.id);
+    newLocation.departments = departmentsFound.map(
+      (department) => department.id,
+    );
 
     return await this.locationRepository.createLocation(newLocation);
   }

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
-import { MoreThanOrEqual, Repository,EntityManager } from 'typeorm';
+import { MoreThanOrEqual, Repository, EntityManager } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';

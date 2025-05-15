@@ -19,10 +19,15 @@ export class UserRepositoryImpl implements UserRepository {
     return this.usersRepository.save(createClienteDto);
   }
 
- async getAllUsers(
+  async getAllUsers(
     page: number = 1,
     limit: number = 10,
-  ): Promise<{ data: UsersEntity[]; total: number; page: number; lastPage: number }> {
+  ): Promise<{
+    data: UsersEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
     const [data, total] = await this.usersRepository.findAndCount({
       skip: (page - 1) * limit,
       take: limit,

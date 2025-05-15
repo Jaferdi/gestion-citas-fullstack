@@ -68,7 +68,7 @@ export class CreateAppointmentCase {
         throw new HttpException('Staff not found', HttpStatus.NOT_FOUND);
       }
     }
-    if(appointmentDto.room) {
+    if (appointmentDto.room) {
       const room = await this.roomRepositoryImpl.getRoomById(
         appointmentDto.room,
       );
@@ -76,7 +76,7 @@ export class CreateAppointmentCase {
         throw new HttpException('Room not found', HttpStatus.NOT_FOUND);
       }
     }
-    
+
     if (appointmentDto.isCita && !appointmentDto.staff) {
       throw new HttpException(
         'Staff is required for in-person appointments',

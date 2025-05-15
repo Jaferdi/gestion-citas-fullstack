@@ -35,14 +35,15 @@ export class UserAuthController {
     @Body() loginUserDto: LoginUserDto,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const { accessToken, refreshToken } = await this.userAuthService.login(loginUserDto);
-    
+    const { accessToken, refreshToken } =
+      await this.userAuthService.login(loginUserDto);
+
     // Store refresh token in an HTTP-only cookie
     response.cookie('userRefreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000, 
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
     return { accessToken };
@@ -59,7 +60,8 @@ export class UserAuthController {
   ) {
     try {
       const { refreshToken } = refreshTokenDto;
-      const { accessToken } = await this.userAuthService.refreshAccessToken(refreshToken);
+      const { accessToken } =
+        await this.userAuthService.refreshAccessToken(refreshToken);
       return { accessToken };
     } catch (error) {
       throw new UnauthorizedException('Invalid refresh token');

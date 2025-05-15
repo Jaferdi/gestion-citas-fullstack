@@ -54,22 +54,26 @@ export class officeRepositoryImpl implements OfficeRepository {
       relations: ['department', 'location'],
     });
   }
-   async getAllOfficeWithRelations(
-     page: number = 1,
-     limit: number = 10,
-   ): Promise<{ data: OfficeEntity[]; total: number; page: number; lastPage: number }> {
-     const [data, total] = await this.officeRepository.findAndCount({
-       relations: ['department', 'location'],
-       skip: (page - 1) * limit,
-       take: limit,
-     });
- 
-     return {
-       data,
-       total,
-       page,
-       lastPage: Math.ceil(total / limit),
-     };
-   }
-  }
+  async getAllOfficeWithRelations(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: OfficeEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.officeRepository.findAndCount({
+      relations: ['department', 'location'],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
 
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
+}

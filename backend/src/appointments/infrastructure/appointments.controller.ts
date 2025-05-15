@@ -185,7 +185,7 @@ export class AppointmentsController {
 
   // Update appointment by Id
   @Put('/update/:id')
-  @Roles('admin', 'staff' , 'ciudadano')
+  @Roles('admin', 'staff', 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Update a appointment' })
@@ -248,7 +248,7 @@ export class AppointmentsController {
 
   //Change appointment status
   @Patch('/status/:id')
-  @Roles('admin', 'staff' ,'ciudadano')
+  @Roles('admin', 'staff', 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Change appointment status' })
@@ -257,7 +257,7 @@ export class AppointmentsController {
     description: 'ID of the appointment',
     type: Number,
   })
-   @ApiParam({
+  @ApiParam({
     name: 'status',
     description: 'Status of the appointment',
     enum: ['pending', 'in_progress', 'completed', 'declined'],
@@ -272,8 +272,8 @@ export class AppointmentsController {
     @Body('status') status: string,
   ) {
     return this.appointmentRepository.changeStatusById(
-      id, 
-      status as 'pending' | 'in_progress' | 'completed' | 'declined'
+      id,
+      status as 'pending' | 'in_progress' | 'completed' | 'declined',
     );
   }
 }

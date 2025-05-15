@@ -25,7 +25,7 @@ import { CreateDefaultStaffCase } from './application/create-default-staff.useca
     StaffRepositoryImpl,
     UpdateStaffUseCase,
     DeleteStaffCase,
-    CreateDefaultStaffCase, 
+    CreateDefaultStaffCase,
     DefaultDataService,
   ],
   exports: [StaffRepositoryImpl],

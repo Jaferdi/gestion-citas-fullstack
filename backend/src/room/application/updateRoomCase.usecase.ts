@@ -21,9 +21,7 @@ export class UpdateRoomUseCase {
     }
 
     if (roomDto.office) {
-      const office = await this.officeRepository.getOfficeById(
-        roomDto.office,
-      );
+      const office = await this.officeRepository.getOfficeById(roomDto.office);
       if (!office) {
         throw new HttpException('Office not found', HttpStatus.NOT_FOUND);
       }
