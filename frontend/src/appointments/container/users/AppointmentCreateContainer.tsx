@@ -113,6 +113,7 @@ export default function AppointmentsCreateContainer() {
     try {
       const departments = await fetchDepartments();
       setDepartments(departments);
+      console.log("Departments:", departments);
     } catch (error) {
       console.error("Error loading departments:", error);
       setError("Error al cargar departamentos");
@@ -163,7 +164,7 @@ export default function AppointmentsCreateContainer() {
       setSelectedSubDepartment(subDept);
       setNewEntity({
         ...newEntity,
-        subdepartment: subDept?.id || 0,
+        subdepartment: subDept?.id ?? 0,
       });
 
       // Cargar procedimientos si existen

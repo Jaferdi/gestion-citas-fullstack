@@ -54,14 +54,28 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
 
   getAllDepartments(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
-      relations: ['subdepartments', 'locations.offices.room'],
+      relations: [
+        'subdepartments',
+        'locations.offices.room',
+        'staff',
+        'appointments',
+        'locations',
+        'locations.offices',
+        'subdepartments.procedures',
+      ],
     });
   }
 
   //Get all Departments with relations
   getAllDepartmentWithRelations(): Promise<DepartmentEntity[]> {
     return this.departmentRepository.find({
-      relations: ['subdepartments', 'staff'],
+      relations: [
+        'subdepartments',
+        'staff',
+        'procedures',
+        'appointments',
+        'locations',
+      ],
     });
   }
   //Get Department by Id

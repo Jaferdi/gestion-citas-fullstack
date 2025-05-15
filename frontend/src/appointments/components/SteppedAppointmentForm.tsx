@@ -485,25 +485,33 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               placeholder="Select Date"
               className="w-full p-3 border border-gray-300 rounded-lg"
               disabled={!checked}
+              disabledDays={[0, 6]}
             />
             {!checked && newEntity?.date && (
               <TimeSlotSelector
                 selectedDate={newEntity?.date}
                 timeSlots={[
-                  "08:00", "08:30",
-                  "09:00", "09:30",
-                  "10:00", "10:30",
-                  "11:00", "11:30",
-                  "12:00", "12:30",
-                  "13:00", "13:30",
-                  "14:00", "14:30",
+                  "08:00",
+                  "08:30",
+                  "09:00",
+                  "09:30",
+                  "10:00",
+                  "10:30",
+                  "11:00",
+                  "11:30",
+                  "12:00",
+                  "12:30",
+                  "13:00",
+                  "13:30",
+                  "14:00",
+                  "14:30",
                   "15:00",
                 ]}
-                onChange={(date) => 
-                handleChange({
-                  target: { id: "date", name: "date" },
-                  value: date,
-                })
+                onChange={(date) =>
+                  handleChange({
+                    target: { id: "date", name: "date" },
+                    value: date,
+                  })
                 }
                 variant="success"
               />
