@@ -447,6 +447,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                   name="isCita"
                   onChange={handleChange}
                   checked={checked}
+                  className="border border-indigo-500 rounded-md shadow-sm hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500 transition-all duration-200"
                 ></Checkbox>
               </div>
             </div>
