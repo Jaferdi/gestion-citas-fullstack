@@ -245,6 +245,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     severity="danger"
                     className="flex-1 p-button-sm p-button-outlined"
                     onClick={() => onCancelAppointment(appointment.id)}
+                    disabled={
+                      appointment.status === "completed" ||
+                      appointment.status === "declined"
+                    }
                   />
                 </div>
               </div>
