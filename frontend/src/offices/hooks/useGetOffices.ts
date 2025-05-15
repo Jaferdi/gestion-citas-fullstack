@@ -16,7 +16,7 @@ export const useGetOffices = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axiosInstance.get('/v1/office', {
+      const res = await axiosInstance.get('/v1/offices/paginated', {
         params: { page, limit }
       });
       setOffices(res.data.data);

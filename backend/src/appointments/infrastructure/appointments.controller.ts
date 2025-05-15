@@ -7,18 +7,33 @@ import {
   Param,
   Delete,
   Put,
+  UseGuards,
+  Query,
+  BadRequestException,
+  ParseIntPipe,
+  HttpException,
+  HttpStatus,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
 import { CreateAppointmentCase } from '../application/createAppointmentCase.usecase';
-import { ApiResponse, ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+import {
+  ApiResponse,
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiBearerAuth,
+  ApiQuery,
+} from '@nestjs/swagger';
 import { DeleteAppointmentCase } from '../application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from '../application/updateAppointmentCase.usecase';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { GetAppointmentByCodeUseCase } from '../application/getAppointmentByCode.usecase';
-
+import { Roles } from 'src/auth/application/roles.decorator';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
+import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
 @ApiTags('Appointments')
-@Controller('appointment')
+@Controller('appointments')
 export class AppointmentsController {
   constructor(
     private readonly createAppointmentCase: CreateAppointmentCase,
@@ -26,10 +41,14 @@ export class AppointmentsController {
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
     private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
+    private readonly getAvailableStaffUseCase: GetAvailableStaffUseCase,
   ) {}
 
   // Create a new appointment
   @Post('/create')
+  @Roles('admin', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new Appointment' })
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -43,37 +62,132 @@ export class AppointmentsController {
   @ApiOperation({ summary: 'Get all appointments' })
   @ApiResponse({ status: 200, description: 'List of all appointments' })
   getAllAppointments() {
-    return this.appointmentRepository.getAllAppointment();
+    return this.appointmentRepository.getAllAppointments();
+  }
+
+  @Get('/paginated')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get all appointments paginated' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all appointments paginated',
+  })
+  getAllSubDepartment(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10,
+  ) {
+    return this.appointmentRepository.getAllAppointmentsPaginated(page, limit);
   }
 
   //Get all appointments with relations
   @Get('/with-relations')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all appointments with relations' })
   @ApiResponse({ status: 200, description: 'List of all appointments' })
   getAllAppointmentsWithRelations() {
     return this.appointmentRepository.getAllAppointmentWithAllRelations();
   }
-   // Get appointment by ID with relations
-   @Get('/:id/with-relations')
-   @ApiOperation({ summary: 'Get Appointment with relations by ID' })
-   @ApiParam({ name: 'id', description: 'ID of the Appointment', type: Number })
-   @ApiResponse({ status: 200, description: 'Appointment found' })
-   @ApiResponse({ status: 404, description: 'Appointment not found' })
-   getAppointmentWithRelationsById(@Param('id') id: number) {
-     return this.appointmentRepository.getAppointmentByIdWithAllRelations(id);
-   }
+
+  @Get('available-staff')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({
+    summary: 'Get available staff for a specific time slot and room',
+  })
+  @ApiQuery({ name: 'date', type: String, example: '2025-05-20' })
+  @ApiQuery({ name: 'roomId', type: Number })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns the list of available staff members',
+  })
+  async getAvailableStaff(
+    @Query('date') dateStr: string,
+    @Query('roomId') roomId: number,
+  ) {
+    try {
+      const date = new Date(dateStr);
+      const staffWithAvailability =
+        await this.appointmentRepository.getStaffWithAvailabilityByRoom(
+          date,
+          roomId,
+        );
+
+      return {
+        success: true,
+        data: staffWithAvailability,
+        message: 'Staff availability retrieved successfully',
+      };
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Error retrieving staff availability',
+        error.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }
+
+  //Get appointment By User ID
+  @Get('/user/:id')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get appointment by User ID' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the user',
+    type: Number,
+  })
+  getAppointmentByUserId(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid user ID format');
+    }
+    return this.appointmentRepository.getAppointmentsByUserId(id);
+  }
+
+  // Get appointment by ID with relations
+  @Get('/:id/with-relations')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get Appointment with relations by ID' })
+  @ApiParam({ name: 'id', description: 'ID of the Appointment', type: Number })
+  @ApiResponse({ status: 200, description: 'Appointment found' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  getAppointmentWithRelationsById(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid appointment ID format');
+    }
+    return this.appointmentRepository.getAppointmentByIdWithAllRelations(id);
+  }
 
   // Get appointment by ID
   @Get('/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get Appointment by ID' })
   @ApiParam({ name: 'id', description: 'ID of the Appointment', type: Number })
   @ApiResponse({ status: 200, description: 'Appointment found' })
   @ApiResponse({ status: 404, description: 'Appointment not found' })
-  getAppointmentById(@Param('id') id: number) {
+  getAppointmentById(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid appointment ID format');
+    }
     return this.appointmentRepository.getAppointmentById(id);
   }
+
   // Update appointment by Id
   @Put('/update/:id')
+  @Roles('admin', 'staff' , 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Update a appointment' })
   @ApiParam({
     name: 'id',
@@ -84,14 +198,21 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Procedure not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   updateAppointment(
-    @Param('id') id: number,
+    @Param('id') idParam: string,
     @Body() updateAppointmentDto: UpdateAppointmentDto,
   ) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid appointment ID format');
+    }
     return this.updateAppointmentCase.execute(id, updateAppointmentDto);
   }
 
   //Delete appointment
   @Delete('/delete/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Delete a appointment' })
   @ApiParam({
     name: 'id',
@@ -100,12 +221,19 @@ export class AppointmentsController {
   })
   @ApiResponse({ status: 200, description: 'Appointment deleted' })
   @ApiResponse({ status: 404, description: 'Appointment not found' })
-  deleteAppointmentById(@Param('id') id: number) {
+  deleteAppointmentById(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid appointment ID format');
+    }
     return this.deleteAppointmentCase.execute(id);
   }
 
   //Get appointment By Code
   @Delete('/code/:code')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get appointment by Code' })
   @ApiParam({
     name: 'code',
@@ -116,5 +244,36 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentByCode(@Param('code') code: string) {
     return this.getAppointmentByCodeCase.execute(code);
+  }
+
+  //Change appointment status
+  @Patch('/status/:id')
+  @Roles('admin', 'staff' ,'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Change appointment status' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the appointment',
+    type: Number,
+  })
+   @ApiParam({
+    name: 'status',
+    description: 'Status of the appointment',
+    enum: ['pending', 'in_progress', 'completed', 'declined'],
+    type: String,
+  })
+  @ApiResponse({ status: 200, description: 'Appointment status changed' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  async changeAppointmentStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body('status') status: string,
+  ) {
+    return this.appointmentRepository.changeStatusById(
+      id, 
+      status as 'pending' | 'in_progress' | 'completed' | 'declined'
+    );
   }
 }

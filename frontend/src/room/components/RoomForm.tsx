@@ -1,13 +1,13 @@
 import React from "react";
 import InputText from "@/shared/components/InputText/InputText";
 import { Room } from "@/domain/entities/RoomEntity";
-import { Location } from "@/domain/entities/LocationEntity";
+import { Office } from "@/domain/entities/OfficesEntity";
 import { Dropdown } from "primereact/dropdown";
 
 interface RoomFormProps {
   newEntity: Room;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  locations: Location[];
+  offices: Office[];
   setNewEntity: React.Dispatch<React.SetStateAction<Room>>;
   errors?: Record<string, string[]>;
 }
@@ -15,7 +15,7 @@ interface RoomFormProps {
 const RoomForm: React.FC<RoomFormProps> = ({
   newEntity,
   handleChange,
-  locations,
+  offices,
   setNewEntity,
   errors={},
 }) => {
@@ -67,13 +67,13 @@ const RoomForm: React.FC<RoomFormProps> = ({
           Location
         </label>
         <Dropdown
-          id="location"
-          value={newEntity.location || 0}
-          options={locations}
+          id="office"
+          value={newEntity.office ?? 0}
+          options={offices}
           onChange={(e) => {
             setNewEntity((prev) => ({
               ...prev,
-              location: e.value,
+              office: e.value,
             }));
           }}
           optionLabel="name"

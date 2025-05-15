@@ -69,34 +69,6 @@ export class RoomController {
   getAllRoomWithAllRelations(): Promise<RoomEntity[]> {
     return this.roomRepository.getAllRoomWithAllRelations();
   }
-
-  @Get('with-location')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get all rooms with location relation' })
-  getAllRoomWithLocation(): Promise<RoomEntity[]> {
-    return this.roomRepository.getAllRoomWithLocation();
-  }
-
-  @Get('with-staff')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get all rooms with staff relation' })
-  getAllRoomWithStaff(): Promise<RoomEntity[]> {
-    return this.roomRepository.getAllRoomWithStaff();
-  }
-
-  @Get('with-appointments')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get all rooms with appointments relation' })
-  getAllRoomWithAppointments(): Promise<RoomEntity[]> {
-    return this.roomRepository.getAllRoomWithAppointments();
-  }
-
   @Get('ids')
   @Roles('admin','staff')
   @ApiBearerAuth()
@@ -130,40 +102,7 @@ export class RoomController {
   ): Promise<RoomEntity | null> {
     return this.roomRepository.getRoomByIdWithAllRelations(id);
   }
-
-  @Get(':id/with-location')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get a room by id with location relation' })
-  getRoomByIdWithLocation(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<RoomEntity | null> {
-    return this.roomRepository.getRoomByIdWithLocation(id);
-  }
-
-  @Get(':id/with-staff')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get a room by id with staff relation' })
-  getRoomByIdWithStaff(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<RoomEntity | null> {
-    return this.roomRepository.getRoomByIdWithStaff(id);
-  }
-
-  @Get(':id/with-appointments')
-  @Roles('admin','staff')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard) 
-  @ApiOperation({ summary: 'Get a room by id with appointments relation' })
-  getRoomByIdWithAppointments(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<RoomEntity | null> {
-    return this.roomRepository.getRoomByIdWithAppointments(id);
-  }
-
+  
   @Put('update/:id')
   @Roles('admin')
   @ApiBearerAuth()

@@ -9,6 +9,7 @@ import {
 import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { Max } from 'class-validator';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 
 @Entity('offices')
 export class OfficeEntity {
@@ -33,4 +34,7 @@ export class OfficeEntity {
 
   @ManyToOne(() => DepartmentEntity, (department) => department.offices)
   department: DepartmentEntity;
+
+  @OneToMany(() => RoomEntity, (room) => room.office)
+  room: RoomEntity[];
 }

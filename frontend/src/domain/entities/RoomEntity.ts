@@ -1,7 +1,7 @@
-import { Location } from "./LocationEntity";
+import { Office } from "./OfficesEntity";
 export interface Room {
   id: string;
   name: string;
   address: string;
-  location: number | Location;
+  office: number | Office;
 }

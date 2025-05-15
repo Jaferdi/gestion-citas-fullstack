@@ -5,12 +5,14 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  ManyToMany,
 } from 'typeorm';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
+import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
 
 @Entity('departments')
 export class DepartmentEntity {
@@ -55,4 +57,7 @@ export class DepartmentEntity {
 
   @OneToMany(() => OfficeEntity, (office) => office.department)
   offices: OfficeEntity[];
+
+  @ManyToMany(() => LocationEntity, (location) => location.departments)
+  locations: LocationEntity[];
 }

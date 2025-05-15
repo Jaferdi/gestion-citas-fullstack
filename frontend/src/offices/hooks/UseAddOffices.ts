@@ -14,7 +14,7 @@ export const useAddOffice = () => {
 
       }
       
-      const res = await axiosInstance.post('/v1/office/create', officeData, {
+      const res = await axiosInstance.post('/v1/offices/create', officeData, {
         headers: {
           'Content-Type': 'application/json',
         },

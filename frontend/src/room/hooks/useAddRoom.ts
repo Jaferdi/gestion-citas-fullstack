@@ -7,7 +7,7 @@ export const useAddRoom = () => {
       const roomData = {
         name: room.name,
         address: room.address,
-        location: room.location,
+        office: room.office,
       };
 
       const res = await axiosInstance.post('/v1/rooms', roomData, {

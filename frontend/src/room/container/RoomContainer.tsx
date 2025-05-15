@@ -9,8 +9,8 @@ import SearchComponent from "@/shared/components/Search/SearchComponent";
 import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { Room } from "@/domain/entities/RoomEntity";
-import { Location } from "@/domain/entities/LocationEntity";
-import { useGetAllLocation } from "@/location/hooks/UseGetAllLocation";
+import { Office } from "@/domain/entities/OfficesEntity";
+import { useGetAllOffices } from "@/offices/hooks/UseGetAllOffices";
 import Card from "@/shared/components/Card/Card";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import { useSearch } from "@/shared/hooks/UseSearch";
@@ -24,12 +24,12 @@ export default function RoomContainer() {
   const { deleteRoom } = useDeleteRoom();
   const { addRoom } = useAddRoom();
   const { updateRoom } = useUpdateRoom();
-  const { fetchLocation } = useGetAllLocation();
+  const { fetchOffices } = useGetAllOffices();
   const initialRoom = {
     id: "",
     name: "",
     address: "",
-    location: 0,
+    office: 0,
   };
   const {
     newEntity,
@@ -44,7 +44,7 @@ export default function RoomContainer() {
 
   const [visible, setVisible] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [location, setLocation] = useState<Location[]>([]);
+  const [office, setOffice] = useState<Office[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const loadRooms = async (pageToLoad: number = 1) => {
@@ -56,37 +56,37 @@ export default function RoomContainer() {
     }
   };
 
-  const loadLocations = async () => {
+  const loadOffices = async () => {
     try {
-      const data = await fetchLocation();
-      setLocation(data);
+      const data = await fetchOffices();
+      setOffice(data);
     } catch (error) {
-      console.error("Error fetching locations:", error);
+      console.error("Error fetching offices:", error);
     }
   };
 
   useEffect(() => {
     loadRooms(1);
-    loadLocations();
+    loadOffices();
   }, []);
 
   const { filteredItems, handleSearch } = useSearch<Room>(roomsList, [
     "name",
     "address",
-    "location",
+    "office",
   ]);
 
   const handleEdit = (room: Room) => {
     // If it's an object, extract its id; if it's a string or number, convert it to number
-    const locationId =
-      typeof room.location === "object" && room.location !== null
-        ? Number(room.location.id)
-        : Number(room.location);
+    const officeId =
+      typeof room.office === "object" && room.office !== null
+        ? Number(room.office.id)
+        : Number(room.office);
     setVisible(true);
     setIsEditing(true);
     setNewEntity({
       ...room,
-      location: locationId,
+      office: officeId,
     });
   };
 
@@ -104,10 +104,10 @@ export default function RoomContainer() {
     { field: "name", header: "Name", sortable: true },
     { field: "address", header: "Address", sortable: true },
     {
-      field: "location.name",
-      header: "Location",
+      field: "office.name",
+      header: "Office",
       body: (rowData) =>
-        typeof rowData.location === "object" ? rowData.location?.name : "",
+        typeof rowData.office === "object" ? rowData.office?.name : "",
     },
     {
       field: "actions",
@@ -149,7 +149,7 @@ export default function RoomContainer() {
               <RoomForm
                 newEntity={newEntity}
                 handleChange={handleChange}
-                locations={location}
+                offices={office}
                 setNewEntity={setNewEntity}
                 errors={errors}
               />

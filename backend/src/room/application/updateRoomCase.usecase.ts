@@ -2,13 +2,13 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { RoomRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
 import { UpdateRoomDto } from '../infrastructure/dto/update-room.dto';
 import { RoomEntity } from '../infrastructure/entities/room.entity';
-import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
+import { officeRepositoryImpl } from 'src/offices/infrastructure/repositories/office.repository.impl';
 
 @Injectable()
 export class UpdateRoomUseCase {
   constructor(
     private readonly roomRepository: RoomRepositoryImpl,
-    private readonly locationRepository: LocationRepositoryImpl,
+    private readonly officeRepository: officeRepositoryImpl,
   ) {}
 
   async execute(id: number, roomDto: UpdateRoomDto): Promise<RoomEntity> {
@@ -20,18 +20,18 @@ export class UpdateRoomUseCase {
       );
     }
 
-    if (roomDto.location) {
-      const location = await this.locationRepository.getLocationById(
-        roomDto.location,
+    if (roomDto.office) {
+      const office = await this.officeRepository.getOfficeById(
+        roomDto.office,
       );
-      if (!location) {
-        throw new HttpException('Location not found', HttpStatus.NOT_FOUND);
+      if (!office) {
+        throw new HttpException('Office not found', HttpStatus.NOT_FOUND);
       }
     }
 
     const updatedData = {
       ...roomDto,
-      location: roomDto.location ?? room.location?.id,
+      office: roomDto.office ?? room.office?.id,
     };
 
     const updatedRoom = await this.roomRepository.updateRoom(id, updatedData);

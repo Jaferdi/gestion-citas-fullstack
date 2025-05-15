@@ -30,15 +30,6 @@ export class CreateAppointmentDto {
   @Type(() => Date)
   date: Date;
 
-  @ApiProperty({
-    description: 'Appointment status',
-    example: 'pending',
-    enum: ['pending', 'in_progress', 'completed', 'declined'],
-  })
-  @IsNotEmpty()
-  @IsEnum(['pending', 'in_progress', 'completed', 'declined'])
-  status: 'pending' | 'in_progress' | 'completed' | 'declined';
-
   @IsOptional()
   @IsString()
   code?: string;
@@ -56,11 +47,6 @@ export class CreateAppointmentDto {
   @IsNumber()
   user: number;
 
-  @ApiProperty({ description: 'Staff ID', example: 1 })
-  @IsNotEmpty()
-  @IsNumber()
-  staff: number;
-
   @ApiProperty({ description: 'Procedure ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()
@@ -76,8 +62,17 @@ export class CreateAppointmentDto {
   @IsNumber()
   subdepartment: number;
 
-  @ApiProperty({ description: 'Subdepartment ID', example: 1 })
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
-  room: number;
+  @ApiProperty({
+    description: 'The ID of the staff member',
+    example: 1,
+    required: false,
+  })
+  staff?: number;
+  
+  @ApiProperty({ description: 'Room/Office ID', example: 1 })
+  @IsOptional()
+  @IsNumber()
+  room?: number;
 }

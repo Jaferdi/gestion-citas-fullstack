@@ -67,7 +67,7 @@ export class DepartamentController {
   }
 
   @Get('/all')
-  @Roles('admin', 'staff')
+  @Roles('admin', 'staff' , 'ciudadano')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Get all department ' })
@@ -109,7 +109,17 @@ export class DepartamentController {
   getDepartmentByIdWithRelations(@Param('id') id: number) {
     return this.getDepartmentByIdCaseWithRelations.execute(id);
   }
-
+  @Get('locations/:id')
+  @Roles('admin', 'staff' , 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get department by ID with relations' })
+  @ApiParam({ name: 'id', description: 'ID of the department', type: Number })
+  @ApiResponse({ status: 200, description: 'Department found' })
+  @ApiResponse({ status: 404, description: 'Department not found' })
+  getofficesByDepartmentId(@Param('id') id: number) {
+    return this.departamentRepository.getLocationsByDepartmentId(id);
+  }
   @Put('/update/:id')
   @Roles('admin')
   @ApiBearerAuth()
@@ -144,4 +154,6 @@ export class DepartamentController {
   deleteDepartment(@Param('id') id: number) {
     return this.deleteDepartmentCase.execute(id);
   }
+
+
 }

@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { OfficeController } from './infrastructure/office.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { OfficeEntity } from './infrastructure/entities/office.entity';
@@ -8,12 +8,14 @@ import { UpdateOfficeUseCase } from './application/updateOfficeCase.usecase';
 import { DeleteOfficeCase } from './application/deleteOfficeCase.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 import { LocationModule } from 'src/location/location.module';
+import { RoomModule } from 'src/room/room.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([OfficeEntity]),
-    DepartamentModule,
+    forwardRef(() => DepartamentModule),
     LocationModule,
+    forwardRef(() => RoomModule),
   ],
   controllers: [OfficeController],
   providers: [

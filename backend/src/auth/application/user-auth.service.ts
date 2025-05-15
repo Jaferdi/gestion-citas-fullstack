@@ -48,6 +48,7 @@ export class UserAuthService {
       firstname: user.firstname,
       lastname: user.lastname,
       email: user.email,
+      phoneNumber: user.phoneNumber ?? '',
       dni: user.dni ?? '',
       role: user.role,
     };
@@ -84,6 +85,7 @@ export class UserAuthService {
         firstname: decoded.firstname,
         lastname: decoded.lastname,
         email: decoded.email,
+        phoneNumber: decoded.phoneNumber,
         dni: decoded.dni,
         role: decoded.role,
       };

@@ -3,24 +3,48 @@ import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Location } from "@/domain/entities/LocationEntity";
 import { TreeNode } from "primereact/treenode";
+import { UsersEntity } from "@/domain/entities/UsersEntity";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { Staff } from "@/domain/entities/StaffEntity";
 
 
-// Template para departamentos
 export const departmentOptionTemplate = (option: Department) => (
   <div className="flex align-items-center">
     <span>{option.name}</span>
   </div>
 );
 
-// Template para subdepartamentos
 export const subDepartmentOptionTemplate = (option: SubDepartment) => (
   <div className="flex align-items-center">
     <span>{option.name}</span>
   </div>
 );
 
-// Template para ubicaciones
+export const userOptionTemplate = (option: UsersEntity) => (
+  <div className="flex align-items-center">
+    <span>{option.dni}</span>
+  </div>
+);
+
+export const procedureOptionTemplate = (option: Procedures) => (
+  <div className="flex align-items-center">
+    <span>{option.title}</span>
+  </div>
+);
+
+export const roomOptionTemplate = (option: any) => (
+  <div className="flex align-items-center">
+    <span>{option.name || `Room ${option.id}`}</span>
+  </div>
+);
+
 export const locationOptionTemplate = (option: Location) => (
+  <div className="flex align-items-center">
+    <span>{option.name}</span>
+  </div>
+);
+
+export const staffOptionTemplate = (option: Staff) => (
   <div className="flex align-items-center">
     <span>{option.name}</span>
   </div>

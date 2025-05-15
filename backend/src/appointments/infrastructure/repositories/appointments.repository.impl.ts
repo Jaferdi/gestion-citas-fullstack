@@ -1,15 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
-import { Repository } from 'typeorm';
+import { MoreThanOrEqual, Repository,EntityManager } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
 import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
+import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
+import { StaffWithAvailability } from 'src/appointments/domain/interfaces/staffWithAvailability.repository';
 @Injectable()
 export class AppointmentRepositoryImpl implements AppointmentRepository {
   constructor(
     @InjectRepository(AppointmentEntity)
     private readonly appointmentRepository: Repository<AppointmentEntity>,
+    private readonly entityManager: EntityManager,
   ) {}
 
   async createAppointment(
@@ -20,16 +23,46 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       department: { id: appointment.department },
       subdepartment: { id: appointment.subdepartment },
       user: { id: appointment.user },
-      staff: { id: appointment.staff },
       procedure: { id: appointment.procedure },
-      room: { id: appointment.room },
+      staff: appointment.staff ? { id: appointment.staff } : undefined,
+      room: appointment.room ? { id: appointment.room } : undefined,
     });
 
     return this.appointmentRepository.save(appointmentEntity);
   }
 
-  async getAllAppointment(): Promise<AppointmentEntity[]> {
+  getAllAppointments(): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find();
+  }
+
+  async getAllAppointmentsPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: AppointmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.appointmentRepository.findAndCount({
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
   }
 
   getAllAppointmentWithAllRelations(): Promise<AppointmentEntity[]> {
@@ -93,10 +126,114 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async deleteAppointmentById(id: number): Promise<void> {
     await this.appointmentRepository.delete(id);
   }
-  async getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
+  getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });
   }
   async findOne(options: object): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne(options);
+  }
+  async changeStatusById(
+    id: number,
+    status: 'pending' | 'in_progress' | 'completed' | 'declined',
+  ): Promise<AppointmentEntity | null> {
+    const appointment = await this.getAppointmentById(id);
+    if (!appointment) {
+      return null;
+    }
+    appointment.status = status;
+    await this.appointmentRepository.save(appointment);
+    return appointment;
+  }
+
+  getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
+    const currentDate = new Date();
+
+    return this.appointmentRepository.find({
+      where: {
+        user: { id: userId },
+        date: MoreThanOrEqual(currentDate),
+      },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+        'room.office',
+        'room.office.location',
+      ],
+      order: {
+        date: 'ASC',
+      },
+    });
+  }
+  async getStaffWithAvailabilityByRoom(
+    date: Date,
+    roomId: number,
+  ): Promise<StaffWithAvailability[]> {
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const staffInRoom = await this.entityManager
+      .createQueryBuilder(StaffEntity, 'staff')
+      .innerJoin('staff.rooms', 'room')
+      .where('room.id = :roomId', { roomId })
+      .getMany();
+
+    if (staffInRoom.length === 0) {
+      return [];
+    }
+
+    const appointments = await this.appointmentRepository
+      .createQueryBuilder('appointment')
+      .leftJoinAndSelect('appointment.staff', 'staff')
+      .where('appointment.date BETWEEN :start AND :end', {
+        start: startOfDay,
+        end: endOfDay,
+      })
+      .andWhere('staff.id IN (:...staffIds)', {
+        staffIds: staffInRoom.map((staff) => staff.id),
+      })
+      .andWhere('appointment.room.id = :roomId', { roomId })
+      .getMany();
+
+    return staffInRoom.map((staff) => {
+      const slots: { time: string; available: boolean }[] = [];
+      for (let hour = 8; hour <= 15; hour++) {
+        for (let minute = 0; minute < 60; minute += 30) {
+          if (hour === 15 && minute > 0) continue;
+
+          const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+          const slotStartTime = new Date(date);
+          slotStartTime.setHours(hour, minute, 0, 0);
+
+          const slotEndTime = new Date(slotStartTime);
+          slotEndTime.setMinutes(slotEndTime.getMinutes() + 30);
+
+          const hasConflict = appointments.some((appointment) => {
+            const appTime = new Date(appointment.date);
+            return (
+              appointment.staff.id === staff.id &&
+              appTime >= slotStartTime &&
+              appTime < slotEndTime
+            );
+          });
+
+          slots.push({
+            time: timeStr,
+            available: !hasConflict,
+          });
+        }
+      }
+
+      return {
+        ...staff,
+        availableSlots: slots,
+      };
+    });
   }
 }
