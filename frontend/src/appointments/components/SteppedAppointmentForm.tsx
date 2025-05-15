@@ -563,7 +563,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         )}
         {selectedRoom && (
           <div className="field mt-3">
-            <h3>Personal asignado</h3>
+            <h3>Assigned Staff</h3>
             {staffLoading ? (
               <ProgressSpinner style={{ width: "30px", height: "30px" }} />
             ) : selectedStaff ? (
@@ -582,7 +582,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             ) : (
               <Message
                 severity="info"
-                text="No hay personal disponible para esta sala y horario"
+                text="No staff available for this room and schedule until you select a time."
               />
             )}
             {staffError && <Message severity="error" text={staffError} />}
