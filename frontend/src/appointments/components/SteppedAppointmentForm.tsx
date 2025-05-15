@@ -479,12 +479,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               showIcon
               dateFormat="dd/mm/yy"
               minDate={new Date()}
-              maxDate={
-                new Date(new Date().setFullYear(new Date().getFullYear() + 1))
-              }
               placeholder="Select Date"
-              className="w-full p-3 border border-gray-300 rounded-lg"
-              disabled={!checked}
+              className="p-3 border border-gray-300 rounded-lg"
+              panelClassName="text-base shadow-lg border border-gray-200 calendar-panel-with-weekdays p-3"
               disabledDays={[0, 6]}
             />
             {!checked && newEntity?.date && (

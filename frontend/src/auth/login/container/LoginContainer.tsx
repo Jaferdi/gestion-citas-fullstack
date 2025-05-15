@@ -5,15 +5,14 @@ import LoginForm from "../components/LoginForm";
 import { useAuthStore } from "@/store/useAuth";
 import useLoginAuthStaff from "../hooks/UseLoginStaff";
 import useLoginAuthUsers from "../hooks/UseLoginUsers";
-import { useRouter } from 'next/navigation';
-
+import { useRouter } from "next/navigation";
 
 const LoginFormContainer = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isStaffLogin, setIsStaffLogin] = useState(true);
   const { setAccessToken, setRefreshToken, getUserRole } = useAuthStore();
-  const { login: loginStaff } = useLoginAuthStaff(); 
+  const { login: loginStaff } = useLoginAuthStaff();
   const { login: loginUser } = useLoginAuthUsers();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -22,7 +21,11 @@ const LoginFormContainer = () => {
     e.preventDefault();
 
     if (!email || !password) {
-      setError(isStaffLogin ? "DNI and password are required" : "Email and password are required");
+      setError(
+        isStaffLogin
+          ? "DNI and password are required"
+          : "Email and password are required"
+      );
       return;
     }
 
@@ -30,21 +33,21 @@ const LoginFormContainer = () => {
       const login = isStaffLogin ? loginUser : loginStaff;
       const response = await login(email, password);
       console.log("Response:", response);
-      
+
       if (response?.token?.accessToken) {
         setAccessToken(response.token.accessToken);
-        
+
         if (response.token.refreshToken) {
           setRefreshToken(response.token.refreshToken);
         }
 
         const role = getUserRole();
         const routes: Record<string, string> = {
-          admin: '/',
-          staff: '/staff/dashboard',
-          ciudadano: '/dashboard',
+          admin: "/",
+          staff: "/staff/dashboard",
+          ciudadano: "/dashboard",
         };
-        router.push(role && routes[role] ? routes[role] : '/login');
+        router.push(role && routes[role] ? routes[role] : "/login");
       } else {
         setError("Login failed. Please try again.");
       }
@@ -55,16 +58,17 @@ const LoginFormContainer = () => {
   };
 
   return (
-      <LoginForm
-        email={email}
-        password={password}
-        setEmail={setEmail}
-        setPassword={setPassword}
-        onSubmit={handleSubmit}
-        error={error}
-        isStaffLogin={isStaffLogin}
-        setIsStaffLogin={setIsStaffLogin}
-      />
+    <LoginForm
+      email={email}
+      password={password}
+      setEmail={setEmail}
+      setPassword={setPassword}
+      onSubmit={handleSubmit}
+      error={error}
+      setError={setError}
+      isStaffLogin={isStaffLogin}
+      setIsStaffLogin={setIsStaffLogin}
+    />
   );
 };
 

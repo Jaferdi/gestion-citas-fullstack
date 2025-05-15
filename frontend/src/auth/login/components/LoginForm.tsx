@@ -15,6 +15,7 @@ type LoginFormProps = {
   error: string | null;
   isStaffLogin?: boolean;
   setIsStaffLogin?: React.Dispatch<React.SetStateAction<boolean>>;
+  setError?: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 const LoginForm = ({
@@ -26,6 +27,7 @@ const LoginForm = ({
   error,
   isStaffLogin = true,
   setIsStaffLogin,
+  setError,
 }: LoginFormProps) => {
   const [showPassword, setShowPassword] = useState(false);
   const toggleLoginMode = () => {
@@ -33,6 +35,9 @@ const LoginForm = ({
       setIsStaffLogin(!isStaffLogin);
       setEmail("");
       setPassword("");
+      if (setError) {
+        setError(null);
+      }
     }
   };
 
