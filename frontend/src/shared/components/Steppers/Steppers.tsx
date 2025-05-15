@@ -76,10 +76,10 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
               },
               transition: {
                 timeout: 300,
-                enterFromClass: 'fade-in',
-                enterActiveClass: 'transition-all transition-duration-300',
-                leaveToClass: 'fade-out',
-                leaveActiveClass: 'transition-all transition-duration-300'
+                enterFromClass: "fade-in",
+                enterActiveClass: "transition-all transition-duration-300",
+                leaveToClass: "fade-out",
+                leaveActiveClass: "transition-all transition-duration-300",
               },
             }}
           >
@@ -103,8 +103,8 @@ const CustomStepper: React.FC<CustomStepperProps> = ({
                   disabled={step.nextButtonDisabled}
                   className={
                     step.nextButtonDisabled
-                      ? "p-button-secondary opacity-50"
-                      : "p-button-primary"
+                      ? "p-button-secondary opacity-50 px-5 py-2 rounded-xl hover:bg-gray-200 text-gray-800"
+                      : "p-button-primary px-5 py-2 rounded-xl hover:bg-gray-200 text-gray-800"
                   }
                 />
               )}

@@ -8,6 +8,8 @@ import { useUpdateAppointment } from "@/appointments/hooks/useUpdateAppointment"
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { Appointment } from "@/domain/entities/Appointments";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
+import { Department } from "@/domain/entities/DepartmentEntity";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
 
 const AppointmentsConsultContainer = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -43,24 +45,33 @@ const AppointmentsConsultContainer = () => {
     return appointments
       .filter((app) =>
         searchTerm
-          ? app.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            app.procedure?.title
+          ? (app.description
               ?.toLowerCase()
-              .includes(searchTerm.toLowerCase()) ||
-            (typeof app.department === "object"
-              ? app.department?.name
+              .includes(searchTerm.toLowerCase()) ??
+            (typeof app.procedure === "object"
+              ? (app.procedure as Procedures).title
                   ?.toLowerCase()
                   .includes(searchTerm.toLowerCase())
+              : app.procedure
+                  ?.toString()
+                  .toLowerCase()
+                  .includes(searchTerm.toLowerCase())) ??
+            ((app.department &&
+            typeof app.department === "object" &&
+            "name" in app.department
+              ? (app.department as Department).name
+                  .toLowerCase()
+                  .includes(searchTerm.toLowerCase())
               : app.department?.toString().includes(searchTerm)) ||
-            app.id?.toString().includes(searchTerm)
+              app.id?.toString().includes(searchTerm)))
           : true
       )
       .filter((app) =>
         selectedFilter === "in-person"
           ? app.isCita
           : selectedFilter === "remote"
-          ? !app.isCita
-          : true
+            ? !app.isCita
+            : true
       );
   }, [appointments, searchTerm, selectedFilter]);
 

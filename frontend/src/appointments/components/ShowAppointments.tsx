@@ -14,6 +14,7 @@ import { InputTextarea } from "primereact/inputtextarea";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Room } from "@/domain/entities/RoomEntity";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
+import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
 
 interface ShowAppointmentsProps {
   appointments: Appointment[];
@@ -177,7 +178,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 <div className="flex justify-between items-center mb-2">
                   <h3 className="font-medium text-gray-800 truncate text-sm">
                     {typeof appointment.procedure === "object"
-                      ? appointment.procedure?.title ?? "Untitled Procedure"
+                      ? (appointment.procedure?.title ?? "Untitled Procedure")
                       : "Untitled Procedure"}
                   </h3>
                   <Badge
@@ -202,12 +203,12 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                       appointment.status === "in_progress"
                         ? "bg-blue-100 text-blue-800"
                         : appointment.status === "completed"
-                        ? "bg-green-100 text-green-800"
-                        : appointment.status === "declined"
-                        ? "bg-red-100 text-red-800"
-                        : appointment.status === "pending"
-                        ? "bg-yellow-100 text-yellow-800"
-                        : "bg-gray-100 text-gray-800"
+                          ? "bg-green-100 text-green-800"
+                          : appointment.status === "declined"
+                            ? "bg-red-100 text-red-800"
+                            : appointment.status === "pending"
+                              ? "bg-yellow-100 text-yellow-800"
+                              : "bg-gray-100 text-gray-800"
                     }`}
                   >
                     <i
@@ -215,12 +216,12 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         appointment.status === "in_progress"
                           ? "pi pi-clock"
                           : appointment.status === "completed"
-                          ? "pi pi-check-circle"
-                          : appointment.status === "declined"
-                          ? "pi pi-times-circle"
-                          : appointment.status === "pending"
-                          ? "pi pi-hourglass"
-                          : "pi pi-question-circle"
+                            ? "pi pi-check-circle"
+                            : appointment.status === "declined"
+                              ? "pi pi-times-circle"
+                              : appointment.status === "pending"
+                                ? "pi pi-hourglass"
+                                : "pi pi-question-circle"
                       }`}
                     ></i>
                     <span className="capitalize">
@@ -234,16 +235,20 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 </div>
                 <div className="flex justify-between gap-2">
                   <CustomButton
-                    icon="pi pi-eye"
                     label="Details"
-                    className="flex-1 p-button-sm p-button-outlined"
+                    severity="secondary"
+                    className="flex-1 p-button-sm rounded-lg bg-gray-800 hover:bg-gray-900 text-white border-none shadow-sm transition-all duration-200"
                     onClick={() => onViewDetails(appointment)}
                   />
                   <CustomButton
-                    icon="pi pi-times"
                     label="Cancel"
                     severity="danger"
-                    className="flex-1 p-button-sm p-button-outlined"
+                    className={`flex-1 p-button-sm rounded-lg shadow-sm transition-all duration-200 ${
+                      appointment.status === "completed" ||
+                      appointment.status === "declined"
+                        ? "opacity-70 bg-gray-600 text-white border-none"
+                        : "bg-red-600 hover:bg-red-700 text-white border-none"
+                    }`}
                     onClick={() => onCancelAppointment(appointment.id)}
                     disabled={
                       appointment.status === "completed" ||
@@ -269,7 +274,8 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
             <i className="pi pi-calendar-plus mr-2 text-blue-500"></i>
             <span className="font-medium">
               {typeof selectedAppointment?.procedure === "object"
-                ? selectedAppointment.procedure?.title ?? "Appointment Details"
+                ? (selectedAppointment.procedure?.title ??
+                  "Appointment Details")
                 : "Appointment Details"}
             </span>
           </div>
@@ -287,24 +293,64 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
             <div className="grid grid-cols-1 gap-4">
               {isEditingDate ? (
                 <div className="bg-blue-50 p-4 rounded-lg shadow-sm border border-blue-100">
-                  <div className="flex justify-between items-center mb-3">
-                    <h3 className="text-sm font-semibold text-blue-700">
-                      <i className="pi pi-clock mr-2"></i>
-                      Update appointment date & time
-                    </h3>
-                  </div>
                   <Calendar
                     value={newDate}
                     onChange={(e) => setNewDate(e.value as Date)}
                     className="w-full p-3 border border-gray-300 rounded-lg"
                     showIcon
                   />
-                  <div className="flex justify-center  mt-4">
-                    <CombinedAvailabilityGrid
-                      staffList={staffAvailability || []}
-                      selectedTime={selectedTimeSlot ?? null}
-                      onSelectTime={onSelectTime}
-                    />
+                  <div className="flex justify-center mt-4">
+                    {!selectedAppointment.isCita ? (
+                      <>
+                        <div className="w-full">
+                          <div className="bg-blue-100 text-blue-800 px-3 py-1.5 rounded-full text-xs font-medium mb-3 inline-flex items-center">
+                            <i className="pi pi-desktop mr-1.5"></i>
+                            Remote Availability
+                          </div>
+                          <TimeSlotSelector
+                            selectedDate={newDate}
+                            timeSlots={[
+                              "08:00",
+                              "08:30",
+                              "09:00",
+                              "09:30",
+                              "10:00",
+                              "10:30",
+                              "11:00",
+                              "11:30",
+                              "12:00",
+                              "12:30",
+                              "13:00",
+                              "13:30",
+                              "14:00",
+                              "14:30",
+                              "15:00",
+                            ]}
+                            onChange={(date) => {
+                              setNewDate(date);
+                              const hours = date.getHours();
+                              const minutes = date.getMinutes();
+                              const timeString = `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+                              onSelectTime(timeString, 0);
+                            }}
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="w-full">
+                          <div className="bg-green-100 text-green-800 px-3 py-1.5 rounded-full text-xs font-medium mb-3 inline-flex items-center">
+                            <i className="pi pi-user-plus mr-1.5"></i>
+                            In-person Availability
+                          </div>
+                          <CombinedAvailabilityGrid
+                            staffList={staffAvailability || []}
+                            selectedTime={selectedTimeSlot ?? null}
+                            onSelectTime={onSelectTime}
+                          />
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -324,6 +370,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         className="hover:bg-blue-50"
                         onClick={toggleEditDate}
                         tooltip="Edit date and time"
+                        disabled={
+                          selectedAppointment.status === "completed" ||
+                          selectedAppointment.status === "declined"
+                        }
                       />
                     </div>
                     <div className="pl-6 mt-2">
@@ -430,82 +480,85 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                       </div>
                     </div>
                   )}
-                  {typeof selectedAppointment.room === "object" && 
-                   selectedAppointment.room !== null && 
-                   (selectedAppointment.room as Room).office && (
-                    <div className="bg-slate-50 p-4 rounded-lg mt-3">
-                      <div className="flex items-center mb-2">
-                        <i className="pi pi-building text-blue-600 mr-2"></i>
-                        <h3 className="text-sm font-semibold text-gray-700">
-                          Office Location
-                        </h3>
-                      </div>
-                      <div className="pl-6">
-                        <div className="bg-white p-3 rounded border border-gray-300">
-                          <div className="flex flex-col gap-2">
-                            <div className="flex items-center">
-                              <span className="text-xs font-medium text-gray-500 w-24">
-                                Office:
-                              </span>
-                              <span className="text-sm">
-                                {  (selectedAppointment.room as Room).name || "N/A"}
-                              </span>
-                            </div>
-                            <div className="flex items-center">
-                              <span className="text-xs font-medium text-gray-500 w-24">
-                                Floor:
-                              </span>
-                              <span className="text-sm">
-                                {(selectedAppointment.room as Room).office?.floor ||
-                                  "N/A"}
-                              </span>
-                            </div>
-                            <div className="flex items-center">
-                              <span className="text-xs font-medium text-gray-500 w-24">
-                                Address:
-                              </span>
-                              <span className="text-sm">
-                                {(selectedAppointment.room as Room).address || "N/A"}
-                              </span>
-                            </div>
+                  {typeof selectedAppointment.room === "object" &&
+                    selectedAppointment.room !== null &&
+                    (selectedAppointment.room as Room).office && (
+                      <div className="bg-slate-50 p-4 rounded-lg mt-3">
+                        <div className="flex items-center mb-2">
+                          <i className="pi pi-building text-blue-600 mr-2"></i>
+                          <h3 className="text-sm font-semibold text-gray-700">
+                            Office Location
+                          </h3>
+                        </div>
+                        <div className="pl-6">
+                          <div className="bg-white p-3 rounded border border-gray-300">
+                            <div className="flex flex-col gap-2">
+                              <div className="flex items-center">
+                                <span className="text-xs font-medium text-gray-500 w-24">
+                                  Office:
+                                </span>
+                                <span className="text-sm">
+                                  {(selectedAppointment.room as Room).name ||
+                                    "N/A"}
+                                </span>
+                              </div>
+                              <div className="flex items-center">
+                                <span className="text-xs font-medium text-gray-500 w-24">
+                                  Floor:
+                                </span>
+                                <span className="text-sm">
+                                  {(selectedAppointment.room as Room).office
+                                    ?.floor || "N/A"}
+                                </span>
+                              </div>
+                              <div className="flex items-center">
+                                <span className="text-xs font-medium text-gray-500 w-24">
+                                  Address:
+                                </span>
+                                <span className="text-sm">
+                                  {(selectedAppointment.room as Room).address ||
+                                    "N/A"}
+                                </span>
+                              </div>
 
-                            {  (selectedAppointment.room as Room).office?.location && (
-                              <>
-                                <div className="border-t border-gray-200 my-2"></div>
-                                <div className="flex items-center">
-                                  <span className="text-xs font-medium text-gray-500 w-24">
-                                    City:
-                                  </span>
-                                  <span className="text-sm">
-                                    {(selectedAppointment.room as Room).office.location
-                                      ?.name || "N/A"}
-                                  </span>
-                                </div>
-                                <div className="flex items-center">
-                                  <span className="text-xs font-medium text-gray-500 w-24">
-                                    Postal Code:
-                                  </span>
-                                  <span className="text-sm">
-                                    {selectedAppointment.room.office.location
-                                      ?.postalCode || "N/A"}
-                                  </span>
-                                </div>
-                                <div className="flex items-center">
-                                  <span className="text-xs font-medium text-gray-500 w-24">
-                                    Region:
-                                  </span>
-                                  <span className="text-sm">
-                                    {selectedAppointment.room.office.location
-                                      ?.autonomous_community || "N/A"}
-                                  </span>
-                                </div>
-                              </>
-                            )}
+                              {(selectedAppointment.room as Room).office
+                                ?.location && (
+                                <>
+                                  <div className="border-t border-gray-200 my-2"></div>
+                                  <div className="flex items-center">
+                                    <span className="text-xs font-medium text-gray-500 w-24">
+                                      City:
+                                    </span>
+                                    <span className="text-sm">
+                                      {(selectedAppointment.room as Room).office
+                                        .location?.name || "N/A"}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center">
+                                    <span className="text-xs font-medium text-gray-500 w-24">
+                                      Postal Code:
+                                    </span>
+                                    <span className="text-sm">
+                                      {selectedAppointment.room.office.location
+                                        ?.postalCode || "N/A"}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center">
+                                    <span className="text-xs font-medium text-gray-500 w-24">
+                                      Region:
+                                    </span>
+                                    <span className="text-sm">
+                                      {selectedAppointment.room.office.location
+                                        ?.autonomous_community || "N/A"}
+                                    </span>
+                                  </div>
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </>
               )}
             </div>
