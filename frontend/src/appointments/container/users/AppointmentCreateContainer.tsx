@@ -20,7 +20,6 @@ import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 
 export default function AppointmentsCreateContainer() {
   const router = useRouter();
-
   // Estado de usuario y autenticación
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
