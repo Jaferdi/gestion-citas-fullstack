@@ -16,6 +16,7 @@ import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Room } from "@/domain/entities/RoomEntity";
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { useRouter } from "next/navigation";
+import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 
 export default function AppointmentsCreateContainer() {
   const router = useRouter();
@@ -38,7 +39,7 @@ export default function AppointmentsCreateContainer() {
   );
   const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [selectedStaff, setSelectedStaff] = useState<any | null>(null);
+  const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
 
   // Estados para las listas de opciones
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -86,23 +87,19 @@ export default function AppointmentsCreateContainer() {
     initialAppointment
   );
 
-  // Obtener datos del usuario desde el token
-  const getUserDataFromToken = () => {
+  const loadUserData = () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem("accessToken");
-
-      if (!token) {
-        throw new Error("No authentication token found");
+      const userData = getUserDataFromToken();
+      if (!userData) {
+        throw new Error("No user data found in token");
       }
-      const payload = token.split(".")[1];
-      const decodedData = JSON.parse(atob(payload));
-      setUserData(decodedData);
+      setUserData(userData);
     } catch (err: unknown) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred";
       setError(errorMessage);
-      console.error("Error extracting user data from token:", err);
+      console.error("Error loading user data:", err);
     } finally {
       setLoading(false);
     }
@@ -123,7 +120,6 @@ export default function AppointmentsCreateContainer() {
   // Cargar ubicaciones basadas en el departamento seleccionado
   const loadLocations = async () => {
     if (!selectedDepartment?.id) return;
-
     try {
       const locations = await fetchLocations();
       setLocations(locations);
@@ -136,7 +132,6 @@ export default function AppointmentsCreateContainer() {
   // Manejar cambios en los campos del formulario
   const handleUnifiedChange = (e: any) => {
     const fieldName = e.target?.id ?? e.target?.name;
-
     // Manejo de departamento
     if (fieldName === "department") {
       const dept = e.value;
@@ -371,7 +366,7 @@ export default function AppointmentsCreateContainer() {
 
   // Efectos
   useEffect(() => {
-    getUserDataFromToken();
+    loadUserData();
     loadDepartments();
   }, []);
 

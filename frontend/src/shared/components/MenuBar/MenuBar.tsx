@@ -56,7 +56,7 @@ export default function MenuBar() {
         </div>
 
         <div className="flex items-center gap-3 ml-4">
-          {userRole === "ciudadano" && (
+          {(userRole === "ciudadano" || userRole === "staff") && (
             <CustomButton
               className="text-white flex items-center gap-2 rounded-lg px-4 py-2 bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 ease-in-out shadow-md hover:shadow-blue-200/40"
               onClick={handleLogout}

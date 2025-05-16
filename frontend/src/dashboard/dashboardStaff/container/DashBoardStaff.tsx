@@ -3,16 +3,69 @@ import { useRouter } from "next/navigation";
 import Card from "@/shared/components/Card/Card";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useAuthStore } from "@/store/useAuth";
+import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 
 const DashboardStaff = () => {
   const router = useRouter();
-  const { user } = useAuthStore();
+  const [userData, setUserData] = useState<UserData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    const loadUserData = async () => {
+      try {
+        setLoading(true);
+        const data = getUserDataFromToken();
+        if (!data) {
+          throw new Error("No user data found in token");
+        }
+        setUserData(data);
+      } catch (err: unknown) {
+        const errorMessage =
+          err instanceof Error ? err.message : "An unknown error occurred";
+        setError(errorMessage);
+        // También muestra el error en la consola
+        console.error("Error loading user data:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadUserData();
+  }, []);
 
   const handleCardClick = (route: string) => {
     router.push(route);
   };
-
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+        <ProgressSpinner
+          style={{ width: "50px", height: "50px" }}
+          strokeWidth="4"
+        />
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+        <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
+          <div className="text-red-500 text-5xl mb-4">
+            <i className="pi pi-exclamation-triangle"></i>
+          </div>
+          <h2 className="text-2xl font-semibold text-gray-800 mb-2">
+            Something went wrong
+          </h2>
+          <p className="text-gray-600 mb-6">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-3 sm:p-6 overflow-hidden">
       <motion.div
@@ -35,7 +88,7 @@ const DashboardStaff = () => {
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-800">
-                  Welcome back, {user?.name || "User"}!
+                  Welcome back, {userData?.name || "User"}!
                 </h2>
               </div>
             </div>
