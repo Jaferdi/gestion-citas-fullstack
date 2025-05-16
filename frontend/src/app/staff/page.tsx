@@ -1,13 +1,13 @@
-import React from 'react';
-import SidebarMenu from '@/shared/components/SideBar/SideBar';
-import MenuBar from '@/shared/components/MenuBar/MenuBar';
-import Footer from '@/shared/components/Footer/Footer';
-import StaffContainer from '@/staff/container/StaffContainer';
-import RoleGuard from '@/shared/components/Auth/RoleGuard';
+import React from "react";
+import SidebarMenu from "@/shared/components/SideBar/SideBar";
+import MenuBar from "@/shared/components/MenuBar/MenuBar";
+import Footer from "@/shared/components/Footer/Footer";
+import StaffContainer from "@/staff/container/admin/StaffContainer";
+import RoleGuard from "@/shared/components/Auth/RoleGuard";
 
 const StaffPage = () => {
   return (
-   <RoleGuard allowedRoles="admin">
+    <RoleGuard allowedRoles="admin">
       <div className="flex flex-col min-h-screen">
         <div className="flex flex-1">
           <SidebarMenu />
