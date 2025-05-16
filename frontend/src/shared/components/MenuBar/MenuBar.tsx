@@ -18,14 +18,14 @@ export default function MenuBar() {
   const handleHomeClick = () => {
     switch (userRole) {
       case "admin":
-        router.push("/");
+        router.push("/dashboard/admin");
         break;
       case "staff":
-        router.push("/staff/dashboard");
+        router.push("/dashboard/staff");
         break;
       case "user":
       default:
-        router.push("/dashboard");
+        router.push("/dashboard/users");
         break;
     }
   };
