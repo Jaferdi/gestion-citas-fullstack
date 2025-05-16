@@ -15,7 +15,6 @@ export const useGetAppointmentsByUserId = () => {
         setError("No authentication token found");
         return;
       }
-     
 
       const payload = token.split(".")[1];
       const decodedData = JSON.parse(atob(payload));
@@ -45,7 +44,6 @@ export const useGetAppointmentsByUserId = () => {
           },
         }
       );
-      console.log("Response data:", response.data);
       setAppointments(response.data);
     } catch (err: any) {
       console.error("Error fetching appointments:", err);
