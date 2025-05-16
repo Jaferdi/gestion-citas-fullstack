@@ -22,7 +22,7 @@ export class UnifiedAuthGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest<Request>();
     const token = this.extractTokenFromHeader(request);
-    console.log('Token recibido:', token); // Log del token recibido
+    console.log('Token recibido:', token); 
 
     if (!token) {
       throw new UnauthorizedException('Token is missing');

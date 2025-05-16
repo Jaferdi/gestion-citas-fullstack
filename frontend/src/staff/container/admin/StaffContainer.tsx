@@ -134,7 +134,9 @@ export default function StaffContainer() {
     const roomIds =
       staff.rooms && Array.isArray(staff.rooms)
         ? staff.rooms.map((room) =>
-            typeof room === "object" && room !== null ? Number((room as Room).id) : Number(room)
+            typeof room === "object" && room !== null
+              ? Number((room as Room).id)
+              : Number(room)
           )
         : [];
 
@@ -167,9 +169,8 @@ export default function StaffContainer() {
   };
 
   const handleRoomChange = (e: DropdownChangeEvent) => {
-
-    const roomIds = Array.isArray(e.value) 
-      ? e.value.map(id => typeof id === 'string' ? Number(id) : id)
+    const roomIds = Array.isArray(e.value)
+      ? e.value.map((id) => (typeof id === "string" ? Number(id) : id))
       : [];
     setNewEntity((prev) => ({
       ...prev,
@@ -257,7 +258,7 @@ export default function StaffContainer() {
               />
 
               <div className="flex justify-end gap-4 mt-6">
-              <FormActions
+                <FormActions
                   isEditing={isEditing}
                   onSave={handleSave}
                   onUpdate={handleUpdate}
@@ -295,7 +296,13 @@ export default function StaffContainer() {
                   <h6 className="font-bold">Rooms:</h6>
                   <p>
                     {data.rooms && Array.isArray(data.rooms)
-                      ? data.rooms.map((room) => typeof room === 'object' && room !== null ? (room as Room).name : room).join(", ")
+                      ? data.rooms
+                          .map((room) =>
+                            typeof room === "object" && room !== null
+                              ? (room as Room).name
+                              : room
+                          )
+                          .join(", ")
                       : ""}
                   </p>
                 </div>

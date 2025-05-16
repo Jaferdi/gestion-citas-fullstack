@@ -73,6 +73,7 @@ export class AuthService {
     }
 
     const payload: JwtPayload = {
+      id: staff.id,
       name: staff.name,
       position: staff.position,
       email: staff.email,
@@ -105,6 +106,7 @@ export class AuthService {
       const decoded: any = jwt.verify(refreshToken, this.JWT_REFRESH_SECRET!);
 
       const payload: JwtPayload = {
+        id: decoded.id,
         name: decoded.name,
         position: decoded.position,
         email: decoded.email,

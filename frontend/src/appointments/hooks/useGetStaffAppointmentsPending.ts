@@ -3,16 +3,17 @@ import axiosInstance from "@/utils/axiosInstance";
 import { Appointment } from "@/domain/entities/Appointments";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 
-export const useGetAppointmentsByUserId = () => {
+export const useGetStaffAppointmentsPending = () => {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [staffId, setStaffId] = useState<number | null>(null);
-
+  console.log("useGetStaffAppointmentsPending", appointments, loading, error);
   useEffect(() => {
     try {
       setLoading(true);
       const userData = getUserDataFromToken();
+      console.log("userData", userData);
       if (!userData) {
         throw new Error("No user data found in token");
       }
@@ -28,6 +29,7 @@ export const useGetAppointmentsByUserId = () => {
     fetchAppointments();
   }, []);
 
+  console.log("staffId", staffId);
   const fetchAppointments = useCallback(async () => {
     if (!staffId) return;
 
@@ -35,13 +37,14 @@ export const useGetAppointmentsByUserId = () => {
       setLoading(true);
       setError(null);
       const response = await axiosInstance.get(
-        `api/v1/appointments/staff/${staffId}/pending`,
+        `/v1/appointments/staff/${staffId}/pending`,
         {
           headers: {
             "Content-Type": "application/json",
           },
         }
       );
+      console.log("response", response);
       setAppointments(response.data);
     } catch (err: any) {
       console.error("Error fetching appointments:", err);
