@@ -145,6 +145,29 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     return appointment;
   }
 
+  async getAllAppointmentsByStatusPending(
+    status: 'pending',
+  ): Promise<AppointmentEntity[]> {
+    const currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0);
+    return this.appointmentRepository.find({
+      where: {
+        status,
+        date: MoreThanOrEqual(currentDate),
+      },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+      ],
+      order: {
+        date: 'ASC',
+      },
+    });
+  }
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
     const currentDate = new Date();
 

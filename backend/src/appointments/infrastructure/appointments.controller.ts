@@ -276,4 +276,21 @@ export class AppointmentsController {
       status as 'pending' | 'in_progress' | 'completed' | 'declined',
     );
   }
+
+  //Get all appointments by status pending
+  @Get('/status/pending')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get all appointments by status pending' })
+  @ApiResponse({
+    status: 200,
+    description: 'List of all appointments with status pending',
+  })
+  @ApiResponse({ status: 404, description: 'No appointments found' })
+  getAllAppointmentsByStatusPending() {
+    return this.appointmentRepository.getAllAppointmentsByStatusPending(
+      'pending',
+    );
+  }
 }
