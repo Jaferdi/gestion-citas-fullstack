@@ -213,21 +213,27 @@ export class AppointmentsController {
     );
   }
 
-  //Get all appointments by status pending
-  @Get('/status/pending')
+  //Get staff pending appointments by ID
+  @Get('/staff/:id/pending')
   @Roles('admin', 'staff')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
-  @ApiOperation({ summary: 'Get all appointments by status pending' })
+  @ApiOperation({
+    summary: 'Get all pending appointments for a specific staff member',
+  })
   @ApiResponse({
     status: 200,
-    description: 'List of all appointments with status pending',
+    description:
+      'List of all pending appointments for the specified staff member',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff member',
+    type: Number,
   })
   @ApiResponse({ status: 404, description: 'No appointments found' })
-  getAllAppointmentsByStatusPending() {
-    return this.appointmentRepository.getAllAppointmentsByStatusPending(
-      'pending',
-    );
+  getAllAppointmentsByStatusPending(@Param('id') id: number) {
+    return this.appointmentRepository.getPendingAppointmentsByStaffId(id);
   }
 
   // Update appointment by Id

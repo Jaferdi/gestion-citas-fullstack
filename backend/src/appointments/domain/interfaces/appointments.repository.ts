@@ -40,7 +40,7 @@ export interface AppointmentRepository {
     status: 'pending' | 'in_progress' | 'completed' | 'declined',
   ): Promise<AppointmentEntity | null>;
 
-  getAllAppointmentsByStatusPending(
-    status: 'pending',
+  getPendingAppointmentsByStaffId(
+    staffId: number,
   ): Promise<AppointmentEntity[]>;
 }
