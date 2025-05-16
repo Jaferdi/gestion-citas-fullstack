@@ -21,7 +21,7 @@ import { useSearch } from "@/shared/hooks/UseSearch";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import GenericDataTable from "@/shared/components/DataTable/GenericDataTable";
-import StaffForm from "../components/StaffForm";
+import StaffForm from "@/staff/components/StaffForm";
 
 export default function StaffContainer() {
   const { fetchStaff, staffList, loading, total } = useGetStaff();

@@ -2,63 +2,89 @@
 import React, { useState } from "react";
 import { useGetStaffAppointmentsPending } from "@/appointments/hooks/useGetStaffAppointmentsPending";
 import ListAppointmentPending from "@/staff/components/ListAppointmentPending";
-import { Appointment } from "@/domain/entities/Appointments";
 import AppointmentDetail from "@/staff/components/AppointmentDetails";
-
-const AppointmentsPage: React.FC = () => {
+import { Appointment } from "@/domain/entities/Appointments";
+import Card from "@/shared/components/Card/Card";
+import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
+export default function StaffAppointmentsContainer() {
   const { appointments, loading, error, refreshAppointments } =
     useGetStaffAppointmentsPending();
   const [selectedAppointment, setSelectedAppointment] =
     useState<Appointment | null>(null);
-  console.log("AppointmentsPage", appointments, loading, error);
+  const { changeAppointmentStatus } = useChangeAppointmentStatus();
+
   const handleSelectAppointment = (appointment: Appointment) => {
     setSelectedAppointment(appointment);
   };
 
+  const handleStatusChange = async (status: Appointment["status"]) => {
+    if (!selectedAppointment || !status) return;
+
+    try {
+      await changeAppointmentStatus(Number(selectedAppointment.id), status);
+
+      switch (status) {
+        case "completed":
+          status = "completed";
+          break;
+        case "declined":
+          status = "declined";
+          break;
+        default:
+          status = "pending";
+          break;
+      }
+      refreshAppointments();
+      if (status !== "pending") {
+        setSelectedAppointment(null);
+      }
+    } catch (error) {
+      console.error("Error changing appointment status:", error);
+    }
+  };
+
   return (
-    <div className="grid">
-      <div className="">
+    <div className="flex h-screen bg-gray-50">
+      <div className="border-r border-gray-200">
         <ListAppointmentPending
           appointments={appointments}
           loading={loading}
-          selectedAppointmentId={selectedAppointment?.id ?? null}
           onSelectAppointment={handleSelectAppointment}
-          onRefresh={refreshAppointments}
         />
       </div>
-      <div className="col-12 md:col-8 lg:col-9 p-3">
+      <div className="flex-1 p-6">
         {selectedAppointment ? (
           <AppointmentDetail
             appointment={selectedAppointment}
-            onStatusChange={(status) => {
-              // Aquí iría la lógica para cambiar el estado de la cita
-              console.log(
-                `Changing appointment ${selectedAppointment.id} status to ${status}`
-              );
-              // Después de cambiar el estado, actualizar las citas
-              refreshAppointments();
-            }}
+            onStatusChange={handleStatusChange}
           />
         ) : (
-          <div className="flex align-items-center justify-content-center h-full">
-            <div className="text-center">
-              <i className="pi pi-calendar text-4xl mb-3 text-primary"></i>
-              <h2>Selecciona una cita</h2>
-              <p className="text-600">
-                Haz clic en una cita pendiente para ver sus detalles
+          <Card
+            title="Gestión de Citas"
+            subTitle="Selecciona una cita de la lista para ver sus detalles"
+            className="text-center"
+          >
+            <div className="py-6">
+              <i className="pi pi-calendar text-5xl text-blue-500 mb-4 block"></i>
+              <p className="text-gray-600">
+                Haz clic en una cita pendiente de la lista para ver sus detalles
+                y gestionarla
               </p>
             </div>
-          </div>
+          </Card>
         )}
+
         {error && (
-          <div className="p-message p-message-error">
-            <i className="pi pi-times-circle p-message-icon"></i>
-            <span className="p-message-text">{error}</span>
+          <div className="mt-4">
+            <Card className="bg-red-50 border-l-4 border-red-500">
+              <div className="flex items-center text-red-700">
+                <i className="pi pi-times-circle mr-2 text-lg"></i>
+                <span>Error: {error}</span>
+              </div>
+            </Card>
           </div>
         )}
       </div>
     </div>
   );
-};
-
-export default AppointmentsPage;
+}

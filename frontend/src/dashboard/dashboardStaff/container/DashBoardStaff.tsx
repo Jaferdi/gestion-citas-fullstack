@@ -4,6 +4,8 @@ import Card from "@/shared/components/Card/Card";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
+import { ProgressSpinner } from "primereact/progressspinner";
+import { UserData } from "@/domain/entities/UserData";
 
 const DashboardStaff = () => {
   const router = useRouter();
@@ -143,7 +145,7 @@ const DashboardStaff = () => {
                   <i className="pi pi-arrow-right ml-2 transition-transform duration-300 group-hover:translate-x-1"></i>
                 </div>
               }
-              onClick={() => handleCardClick("/users/appointments/consult")}
+              onClick={() => handleCardClick("/staff/appointments")}
               className="group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
               style={{
                 backgroundImage:

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
-import { MoreThanOrEqual, Repository, EntityManager } from 'typeorm';
+import { MoreThanOrEqual, Repository, EntityManager, IsNull } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
@@ -150,8 +150,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   ): Promise<AppointmentEntity[]> {
     const currentDate = new Date();
     currentDate.setHours(0, 0, 0, 0);
-
-    return this.appointmentRepository.find({
+    const staffAppointments = await this.appointmentRepository.find({
       where: {
         status: 'pending',
         date: MoreThanOrEqual(currentDate),
@@ -164,11 +163,37 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         'user',
         'procedure',
         'room',
+        'room.office',
+        'room.office.location',
       ],
       order: {
         date: 'ASC',
       },
     });
+    const remoteAppointments = await this.appointmentRepository.find({
+      where: {
+        status: 'pending',
+        date: MoreThanOrEqual(currentDate),
+        isCita: false,
+        staff: IsNull(),
+      },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+        'room.office',
+        'room.office.location',
+      ],
+      order: {
+        date: 'ASC',
+      },
+    });
+    return [...staffAppointments, ...remoteAppointments].sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+    );
   }
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
     const currentDate = new Date();

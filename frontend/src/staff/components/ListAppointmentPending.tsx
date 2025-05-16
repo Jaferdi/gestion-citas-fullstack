@@ -28,16 +28,20 @@ const ListAppointmentPending: React.FC<ListAppointmentPendingProps> = ({
       >
         <div className="flex flex-col">
           <div className="p-3">
-            {/* Pending tag as badge in the corner */}
             <div className="flex justify-between items-center mb-2">
               <Tag
                 value="Pending"
                 severity="warning"
                 className="bg-orange-500 text-white rounded-full px-3 py-1 font-medium text-xs"
               />
+              <Tag
+                value={appointment.isCita === true ? "In person" : "Remote"}
+                severity={appointment.isCita === true ? "info" : "success"}
+                className={`${
+                  appointment.isCita === true ? "bg-green-500" : "bg-blue-500"
+                } text-white rounded-full px-3 py-1 font-medium text-xs ml-2`}
+              />
             </div>
-
-            {/* Date and time */}
             <div className="flex items-center mb-1">
               <i className="pi pi-calendar text-gray-500 mr-2 text-sm"></i>
               <span className="text-xs font-medium">
@@ -47,8 +51,6 @@ const ListAppointmentPending: React.FC<ListAppointmentPendingProps> = ({
                 })}
               </span>
             </div>
-
-            {/* Code */}
             {appointment.code && (
               <div className="text-xs text-gray-600">
                 Code: <span className="font-medium">{appointment.code}</span>
@@ -63,8 +65,8 @@ const ListAppointmentPending: React.FC<ListAppointmentPendingProps> = ({
   return (
     <div className="pending-appointments-panel w-64">
       <div className="p-2 bg-primary text-white font-medium flex items-center">
-        <i className="pi pi-calendar-plus mr-2 text-sm" />
-        <span className="text-sm">Pending Appointments</span>
+        <i className="pi pi-calendar-plus mr-2 text-sm text-orange-500" />
+        <span className="text-sm text-orange-500  ">Pending Appointments</span>
       </div>
       <div className="p-1 overflow-y-auto bg-gray-50 max-h-[calc(100vh-3rem)]">
         {loading ? (
