@@ -1,9 +1,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { useGetStaff } from "../hooks/UseGetStaff";
-import { useDeleteStaff } from "../hooks/UseDeleteStaff";
-import { useAddStaff } from "../hooks/UseAddStaff";
-import { useUpdateStaff } from "../hooks/UseUpdateStaff";
+import { useGetStaff } from "@/staff/hooks/UseGetStaff";
+import { useDeleteStaff } from "@/staff/hooks/UseDeleteStaff";
+import { useAddStaff } from "@/staff/hooks/UseAddStaff";
+import { useUpdateStaff } from "@/staff/hooks/UseUpdateStaff";
 import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
 import { useGetAllRooms } from "@/room/hooks/useGetRooms";
 import CustomButton from "@/shared/components/Button/Button";
