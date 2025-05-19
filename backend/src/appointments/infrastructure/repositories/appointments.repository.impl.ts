@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
-import { MoreThanOrEqual, Repository, EntityManager, IsNull } from 'typeorm';
+import {
+  MoreThanOrEqual,
+  Repository,
+  EntityManager,
+  IsNull,
+  Between,
+} from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateAppointmentDto } from 'src/appointments/infrastructure/dto/create-appointment.dto';
 import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update-appointment.dto';
@@ -285,5 +291,61 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         availableSlots: slots,
       };
     });
+  }
+
+  async getStaffAvailabilityByIdAndDate(
+    staffId: number,
+    date: Date,
+  ): Promise<StaffWithAvailability | null> {
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const staff = await this.entityManager.findOne(StaffEntity, {
+      where: { id: staffId },
+    });
+
+    if (!staff) {
+      return null;
+    }
+    const appointments = await this.appointmentRepository.find({
+      where: {
+        date: Between(startOfDay, endOfDay),
+        staff: { id: staffId },
+      },
+      relations: ['staff'],
+    });
+
+    const slots: { time: string; available: boolean }[] = [];
+
+    for (let hour = 8; hour <= 15; hour++) {
+      for (let minute = 0; minute < 60; minute += 30) {
+        if (hour === 15 && minute > 0) continue;
+
+        const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+        const slotStartTime = new Date(date);
+        slotStartTime.setHours(hour, minute, 0, 0);
+
+        const slotEndTime = new Date(slotStartTime);
+        slotEndTime.setMinutes(slotEndTime.getMinutes() + 30);
+
+        const hasConflict = appointments.some((appointment) => {
+          const appTime = new Date(appointment.date);
+          return appTime >= slotStartTime && appTime < slotEndTime;
+        });
+
+        slots.push({
+          time: timeStr,
+          available: !hasConflict,
+        });
+      }
+    }
+
+    return {
+      ...staff,
+      availableSlots: slots,
+    };
   }
 }

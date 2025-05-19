@@ -235,6 +235,44 @@ export class AppointmentsController {
   getAllAppointmentsByStatusPending(@Param('id') id: number) {
     return this.appointmentRepository.getPendingAppointmentsByStaffId(id);
   }
+  //Get staff availability by ID and date
+  @Get('/staff/:id/availability')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({
+    summary: 'Get staff availability by ID and date',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Staff availability retrieved successfully',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff member',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'date',
+    description: 'Date for which to check availability',
+    type: String,
+  })
+  @ApiResponse({ status: 404, description: 'No availability found' })
+  async getStaffAvailabilityByIdAndDate(
+    @Param('id') id: number,
+    @Query('date') dateStr: string,
+  ) {
+    const date = new Date(dateStr);
+    const staffAvailability =
+      await this.appointmentRepository.getStaffAvailabilityByIdAndDate(
+        id,
+        date,
+      );
+    return {
+      success: true,
+      data: staffAvailability,
+    };
+  }
 
   // Update appointment by Id
   @Put('/update/:id')

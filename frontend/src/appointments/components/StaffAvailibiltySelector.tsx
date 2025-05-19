@@ -1,18 +1,7 @@
 import React, { useMemo } from "react";
 import { Card } from "primereact/card";
 import CustomButton from "@/shared/components/Button/Button";
-
-interface TimeSlot {
-  time: string;
-  available: boolean;
-}
-
-interface StaffMember {
-  id: number;
-  name: string;
-  position?: string;
-  availableSlots: TimeSlot[];
-}
+import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
 
 interface CombinedAvailabilityGridProps {
   staffList: StaffMember[];
@@ -53,9 +42,7 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
 
   if (!staffList || staffList.length === 0) {
     return (
-      <div className="p-4 bg-yellow-50 rounded-lg">
-        No hay personal disponible
-      </div>
+      <div className="p-4 bg-yellow-50 rounded-lg">No staff available</div>
     );
   }
 
@@ -89,8 +76,8 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
                       !slot.available
                         ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
                         : selectedTime === slot.time
-                        ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
-                        : "bg-green-500 text-white hover:bg-green-600"
+                          ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
+                          : "bg-green-500 text-white hover:bg-green-600"
                     }
                   `}
                 >

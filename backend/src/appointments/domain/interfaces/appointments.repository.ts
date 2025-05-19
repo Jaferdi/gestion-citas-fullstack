@@ -43,4 +43,8 @@ export interface AppointmentRepository {
   getPendingAppointmentsByStaffId(
     staffId: number,
   ): Promise<AppointmentEntity[]>;
+  getStaffAvailabilityByIdAndDate(
+    staffId: number,
+    date: Date,
+  ): Promise<StaffWithAvailability | null>;
 }
