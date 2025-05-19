@@ -35,7 +35,7 @@ const StaffForm: React.FC<StaffFormProps> = ({
   handleSubDepartmentChange,
   handleRoomChange,
   setNewEntity,
-  errors = {}, 
+  errors = {},
 }) => {
   const formatTime = (date: Date) => {
     if (date instanceof Date && !isNaN(date.getTime())) {
@@ -46,8 +46,7 @@ const StaffForm: React.FC<StaffFormProps> = ({
     }
     return "";
   };
-
-  const workDays = Array.isArray(newEntity.workDays) ? newEntity.workDays : [];
+  const [showPassword, setShowPassword] = React.useState(false);
   return (
     <div className="space-y-4">
       <div>
@@ -58,9 +57,12 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.name}
           onChange={handleChange}
         />
-         {errors.name && errors.name.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
-        ))}
+        {errors.name &&
+          errors.name.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">
+              {error}
+            </small>
+          ))}
       </div>
 
       <div>
@@ -71,8 +73,11 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.position}
           onChange={handleChange}
         />
-          {errors.position && errors.position.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        {errors.position &&
+          errors.position.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">
+              {error}
+            </small>
           ))}
       </div>
 
@@ -84,22 +89,28 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.email}
           onChange={handleChange}
         />
-          {errors.email && errors.email.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        {errors.email &&
+          errors.email.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">
+              {error}
+            </small>
           ))}
       </div>
 
       <div>
         <InputText
           id="password"
-          type="password"
+          type={showPassword ? "text" : "password"}
           placeholder="Password"
           className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           value={newEntity.password}
           onChange={handleChange}
         />
-          {errors.password && errors.password.map((error, index) => (
-            <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+        {errors.password &&
+          errors.password.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">
+              {error}
+            </small>
           ))}
       </div>
 
@@ -111,9 +122,12 @@ const StaffForm: React.FC<StaffFormProps> = ({
           value={newEntity.phoneNumber}
           onChange={handleChange}
         />
-        {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
-        ))}
+        {errors.phoneNumber &&
+          errors.phoneNumber.map((error, index) => (
+            <small key={index} className="text-red-500 block mt-1">
+              {error}
+            </small>
+          ))}
       </div>
 
       <div>
@@ -162,7 +176,6 @@ const StaffForm: React.FC<StaffFormProps> = ({
         timeOnly
         className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
       />
-          
 
       <div>
         <label
@@ -215,14 +228,21 @@ const StaffForm: React.FC<StaffFormProps> = ({
                 type="checkbox"
                 id={day}
                 value={day}
-                checked={newEntity.workDays.includes(day)}
+                checked={
+                  Array.isArray(newEntity.workDays) &&
+                  newEntity.workDays.includes(day)
+                }
                 onChange={(e) => {
                   const { checked, value } = e.target;
                   setNewEntity((prev) => ({
                     ...prev,
-                    workDays: checked
-                      ? [...prev.workDays, value]
-                      : prev.workDays.filter((d) => d !== value),
+                    workDays: Array.isArray(prev.workDays)
+                      ? checked
+                        ? [...prev.workDays, value]
+                        : prev.workDays.filter((d) => d !== value)
+                      : checked
+                        ? [value]
+                        : [],
                   }));
                 }}
                 className="mr-2"
