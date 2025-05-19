@@ -7,13 +7,44 @@ interface CombinedAvailabilityGridProps {
   staffList: StaffMember[];
   selectedTime: string | null;
   onSelectTime: (time: string, staffId: number) => void;
+  selectedDate?: Date;
 }
 
 const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
   staffList,
   selectedTime,
   onSelectTime,
+  selectedDate,
 }) => {
+  // Check if the selected date is today
+  const isToday = useMemo(() => {
+    if (!selectedDate) return false;
+    const today = new Date();
+    return (
+      selectedDate.getDate() === today.getDate() &&
+      selectedDate.getMonth() === today.getMonth() &&
+      selectedDate.getFullYear() === today.getFullYear()
+    );
+  }, [selectedDate]);
+
+  const currentTime = useMemo(() => {
+    const now = new Date();
+    return {
+      hours: now.getHours(),
+      minutes: now.getMinutes(),
+    };
+  }, []);
+
+  const isPastTime = (timeString: string) => {
+    if (!isToday) return false;
+
+    const [hours, minutes] = timeString.split(":").map(Number);
+    return (
+      hours < currentTime.hours ||
+      (hours === currentTime.hours && minutes < currentTime.minutes)
+    );
+  };
+
   const combinedSlots = useMemo(() => {
     if (!staffList || staffList.length === 0) return [];
     const firstStaff = staffList[0];
@@ -25,14 +56,17 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
         return slot && slot.available;
       });
 
+      const isPast = isPastTime(time);
+
       return {
         time,
-        available: availableStaff.length > 0,
+        available: availableStaff.length > 0 && !isPast,
+        isPast,
         availableStaffIds: availableStaff.map((s) => s.id),
         availableStaffNames: availableStaff.map((s) => s.name),
       };
     });
-  }, [staffList]);
+  }, [staffList, isPastTime]);
 
   const handleSelectTime = (time: string, availableStaffIds: number[]) => {
     if (availableStaffIds.length > 0) {
@@ -53,6 +87,15 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
         <p className="text-sm text-gray-700">
           Select a green time slot to schedule your appointment
         </p>
+        {isToday && (
+          <p className="text-xs text-gray-500 italic">
+            Times before the current time ({currentTime.hours}:
+            {currentTime.minutes < 10
+              ? "0" + currentTime.minutes
+              : currentTime.minutes}
+            ) are disabled
+          </p>
+        )}
       </div>
 
       <div className="p-4">
@@ -69,15 +112,17 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
                     slot.available &&
                     handleSelectTime(slot.time, slot.availableStaffIds)
                   }
-                  disabled={!slot.available}
+                  disabled={!slot.available || slot.isPast}
                   className={`
                     w-full p-3 rounded-lg font-medium transition-all
                     ${
-                      !slot.available
-                        ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
-                        : selectedTime === slot.time
-                          ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
-                          : "bg-green-500 text-white hover:bg-green-600"
+                      slot.isPast
+                        ? "bg-gray-200 text-gray-500 cursor-not-allowed"
+                        : !slot.available
+                          ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
+                          : selectedTime === slot.time
+                            ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
+                            : "bg-green-500 text-white hover:bg-green-600"
                     }
                   `}
                 >

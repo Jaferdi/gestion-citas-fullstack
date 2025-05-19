@@ -563,6 +563,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               staffList={staffAvailability}
               selectedTime={selectedTimeSlot}
               onSelectTime={onSelectTime}
+              selectedDate={newEntity?.date}
             />
           </div>
         )}

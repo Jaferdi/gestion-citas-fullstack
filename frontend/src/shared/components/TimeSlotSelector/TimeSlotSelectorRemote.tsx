@@ -1,4 +1,5 @@
 import React from "react";
+import CustomButton from "@/shared/components/Button/Button";
 
 interface TimeSlotSelectorProps {
   selectedDate: Date | null;
@@ -88,7 +89,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
       </p>
       <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2">
         {timeSlots.map((time) => (
-          <button
+          <CustomButton
             key={time}
             type="button"
             onClick={() => handleTimeSelect(time)}
@@ -99,16 +100,9 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
             `}
           >
             {time}
-          </button>
+          </CustomButton>
         ))}
       </div>
-
-      {selectedDate && isSameDay(new Date(), selectedDate) && (
-        <p className="text-xs text-gray-500 mt-2 italic">
-          <i className="pi pi-info-circle mr-1"></i>
-          Time slots earlier than current time are disabled
-        </p>
-      )}
     </div>
   );
 };
