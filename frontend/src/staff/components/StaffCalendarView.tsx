@@ -9,7 +9,6 @@ interface StaffCalendarViewProps {
   selectedDate: Date;
   onSelectDate: (date: Date) => void;
   onSelectTime?: (time: string) => void;
-  initialTimeSlot?: string;
 }
 
 const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
@@ -17,14 +16,8 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   selectedDate,
   onSelectDate,
   onSelectTime,
-  initialTimeSlot,
 }) => {
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(
-    initialTimeSlot || null
-  );
-
   const handleTimeSelect = (time: string) => {
-    setSelectedTimeSlot(time);
     if (onSelectTime) {
       onSelectTime(time);
     }
@@ -33,9 +26,9 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   const sortedSlots = [...staffData.availableSlots].sort((a, b) => {
     return a.time.localeCompare(b.time);
   });
-  console.log("Sorted slots:", sortedSlots);
+
   return (
-    <Card className="staff-calendar-view p-0 rounded-2xl shadow-md">
+    <Card className="p-0 rounded-2xl shadow-md">
       <div className="space-y-4 bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
         <h3 className="text-xl font-bold mb-2">
           Schedule for {staffData.name}
@@ -46,7 +39,6 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
       </div>
 
       <div className="p-4 space-y-4">
-        {/* Date selector */}
         <div className="mb-4">
           <label className="block mb-2 font-medium">Select Date</label>
           <Calendar
@@ -60,10 +52,9 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
           />
         </div>
 
-        {/* Availability slots */}
         <div className="mt-6">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="font-medium">
+            <h4 className="font-medium text-red-600">
               Available slots on {selectedDate.toLocaleDateString()}
             </h4>
           </div>
@@ -79,9 +70,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
                     ${
                       !slot.available
                         ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
-                        : selectedTimeSlot === slot.time
-                          ? "bg-green-700 text-white ring-2 ring-offset-2 ring-green-700"
-                          : "bg-green-500 text-white hover:bg-green-600"
+                        : "bg-green-500 text-white hover:bg-green-600"
                     }
                   `}
                 >

@@ -68,7 +68,7 @@ const ListAppointmentPending: React.FC<ListAppointmentPendingProps> = ({
         <i className="pi pi-calendar-plus mr-2 text-sm text-orange-500" />
         <span className="text-sm text-orange-500  ">Pending Appointments</span>
       </div>
-      <div className="p-1 overflow-y-auto bg-gray-50 max-h-[calc(100vh-3rem)]">
+      <div className="p-1 overflow-y-auto bg-gray-50 h-full">
         {loading ? (
           <div className="p-2 text-center">
             <ProgressSpinner className="w-6 h-6" />

@@ -29,17 +29,15 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
   };
 
   const actionButtons = (
-    <div className="flex gap-4 justify-between items-center p-2">
+    <div className="flex flex-col sm:flex-row gap-3 justify-center sm:justify-between items-center p-2 w-full">
       <CustomButton
         label="Complete"
-        icon="pi pi-check"
-        className="p-button-success rounded-lg bg-green-600 hover:bg-green-700 text-white border-none shadow-md transition-all duration-200 py-3 text-lg h-12"
+        className="p-button-success rounded-lg bg-green-600 hover:bg-green-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
         onClick={() => onStatusChange("completed")}
       />
       <CustomButton
         label="Cancel"
-        icon="pi pi-times"
-        className="p-button-danger rounded-lg bg-red-600 hover:bg-red-700 text-white border-none shadow-md transition-all duration-200 py-3 text-lg h-12"
+        className="p-button-danger rounded-lg bg-red-600 hover:bg-red-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
         onClick={() => onStatusChange("declined")}
       />
     </div>
@@ -52,28 +50,30 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
           : "Appointment"
       }
       subTitle={`Code: ${appointment.code ?? "N/A"} - ${formatDateTime(appointment.date)}`}
-      className="w-full max-w-full mx-auto px-6"
+      className="w-full max-w-full mx-auto px-2 sm:px-4 overflow-hidden"
       footer={actionButtons}
     >
-      <div className="space-y-8">
-        {" "}
+      <div className="space-y-4 sm:space-y-6 overflow-x-hidden">
         <div className="field">
-          <h3 className="text-lg font-medium mb-3 text-blue-600">
+          <h3 className="text-sm sm:text-base font-medium mb-2 text-blue-600">
             Description
           </h3>
           <InputTextarea
             value={appointment.description || "No description"}
-            className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
-            rows={3}
+            className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+            rows={2}
           />
         </div>
         <div>
-          <h3 className="text-lg font-medium mb-3 text-blue-600">
+          <h3 className="text-sm sm:text-base font-medium mb-2 text-blue-600">
             User Information
           </h3>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="field">
-              <label htmlFor="user-name" className="block font-medium mb-2">
+              <label
+                htmlFor="user-name"
+                className="block font-medium mb-1 text-sm"
+              >
                 Name
               </label>
               <InputText
@@ -84,11 +84,14 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : ""
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
             <div className="field">
-              <label htmlFor="user-email" className="block font-medium mb-2">
+              <label
+                htmlFor="user-email"
+                className="block font-medium mb-1 text-sm"
+              >
                 Email
               </label>
               <InputText
@@ -99,16 +102,21 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : ""
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm overflow-ellipsis"
               />
             </div>
           </div>
         </div>
         <div>
-          <h3 className="text-lg font-medium mb-3 text-blue-600">Location</h3>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <h3 className="text-sm sm:text-base font-medium mb-2 text-blue-600">
+            Location
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
             <div className="field">
-              <label htmlFor="department" className="block font-medium mb-2">
+              <label
+                htmlFor="department"
+                className="block font-medium mb-1 text-sm"
+              >
                 Department
               </label>
               <InputText
@@ -119,11 +127,14 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : ""
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
             <div className="field">
-              <label htmlFor="subdepartment" className="block font-medium mb-2">
+              <label
+                htmlFor="subdepartment"
+                className="block font-medium mb-1 text-sm"
+              >
                 Subdepartment
               </label>
               <InputText
@@ -134,11 +145,14 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : ""
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
             <div className="field">
-              <label htmlFor="location" className="block font-medium mb-2">
+              <label
+                htmlFor="location"
+                className="block font-medium mb-1 text-sm"
+              >
                 Location
               </label>
               <InputText
@@ -154,14 +168,17 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : "No location specified"
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="field">
-              <label htmlFor="office" className="block font-medium mb-2">
+              <label
+                htmlFor="office"
+                className="block font-medium mb-1 text-sm"
+              >
                 Office
               </label>
               <InputText
@@ -174,11 +191,11 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : "No office"
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
             <div className="field">
-              <label htmlFor="room" className="block font-medium mb-2">
+              <label htmlFor="room" className="block font-medium mb-1 text-sm">
                 Room
               </label>
               <InputText
@@ -190,7 +207,7 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
                     : "No room"
                 }
                 disabled
-                className="w-full p-4 bg-gray-200 border border-gray-200 rounded-xl text-gray-700"
+                className="w-full p-2 sm:p-3 bg-gray-200 border border-gray-200 rounded-xl text-gray-700 text-sm"
               />
             </div>
           </div>
