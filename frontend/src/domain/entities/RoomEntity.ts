@@ -4,4 +4,5 @@ export interface Room {
   name: string;
   address: string;
   office: number | Office;
+  location?: number | Office;
 }

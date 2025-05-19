@@ -43,9 +43,9 @@ const LoginFormContainer = () => {
 
         const role = getUserRole();
         const routes: Record<string, string> = {
-          admin: "/",
-          staff: "/staff/dashboard",
-          ciudadano: "/dashboard",
+          admin: "/dashboard/admin",
+          staff: "/dashboard/staff",
+          ciudadano: "/dashboard/users",
         };
         router.push(role && routes[role] ? routes[role] : "/login");
       } else {

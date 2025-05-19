@@ -182,6 +182,97 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentById(id);
   }
+  //Change appointment status
+  @Patch('/status/:id')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Change appointment status' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the appointment',
+    type: Number,
+  })
+  @ApiParam({
+    name: 'status',
+    description: 'Status of the appointment',
+    enum: ['pending', 'in_progress', 'completed', 'declined'],
+    type: String,
+  })
+  @ApiResponse({ status: 200, description: 'Appointment status changed' })
+  @ApiResponse({ status: 404, description: 'Appointment not found' })
+  @ApiResponse({ status: 400, description: 'Invalid input' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  async changeAppointmentStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body('status') status: string,
+  ) {
+    return this.appointmentRepository.changeStatusById(
+      id,
+      status as 'pending' | 'in_progress' | 'completed' | 'declined',
+    );
+  }
+
+  //Get staff pending appointments by ID
+  @Get('/staff/:id/pending')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({
+    summary: 'Get all pending appointments for a specific staff member',
+  })
+  @ApiResponse({
+    status: 200,
+    description:
+      'List of all pending appointments for the specified staff member',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff member',
+    type: Number,
+  })
+  @ApiResponse({ status: 404, description: 'No appointments found' })
+  getAllAppointmentsByStatusPending(@Param('id') id: number) {
+    return this.appointmentRepository.getPendingAppointmentsByStaffId(id);
+  }
+  //Get staff availability by ID and date
+  @Get('/staff/:id/availability')
+  @Roles('admin', 'staff', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({
+    summary: 'Get staff availability by ID and date',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Staff availability retrieved successfully',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff member',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'date',
+    description: 'Date for which to check availability',
+    type: String,
+  })
+  @ApiResponse({ status: 404, description: 'No availability found' })
+  async getStaffAvailabilityByIdAndDate(
+    @Param('id') id: number,
+    @Query('date') dateStr: string,
+  ) {
+    const date = new Date(dateStr);
+    const staffAvailability =
+      await this.appointmentRepository.getStaffAvailabilityByIdAndDate(
+        id,
+        date,
+      );
+    return {
+      success: true,
+      data: staffAvailability,
+    };
+  }
 
   // Update appointment by Id
   @Put('/update/:id')
@@ -244,36 +335,5 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentByCode(@Param('code') code: string) {
     return this.getAppointmentByCodeCase.execute(code);
-  }
-
-  //Change appointment status
-  @Patch('/status/:id')
-  @Roles('admin', 'staff', 'ciudadano')
-  @ApiBearerAuth()
-  @UseGuards(UnifiedAuthGuard)
-  @ApiOperation({ summary: 'Change appointment status' })
-  @ApiParam({
-    name: 'id',
-    description: 'ID of the appointment',
-    type: Number,
-  })
-  @ApiParam({
-    name: 'status',
-    description: 'Status of the appointment',
-    enum: ['pending', 'in_progress', 'completed', 'declined'],
-    type: String,
-  })
-  @ApiResponse({ status: 200, description: 'Appointment status changed' })
-  @ApiResponse({ status: 404, description: 'Appointment not found' })
-  @ApiResponse({ status: 400, description: 'Invalid input' })
-  @ApiResponse({ status: 500, description: 'Internal server error' })
-  async changeAppointmentStatus(
-    @Param('id', ParseIntPipe) id: number,
-    @Body('status') status: string,
-  ) {
-    return this.appointmentRepository.changeStatusById(
-      id,
-      status as 'pending' | 'in_progress' | 'completed' | 'declined',
-    );
   }
 }
