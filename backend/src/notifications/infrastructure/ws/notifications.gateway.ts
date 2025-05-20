@@ -8,7 +8,10 @@ import {
 import { Server, Socket } from 'socket.io';
 import { Logger } from '@nestjs/common';
 import * as jwt from 'jsonwebtoken';
-
+interface JwtPayloadCustom extends jwt.JwtPayload {
+  userId: number;
+  staffId?: number;
+}
 @WebSocketGateway({
   cors: {
     origin: process.env.APP_CORS ?? '*',
@@ -25,8 +28,16 @@ export class NotificationsGateway
 
   handleConnection(client: Socket) {
     const token = client.handshake.auth?.token;
+
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      this.logger.error('JWT_SECRET is not defined');
+      client.disconnect();
+      return;
+    }
+
     try {
-      const payload = jwt.verify(token, process.env.JWT_SECRET);
+      const payload = jwt.verify(token, secret) as JwtPayloadCustom;
       const { userId, staffId } = payload;
 
       client.join(`user-${userId}`);
