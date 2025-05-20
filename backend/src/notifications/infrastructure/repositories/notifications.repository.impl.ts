@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import { NotificationRepository } from 'src/notifications/domain/interfaces/notifications.repository';
 import { NotificationsGateway } from '../ws/notifications.gateway';
 import { AppointmentEntity } from '../../../appointments/infrastructure/entities/appointment.entity';
-import { NotificationStorageService } from 'src/notifications/application/notification-storage.service';
 
 @Injectable()
 export class NotificationRepositoryImpl implements NotificationRepository {
@@ -57,6 +56,10 @@ export class NotificationRepositoryImpl implements NotificationRepository {
     appointment: AppointmentEntity,
   ): Promise<void> {
     if (appointment.staff) {
+      const patientName = appointment.user?.firstname || 'Unknown user';
+      const procedureTitle =
+        appointment.procedure?.title || 'Unspecified procedure';
+
       this.notificationsGateway.sendToStaff(
         appointment.staff.id,
         'appointment:declined',
@@ -64,7 +67,10 @@ export class NotificationRepositoryImpl implements NotificationRepository {
           id: appointment.id,
           code: appointment.code,
           date: appointment.date,
-          reason: 'Declined by user',
+          patientName,
+          procedureTitle,
+          title: 'Appointment declined',
+          message: `Appointment with ${patientName} for ${procedureTitle} has been declined`,
         },
       );
     }

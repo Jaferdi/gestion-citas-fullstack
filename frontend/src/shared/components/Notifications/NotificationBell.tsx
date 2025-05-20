@@ -86,7 +86,6 @@ const NotificationBell = () => {
       };
 
       setNotifications((prev) => {
-        // Verificación de duplicados local (mantener esta también)
         const isDuplicate = prev.some(
           (n) =>
             n.title === newNotification.title &&
@@ -105,7 +104,6 @@ const NotificationBell = () => {
       setUnreadCount((prev) => prev + 1);
     };
 
-    // Modificar handlePendingNotifications para registrar IDs procesados
     const handlePendingNotifications = (pendingNotifications: any) => {
       if (
         !Array.isArray(pendingNotifications) ||
@@ -138,7 +136,6 @@ const NotificationBell = () => {
             return true;
           })
           .map((notification) => {
-            // Resto del código sin cambios
             let type: "success" | "warning" | "info" = "info";
             if (notification.event?.includes("created")) type = "success";
             if (notification.event?.includes("declined")) type = "warning";
@@ -165,7 +162,6 @@ const NotificationBell = () => {
       }
     };
 
-    // Resto del código sin cambios
     socket.on("pending-notifications", handlePendingNotifications);
     socket.on("appointment:created", (data) =>
       handleNotification(data, "success")
