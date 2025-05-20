@@ -109,7 +109,6 @@ export default function AppointmentsCreateContainer() {
     try {
       const departments = await fetchDepartments();
       setDepartments(departments);
-      console.log("Departments:", departments);
     } catch (error) {
       console.error("Error loading departments:", error);
       setError("Error al cargar departamentos");
@@ -350,7 +349,8 @@ export default function AppointmentsCreateContainer() {
         }),
       };
 
-      console.log("Saving appointment:", cleanedEntity);
+
+      
       await addAppointment(cleanedEntity);
       setError(null);
 

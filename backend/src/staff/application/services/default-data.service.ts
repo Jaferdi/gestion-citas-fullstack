@@ -11,7 +11,6 @@ export class DefaultDataService implements OnApplicationBootstrap {
       await this.createDefaultStaff.execute();
     } catch (error) {
       if (error instanceof HttpException) {
-        console.log('The staff admin already exist');
       } else {
         throw error;
       }

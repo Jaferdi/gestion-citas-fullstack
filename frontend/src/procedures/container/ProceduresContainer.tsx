@@ -145,7 +145,6 @@ export default function ProceduresContainer() {
 
     setFilteredSubDepartments(selectedDepartment?.subdepartments || []);
 
-    console.log("Selected department ID:", e.value);
   };
 
   const handleSubDepartmentChange = (e: DropdownChangeEvent) => {
@@ -153,7 +152,6 @@ export default function ProceduresContainer() {
       ...prev,
       subdepartment: e.value,
     }));
-    console.log("Selected subdepartment ID:", e.value);
   };
 
   const procedureColumns: ColumnConfig<Procedures>[] = [

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
 import validate from "validate.js";
-import {constraints} from "@/shared/validations/constraints"
+import { constraints } from "@/shared/validations/constraints";
 
 export const useEntityActions = <T extends { id: string }>(
   addFn: (entity: T) => Promise<any>,
@@ -14,30 +14,32 @@ export const useEntityActions = <T extends { id: string }>(
   const [newEntity, setNewEntity] = useState<T>(initialEntity);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
 
-
   const validateEntity = (entity: T): boolean => {
     const relevantConstraints: Record<string, any> = {};
-    Object.keys(entity).forEach(key => {
+    Object.keys(entity).forEach((key) => {
       if (constraints?.[key as keyof typeof constraints]) {
         relevantConstraints[key] = constraints[key as keyof typeof constraints];
       }
     });
-    
-    const validationErrors = Object.keys(relevantConstraints).length > 0 
-      ? validate(entity, relevantConstraints) 
-      : null;
+
+    const validationErrors =
+      Object.keys(relevantConstraints).length > 0
+        ? validate(entity, relevantConstraints)
+        : null;
     setErrors(validationErrors ?? {});
     return !validationErrors;
   };
-  
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     const updatedEntity = { ...newEntity, [id]: value };
     setNewEntity(updatedEntity);
     if (constraints?.[id as keyof typeof constraints]) {
-      const fieldErrors = validate({ [id]: value }, { [id]: constraints[id as keyof typeof constraints] });
-      setErrors(prev => {
+      const fieldErrors = validate(
+        { [id]: value },
+        { [id]: constraints[id as keyof typeof constraints] }
+      );
+      setErrors((prev) => {
         const newErrors = { ...prev };
         if (fieldErrors?.[id]) {
           newErrors[id] = fieldErrors[id];
@@ -50,10 +52,13 @@ export const useEntityActions = <T extends { id: string }>(
   };
 
   const handleSave = async () => {
-    console.log("Trying to save:", newEntity);
     if (!validateEntity(newEntity)) {
-      Swal.fire("Validation Error", "Please fix the form errors before saving", "error");
-      return; 
+      Swal.fire(
+        "Validation Error",
+        "Please fix the form errors before saving",
+        "error"
+      );
+      return;
     }
     try {
       await addFn(newEntity);
@@ -67,15 +72,16 @@ export const useEntityActions = <T extends { id: string }>(
   };
 
   const handleUpdate = async () => {
-    console.log("Trying to update:", newEntity);
     if (!validateEntity(newEntity)) {
       const errorDetails = Object.entries(errors)
-      .map(([field, messages]) => `• ${field}: ${messages?.join(', ')}`)
-      .join('<br>');
+        .map(([field, messages]) => `• ${field}: ${messages?.join(", ")}`)
+        .join("<br>");
       Swal.fire({
         title: "Validation Error",
-        html: errorDetails ? `Please fix the following errors:<br>${errorDetails}` : "Please fix the form errors before saving",
-        icon: "error"
+        html: errorDetails
+          ? `Please fix the following errors:<br>${errorDetails}`
+          : "Please fix the form errors before saving",
+        icon: "error",
       });
       return;
     }

@@ -26,7 +26,6 @@ const useLoginAuthStaff = () => {
       );
 
       const data = response.data;
-      console.log('Login response:', data);
 
       if (data?.accessToken) {
         setIsAuthenticated(true);

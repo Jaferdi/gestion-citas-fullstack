@@ -32,7 +32,6 @@ const LoginFormContainer = () => {
     try {
       const login = isStaffLogin ? loginUser : loginStaff;
       const response = await login(email, password);
-      console.log("Response:", response);
 
       if (response?.token?.accessToken) {
         setAccessToken(response.token.accessToken);
@@ -53,7 +52,6 @@ const LoginFormContainer = () => {
       }
     } catch (err: any) {
       setError("Invalid credentials. Please try again.");
-      console.log("Error:", err);
     }
   };
 

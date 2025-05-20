@@ -123,7 +123,6 @@ export default function AppointmentsContainer() {
     appointmentList,
     ["description", "code", "status"]
   );
-  console.log("Filtered Items:", filteredItems);
 
   const { confirmDelete } = useConfirmDelete(
     handleDelete,
@@ -190,7 +189,6 @@ export default function AppointmentsContainer() {
       }));
       const selectedDepartment = departmentsOptions.find((dep) => dep.id === value);
       setSubdepartmentOptions(selectedDepartment?.subdepartments || []);
-      console.log("Selected department ID:", value);
     }
   };
   

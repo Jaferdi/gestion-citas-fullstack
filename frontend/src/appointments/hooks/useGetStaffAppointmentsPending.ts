@@ -8,12 +8,10 @@ export const useGetStaffAppointmentsPending = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [staffId, setStaffId] = useState<number | null>(null);
-  console.log("useGetStaffAppointmentsPending", appointments, loading, error);
   useEffect(() => {
     try {
       setLoading(true);
       const userData = getUserDataFromToken();
-      console.log("userData", userData);
       if (!userData) {
         throw new Error("No user data found in token");
       }
@@ -29,7 +27,6 @@ export const useGetStaffAppointmentsPending = () => {
     fetchAppointments();
   }, []);
 
-  console.log("staffId", staffId);
   const fetchAppointments = useCallback(async () => {
     if (!staffId) return;
 
@@ -44,7 +41,6 @@ export const useGetStaffAppointmentsPending = () => {
           },
         }
       );
-      console.log("response", response);
       setAppointments(response.data);
     } catch (err: any) {
       console.error("Error fetching appointments:", err);
