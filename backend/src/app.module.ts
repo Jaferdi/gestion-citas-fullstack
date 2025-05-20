@@ -15,6 +15,7 @@ import { join } from 'path';
 import { LocationModule } from './location/location.module';
 import { OfficeModule } from './offices/office.module';
 import { RoomModule } from './room/room.module';
+import { NotificationsModule } from './notifications/notifications.module';
 dotenv.config();
 @Module({
   imports: [
@@ -29,6 +30,7 @@ dotenv.config();
     RoomModule,
     AuthModule,
     LocationModule,
+    NotificationsModule,
     MulterModule.register({
       dest: './uploads',
       limits: {
