@@ -20,7 +20,7 @@ export class NotificationsService {
     );
   }
 
-  notifyAppointmentCanceled(appointment: AppointmentEntity) {
-    return this.notificationRepo.notifyAppointmentCanceled(appointment);
+  notifyAppointmentDeclined(appointment: AppointmentEntity) {
+    return this.notificationRepo.notifyAppointmentDeclined(appointment);
   }
 }

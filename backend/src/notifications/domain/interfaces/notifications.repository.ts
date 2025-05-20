@@ -8,7 +8,7 @@ export abstract class NotificationRepository {
     appointment: AppointmentEntity,
     previousStatus: string,
   ): Promise<void>;
-  abstract notifyAppointmentCanceled(
+  abstract notifyAppointmentDeclined(
     appointment: AppointmentEntity,
   ): Promise<void>;
 }

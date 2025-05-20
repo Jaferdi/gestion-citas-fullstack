@@ -13,6 +13,7 @@ import {
   ParseIntPipe,
   HttpException,
   HttpStatus,
+  NotFoundException,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
@@ -32,6 +33,7 @@ import { GetAppointmentByCodeUseCase } from '../application/getAppointmentByCode
 import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
+import { NotificationsService } from 'src/notifications/application/notifications.service';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
@@ -42,6 +44,7 @@ export class AppointmentsController {
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
     private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
     private readonly getAvailableStaffUseCase: GetAvailableStaffUseCase,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   // Create a new appointment
@@ -53,8 +56,11 @@ export class AppointmentsController {
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Appointment already exists' })
-  create(@Body() createAppointmentDto: CreateAppointmentDto) {
-    return this.createAppointmentCase.execute(createAppointmentDto);
+  async create(@Body() createAppointmentDto: CreateAppointmentDto) {
+    const newAppointment =
+      await this.createAppointmentCase.execute(createAppointmentDto);
+    this.notificationsService.notifyAppointmentCreated(newAppointment);
+    return newAppointment;
   }
 
   // Get all appointments
@@ -207,10 +213,33 @@ export class AppointmentsController {
     @Param('id', ParseIntPipe) id: number,
     @Body('status') status: string,
   ) {
-    return this.appointmentRepository.changeStatusById(
-      id,
-      status as 'pending' | 'in_progress' | 'completed' | 'declined',
+    const appointment = await this.appointmentRepository.getAppointmentById(id);
+    if (!appointment) {
+      throw new NotFoundException('Appointment not found');
+    }
+    const previousStatus = appointment.status;
+
+    appointment.status = status as
+      | 'pending'
+      | 'in_progress'
+      | 'completed'
+      | 'declined';
+
+    await this.appointmentRepository.changeStatusById(
+      appointment.id,
+      appointment.status,
     );
+
+    if (appointment.status === 'declined') {
+      await this.notificationsService.notifyAppointmentDeclined(appointment);
+    } else {
+      await this.notificationsService.notifyAppointmentStatusChanged(
+        appointment,
+        previousStatus,
+      );
+    }
+
+    return appointment;
   }
 
   //Get staff pending appointments by ID

@@ -29,6 +29,8 @@ export interface AppointmentRepository {
     page: number;
     lastPage: number;
   }>;
+  getAppointmentStatusById(id: number): Promise<string | null>;
+
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
 
   getStaffWithAvailabilityByRoom(

@@ -63,18 +63,18 @@ export class NotificationRepositoryImpl implements NotificationRepository {
     );
   }
 
-  async notifyAppointmentCanceled(
+  async notifyAppointmentDeclined(
     appointment: AppointmentEntity,
   ): Promise<void> {
     if (appointment.staff) {
       this.notificationsGateway.sendToStaff(
         appointment.staff.id,
-        'appointment:canceled',
+        'appointment:declined',
         {
           id: appointment.id,
           code: appointment.code,
           date: appointment.date,
-          reason: 'Canceled by user',
+          reason: 'Declined by user',
         },
       );
     }
