@@ -105,16 +105,17 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
   );
 
   return (
-    <div className="w-full bg-white rounded-lg shadow-md p-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-medium text-gray-800 mb-1">
+    <div className="w-full bg-white rounded-lg shadow-lg p-6 border border-gray-100">
+      <div className="mb-6 border-b pb-4">
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">
           My Appointments
         </h2>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 flex items-center">
+          <i className="pi pi-calendar-plus mr-2 text-blue-500"></i>
           View and manage your scheduled appointments
         </p>
       </div>
-      <div className="flex flex-col md:flex-row items-center gap-3 mb-5">
+      <div className="flex flex-col md:flex-row items-center gap-4 mb-6 bg-gray-50 p-4 rounded-lg">
         <div className="flex-1">
           <SearchComponent onSearch={onSearch} />
         </div>
@@ -131,52 +132,58 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           icon="pi pi-refresh"
           text
           rounded
-          className="p-button-secondary"
+          className="p-button-secondary hover:bg-blue-50 transition-colors"
+          tooltip="Refresh appointments"
           onClick={onRefresh}
         />
       </div>
-
       {loading ? (
-        <div className="flex justify-center items-center py-10">
+        <div className="flex justify-center items-center py-16 bg-gray-50 rounded-lg">
           <ProgressSpinner
-            style={{ width: "36px", height: "36px" }}
+            style={{ width: "40px", height: "40px" }}
             strokeWidth="4"
+            className="text-blue-500"
           />
+          <span className="ml-4 text-gray-500 font-medium">
+            Loading appointments...
+          </span>
         </div>
       ) : appointments.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-gray-400">
-          <i className="pi pi-calendar-times text-3xl mb-3 opacity-75"></i>
-          <h3 className="text-base font-medium mb-1 text-gray-600">
+        <div className="flex flex-col items-center justify-center py-16 text-gray-400 bg-gray-50 rounded-lg">
+          <i className="pi pi-calendar-times text-5xl mb-4 opacity-75 text-blue-300"></i>
+          <h3 className="text-lg font-medium mb-2 text-gray-600">
             No appointments found
           </h3>
-          <p className="text-sm mb-3">
-            You don't have any scheduled appointments.
-          </p>
+          <p className="text-sm mb-4 text-gray-500">
+            You don't have any scheduled appointments yet.
+          </p>{" "}
           <CustomButton
             label="Schedule New Appointment"
             icon="pi pi-plus"
-            outlined
-            className="hover:shadow-md transition-shadow"
+            severity="info"
+            className="hover:shadow-lg transition-all px-5 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg"
             onClick={() =>
               (window.location.href = "/users/appointments/create")
             }
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
           {paginatedAppointments.map((appointment) => (
             <Card
               key={appointment.id}
-              className="border border-gray-100 hover:shadow-md rounded-lg overflow-hidden mx-6"
+              className="border border-gray-100 hover:shadow-xl transition-all duration-300 rounded-xl overflow-hidden transform hover:-translate-y-1"
             >
               <div
-                className={`h-1.5 w-full ${
-                  appointment.isCita ? "bg-green-500" : "bg-blue-500"
+                className={`h-2.5 w-full ${
+                  appointment.isCita
+                    ? "bg-gradient-to-r from-green-400 to-green-600"
+                    : "bg-gradient-to-r from-blue-400 to-blue-600"
                 }`}
               ></div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-medium text-gray-800 truncate text-sm">
+              <div className="p-5">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="font-semibold text-gray-800 truncate text-base">
                     {typeof appointment.procedure === "object"
                       ? (appointment.procedure?.title ?? "Untitled Procedure")
                       : "Untitled Procedure"}
@@ -187,19 +194,19 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     className="text-xs px-2 py-1"
                   />
                 </div>
-                <p className="text-sm mb-2 flex items-center">
-                  <i className="pi pi-building text-blue-500 mr-1"></i>
+                <p className="text-sm mb-3 flex items-center text-gray-700">
+                  <i className="pi pi-building text-blue-500 mr-2"></i>
                   {appointment.department?.name || "No Department"}
                 </p>
-                <p className="text-sm text-gray-600 mb-3 line-clamp-2 min-h-[40px] flex items-start">
-                  <i className="pi pi-file-edit text-gray-400 mr-2 mt-0.5 text-orange-500"></i>
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2 min-h-[40px] flex items-start bg-gray-50 p-3 rounded-lg">
+                  <i className="pi pi-file-edit text-orange-500 mr-2 mt-0.5"></i>
                   <span>
                     {appointment.description || "No description provided"}
                   </span>
                 </p>
-                <div className="mb-3 flex items-center">
+                <div className="mb-4 flex items-center">
                   <div
-                    className={`flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                    className={`flex items-center px-3 py-1.5 rounded-full text-xs font-medium ${
                       appointment.status === "in_progress"
                         ? "bg-blue-100 text-blue-800"
                         : appointment.status === "completed"
@@ -229,11 +236,13 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center text-xs text-gray-500 mb-3 bg-gray-50 px-2 py-1.5 rounded">
-                  <i className="pi pi-calendar mr-2 text-gray-400"></i>
-                  <span>{formatDate(appointment.date)}</span>
+                <div className="flex items-center text-xs text-gray-500 mb-4 bg-gray-50 px-3 py-2 rounded-lg">
+                  <i className="pi pi-calendar mr-2 text-blue-500"></i>
+                  <span className="font-medium">
+                    {formatDate(appointment.date)}
+                  </span>
                 </div>
-                <div className="flex justify-between gap-2">
+                <div className="flex justify-between gap-3 mt-2">
                   <CustomButton
                     label="Details"
                     severity="secondary"
@@ -260,14 +269,17 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
             </Card>
           ))}
         </div>
-      )}
+      )}{" "}
       <Paginator
         first={first}
         rows={rows}
         totalRecords={appointments.length}
         onPageChange={onPageChange}
-        className="border-t border-gray-100 pt-3"
-      />
+        className="border-t border-gray-200 pt-5 mt-4 bg-gray-50 p-3 rounded-lg shadow-sm"
+        template={{
+          layout: "PrevPageLink PageLinks NextPageLink RowsPerPageDropdown",
+        }}
+      />{" "}
       <Dialog
         header={
           <div className="flex items-center">
@@ -281,11 +293,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           </div>
         }
         visible={detailsDialogVisible}
-        style={{ width: "500px" }}
+        style={{ width: "550px" }}
         onHide={() => setDetailsDialogVisible(false)}
         footer={dialogFooter}
-        className="appointment-dialog shadow-lg rounded-lg overflow-hidden"
-        headerClassName="bg-slate-50 border-b border-slate-200 p-4"
+        className="appointment-dialog shadow-xl rounded-lg overflow-hidden"
+        headerClassName="bg-gradient-to-r from-blue-50 to-slate-50 border-b border-slate-200 p-4"
         contentClassName="p-0"
       >
         {selectedAppointment && (
@@ -330,7 +342,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                               setNewDate(date);
                               const hours = date.getHours();
                               const minutes = date.getMinutes();
-                              const timeString = `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+                              const timeString = `${hours
+                                .toString()
+                                .padStart(2, "0")}:${minutes
+                                .toString()
+                                .padStart(2, "0")}`;
                               onSelectTime(timeString, 0);
                             }}
                           />
@@ -355,10 +371,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 </div>
               ) : (
                 <>
-                  <div className="bg-slate-50 p-4 rounded-lg transition-all duration-200 hover:shadow-sm">
+                  {" "}
+                  <div className="bg-slate-50 p-4 rounded-lg transition-all duration-200 hover:shadow-md border border-slate-100">
                     <div className="flex justify-between items-center">
                       <div className="flex items-center">
-                        <i className="pi pi-calendar text-blue-500 mr-2"></i>
+                        <i className="pi pi-calendar text-blue-500 mr-2 text-lg"></i>
                         <h3 className="text-sm font-semibold text-gray-700">
                           Date & Time
                         </h3>
@@ -383,10 +400,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         disabled
                       />
                     </div>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
+                  </div>{" "}
+                  <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200">
                     <div className="flex items-center mb-2">
-                      <i className="pi pi-tag text-green-500 mr-2"></i>
+                      <i className="pi pi-tag text-green-500 mr-2 text-lg"></i>
                       <h3 className="text-sm font-semibold text-gray-700">
                         Type
                       </h3>
@@ -402,10 +419,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         </span>
                       )}
                     </div>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
+                  </div>{" "}
+                  <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200">
                     <div className="flex items-center mb-2">
-                      <i className="pi pi-building text-purple-500 mr-2"></i>
+                      <i className="pi pi-building text-purple-500 mr-2 text-lg"></i>
                       <h3 className="text-sm font-semibold text-gray-700">
                         Department
                       </h3>
@@ -420,10 +437,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         disabled
                       />
                     </div>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
+                  </div>{" "}
+                  <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200">
                     <div className="flex items-center mb-2">
-                      <i className="pi pi-sitemap text-indigo-500 mr-2"></i>
+                      <i className="pi pi-sitemap text-indigo-500 mr-2 text-lg"></i>
                       <h3 className="text-sm font-semibold text-gray-700">
                         Subdepartment
                       </h3>
@@ -438,17 +455,18 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         disabled
                       />
                     </div>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
+                  </div>{" "}
+                  <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200">
                     <div className="flex items-center mb-2">
-                      <i className="pi pi-file-edit text-amber-500 mr-2"></i>
+                      <i className="pi pi-file-edit text-amber-500 mr-2 text-lg"></i>
                       <h3 className="text-sm font-semibold text-gray-700">
                         Description
                       </h3>
                     </div>
                     <div className="pl-6">
+                      {" "}
                       <InputTextarea
-                        className="p-inputtextarea w-full border border-gray-300 rounded bg-white resize-none cursor-default text-slate-700"
+                        className="p-inputtextarea w-full border border-gray-300 rounded-lg bg-white resize-none cursor-default text-slate-700 shadow-sm"
                         disabled
                         rows={3}
                         value={
@@ -457,17 +475,17 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         }
                       />
                     </div>
-                  </div>
+                  </div>{" "}
                   {selectedAppointment.staff && selectedAppointment.room && (
-                    <div className="bg-slate-50 p-4 rounded-lg">
+                    <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200">
                       <div className="flex items-center mb-2">
-                        <i className="pi pi-key text-orange-500 mr-2"></i>
+                        <i className="pi pi-user text-orange-500 mr-2 text-lg"></i>
                         <h3 className="text-sm font-semibold text-gray-700">
                           Staff
                         </h3>
                       </div>
                       <div className="pl-6">
-                        <div className="bg-white font-mono text-center p-2 rounded border border-gray-300 text-lg tracking-wider">
+                        <div className="bg-white font-mono text-center p-3 rounded-lg border border-gray-300 text-lg tracking-wider shadow-sm">
                           {typeof selectedAppointment.staff === "object" &&
                           selectedAppointment.staff !== null
                             ? (selectedAppointment.staff as Staff).name
@@ -483,21 +501,24 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                   {typeof selectedAppointment.room === "object" &&
                     selectedAppointment.room !== null &&
                     (selectedAppointment.room as Room).office && (
-                      <div className="bg-slate-50 p-4 rounded-lg mt-3">
+                      <div className="bg-slate-50 p-4 rounded-lg mt-3 hover:shadow-md border border-slate-100 transition-all duration-200">
                         <div className="flex items-center mb-2">
-                          <i className="pi pi-building text-blue-600 mr-2"></i>
+                          <i className="pi pi-map-marker text-blue-600 mr-2 text-lg"></i>
                           <h3 className="text-sm font-semibold text-gray-700">
                             Office Location
                           </h3>
                         </div>
                         <div className="pl-6">
-                          <div className="bg-white p-3 rounded border border-gray-300">
+                          {" "}
+                          <div className="bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
                             <div className="flex flex-col gap-2">
                               <div className="flex items-center">
-                                <span className="text-xs font-medium text-gray-500 w-24">
+                                {" "}
+                                <span className="text-xs font-medium text-gray-500 w-24 flex items-center">
+                                  <i className="pi pi-home text-blue-500 mr-1"></i>{" "}
                                   Office:
                                 </span>
-                                <span className="text-sm">
+                                <span className="text-sm font-medium">
                                   {(selectedAppointment.room as Room).name ||
                                     "N/A"}
                                 </span>

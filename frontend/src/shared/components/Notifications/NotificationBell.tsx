@@ -50,15 +50,6 @@ const NotificationBell = () => {
       data: any,
       type: "success" | "warning" | "info"
     ) => {
-      if (data.id && processedIds.has(data.id)) return;
-
-      if (data.createdAt && connectionTimeRef.current) {
-        const notifDate = new Date(data.createdAt);
-        if (notifDate < connectionTimeRef.current) return;
-      }
-
-      if (data.id) processedIds.add(data.id);
-
       const formattedNotification = {
         id: `rt-${Date.now()}`,
         title: data.title || "Notification",
@@ -110,9 +101,7 @@ const NotificationBell = () => {
           );
           setUnreadCount((prev) => prev + formattedNotifications.length);
         }
-      } catch (error) {
-        // Error silencioso
-      }
+      } catch (error) {}
     };
 
     if (socket.connected) handleConnect();

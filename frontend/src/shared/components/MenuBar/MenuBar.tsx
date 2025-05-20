@@ -37,7 +37,7 @@ export default function MenuBar() {
   };
 
   return (
-    <div className="bg-white shadow-md p-4">
+    <div className="bg-white shadow-md pr-1 pl-1 ">
       <div className="flex justify-between items-center">
         <div className="mr-6">
           <CustomButton
@@ -49,11 +49,7 @@ export default function MenuBar() {
           </CustomButton>
         </div>
         <div className="flex-grow flex justify-center items-center">
-          <img
-            src="/company.png"
-            alt="Company Logo"
-            className="h-30 w-full max-w-[200px] object-cover"
-          />
+          <img src="/company.png" alt="Company Logo" className="h-25 w-auto" />
         </div>
 
         <div className="flex items-center gap-3 ml-4">

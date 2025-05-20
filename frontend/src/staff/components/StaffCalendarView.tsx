@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card } from "primereact/card";
-import { Calendar } from "primereact/calendar";
+// Remove PrimeReact FullCalendar import and use the official one instead
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import interactionPlugin from "@fullcalendar/interaction";
+import timeGridPlugin from "@fullcalendar/timegrid";
 import CustomButton from "@/shared/components/Button/Button";
 import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
 
@@ -27,6 +31,10 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
     return a.time.localeCompare(b.time);
   });
 
+  const handleDateClick = (info: any) => {
+    const clickedDate = new Date(info.date);
+    onSelectDate(clickedDate);
+  };
   return (
     <Card className="p-0 rounded-2xl shadow-md">
       <div className="space-y-4 bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
@@ -41,15 +49,18 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
       <div className="p-4 space-y-4">
         <div className="mb-4">
           <label className="block mb-2 font-medium">Select Date</label>
-          <Calendar
-            value={selectedDate}
-            onChange={(e) => e.value && onSelectDate(e.value as Date)}
-            inline
-            className="w-full"
-            minDate={new Date()}
-            showWeek
-            dateFormat="dd/mm/yy"
-          />
+          <div className="calendar-wrapper w-full">
+            <FullCalendar
+              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+              initialDate={selectedDate}
+              editable={false}
+              selectable={true}
+              dateClick={handleDateClick}
+              fixedWeekCount={false}
+              contentHeight="auto"
+              dayMaxEventRows={true}
+            />
+          </div>
         </div>
 
         <div className="mt-6">
