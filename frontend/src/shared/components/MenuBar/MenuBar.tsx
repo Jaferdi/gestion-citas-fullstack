@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Avatar } from "primereact/avatar";
 import CustomButton from "../Button/Button";
 import { useAuthStore } from "@/store/useAuth";
+import NotificationBell from "@/shared/components/Notifications/NotificationBell";
 
 export default function MenuBar() {
   const router = useRouter();
@@ -36,8 +37,8 @@ export default function MenuBar() {
   };
 
   return (
-    <div className="bg-white text-black w-full h-[10vh]">
-      <div className="flex justify-between items-center p-4 border-b border-gray-600 h-full w-full">
+    <div className="bg-white shadow-md p-4">
+      <div className="flex justify-between items-center">
         <div className="mr-6">
           <CustomButton
             className="text-black hover:text-gray-300 flex items-center text-lg px-4"
@@ -57,13 +58,16 @@ export default function MenuBar() {
 
         <div className="flex items-center gap-3 ml-4">
           {(userRole === "ciudadano" || userRole === "staff") && (
-            <CustomButton
-              className="text-white flex items-center gap-2 rounded-lg px-4 py-2 bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 ease-in-out shadow-md hover:shadow-blue-200/40"
-              onClick={handleLogout}
-            >
-              <i className="pi pi-sign-out text-sm"></i>
-              <span className="font-medium">Logout</span>
-            </CustomButton>
+            <>
+              <NotificationBell />
+              <CustomButton
+                className="text-white flex items-center gap-2 rounded-lg px-4 py-2 bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 ease-in-out shadow-md hover:shadow-blue-200/40"
+                onClick={handleLogout}
+              >
+                <i className="pi pi-sign-out"></i>
+                Logout
+              </CustomButton>
+            </>
           )}
           <Avatar
             image="/logo.png"

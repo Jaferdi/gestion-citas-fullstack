@@ -59,8 +59,15 @@ export class AppointmentsController {
   async create(@Body() createAppointmentDto: CreateAppointmentDto) {
     const newAppointment =
       await this.createAppointmentCase.execute(createAppointmentDto);
-    this.notificationsService.notifyAppointmentCreated(newAppointment);
-    return newAppointment;
+    const appointmentWithRelations =
+      await this.appointmentRepository.getAppointmentById(newAppointment.id);
+    if (!appointmentWithRelations) {
+      throw new NotFoundException('Appointment not found');
+    }
+    this.notificationsService.notifyAppointmentCreated(
+      appointmentWithRelations,
+    );
+    return appointmentWithRelations;
   }
 
   // Get all appointments

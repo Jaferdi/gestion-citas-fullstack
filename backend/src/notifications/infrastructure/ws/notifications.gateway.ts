@@ -8,10 +8,12 @@ import {
 import { Server, Socket } from 'socket.io';
 import { Logger } from '@nestjs/common';
 import * as jwt from 'jsonwebtoken';
+
 interface JwtPayloadCustom extends jwt.JwtPayload {
-  userId: number;
+  id: number;
   staffId?: number;
 }
+
 @WebSocketGateway({
   cors: {
     origin: process.env.APP_CORS ?? '*',
@@ -25,29 +27,59 @@ export class NotificationsGateway
 
   @WebSocketServer()
   server: Server;
-
   handleConnection(client: Socket) {
-    const token = client.handshake.auth?.token;
-
+    const token =
+      client.handshake.query.accessToken || client.handshake.auth?.accessToken;
+    console.log('Token:', token);
     const secret = process.env.JWT_SECRET;
+    console.log('Secret:', secret);
+
     if (!secret) {
       this.logger.error('JWT_SECRET is not defined');
       client.disconnect();
       return;
     }
 
-    try {
-      const payload = jwt.verify(token, secret) as JwtPayloadCustom;
-      const { userId, staffId } = payload;
-
-      client.join(`user-${userId}`);
-      if (staffId) {
-        client.join(`staff-${staffId}`);
-        client.join('all-staff');
-      }
-    } catch (err) {
+    if (!token) {
+      this.logger.warn(`No token provided by client ${client.id}`);
       client.disconnect();
-      this.logger.warn(`Invalid token for client ${client.id}`);
+      return;
+    }
+
+    try {
+      this.logger.log(`Token received: ${token}`);
+      const payload = jwt.verify(token, secret) as JwtPayloadCustom;
+      this.logger.log(`Decoded payload: ${JSON.stringify(payload)}`);
+
+      const { id, role } = payload;
+
+      if (!id) {
+        this.logger.warn(`Invalid payload: id is missing`);
+        client.disconnect();
+        return;
+      }
+
+      if (!role) {
+        this.logger.warn(`Invalid payload: role is missing`);
+        client.disconnect();
+        return;
+      }
+
+      this.logger.log(
+        `Client ${client.id} connected with id=${id}, role=${role}`,
+      );
+
+      if (role === 'staff') {
+        client.join(`staff-${id}`);
+        client.join('all-staff');
+      } else if (role === 'ciudadano') {
+        client.join(`user-${id}`);
+      } else {
+        client.join(`${role}-${id}`);
+      }
+    } catch (err: any) {
+      this.logger.warn(`Invalid token for client ${client.id}: ${err.message}`);
+      client.disconnect();
     }
   }
 
@@ -61,17 +93,14 @@ export class NotificationsGateway
     return { event: 'joined', room };
   }
 
-  // Send notification to specific staff member
   sendToStaff(staffId: number, event: string, data: any) {
     this.server.to(`staff-${staffId}`).emit(event, data);
   }
 
-  // Send notification to all staff members
   sendToAllStaff(event: string, data: any) {
     this.server.to('all-staff').emit(event, data);
   }
 
-  // Send notification to specific user
   sendToUser(userId: number, event: string, data: any) {
     this.server.to(`user-${userId}`).emit(event, data);
   }

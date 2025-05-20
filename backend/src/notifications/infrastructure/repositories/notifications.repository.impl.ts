@@ -12,25 +12,22 @@ export class NotificationRepositoryImpl implements NotificationRepository {
     appointment: AppointmentEntity,
   ): Promise<void> {
     if (appointment.staff) {
+      const procedureTitle =
+        appointment.procedure?.title || 'Unspecified procedure';
+
       this.notificationsGateway.sendToStaff(
         appointment.staff.id,
         'appointment:created',
         {
           id: appointment.id,
           code: appointment.code,
-          date: appointment.date,
-          patientName: appointment.user.firstname,
-          procedureTitle: appointment.procedure.title,
+          procedureTitle: procedureTitle,
           status: appointment.status,
+          title: 'New appointment assigned',
+          message: `An appointment has been assigned with code ${appointment.code} and procedure ${procedureTitle}.`,
         },
       );
     }
-
-    this.notificationsGateway.sendToAllStaff('appointment:created:global', {
-      id: appointment.id,
-      department: appointment.department.name,
-      date: appointment.date,
-    });
   }
 
   async notifyAppointmentStatusChanged(

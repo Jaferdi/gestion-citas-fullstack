@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { UserData } from "@/domain/entities/UserData";
+import { io } from "socket.io-client";
 
 const DashboardStaff = () => {
   const router = useRouter();
