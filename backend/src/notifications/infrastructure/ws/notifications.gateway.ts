@@ -8,6 +8,7 @@ import {
 import { Server, Socket } from 'socket.io';
 import { Logger } from '@nestjs/common';
 import * as jwt from 'jsonwebtoken';
+import { NotificationStorageService } from 'src/notifications/application/notification-storage.service';
 
 interface JwtPayloadCustom extends jwt.JwtPayload {
   id: number;
@@ -27,6 +28,9 @@ export class NotificationsGateway
 
   @WebSocketServer()
   server: Server;
+  constructor(
+    private readonly notificationStorageService: NotificationStorageService,
+  ) {}
   handleConnection(client: Socket) {
     const token =
       client.handshake.query.accessToken || client.handshake.auth?.accessToken;
@@ -72,8 +76,10 @@ export class NotificationsGateway
       if (role === 'staff') {
         client.join(`staff-${id}`);
         client.join('all-staff');
+        this.deliverPendingNotifications(id);
       } else if (role === 'ciudadano') {
         client.join(`user-${id}`);
+        this.deliverPendingNotifications(id);
       } else {
         client.join(`${role}-${id}`);
       }
@@ -93,15 +99,61 @@ export class NotificationsGateway
     return { event: 'joined', room };
   }
 
-  sendToStaff(staffId: number, event: string, data: any) {
-    this.server.to(`staff-${staffId}`).emit(event, data);
+  private async deliverPendingNotifications(
+    recipientId: number,
+  ): Promise<void> {
+    try {
+      const storedNotifications =
+        await this.notificationStorageService.getAllUnreadNotifications(
+          recipientId,
+        );
+
+      if (storedNotifications.length > 0) {
+        for (const notification of storedNotifications) {
+          this.server
+            .to(`staff-${recipientId}`)
+            .emit(notification.event, notification.data);
+        }
+      }
+    } catch (error) {
+      this.logger.error(
+        `Error delivering pending notifications: ${error.message}`,
+      );
+    }
   }
 
-  sendToAllStaff(event: string, data: any) {
-    this.server.to('all-staff').emit(event, data);
+  sendToStaff(staffId: number, event: string, data: any) {
+    const roomName = `staff-${staffId}`;
+    const room = this.server.sockets.adapter.rooms.get(roomName);
+
+    this.server.to(roomName).emit(event, data);
+
+    if (!room || room.size === 0) {
+      this.notificationStorageService.storeNotification(staffId, event, data);
+    }
   }
 
   sendToUser(userId: number, event: string, data: any) {
-    this.server.to(`user-${userId}`).emit(event, data);
+    const roomName = `user-${userId}`;
+    const room = this.server.sockets.adapter.rooms.get(roomName);
+
+    this.server.to(roomName).emit(event, data);
+
+    if (!room || room.size === 0) {
+      this.logger.log(
+        `User ${userId} not connected, storing notification for later delivery`,
+      );
+      this.notificationStorageService.storeNotification(userId, event, data);
+    }
+  }
+
+  @SubscribeMessage('mark-notification-read')
+  handleMarkAsRead(client: Socket, notificationId: number) {
+    return this.notificationStorageService.markAsRead(notificationId);
+  }
+
+  @SubscribeMessage('mark-all-notifications-read')
+  handleMarkAllAsRead(client: Socket, userId: number) {
+    return this.notificationStorageService.markAllAsRead(userId);
   }
 }

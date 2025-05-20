@@ -60,8 +60,8 @@ const NotificationBell = () => {
     ) => {
       const newNotification: Notification = {
         id: Date.now().toString(),
-        title: data.title || "Notificación",
-        message: data.message || "Sin detalles disponibles",
+        title: data.title || "Notification",
+        message: data.message || "No details available",
         date: new Date(),
         read: false,
         type,
@@ -121,43 +121,45 @@ const NotificationBell = () => {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <CustomButton
-        type="button"
-        className="p-2 rounded-full hover:bg-gray-100 relative"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Notificaciones"
-      >
-        <i
-          className={`pi pi-bell text-xl ${
-            unreadCount > 0 ? "text-blue-600" : ""
-          }`}
-        />
+      <div className="relative">
+        <CustomButton
+          type="button"
+          className="p-2 rounded-full hover:bg-gray-100 overflow-hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Notifications"
+        >
+          <i
+            className={`pi pi-bell text-xl ${
+              unreadCount > 0 ? "text-blue-600" : ""
+            }`}
+          />
+        </CustomButton>
         {unreadCount > 0 && (
           <Badge
             value={unreadCount}
             severity="danger"
-            className="absolute -top-1 -right-1"
+            className="absolute -top-1 -right-1 z-10"
           />
         )}
-      </CustomButton>
+      </div>
 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg z-50 border border-gray-200 overflow-hidden">
           <div className="p-3 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
-            <span className="font-semibold">Notificaciones</span>
+            <span className="font-semibold">Notifications</span>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
                 className="text-xs text-blue-600 hover:text-blue-800"
               >
-                Marcar todo como leído
+                Mark all as read
               </button>
             )}
           </div>
           <div className="max-h-96 overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="p-4 text-center text-gray-500">
-                No hay notificaciones
+                No notifications
               </div>
             ) : (
               notifications.map((notification) => (
