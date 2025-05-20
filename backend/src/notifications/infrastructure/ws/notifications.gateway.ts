@@ -131,7 +131,6 @@ export class NotificationsGateway
     }
   }
 
-  // Read status handlers
   @SubscribeMessage('mark-notification-read')
   async handleMarkAsRead(_client: Socket, notificationId: number) {
     try {

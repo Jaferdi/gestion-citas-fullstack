@@ -12,13 +12,7 @@ interface Notification {
   date: Date;
   read: boolean;
   type: "success" | "warning" | "info";
-  data?: {
-    id?: number;
-    code?: string;
-    patientName?: string;
-    procedureTitle?: string;
-    status?: string;
-  };
+  data?: any;
 }
 
 const NotificationBell = () => {
@@ -28,12 +22,14 @@ const NotificationBell = () => {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const connectionTimeRef = useRef<Date | null>(null);
+  const processedIds = useRef(new Set()).current;
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (e: MouseEvent) => {
       if (
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        !dropdownRef.current.contains(e.target as Node)
       ) {
         setIsOpen(false);
       }
@@ -42,69 +38,42 @@ const NotificationBell = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const processedNotificationIds = new Set();
-
   useEffect(() => {
     if (!socket) return;
 
-    if (socket.connected) {
-      socket.emit("get-pending-notifications");
-    }
-
     const handleConnect = () => {
+      connectionTimeRef.current = new Date();
       socket.emit("get-pending-notifications");
     };
 
-    socket.on("connect", handleConnect);
-
-    const handleNotification = (
+    const handleRealtimeNotification = (
       data: any,
       type: "success" | "warning" | "info"
     ) => {
-      if (data.id && processedNotificationIds.has(data.id)) {
-        console.log(
-          `Notificación #${data.id} ya procesada anteriormente, ignorando`
-        );
-        return;
+      if (data.id && processedIds.has(data.id)) return;
+
+      if (data.createdAt && connectionTimeRef.current) {
+        const notifDate = new Date(data.createdAt);
+        if (notifDate < connectionTimeRef.current) return;
       }
 
-      // Registrar el ID para evitar duplicados futuros
-      if (data.id) {
-        processedNotificationIds.add(data.id);
-      }
+      if (data.id) processedIds.add(data.id);
 
-      // Resto del código sin cambios
-      const id = `rt-${Date.now()}`;
-      const newNotification = {
-        id,
+      const formattedNotification = {
+        id: `rt-${Date.now()}`,
         title: data.title || "Notification",
         message: data.message || "No details available",
-        date: data.createdAt ? new Date(data.createdAt) : new Date(),
+        date: new Date(data.createdAt || Date.now()),
         read: false,
         type,
         data,
       };
 
-      setNotifications((prev) => {
-        const isDuplicate = prev.some(
-          (n) =>
-            n.title === newNotification.title &&
-            n.message === newNotification.message &&
-            Date.now() - new Date(n.date).getTime() < 5000
-        );
-
-        if (isDuplicate) {
-          console.log("Ignorando notificación duplicada (contenido similar)");
-          return prev;
-        }
-
-        return [newNotification, ...prev].slice(0, 10);
-      });
-
+      setNotifications((prev) => [formattedNotification, ...prev].slice(0, 10));
       setUnreadCount((prev) => prev + 1);
     };
 
-    const handlePendingNotifications = (pendingNotifications: any) => {
+    const handlePendingNotifications = (pendingNotifications: any[]) => {
       if (
         !Array.isArray(pendingNotifications) ||
         pendingNotifications.length === 0
@@ -113,35 +82,19 @@ const NotificationBell = () => {
 
       try {
         const formattedNotifications = pendingNotifications
-          .filter((notification) => {
-            // Si la notificación no tiene datos válidos, filtrarla
-            if (!notification || !notification.data) return false;
-
-            // Si esta notificación ya fue procesada antes, filtrarla
-            if (
-              notification.id &&
-              processedNotificationIds.has(notification.id)
-            ) {
-              console.log(
-                `Notificación pendiente #${notification.id} ya procesada, ignorando`
-              );
-              return false;
-            }
-
-            // Registrar esta notificación como procesada
-            if (notification.id) {
-              processedNotificationIds.add(notification.id);
-            }
-
-            return true;
-          })
+          .filter((notification) => notification && notification.data)
+          .filter(
+            (notification) =>
+              !(notification.id && processedIds.has(notification.id))
+          )
           .map((notification) => {
+            if (notification.id) processedIds.add(notification.id);
             let type: "success" | "warning" | "info" = "info";
             if (notification.event?.includes("created")) type = "success";
             if (notification.event?.includes("declined")) type = "warning";
 
             return {
-              id: `db-${notification.id}`,
+              id: `db-${notification.id}-${Date.now()}`,
               title: notification.data.title || "Notification",
               message: notification.data.message || "No details available",
               date: new Date(notification.createdAt || Date.now()),
@@ -158,19 +111,22 @@ const NotificationBell = () => {
           setUnreadCount((prev) => prev + formattedNotifications.length);
         }
       } catch (error) {
-        console.error("Error procesando notificaciones pendientes:", error);
+        // Error silencioso
       }
     };
 
+    if (socket.connected) handleConnect();
+
+    socket.on("connect", handleConnect);
     socket.on("pending-notifications", handlePendingNotifications);
     socket.on("appointment:created", (data) =>
-      handleNotification(data, "success")
+      handleRealtimeNotification(data, "success")
     );
     socket.on("appointment:status-changed", (data) =>
-      handleNotification(data, "info")
+      handleRealtimeNotification(data, "info")
     );
     socket.on("appointment:declined", (data) =>
-      handleNotification(data, "warning")
+      handleRealtimeNotification(data, "warning")
     );
 
     return () => {
@@ -180,48 +136,35 @@ const NotificationBell = () => {
       socket.off("appointment:status-changed");
       socket.off("appointment:declined");
     };
-  }, [socket]);
+  }, [socket, processedIds]);
 
   const markAsRead = (id: string) => {
     setNotifications((prev) =>
-      prev.map((notif) => (notif.id === id ? { ...notif, read: true } : notif))
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
     setUnreadCount((prev) => Math.max(0, prev - 1));
+    if (socket) socket.emit("mark-notification-read", id);
   };
 
   const markAllAsRead = () => {
-    setNotifications((prev) => prev.map((notif) => ({ ...notif, read: true })));
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
     setUnreadCount(0);
-
-    if (socket) {
-      socket.emit("mark-all-notifications-read");
-    }
+    if (socket) socket.emit("mark-all-notifications-read");
   };
 
-  // Manejar clic en notificación
   const handleNotificationClick = (notification: Notification) => {
     markAsRead(notification.id);
-
-    const id = notification.data?.id;
-    if (id) {
-      router.push(`/staff/appointments/consult?id=${id}`);
-    }
-
+    router.push(`/staff/appointments`);
     setIsOpen(false);
   };
 
-  // Renderizar icono según tipo
   const renderNotificationIcon = (type: string) => {
-    switch (type) {
-      case "success":
-        return <i className="pi pi-check-circle text-green-500" />;
-      case "warning":
-        return <i className="pi pi-exclamation-triangle text-yellow-500" />;
-      case "info":
-        return <i className="pi pi-info-circle text-blue-500" />;
-      default:
-        return null;
-    }
+    const icons = {
+      success: "pi pi-check-circle text-green-500",
+      warning: "pi pi-exclamation-triangle text-yellow-500",
+      info: "pi pi-info-circle text-blue-500",
+    };
+    return <i className={icons[type as keyof typeof icons] || icons.info} />;
   };
 
   return (
@@ -234,9 +177,7 @@ const NotificationBell = () => {
           aria-label="Notifications"
         >
           <i
-            className={`pi pi-bell text-xl ${
-              unreadCount > 0 ? "text-blue-600" : ""
-            }`}
+            className={`pi pi-bell text-xl ${unreadCount > 0 ? "text-blue-600" : ""}`}
           />
         </CustomButton>
         {unreadCount > 0 && (
