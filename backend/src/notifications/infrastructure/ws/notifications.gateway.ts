@@ -79,12 +79,6 @@ export class NotificationsGateway
     }
   }
 
-  @SubscribeMessage('join-room')
-  handleJoinRoom(client: Socket, room: string) {
-    client.join(room);
-    return { event: 'joined', room };
-  }
-
   @SubscribeMessage('get-pending-notifications')
   async handleGetPendingNotifications(client: Socket): Promise<void> {
     const payload = this.authenticate(client);
