@@ -1,8 +1,8 @@
-// notifications/infrastructure/notification.repository.impl.ts
 import { Injectable } from '@nestjs/common';
 import { NotificationRepository } from 'src/notifications/domain/interfaces/notifications.repository';
 import { NotificationsGateway } from '../ws/notifications.gateway';
 import { AppointmentEntity } from '../../../appointments/infrastructure/entities/appointment.entity';
+import { NotificationStorageService } from 'src/notifications/application/notification-storage.service';
 
 @Injectable()
 export class NotificationRepositoryImpl implements NotificationRepository {
@@ -12,20 +12,24 @@ export class NotificationRepositoryImpl implements NotificationRepository {
     appointment: AppointmentEntity,
   ): Promise<void> {
     if (appointment.staff) {
+      const patientName = appointment.user?.firstname || 'Unknown user';
       const procedureTitle =
         appointment.procedure?.title || 'Unspecified procedure';
+
+      const notificationData = {
+        id: appointment.id,
+        code: appointment.code,
+        patientName,
+        procedureTitle,
+        status: appointment.status,
+        title: 'New appointment assigned',
+        message: `An appointment with ${patientName} for ${procedureTitle} has been assigned`,
+      };
 
       this.notificationsGateway.sendToStaff(
         appointment.staff.id,
         'appointment:created',
-        {
-          id: appointment.id,
-          code: appointment.code,
-          procedureTitle: procedureTitle,
-          status: appointment.status,
-          title: 'New appointment assigned',
-          message: `An appointment has been assigned with code ${appointment.code} and procedure ${procedureTitle}.`,
-        },
+        notificationData,
       );
     }
   }
@@ -47,17 +51,6 @@ export class NotificationRepositoryImpl implements NotificationRepository {
         },
       );
     }
-
-    this.notificationsGateway.sendToUser(
-      appointment.user.id,
-      'appointment:status-changed',
-      {
-        id: appointment.id,
-        code: appointment.code,
-        status: appointment.status,
-        date: appointment.date,
-      },
-    );
   }
 
   async notifyAppointmentDeclined(

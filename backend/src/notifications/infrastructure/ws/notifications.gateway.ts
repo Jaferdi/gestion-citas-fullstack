@@ -31,47 +31,25 @@ export class NotificationsGateway
   constructor(
     private readonly notificationStorageService: NotificationStorageService,
   ) {}
+
   handleConnection(client: Socket) {
     const token =
       client.handshake.query.accessToken || client.handshake.auth?.accessToken;
-    console.log('Token:', token);
     const secret = process.env.JWT_SECRET;
-    console.log('Secret:', secret);
 
-    if (!secret) {
-      this.logger.error('JWT_SECRET is not defined');
-      client.disconnect();
-      return;
-    }
-
-    if (!token) {
-      this.logger.warn(`No token provided by client ${client.id}`);
+    if (!secret || !token) {
       client.disconnect();
       return;
     }
 
     try {
-      this.logger.log(`Token received: ${token}`);
       const payload = jwt.verify(token, secret) as JwtPayloadCustom;
-      this.logger.log(`Decoded payload: ${JSON.stringify(payload)}`);
-
       const { id, role } = payload;
 
-      if (!id) {
-        this.logger.warn(`Invalid payload: id is missing`);
+      if (!id || !role) {
         client.disconnect();
         return;
       }
-
-      if (!role) {
-        this.logger.warn(`Invalid payload: role is missing`);
-        client.disconnect();
-        return;
-      }
-
-      this.logger.log(
-        `Client ${client.id} connected with id=${id}, role=${role}`,
-      );
 
       if (role === 'staff') {
         client.join(`staff-${id}`);
@@ -83,20 +61,48 @@ export class NotificationsGateway
       } else {
         client.join(`${role}-${id}`);
       }
-    } catch (err: any) {
-      this.logger.warn(`Invalid token for client ${client.id}: ${err.message}`);
+    } catch (err) {
       client.disconnect();
     }
   }
 
   handleDisconnect(client: Socket) {
-    this.logger.log(`Client disconnected: ${client.id}`);
+    // No log needed
   }
 
   @SubscribeMessage('join-room')
   handleJoinRoom(client: Socket, room: string) {
     client.join(room);
     return { event: 'joined', room };
+  }
+
+  @SubscribeMessage('get-pending-notifications')
+  async handleGetPendingNotifications(client: Socket): Promise<void> {
+    try {
+      const token =
+        client.handshake.auth?.accessToken ||
+        client.handshake.query.accessToken;
+      const secret = process.env.JWT_SECRET;
+
+      if (!secret || !token) {
+        return;
+      }
+
+      try {
+        const payload = jwt.verify(token as string, secret) as JwtPayloadCustom;
+        const userId = payload.id;
+
+        if (!userId) {
+          return;
+        }
+
+        await this.deliverPendingNotifications(userId);
+      } catch (jwtError) {
+        client.emit('error', { message: 'Authentication failed' });
+      }
+    } catch (error) {
+      client.emit('error', { message: 'Failed to get notifications' });
+    }
   }
 
   private async deliverPendingNotifications(
@@ -108,6 +114,10 @@ export class NotificationsGateway
           recipientId,
         );
 
+      this.server
+        .to(`staff-${recipientId}`)
+        .emit('pending-notifications', storedNotifications);
+
       if (storedNotifications.length > 0) {
         for (const notification of storedNotifications) {
           this.server
@@ -116,44 +126,61 @@ export class NotificationsGateway
         }
       }
     } catch (error) {
-      this.logger.error(
-        `Error delivering pending notifications: ${error.message}`,
-      );
+      // Cannot send error directly to client
     }
   }
 
-  sendToStaff(staffId: number, event: string, data: any) {
-    const roomName = `staff-${staffId}`;
-    const room = this.server.sockets.adapter.rooms.get(roomName);
+  async sendToStaff(staffId: number, event: string, data: any) {
+    try {
+      const roomName = `staff-${staffId}`;
+      const room = this.server.sockets.adapter.rooms.get(roomName);
 
-    this.server.to(roomName).emit(event, data);
+      this.server.to(roomName).emit(event, data);
 
-    if (!room || room.size === 0) {
-      this.notificationStorageService.storeNotification(staffId, event, data);
-    }
-  }
-
-  sendToUser(userId: number, event: string, data: any) {
-    const roomName = `user-${userId}`;
-    const room = this.server.sockets.adapter.rooms.get(roomName);
-
-    this.server.to(roomName).emit(event, data);
-
-    if (!room || room.size === 0) {
-      this.logger.log(
-        `User ${userId} not connected, storing notification for later delivery`,
+      // Always store notification regardless of connection status for reliability
+      await this.notificationStorageService.storeNotification(
+        staffId,
+        event,
+        data,
       );
-      this.notificationStorageService.storeNotification(userId, event, data);
+    } catch (error) {
+      // Error handled silently
     }
   }
 
   @SubscribeMessage('mark-notification-read')
-  handleMarkAsRead(client: Socket, notificationId: number) {
-    return this.notificationStorageService.markAsRead(notificationId);
+  async handleMarkAsRead(client: Socket, notificationId: number) {
+    try {
+      await this.notificationStorageService.markAsRead(notificationId);
+      return { success: true };
+    } catch (error) {
+      return { success: false, error: error.message };
+    }
   }
 
   @SubscribeMessage('mark-all-notifications-read')
-  handleMarkAllAsRead(client: Socket, userId: number) {
-    return this.notificationStorageService.markAllAsRead(userId);
+  async handleMarkAllAsRead(client: Socket) {
+    try {
+      const token =
+        client.handshake.auth?.accessToken ||
+        client.handshake.query.accessToken;
+      const secret = process.env.JWT_SECRET;
+
+      if (!secret || !token) {
+        return { success: false, error: 'Authentication required' };
+      }
+
+      const payload = jwt.verify(token as string, secret) as JwtPayloadCustom;
+      const userId = payload.id;
+
+      if (!userId) {
+        return { success: false, error: 'Invalid authentication' };
+      }
+
+      await this.notificationStorageService.markAllAsRead(userId);
+      return { success: true };
+    } catch (error) {
+      return { success: false, error: error.message };
+    }
   }
 }

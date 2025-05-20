@@ -14,11 +14,10 @@ interface Notification {
   type: "success" | "warning" | "info";
   data?: {
     id?: number;
-    appointmentId?: number;
     code?: string;
-    status?: string;
     patientName?: string;
     procedureTitle?: string;
+    status?: string;
   };
 }
 
@@ -31,47 +30,143 @@ const NotificationBell = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("notifications");
-      if (saved) {
-        const parsedNotifications = JSON.parse(saved);
-        setNotifications(parsedNotifications);
-        setUnreadCount(
-          parsedNotifications.filter((n: Notification) => !n.read).length
-        );
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
       }
-    } catch (e) {
-      console.error("Error loading saved notifications:", e);
-    }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    if (notifications.length > 0) {
-      localStorage.setItem("notifications", JSON.stringify(notifications));
-    }
-  }, [notifications]);
+  const processedNotificationIds = new Set();
 
   useEffect(() => {
     if (!socket) return;
+
+    if (socket.connected) {
+      socket.emit("get-pending-notifications");
+    }
+
+    const handleConnect = () => {
+      socket.emit("get-pending-notifications");
+    };
+
+    socket.on("connect", handleConnect);
 
     const handleNotification = (
       data: any,
       type: "success" | "warning" | "info"
     ) => {
-      const newNotification: Notification = {
-        id: Date.now().toString(),
+      if (data.id && processedNotificationIds.has(data.id)) {
+        console.log(
+          `Notificación #${data.id} ya procesada anteriormente, ignorando`
+        );
+        return;
+      }
+
+      // Registrar el ID para evitar duplicados futuros
+      if (data.id) {
+        processedNotificationIds.add(data.id);
+      }
+
+      // Resto del código sin cambios
+      const id = `rt-${Date.now()}`;
+      const newNotification = {
+        id,
         title: data.title || "Notification",
         message: data.message || "No details available",
-        date: new Date(),
+        date: data.createdAt ? new Date(data.createdAt) : new Date(),
         read: false,
         type,
         data,
       };
 
-      setNotifications((prev) => [newNotification, ...prev].slice(0, 10));
+      setNotifications((prev) => {
+        // Verificación de duplicados local (mantener esta también)
+        const isDuplicate = prev.some(
+          (n) =>
+            n.title === newNotification.title &&
+            n.message === newNotification.message &&
+            Date.now() - new Date(n.date).getTime() < 5000
+        );
+
+        if (isDuplicate) {
+          console.log("Ignorando notificación duplicada (contenido similar)");
+          return prev;
+        }
+
+        return [newNotification, ...prev].slice(0, 10);
+      });
+
       setUnreadCount((prev) => prev + 1);
     };
 
+    // Modificar handlePendingNotifications para registrar IDs procesados
+    const handlePendingNotifications = (pendingNotifications: any) => {
+      if (
+        !Array.isArray(pendingNotifications) ||
+        pendingNotifications.length === 0
+      )
+        return;
+
+      try {
+        const formattedNotifications = pendingNotifications
+          .filter((notification) => {
+            // Si la notificación no tiene datos válidos, filtrarla
+            if (!notification || !notification.data) return false;
+
+            // Si esta notificación ya fue procesada antes, filtrarla
+            if (
+              notification.id &&
+              processedNotificationIds.has(notification.id)
+            ) {
+              console.log(
+                `Notificación pendiente #${notification.id} ya procesada, ignorando`
+              );
+              return false;
+            }
+
+            // Registrar esta notificación como procesada
+            if (notification.id) {
+              processedNotificationIds.add(notification.id);
+            }
+
+            return true;
+          })
+          .map((notification) => {
+            // Resto del código sin cambios
+            let type: "success" | "warning" | "info" = "info";
+            if (notification.event?.includes("created")) type = "success";
+            if (notification.event?.includes("declined")) type = "warning";
+
+            return {
+              id: `db-${notification.id}`,
+              title: notification.data.title || "Notification",
+              message: notification.data.message || "No details available",
+              date: new Date(notification.createdAt || Date.now()),
+              read: false,
+              type,
+              data: notification.data,
+            };
+          });
+
+        if (formattedNotifications.length > 0) {
+          setNotifications((prev) =>
+            [...formattedNotifications, ...prev].slice(0, 10)
+          );
+          setUnreadCount((prev) => prev + formattedNotifications.length);
+        }
+      } catch (error) {
+        console.error("Error procesando notificaciones pendientes:", error);
+      }
+    };
+
+    // Resto del código sin cambios
+    socket.on("pending-notifications", handlePendingNotifications);
     socket.on("appointment:created", (data) =>
       handleNotification(data, "success")
     );
@@ -83,6 +178,8 @@ const NotificationBell = () => {
     );
 
     return () => {
+      socket.off("connect", handleConnect);
+      socket.off("pending-notifications", handlePendingNotifications);
       socket.off("appointment:created");
       socket.off("appointment:status-changed");
       socket.off("appointment:declined");
@@ -95,17 +192,29 @@ const NotificationBell = () => {
     );
     setUnreadCount((prev) => Math.max(0, prev - 1));
   };
+
   const markAllAsRead = () => {
     setNotifications((prev) => prev.map((notif) => ({ ...notif, read: true })));
     setUnreadCount(0);
+
+    if (socket) {
+      socket.emit("mark-all-notifications-read");
+    }
   };
 
+  // Manejar clic en notificación
   const handleNotificationClick = (notification: Notification) => {
     markAsRead(notification.id);
-    router.push(`/staff/appointments`);
+
+    const id = notification.data?.id;
+    if (id) {
+      router.push(`/staff/appointments/consult?id=${id}`);
+    }
+
     setIsOpen(false);
   };
 
+  // Renderizar icono según tipo
   const renderNotificationIcon = (type: string) => {
     switch (type) {
       case "success":
@@ -124,7 +233,7 @@ const NotificationBell = () => {
       <div className="relative">
         <CustomButton
           type="button"
-          className="p-2 rounded-full hover:bg-gray-100 overflow-hidden"
+          className="p-2 rounded-full hover:bg-gray-100"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Notifications"
         >
@@ -175,8 +284,18 @@ const NotificationBell = () => {
                     <div className="font-bold">{notification.title}</div>
                   </div>
                   <div className="text-sm mt-1">{notification.message}</div>
+                  {notification.data?.patientName && (
+                    <div className="text-xs text-gray-600">
+                      Patient: {notification.data.patientName}
+                    </div>
+                  )}
                   <div className="text-xs text-gray-500 mt-1">
-                    {new Date(notification.date).toLocaleTimeString()}
+                    {new Date(notification.date).toLocaleString(undefined, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      day: "numeric",
+                      month: "short",
+                    })}
                   </div>
                 </div>
               ))
