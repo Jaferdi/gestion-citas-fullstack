@@ -49,7 +49,7 @@ export interface AppointmentRepository {
     staffId: number,
     date: Date,
   ): Promise<StaffWithAvailability | null>;
-  getStaffAvailabilityByMonth(
+  getAppointmentsStaffAvailabilityByMonth(
     staffId: number,
     year: number,
     month: number,

@@ -365,7 +365,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     };
   }
 
-  async getStaffAvailabilityByMonth(
+  async getAppointmentsStaffAvailabilityByMonth(
     staffId: number,
     year: number,
     month: number,

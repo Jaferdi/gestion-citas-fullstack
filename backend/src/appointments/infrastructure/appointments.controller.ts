@@ -230,7 +230,7 @@ export class AppointmentsController {
     @Query('month') month: number,
   ) {
     const staffAvailability =
-      await this.appointmentRepository.getStaffAvailabilityByMonth(
+      await this.appointmentRepository.getAppointmentsStaffAvailabilityByMonth(
         id,
         year,
         month,
