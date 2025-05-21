@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Card } from "primereact/card";
-// Remove PrimeReact FullCalendar import and use the official one instead
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
@@ -59,6 +58,14 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
               fixedWeekCount={false}
               contentHeight="auto"
               dayMaxEventRows={true}
+              dayCellDidMount={(info) => {
+                const isToday =
+                  new Date(info.date).toDateString() ===
+                  new Date().toDateString();
+                if (isToday) {
+                  info.el.style.backgroundColor = "#e0f2fe";
+                }
+              }}
             />
           </div>
         </div>

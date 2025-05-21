@@ -49,4 +49,9 @@ export interface AppointmentRepository {
     staffId: number,
     date: Date,
   ): Promise<StaffWithAvailability | null>;
+  getStaffAvailabilityByMonth(
+    staffId: number,
+    year: number,
+    month: number,
+  ): Promise<{ date: string; hasAppointments: boolean }[]>;
 }

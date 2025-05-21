@@ -333,7 +333,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       relations: ['staff'],
     });
 
-    const slots: { time: string; available: boolean }[] = [];
+    const slots: { date: string; time: string; available: boolean }[] = [];
 
     for (let hour = 8; hour <= 15; hour++) {
       for (let minute = 0; minute < 60; minute += 30) {
@@ -352,6 +352,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         });
 
         slots.push({
+          date: slotStartTime.toISOString().split('T')[0],
           time: timeStr,
           available: !hasConflict,
         });
@@ -362,5 +363,39 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       ...staff,
       availableSlots: slots,
     };
+  }
+
+  async getStaffAvailabilityByMonth(
+    staffId: number,
+    year: number,
+    month: number,
+  ): Promise<{ date: string; hasAppointments: boolean }[]> {
+    const jsMonth = month - 1;
+
+    const startDate = new Date(year, jsMonth, 1, 0, 0, 0, 0);
+    const endDate = new Date(year, jsMonth + 1, 0, 23, 59, 59, 999);
+    const appointments = await this.appointmentRepository.find({
+      where: {
+        staff: { id: staffId },
+        date: Between(startDate, endDate),
+      },
+    });
+
+    const daysInMonth = new Date(year, jsMonth + 1, 0).getDate();
+    const availabilityMap: Record<string, boolean> = {};
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = new Date(year, jsMonth, day).toISOString().slice(0, 10);
+      availabilityMap[dateStr] = false;
+    }
+
+    appointments.forEach((app) => {
+      const dateStr = app.date.toISOString().slice(0, 10);
+      availabilityMap[dateStr] = true;
+    });
+
+    return Object.entries(availabilityMap).map(([date, hasAppointments]) => ({
+      date,
+      hasAppointments,
+    }));
   }
 }
