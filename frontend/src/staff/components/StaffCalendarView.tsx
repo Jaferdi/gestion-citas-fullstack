@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Card } from "primereact/card";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
@@ -12,6 +12,9 @@ interface StaffCalendarViewProps {
   selectedDate: Date;
   onSelectDate: (date: Date) => void;
   onSelectTime?: (time: string) => void;
+  monthlyAvailability: { date: string; hasAppointments: boolean }[];
+  onMonthYearChange: (year: number, month: number) => void;
+  loadingMonthlyData?: boolean;
 }
 
 const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
@@ -19,6 +22,9 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   selectedDate,
   onSelectDate,
   onSelectTime,
+  monthlyAvailability,
+  onMonthYearChange,
+  loadingMonthlyData,
 }) => {
   const handleTimeSelect = (time: string) => {
     if (onSelectTime) {
@@ -34,6 +40,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
     const clickedDate = new Date(info.date);
     onSelectDate(clickedDate);
   };
+
   return (
     <Card className="p-0 rounded-2xl shadow-md">
       <div className="space-y-4 bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
@@ -43,6 +50,12 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
         <p className="text-sm text-gray-700">
           Select a date to view available time slots
         </p>
+
+        {loadingMonthlyData && (
+          <p className="text-sm italic text-gray-500">
+            Updating calendar data...
+          </p>
+        )}
       </div>
 
       <div className="p-4 space-y-4">
@@ -50,6 +63,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
           <label className="block mb-2 font-medium">Select Date</label>
           <div className="calendar-wrapper w-full">
             <FullCalendar
+              key={selectedDate.toISOString()}
               plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
               initialDate={selectedDate}
               editable={false}
@@ -59,14 +73,53 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
               contentHeight="auto"
               dayMaxEventRows={true}
               dayCellDidMount={(info) => {
+                const cellDate = info.date;
+                const dateStr = cellDate.toISOString().split("T")[0];
+
+                const isSelected =
+                  cellDate.getDate() === selectedDate.getDate() &&
+                  cellDate.getMonth() === selectedDate.getMonth() &&
+                  cellDate.getFullYear() === selectedDate.getFullYear();
+
                 const isToday =
-                  new Date(info.date).toDateString() ===
-                  new Date().toDateString();
-                if (isToday) {
+                  new Date().toDateString() === cellDate.toDateString();
+
+                const dayAvailability = monthlyAvailability.find(
+                  (day) => day.date === dateStr
+                );
+                const hasAppointments =
+                  dayAvailability?.hasAppointments || false;
+
+                if (isSelected) {
+                  info.el.style.backgroundColor = "#fee2e2";
+                } else if (hasAppointments) {
+                  info.el.style.backgroundColor = "#fef9c3";
+                } else if (isToday) {
                   info.el.style.backgroundColor = "#e0f2fe";
                 }
               }}
+              datesSet={(dateInfo) => {
+                const visibleDate = dateInfo.view.currentStart;
+                const newYear = visibleDate.getFullYear();
+                const newMonth = visibleDate.getMonth() + 1;
+
+                onMonthYearChange(newYear, newMonth);
+              }}
             />
+          </div>
+          <div className="mt-2 flex flex-wrap gap-4">
+            <div className="flex items-center">
+              <div className="w-4 h-4 bg-red-100 border-2 border-red-500 rounded-sm mr-2"></div>
+              <span className="text-xs text-gray-600">Selected Date</span>
+            </div>
+            <div className="flex items-center">
+              <div className="w-4 h-4 bg-blue-100 rounded-sm mr-2"></div>
+              <span className="text-xs text-gray-600">Today</span>
+            </div>
+            <div className="flex items-center">
+              <div className="w-4 h-4 bg-yellow-100 border border-yellow-400 rounded-sm mr-2"></div>
+              <span className="text-xs text-gray-600">Has Appointments</span>
+            </div>
           </div>
         </div>
 

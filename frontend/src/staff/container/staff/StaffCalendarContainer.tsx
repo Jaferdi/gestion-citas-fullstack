@@ -1,6 +1,7 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useGetStaffAvailabilityByIdAndDate } from "@/appointments/hooks/useGetStaffAvailabilityByIdAndDate";
+import { useGetAppointmentsStaffAvailabilityByMonth } from "@/appointments/hooks/useGetAppointmentsStaffAvaibilityByMonth";
 import StaffCalendarView from "@/staff/components/StaffCalendarView";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Message } from "primereact/message";
@@ -8,41 +9,67 @@ import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 
 export default function StaffCalendarContainer() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const userData = getUserDataFromToken();
-  const staffId = userData?.id;
+  const [staffId, setStaffId] = useState<number | null>(null);
+  const [visibleYear, setVisibleYear] = useState(selectedDate.getFullYear());
+  const [visibleMonth, setVisibleMonth] = useState(selectedDate.getMonth() + 1);
 
-  const { staffData, loading, error, fetchStaffAvailability } =
-    useGetStaffAvailabilityByIdAndDate();
+  const lastLoadedPeriod = useRef({ year: 0, month: 0 });
 
-  const loadStaffAvailability = useCallback(() => {
+  useEffect(() => {
+    const userData = getUserDataFromToken();
+    if (userData?.id) {
+      setStaffId(userData.id);
+    }
+  }, []);
+
+  const {
+    staffData,
+    loading: loadingDailyData,
+    error: dailyError,
+    fetchStaffAvailability,
+  } = useGetStaffAvailabilityByIdAndDate();
+
+  const {
+    availabilityData: monthlyAvailability,
+    loading: loadingMonthlyData,
+    error: monthlyError,
+  } = useGetAppointmentsStaffAvailabilityByMonth(
+    staffId || 0,
+    visibleYear,
+    visibleMonth
+  );
+
+  useEffect(() => {
     if (staffId) {
       fetchStaffAvailability(staffId, selectedDate);
     }
-  }, [staffId, selectedDate]);
-
-  useEffect(() => {
-    loadStaffAvailability();
-  }, [loadStaffAvailability]);
+  }, [selectedDate, staffId]);
 
   const handleDateChange = (date: Date) => {
     setSelectedDate(date);
   };
 
-  if (!staffId) {
-    return (
-      <div className="p-4 bg-yellow-50 rounded-lg text-center">
-        No staff ID found. Please log in with a staff account.
-      </div>
-    );
-  }
+  const handleMonthYearChange = useCallback((year: number, month: number) => {
+    if (
+      year !== lastLoadedPeriod.current.year ||
+      month !== lastLoadedPeriod.current.month
+    ) {
+      lastLoadedPeriod.current = { year, month };
+      setVisibleYear(year);
+      setVisibleMonth(month);
+      setSelectedDate(new Date(year, month - 1, 1));
+    }
+  }, []);
+  const hasError = dailyError || monthlyError;
+  const errorMessage = dailyError || monthlyError || "";
 
   return (
     <div className="staff-calendar-container">
-      {error && (
-        <Message severity="error" text={error} className="w-full mb-4" />
+      {hasError && (
+        <Message severity="error" text={errorMessage} className="w-full mb-4" />
       )}
 
-      {loading ? (
+      {loadingMonthlyData && loadingDailyData ? (
         <div className="flex justify-center items-center p-6">
           <ProgressSpinner />
           <span className="ml-2">Loading availability...</span>
@@ -52,6 +79,9 @@ export default function StaffCalendarContainer() {
           staffData={staffData}
           selectedDate={selectedDate}
           onSelectDate={handleDateChange}
+          monthlyAvailability={monthlyAvailability}
+          onMonthYearChange={handleMonthYearChange}
+          loadingMonthlyData={loadingMonthlyData}
         />
       ) : (
         <div className="p-4 bg-yellow-50 rounded-lg text-center">
