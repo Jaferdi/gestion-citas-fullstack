@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import { Card } from "primereact/card";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
@@ -26,9 +26,9 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   onMonthYearChange,
   loadingMonthlyData,
 }) => {
-  const handleTimeSelect = (time: string) => {
+  const handleTimeSelect = (slot: any) => {
     if (onSelectTime) {
-      onSelectTime(time);
+      onSelectTime(slot); // ahora pasas el slot completo
     }
   };
 
@@ -134,13 +134,12 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
             {sortedSlots.map((slot) => (
               <div key={slot.time} className="relative">
                 <CustomButton
-                  onClick={() => slot.available && handleTimeSelect(slot.time)}
-                  disabled={!slot.available}
+                  onClick={() => handleTimeSelect(slot)}
                   className={`
                     w-full p-3 rounded-lg font-medium transition-all
                     ${
                       !slot.available
-                        ? "bg-red-500 text-white border-2 border-red-600 opacity-80 cursor-not-allowed hover:bg-red-600"
+                        ? "bg-red-500 text-white border-2 border-red-600 opacity-80 hover:bg-red-600"
                         : "bg-green-500 text-white hover:bg-green-600"
                     }
                   `}

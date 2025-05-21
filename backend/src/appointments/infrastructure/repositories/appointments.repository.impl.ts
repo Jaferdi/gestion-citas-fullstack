@@ -330,10 +330,15 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         date: Between(startOfDay, endOfDay),
         staff: { id: staffId },
       },
-      relations: ['staff'],
+      relations: ['user', 'procedure', 'staff', 'department','subdepartment', 'room','room.office', 'room.office.location'],
     });
 
-    const slots: { date: string; time: string; available: boolean }[] = [];
+    const slots: {
+      date: string;
+      time: string;
+      available: boolean;
+      appointment?: AppointmentEntity;
+    }[] = [];
 
     for (let hour = 8; hour <= 15; hour++) {
       for (let minute = 0; minute < 60; minute += 30) {
@@ -346,7 +351,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         const slotEndTime = new Date(slotStartTime);
         slotEndTime.setMinutes(slotEndTime.getMinutes() + 30);
 
-        const hasConflict = appointments.some((appointment) => {
+        const appointment = appointments.find((appointment) => {
           const appTime = new Date(appointment.date);
           return appTime >= slotStartTime && appTime < slotEndTime;
         });
@@ -354,13 +359,13 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         slots.push({
           date: slotStartTime.toISOString().split('T')[0],
           time: timeStr,
-          available: !hasConflict,
+          available: !appointment,
+          appointment: appointment || undefined,
         });
       }
     }
 
     return {
-      ...staff,
       availableSlots: slots,
     };
   }
