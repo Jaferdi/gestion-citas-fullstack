@@ -15,7 +15,7 @@ import { CodeGenerationService } from 'src/commons/infrastructure/services/code-
 import { RoomModule } from 'src/room/room.module';
 import { GetAppointmentByCodeUseCase } from './application/getAppointmentByCode.usecase';
 import { GetAvailableStaffUseCase } from './application/getAvailableStaffForTimeSlot';
-
+import { NotificationsModule } from 'src/notifications/notifications.module';
 @Module({
   imports: [
     TypeOrmModule.forFeature([AppointmentEntity]),
@@ -25,6 +25,7 @@ import { GetAvailableStaffUseCase } from './application/getAvailableStaffForTime
     forwardRef(() => StaffModule),
     forwardRef(() => ProcedureModule),
     RoomModule,
+    NotificationsModule,
   ],
   controllers: [AppointmentsController],
   providers: [

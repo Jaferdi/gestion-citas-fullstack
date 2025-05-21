@@ -13,6 +13,7 @@ import { UpdateAppointmentDto } from 'src/appointments/infrastructure/dto/update
 import { AppointmentRepository } from 'src/appointments/domain/interfaces/appointments.repository';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { StaffWithAvailability } from 'src/appointments/domain/interfaces/staffWithAvailability.repository';
+import { NotFoundException } from '@nestjs/common';
 @Injectable()
 export class AppointmentRepositoryImpl implements AppointmentRepository {
   constructor(
@@ -83,8 +84,15 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       ],
     });
   }
-  getAppointmentById(id: number): Promise<AppointmentEntity | null> {
-    return this.appointmentRepository.findOne({ where: { id } });
+  async getAppointmentById(id: number): Promise<AppointmentEntity | null> {
+    const appointment = await this.appointmentRepository.findOne({
+      where: { id },
+      relations: ['user', 'procedure', 'staff', 'department'],
+    });
+    if (!appointment) {
+      throw new NotFoundException(`Appointment with ID ${id} not found`);
+    }
+    return appointment;
   }
   getAppointmentByIdWithAllRelations(
     id: number,
@@ -137,6 +145,13 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   }
   async findOne(options: object): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne(options);
+  }
+  async getAppointmentStatusById(id: number): Promise<string | null> {
+    const appointment = await this.getAppointmentById(id);
+    if (!appointment) {
+      return null;
+    }
+    return appointment.status;
   }
   async changeStatusById(
     id: number,
