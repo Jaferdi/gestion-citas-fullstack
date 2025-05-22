@@ -94,7 +94,6 @@ export class NotificationsGateway
       client.emit('error', { message: 'Failed to get notifications' });
     }
   }
-
   private async deliverPendingNotifications(
     recipientId: number,
   ): Promise<void> {
@@ -104,8 +103,13 @@ export class NotificationsGateway
           recipientId,
         );
 
+      // Send to both potential roles since we don't know what role the recipient has here
       this.server
         .to(`staff-${recipientId}`)
+        .emit('pending-notifications', notifications);
+        
+      this.server
+        .to(`user-${recipientId}`)
         .emit('pending-notifications', notifications);
     } catch (error) {
       this.logger.error(`Notification delivery failed: ${error.message}`);
@@ -122,6 +126,19 @@ export class NotificationsGateway
       );
     } catch (error) {
       this.logger.error(`Notification send failed: ${error.message}`);
+    }
+  }
+  
+  async sendToUser(userId: number, event: string, data: any) {
+    try {
+      this.server.to(`user-${userId}`).emit(event, data);
+      await this.notificationStorageService.storeNotification(
+        userId,
+        event,
+        data,
+      );
+    } catch (error) {
+      this.logger.error(`Notification send to user failed: ${error.message}`);
     }
   }
 

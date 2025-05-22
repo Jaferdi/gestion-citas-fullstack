@@ -51,15 +51,14 @@ export class NotificationRepositoryImpl implements NotificationRepository {
       );
     }
   }
-
   async notifyAppointmentDeclined(
     appointment: AppointmentEntity,
   ): Promise<void> {
+    const patientName = appointment.user?.firstname || 'Unknown user';
+    const procedureTitle =
+      appointment.procedure?.title || 'Unspecified procedure';
+      
     if (appointment.staff) {
-      const patientName = appointment.user?.firstname || 'Unknown user';
-      const procedureTitle =
-        appointment.procedure?.title || 'Unspecified procedure';
-
       this.notificationsGateway.sendToStaff(
         appointment.staff.id,
         'appointment:declined',
@@ -71,6 +70,24 @@ export class NotificationRepositoryImpl implements NotificationRepository {
           procedureTitle,
           title: 'Appointment declined',
           message: `Appointment with ${patientName} for ${procedureTitle} has been declined`,
+        },
+      );
+    }
+    
+    if (appointment.user?.id) {
+      const staffName = appointment.staff?.name || 'A staff member';
+      
+      this.notificationsGateway.sendToUser(
+        appointment.user.id,
+        'appointment:declined',
+        {
+          id: appointment.id,
+          code: appointment.code,
+          date: appointment.date,
+          staffName,
+          procedureTitle,
+          title: 'Appointment Declined',
+          message: `Your appointment for ${procedureTitle} on ${new Date(appointment.date).toLocaleDateString()} has been declined by ${staffName}.`,
         },
       );
     }
