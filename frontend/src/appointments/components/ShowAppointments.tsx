@@ -204,7 +204,8 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           tooltip="Refresh appointments"
           onClick={onRefresh}
         />
-      </div>      {selectedFilter === "calendar" ? (
+      </div>{" "}
+      {selectedFilter === "calendar" ? (
         <div className="flex flex-col md:flex-row gap-8 mb-8">
           <div className="w-fit flex flex-col items-center">
             <div className="mb-4 text-center">
@@ -215,31 +216,50 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 Select a day to see your appointments
               </p>
             </div>
-            <div className="rounded-2xl shadow-lg bg-white p-4 w-fit"><Calendar
+            <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">
+              <Calendar
                 value={selectedCalendarDate}
-              onChange={(e) => setSelectedCalendarDate(e.value as Date)}
-              inline
-              className="w-fit custom-calendar"
-              dateTemplate={(date) => {
-                const hasAppointment = appointments.some((app) => {
-                const appDate = new Date(app.date);
-                return (
-                  appDate.getFullYear() === date.year &&
-                  appDate.getMonth() === date.month &&
-                  appDate.getDate() === date.day
-                );
-                });
-                return (
-                <div
-                  className={`relative w-9 h-9 flex items-center justify-center font-semibold
-                ${hasAppointment ? "bg-red-100 text-red-700 border-2 border-red-500 scale-105" : "bg-white text-gray-700"}
-                rounded-full hover:bg-red-200 hover:text-red-900 cursor-pointer`}
-                >
-                  {date.day}
-                </div>
-                );
-              }}
-              />            </div>
+                onChange={(e) => setSelectedCalendarDate(e.value as Date)}
+                inline
+                className="w-full max-w-full custom-calendar"
+                dateTemplate={(date) => {
+                  const currentDate = new Date();
+                  const calendarDate = new Date(date.year, date.month, date.day);
+                  const isToday =
+                    currentDate.getDate() === date.day &&
+                    currentDate.getMonth() === date.month &&
+                    currentDate.getFullYear() === date.year;
+
+                  const hasAppointment = appointments.some((app) => {
+                    const appDate = new Date(app.date);
+                    return (
+                      appDate.getFullYear() === date.year &&
+                      appDate.getMonth() === date.month &&
+                      appDate.getDate() === date.day
+                    );
+                  });
+
+                  let background = "bg-white text-gray-700";
+
+                  if (isToday) {
+                    background = "bg-green-100 text-gray-700 border-1 border-green-500 scale-105";
+                  } else if (hasAppointment) {
+                    background = calendarDate > currentDate
+                      ? "bg-yellow-100 text-yellow-700 scale-105"
+                      : "bg-gray-200 text-gray-700 scale-105"; 
+                  }
+
+                  return (
+                    <div
+                      className={`relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center font-semibold
+                      ${background} rounded-full hover:bg-blue-200 hover:text-gray-700 cursor-pointer`}
+                    >
+                      {date.day}
+                    </div>
+                  );
+                }}
+              />
+            </div>
           </div>
           <div className="flex-1 flex-grow">
             <h3 className="text-lg font-semibold mb-2 text-gray-700 flex items-center gap-2">
@@ -268,6 +288,34 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         <span className="text-xs text-gray-600">
                           {app.description}
                         </span>
+                        <div
+                    className={`flex items-center px-3 py-1.5 rounded-full text-xs font-medium w-24 ${
+                      app.status === "in_progress"
+                        ? "bg-blue-100 text-blue-800"
+                        : app.status === "completed"
+                          ? "bg-green-100 text-green-800"
+                          : app.status === "declined"
+                            ? "bg-red-100 text-red-800"
+                            : app.status === "pending"
+                              ? "bg-yellow-100 text-yellow-800"
+                              : "bg-gray-100 text-gray-800"
+                    }`}
+                  >
+                     <i
+                      className={`mr-1.5 ${
+                        app.status === "in_progress"
+                          ? "pi pi-clock"
+                          : app.status === "completed"
+                            ? "pi pi-check-circle"
+                            : app.status === "declined"
+                              ? "pi pi-times-circle"
+                              : app.status === "pending"
+                                ? "pi pi-hourglass"
+                                : "pi pi-question-circle"
+                      }`}
+                    ></i>
+                    {app.status}
+                  </div>
                         <div className="flex gap-2 mt-1">
                           <CustomButton
                             label="Details"

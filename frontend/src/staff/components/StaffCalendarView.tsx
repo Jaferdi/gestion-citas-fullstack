@@ -30,7 +30,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
 }) => {
   const handleTimeSelect = (slot: any) => {
     if (onSelectTime) {
-      onSelectTime(slot); 
+      onSelectTime(slot);
     }
   };
 
@@ -75,36 +75,36 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
               dayMaxEventRows={true}
               dayCellDidMount={(info) => {
                 const cellDate = info.date;
-                const dateStr = cellDate.toISOString().split("T")[0];
+                const dateStr = cellDate.toLocaleDateString("sv-SE");
+                
+                const today = new Date();
+                const isToday =
+                  cellDate.getDate() === today.getDate() &&
+                  cellDate.getMonth() === today.getMonth() &&
+                  cellDate.getFullYear() === today.getFullYear();
 
                 const isSelected =
+                  selectedDate &&
                   cellDate.getDate() === selectedDate.getDate() &&
                   cellDate.getMonth() === selectedDate.getMonth() &&
                   cellDate.getFullYear() === selectedDate.getFullYear();
 
-                const isToday =
-                  new Date().toDateString() === cellDate.toDateString();
-
-                const dayAvailability = monthlyAvailability.find(
+                const dayAvailability = monthlyAvailability?.find(
                   (day) => day.date === dateStr
                 );
+
                 const hasAppointments =
-                  dayAvailability?.hasAppointments || false;
+                  dayAvailability?.hasAppointments === true;
 
                 if (isSelected) {
                   info.el.style.backgroundColor = "#fee2e2";
                 } else if (hasAppointments) {
                   info.el.style.backgroundColor = "#fef9c3";
                 } else if (isToday) {
-                  info.el.style.backgroundColor = "#e0f2fe";
+                  info.el.style.backgroundColor = "#dbeafe";
+                } else {
+                  info.el.style.backgroundColor = "";
                 }
-              }}
-              datesSet={(dateInfo) => {
-                const visibleDate = dateInfo.view.currentStart;
-                const newYear = visibleDate.getFullYear();
-                const newMonth = visibleDate.getMonth() + 1;
-
-                onMonthYearChange(newYear, newMonth);
               }}
             />
           </div>

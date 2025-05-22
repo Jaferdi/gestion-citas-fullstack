@@ -7,7 +7,6 @@ import { ProgressSpinner } from "primereact/progressspinner";
 import { Message } from "primereact/message";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 import AppointmentDetail from "@/staff/components/AppointmentDetails";
-import { Dialog } from "primereact/dialog";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import { Appointment } from "@/domain/entities/Appointments";
 
@@ -85,6 +84,7 @@ export default function StaffCalendarContainer() {
       await changeAppointmentStatus(Number(selectedAppointment.id), status);
       setDialogVisible(false);
       setSelectedAppointment(null);
+      fetchStaffAvailability(staffId || 0, selectedDate);
     } catch (error) {
       console.error("Error changing appointment status:", error);
     }

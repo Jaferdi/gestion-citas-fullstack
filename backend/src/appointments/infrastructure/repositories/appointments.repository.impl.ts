@@ -217,12 +217,10 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     );
   }
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
-    const currentDate = new Date();
 
     return this.appointmentRepository.find({
       where: {
         user: { id: userId },
-        date: MoreThanOrEqual(currentDate),
       },
       relations: [
         'department',
@@ -235,7 +233,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         'room.office.location',
       ],
       order: {
-        date: 'ASC',
+        date: 'DESC',
       },
     });
   }
@@ -265,6 +263,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       .where('appointment.date BETWEEN :start AND :end', {
         start: startOfDay,
         end: endOfDay,
+      }).andWhere('appointment.status = :status', {
+        status: 'pending',
       })
       .andWhere('staff.id IN (:...staffIds)', {
         staffIds: staffInRoom.map((staff) => staff.id),
@@ -329,6 +329,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       where: {
         date: Between(startOfDay, endOfDay),
         staff: { id: staffId },
+        status: 'pending',
+       
       },
       relations: ['user', 'procedure', 'staff', 'department','subdepartment', 'room','room.office', 'room.office.location'],
     });
@@ -383,6 +385,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       where: {
         staff: { id: staffId },
         date: Between(startDate, endDate),
+        status: 'pending',
       },
     });
 

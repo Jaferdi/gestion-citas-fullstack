@@ -1,7 +1,6 @@
 "use client";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { toast } from "react-toastify";
 
 interface WebSocketContextType {
   socket: Socket | null;
@@ -39,7 +38,6 @@ export const WebSocketProvider = ({
     });
 
     socketInstance.on("connect_error", (err) => {
-      console.error("🔴 Connection error:", err.message);
       console.error("Error details:", err);
       setConnected(false);
     });

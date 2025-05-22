@@ -38,7 +38,7 @@ export default function AppointmentsCreateContainer() {
   );
   const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
+  const [selectedStaff, setSelectedStaff] = useState<any>(null);
 
   // Estados para las listas de opciones
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -290,44 +290,6 @@ export default function AppointmentsCreateContainer() {
     try {
       const userId = userData?.id ?? userData?.sub;
 
-      if (
-        !newEntity.department ||
-        !newEntity.subdepartment ||
-        !newEntity.procedure
-      ) {
-        setError(
-          "Por favor complete los campos básicos (departamento, subdepartamento y procedimiento)"
-        );
-        return;
-      }
-
-      // Validaciones específicas para citas presenciales
-      if (newEntity.isCita) {
-        if (!selectedTimeSlot) {
-          setError(
-            "Para una cita presencial, debe seleccionar un horario disponible"
-          );
-          return;
-        }
-
-        if (!newEntity.room) {
-          setError("Para una cita presencial, debe seleccionar una sala");
-          return;
-        }
-
-        if (!newEntity.staff) {
-          setError("Para una cita presencial, debe seleccionar un profesional");
-          return;
-        }
-      } else {
-        // Para citas remotas, necesitamos al menos una fecha y hora
-        if (!newEntity.date) {
-          setError("Debe seleccionar una fecha y hora para la cita remota");
-          return;
-        }
-      }
-
-      // Descripción siempre requerida
       if (!newEntity.description) {
         setError("Por favor, añada una descripción");
         return;
@@ -348,8 +310,6 @@ export default function AppointmentsCreateContainer() {
           staff: newEntity.staff ? Number(newEntity.staff) : undefined,
         }),
       };
-
-
       
       await addAppointment(cleanedEntity);
       setError(null);
