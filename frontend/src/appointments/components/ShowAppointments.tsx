@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useMemo } from "react";
 import CustomButton from "@/shared/components/Button/Button";
 import InputText from "@/shared/components/InputText/InputText";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
@@ -73,6 +73,22 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
   staffAvailability,
   selectedTimeSlot,
 }) => {
+  const [selectedCalendarDate, setSelectedCalendarDate] = useState<Date | null>(
+    null
+  );
+
+  const appointmentsForSelectedDate = useMemo(() => {
+    if (!selectedCalendarDate) return [];
+    return appointments.filter((app) => {
+      const appDate = new Date(app.date);
+      return (
+        appDate.getFullYear() === selectedCalendarDate.getFullYear() &&
+        appDate.getMonth() === selectedCalendarDate.getMonth() &&
+        appDate.getDate() === selectedCalendarDate.getDate()
+      );
+    });
+  }, [appointments, selectedCalendarDate]);
+
   const dialogFooter = (
     <div className="flex justify-end gap-3 px-2 py-1">
       {isEditingDate ? (
@@ -125,7 +141,59 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           value={selectedFilter}
           onChange={(e) => onFilterByStatus(e.value)}
           placeholder="Filter by status"
-          className="w-full md:w-48"
+          className="w-full border-none md:w-48"
+          itemTemplate={(option) => (
+            <div className="flex items-center gap-2 py-1">
+              <i
+                className={`pi ${
+                  option.value === "all"
+                    ? "pi-list"
+                    : option.value === "in-person"
+                      ? "pi-user"
+                      : option.value === "remote"
+                        ? "pi-desktop"
+                        : "pi-calendar"
+                } text-${
+                  option.value === "all"
+                    ? "blue"
+                    : option.value === "in-person"
+                      ? "green"
+                      : option.value === "remote"
+                        ? "purple"
+                        : "orange"
+                }-500`}
+              ></i>
+              <span>{option.label}</span>
+            </div>
+          )}
+          valueTemplate={(option, props) =>
+            option ? (
+              <div className="flex items-center gap-2">
+                <i
+                  className={`pi ${
+                    option.value === "all"
+                      ? "pi-list"
+                      : option.value === "in-person"
+                        ? "pi-user"
+                        : option.value === "remote"
+                          ? "pi-desktop"
+                          : "pi-calendar"
+                  } text-${
+                    option.value === "all"
+                      ? "blue"
+                      : option.value === "in-person"
+                        ? "green"
+                        : option.value === "remote"
+                          ? "purple"
+                          : "orange"
+                  }-500`}
+                ></i>
+                <span>{option.label}</span>
+              </div>
+            ) : (
+              props.placeholder
+            )
+          }
         />
 
         <CustomButton
@@ -136,8 +204,106 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           tooltip="Refresh appointments"
           onClick={onRefresh}
         />
-      </div>
-      {loading ? (
+      </div>      {selectedFilter === "calendar" ? (
+        <div className="flex flex-col md:flex-row gap-8 mb-8">
+          <div className="w-fit flex flex-col items-center">
+            <div className="mb-4 text-center">
+              <h3 className="text-xl font-bold text-blue-500 flex items-center justify-center gap-2">
+                <i className="pi pi-calendar text-2xl"></i> Calendar View
+              </h3>
+              <p className="text-gray-500 text-sm">
+                Select a day to see your appointments
+              </p>
+            </div>
+            <div className="rounded-2xl shadow-lg bg-white p-4 w-fit"><Calendar
+                value={selectedCalendarDate}
+              onChange={(e) => setSelectedCalendarDate(e.value as Date)}
+              inline
+              className="w-fit custom-calendar"
+              dateTemplate={(date) => {
+                const hasAppointment = appointments.some((app) => {
+                const appDate = new Date(app.date);
+                return (
+                  appDate.getFullYear() === date.year &&
+                  appDate.getMonth() === date.month &&
+                  appDate.getDate() === date.day
+                );
+                });
+                return (
+                <div
+                  className={`relative w-9 h-9 flex items-center justify-center font-semibold
+                ${hasAppointment ? "bg-red-100 text-red-700 border-2 border-red-500 scale-105" : "bg-white text-gray-700"}
+                rounded-full hover:bg-red-200 hover:text-red-900 cursor-pointer`}
+                >
+                  {date.day}
+                </div>
+                );
+              }}
+              />            </div>
+          </div>
+          <div className="flex-1 flex-grow">
+            <h3 className="text-lg font-semibold mb-2 text-gray-700 flex items-center gap-2">
+              <i className="pi pi-list text-blue-500"></i> Appointments for
+              selected day
+            </h3>
+            <div className="rounded-xl border border-gray-200 bg-white shadow p-4 min-h-[120px]">
+              {selectedCalendarDate ? (
+                appointmentsForSelectedDate.length > 0 ? (
+                  <ul className="space-y-3 max-h-[350px] overflow-y-auto pr-1 custom-scrollbar">
+                    {appointmentsForSelectedDate.map((app) => (
+                      <li
+                        key={app.id}
+                        className="border border-gray-200 rounded-lg p-3 flex flex-col gap-1 shadow-sm hover:shadow-md transition-all"
+                      >
+                        <span className="font-medium text-blue-500 flex items-center gap-2">
+                          <i className="pi pi-calendar"></i>
+                          {typeof app.procedure === "object" &&
+                          app.procedure !== null
+                            ? (app.procedure as any).title
+                            : "Untitled Procedure"}
+                        </span>
+                        <span className="text-lg text-black">
+                          {formatDate(app.date)}
+                        </span>
+                        <span className="text-xs text-gray-600">
+                          {app.description}
+                        </span>
+                        <div className="flex gap-2 mt-1">
+                          <CustomButton
+                            label="Details"
+                            size="small"
+                            onClick={() => onViewDetails(app)}
+                          />
+                          <CustomButton
+                            label="Cancel"
+                            size="small"
+                            severity="danger"
+                            onClick={() => onCancelAppointment(app.id)}
+                            disabled={
+                              app.status === "completed" ||
+                              app.status === "declined"
+                            }
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="text-gray-400 flex flex-col items-center gap-2 py-8">
+                    <i className="pi pi-calendar-times text-3xl text-red-300"></i>
+                    No appointments for this day.
+                  </div>
+                )
+              ) : (
+                <div className="text-gray-400 flex flex-col items-center gap-2 py-8">
+                  <i className="pi pi-calendar text-3xl text-blue-500"></i>
+                  Select a date to see appointments.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : loading ? (
         <div className="flex justify-center items-center py-16 bg-gray-50 rounded-lg">
           <ProgressSpinner
             style={{ width: "40px", height: "40px" }}
@@ -198,9 +364,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 </div>
                 <p className="text-sm mb-3 flex items-center text-gray-700">
                   <i className="pi pi-building text-blue-500 mr-2"></i>
-                  {typeof appointment.department === 'object' && appointment.department !== null 
-                    ? ((appointment.department as { name?: string }).name) || "No Department"
-                    : typeof appointment.department === 'number'
+                  {typeof appointment.department === "object" &&
+                  appointment.department !== null
+                    ? (appointment.department as { name?: string }).name ||
+                      "No Department"
+                    : typeof appointment.department === "number"
                       ? `Department ID: ${appointment.department}`
                       : "No Department"}
                 </p>
@@ -465,10 +633,16 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     <div className="pl-6">
                       <InputText
                         value={
-                          typeof selectedAppointment.subdepartment === "object" &&
+                          typeof selectedAppointment.subdepartment ===
+                            "object" &&
                           selectedAppointment.subdepartment !== null
-                            ? (selectedAppointment.subdepartment as { name?: string }).name || "No Subdepartment"
-                            : typeof selectedAppointment.subdepartment === "number"
+                            ? (
+                                selectedAppointment.subdepartment as {
+                                  name?: string;
+                                }
+                              ).name || "No Subdepartment"
+                            : typeof selectedAppointment.subdepartment ===
+                                "number"
                               ? `Subdepartment ID: ${selectedAppointment.subdepartment}`
                               : "No Subdepartment"
                         }
