@@ -184,8 +184,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
               <div className="p-5">
                 <div className="flex justify-between items-center mb-3">
                   <h3 className="font-semibold text-gray-800 truncate text-base">
-                    {typeof appointment.procedure === "object"
-                      ? (appointment.procedure?.title ?? "Untitled Procedure")
+                    {typeof appointment.procedure === "object" &&
+                    appointment.procedure !== null
+                      ? ((appointment.procedure as { title?: string })?.title ??
+                        "Untitled Procedure")
                       : "Untitled Procedure"}
                   </h3>
                   <Badge
@@ -196,7 +198,11 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 </div>
                 <p className="text-sm mb-3 flex items-center text-gray-700">
                   <i className="pi pi-building text-blue-500 mr-2"></i>
-                  {appointment.department?.name || "No Department"}
+                  {typeof appointment.department === 'object' && appointment.department !== null 
+                    ? ((appointment.department as { name?: string }).name) || "No Department"
+                    : typeof appointment.department === 'number'
+                      ? `Department ID: ${appointment.department}`
+                      : "No Department"}
                 </p>
                 <p className="text-sm text-gray-600 mb-4 line-clamp-2 min-h-[40px] flex items-start bg-gray-50 p-3 rounded-lg">
                   <i className="pi pi-file-edit text-orange-500 mr-2 mt-0.5"></i>
@@ -236,7 +242,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center text-xs text-gray-500 mb-4 bg-gray-50 px-3 py-2 rounded-lg">
+                <div className="flex items-center text-xs text-black mb-4 bg-gray-50 px-3 py-2 rounded-lg">
                   <i className="pi pi-calendar mr-2 text-blue-500"></i>
                   <span className="font-medium">
                     {formatDate(appointment.date)}
@@ -285,9 +291,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           <div className="flex items-center">
             <i className="pi pi-calendar-plus mr-2 text-blue-500"></i>
             <span className="font-medium">
-              {typeof selectedAppointment?.procedure === "object"
-                ? (selectedAppointment.procedure?.title ??
-                  "Appointment Details")
+              {typeof selectedAppointment?.procedure === "object" &&
+              selectedAppointment.procedure !== null
+                ? ((selectedAppointment.procedure as { title?: string })
+                    ?.title ?? "Appointment Details")
                 : "Appointment Details"}
             </span>
           </div>
@@ -430,8 +437,18 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     <div className="pl-6">
                       <InputText
                         value={
-                          selectedAppointment.department?.name ||
-                          "No Department"
+                          typeof selectedAppointment.department === "object" &&
+                          selectedAppointment.department !== null
+                            ? "name" in selectedAppointment.department
+                              ? (
+                                  selectedAppointment.department as {
+                                    name: string;
+                                  }
+                                ).name
+                              : "No Department"
+                            : typeof selectedAppointment.department === "number"
+                              ? `Department ID: ${selectedAppointment.department}`
+                              : "No Department"
                         }
                         className="w-full border border-gray-300 bg-white text-slate-700"
                         disabled
@@ -448,8 +465,12 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     <div className="pl-6">
                       <InputText
                         value={
-                          selectedAppointment.subdepartment?.name ||
-                          "No Subdepartment"
+                          typeof selectedAppointment.subdepartment === "object" &&
+                          selectedAppointment.subdepartment !== null
+                            ? (selectedAppointment.subdepartment as { name?: string }).name || "No Subdepartment"
+                            : typeof selectedAppointment.subdepartment === "number"
+                              ? `Subdepartment ID: ${selectedAppointment.subdepartment}`
+                              : "No Subdepartment"
                         }
                         className="w-full border border-gray-300 bg-white text-slate-700"
                         disabled
@@ -528,8 +549,15 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                   Floor:
                                 </span>
                                 <span className="text-sm">
-                                  {(selectedAppointment.room as Room).office
-                                    ?.floor || "N/A"}
+                                  {typeof (selectedAppointment.room as Room)
+                                    .office === "object" &&
+                                  (selectedAppointment.room as Room).office !==
+                                    null
+                                    ? (
+                                        (selectedAppointment.room as Room)
+                                          .office as any
+                                      ).floor || "N/A"
+                                    : "N/A"}
                                 </span>
                               </div>
                               <div className="flex items-center">
@@ -542,39 +570,51 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                 </span>
                               </div>
 
-                              {(selectedAppointment.room as Room).office
-                                ?.location && (
-                                <>
-                                  <div className="border-t border-gray-200 my-2"></div>
-                                  <div className="flex items-center">
-                                    <span className="text-xs font-medium text-gray-500 w-24">
-                                      City:
-                                    </span>
-                                    <span className="text-sm">
-                                      {(selectedAppointment.room as Room).office
-                                        .location?.name || "N/A"}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center">
-                                    <span className="text-xs font-medium text-gray-500 w-24">
-                                      Postal Code:
-                                    </span>
-                                    <span className="text-sm">
-                                      {selectedAppointment.room.office.location
-                                        ?.postalCode || "N/A"}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center">
-                                    <span className="text-xs font-medium text-gray-500 w-24">
-                                      Region:
-                                    </span>
-                                    <span className="text-sm">
-                                      {selectedAppointment.room.office.location
-                                        ?.autonomous_community || "N/A"}
-                                    </span>
-                                  </div>
-                                </>
-                              )}
+                              {typeof (selectedAppointment.room as Room)
+                                .office === "object" &&
+                                (selectedAppointment.room as Room).office !==
+                                  null &&
+                                (
+                                  (selectedAppointment.room as Room)
+                                    .office as any
+                                ).location && (
+                                  <>
+                                    <div className="flex items-center">
+                                      <span className="text-xs font-medium text-gray-500 w-24">
+                                        City:
+                                      </span>
+                                      <span className="text-sm">
+                                        {(
+                                          (selectedAppointment.room as Room)
+                                            .office as any
+                                        ).location?.name || "N/A"}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <span className="text-xs font-medium text-gray-500 w-24">
+                                        Postal Code:
+                                      </span>
+                                      <span className="text-sm">
+                                        {(
+                                          (selectedAppointment.room as Room)
+                                            .office as any
+                                        ).location?.postalCode || "N/A"}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <span className="text-xs font-medium text-gray-500 w-24">
+                                        Region:
+                                      </span>
+                                      <span className="text-sm">
+                                        {(
+                                          (selectedAppointment.room as Room)
+                                            .office as any
+                                        ).location?.autonomous_community ||
+                                          "N/A"}
+                                      </span>
+                                    </div>
+                                  </>
+                                )}
                             </div>
                           </div>
                         </div>

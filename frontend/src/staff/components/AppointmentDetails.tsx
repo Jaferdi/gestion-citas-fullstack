@@ -9,6 +9,7 @@ import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Room } from "@/domain/entities/RoomEntity";
 import { Office } from "@/domain/entities/OfficesEntity";
+  import Swal from "sweetalert2";
 
 interface AppointmentDetailProps {
   appointment: Appointment;
@@ -28,17 +29,40 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
     });
   };
 
+  const handleStatusClick = (status: "completed" | "declined") => {
+    Swal.fire({
+      title:
+        status === "completed"
+          ? "Mark as completed?"
+          : "Cancel appointment?",
+      text:
+        status === "completed"
+          ? "This will mark the appointment as completed."
+          : "This will cancel the appointment.",
+      icon: status === "completed" ? "success" : "warning",
+      showCancelButton: true,
+      confirmButtonColor: status === "completed" ? "#22c55e" : "#ef4444",
+      cancelButtonColor: "#6b7280",
+      confirmButtonText:
+        status === "completed" ? "Yes, complete" : "Yes, cancel",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        onStatusChange(status);
+      }
+    });
+  };
+
   const actionButtons = (
     <div className="flex flex-col sm:flex-row gap-3 justify-center sm:justify-between items-center p-2 w-full">
       <CustomButton
         label="Complete"
         className="p-button-success rounded-lg bg-green-600 hover:bg-green-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
-        onClick={() => onStatusChange("completed")}
+        onClick={() => handleStatusClick("completed")}
       />
       <CustomButton
         label="Cancel"
         className="p-button-danger rounded-lg bg-red-600 hover:bg-red-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
-        onClick={() => onStatusChange("declined")}
+        onClick={() => handleStatusClick("declined")}
       />
     </div>
   );

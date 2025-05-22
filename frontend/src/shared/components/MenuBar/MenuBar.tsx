@@ -38,8 +38,8 @@ export default function MenuBar() {
 
   return (
     <div className="bg-white shadow-md pr-1 pl-1 ">
-      <div className="flex justify-between items-center">
-        <div className="mr-6">
+      <div className="flex justify-between items-center flex-wrap">
+        <div className="mr-6 flex-shrink-0 z-20">
           <CustomButton
             className="text-black hover:text-gray-300 flex items-center text-lg px-4"
             onClick={handleHomeClick}
@@ -48,11 +48,15 @@ export default function MenuBar() {
             Home
           </CustomButton>
         </div>
-        <div className="flex-grow flex justify-center items-center">
-          <img src="/company.png" alt="Company Logo" className="h-25 w-auto" />
+        <div className="flex-grow flex justify-center items-center min-w-0 order-2 md:order-none">
+          <img
+            src="/company.png"
+            alt="Company Logo"
+            className="max-h-12 w-auto flex-shrink-0 max-w-xs md:max-w-sm mx-auto"
+          />
         </div>
 
-        <div className="flex items-center gap-3 ml-4">
+        <div className="flex items-center gap-3 ml-4 flex-shrink-0 z-20">
           {(userRole === "ciudadano" || userRole === "staff") && (
             <>
               <NotificationBell />

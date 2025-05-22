@@ -125,6 +125,7 @@ export default function StaffCalendarContainer() {
             onMonthYearChange={handleMonthYearChange}
             loadingMonthlyData={loadingMonthlyData}
             onSelectTime={handleTimeSelect}
+            loading={loadingDailyData}
           />
         </div>
       ) : (

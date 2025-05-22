@@ -15,6 +15,7 @@ interface StaffCalendarViewProps {
   monthlyAvailability: { date: string; hasAppointments: boolean }[];
   onMonthYearChange: (year: number, month: number) => void;
   loadingMonthlyData?: boolean;
+  loading?: boolean;
 }
 
 const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
@@ -25,10 +26,11 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   monthlyAvailability,
   onMonthYearChange,
   loadingMonthlyData,
+  loading,
 }) => {
   const handleTimeSelect = (slot: any) => {
     if (onSelectTime) {
-      onSelectTime(slot); // ahora pasas el slot completo
+      onSelectTime(slot); 
     }
   };
 
@@ -40,7 +42,6 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
     const clickedDate = new Date(info.date);
     onSelectDate(clickedDate);
   };
-
   return (
     <Card className="p-0 rounded-2xl shadow-md">
       <div className="space-y-4 bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
@@ -128,6 +129,10 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
             <h4 className="font-medium text-red-600">
               Available slots on {selectedDate.toLocaleDateString()}
             </h4>
+            <p className="text-sm text-blue-700 flex items-center gap-2 ">
+              <i className="pi pi-info-circle text-blue-400 text-base"></i>
+              Tap a time slot to see appointment details
+            </p>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2">
