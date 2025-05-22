@@ -43,6 +43,7 @@ export default function RootLayout({
       </head>
       <body
         className={`${geistSans.variable}${poppins.variable} font-sans antialiased`}
+        suppressHydrationWarning
       >
         <WebSocketProvider>{children}</WebSocketProvider>
       </body>

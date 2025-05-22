@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import CustomButton from "@/shared/components/Button/Button";
 import InputText from "@/shared/components/InputText/InputText";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
@@ -216,43 +216,56 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 Select a day to see your appointments
               </p>
             </div>
-            <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">
-              <Calendar
+            <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">              <Calendar
                 value={selectedCalendarDate}
                 onChange={(e) => setSelectedCalendarDate(e.value as Date)}
                 inline
                 className="w-full max-w-full custom-calendar"
                 dateTemplate={(date) => {
-                  const currentDate = new Date();
-                  const calendarDate = new Date(date.year, date.month, date.day);
-                  const isToday =
-                    currentDate.getDate() === date.day &&
-                    currentDate.getMonth() === date.month &&
-                    currentDate.getFullYear() === date.year;
-
-                  const hasAppointment = appointments.some((app) => {
-                    const appDate = new Date(app.date);
-                    return (
-                      appDate.getFullYear() === date.year &&
-                      appDate.getMonth() === date.month &&
-                      appDate.getDate() === date.day
-                    );
+                  // Client-side only template rendering to avoid hydration issues
+                  const [dateState, setDateState] = useState({
+                    background: "bg-white text-gray-700",
+                    isClient: false
                   });
 
-                  let background = "bg-white text-gray-700";
+                  useEffect(() => {
+                    // This will only run on client-side
+                    const currentDate = new Date();
+                    const calendarDate = new Date(date.year, date.month, date.day);
+                    const isToday =
+                      currentDate.getDate() === date.day &&
+                      currentDate.getMonth() === date.month &&
+                      currentDate.getFullYear() === date.year;
 
-                  if (isToday) {
-                    background = "bg-green-100 text-gray-700 border-1 border-green-500 scale-105";
-                  } else if (hasAppointment) {
-                    background = calendarDate > currentDate
-                      ? "bg-yellow-100 text-yellow-700 scale-105"
-                      : "bg-gray-200 text-gray-700 scale-105"; 
-                  }
+                    const hasAppointment = appointments.some((app) => {
+                      const appDate = new Date(app.date);
+                      return (
+                        appDate.getFullYear() === date.year &&
+                        appDate.getMonth() === date.month &&
+                        appDate.getDate() === date.day
+                      );
+                    });
+
+                    let bgClass = "bg-white text-gray-700";
+
+                    if (isToday) {
+                      bgClass = "bg-green-100 text-gray-700 border-1 border-green-500 scale-105";
+                    } else if (hasAppointment) {
+                      bgClass = calendarDate > currentDate
+                        ? "bg-yellow-100 text-yellow-700 scale-105"
+                        : "bg-gray-200 text-gray-700 scale-105"; 
+                    }
+
+                    setDateState({
+                      background: bgClass,
+                      isClient: true
+                    });
+                  }, [date.day, date.month, date.year, appointments]);
 
                   return (
                     <div
                       className={`relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center font-semibold
-                      ${background} rounded-full hover:bg-blue-200 hover:text-gray-700 cursor-pointer`}
+                      ${dateState.background} rounded-full hover:bg-blue-200 hover:text-gray-700 cursor-pointer`}
                     >
                       {date.day}
                     </div>
