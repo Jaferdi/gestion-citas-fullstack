@@ -216,22 +216,25 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                 Select a day to see your appointments
               </p>
             </div>
-            <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">              <Calendar
+            <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">
+              <Calendar
                 value={selectedCalendarDate}
                 onChange={(e) => setSelectedCalendarDate(e.value as Date)}
                 inline
                 className="w-full max-w-full custom-calendar"
                 dateTemplate={(date) => {
-                  // Client-side only template rendering to avoid hydration issues
                   const [dateState, setDateState] = useState({
                     background: "bg-white text-gray-700",
-                    isClient: false
+                    isClient: false,
                   });
 
                   useEffect(() => {
-                    // This will only run on client-side
                     const currentDate = new Date();
-                    const calendarDate = new Date(date.year, date.month, date.day);
+                    const calendarDate = new Date(
+                      date.year,
+                      date.month,
+                      date.day
+                    );
                     const isToday =
                       currentDate.getDate() === date.day &&
                       currentDate.getMonth() === date.month &&
@@ -249,23 +252,25 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                     let bgClass = "bg-white text-gray-700";
 
                     if (isToday) {
-                      bgClass = "bg-green-100 text-gray-700 border-1 border-green-500 scale-105";
+                      bgClass =
+                        "text-gray-700 border-2 border-gray-500 scale-105";
                     } else if (hasAppointment) {
-                      bgClass = calendarDate > currentDate
-                        ? "bg-yellow-100 text-yellow-700 scale-105"
-                        : "bg-gray-200 text-gray-700 scale-105"; 
+                      bgClass =
+                        calendarDate > currentDate
+                          ? "bg-yellow-100 text-yellow-700 scale-105"
+                          : "bg-gray-100 text-gray-700 scale-105";
                     }
 
                     setDateState({
                       background: bgClass,
-                      isClient: true
+                      isClient: true,
                     });
                   }, [date.day, date.month, date.year, appointments]);
 
                   return (
                     <div
                       className={`relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center font-semibold
-                      ${dateState.background} rounded-full hover:bg-blue-200 hover:text-gray-700 cursor-pointer`}
+                      ${dateState.background} rounded-full hover:bg-blue-200  cursor-pointer`}
                     >
                       {date.day}
                     </div>
@@ -302,33 +307,33 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                           {app.description}
                         </span>
                         <div
-                    className={`flex items-center px-3 py-1.5 rounded-full text-xs font-medium w-24 ${
-                      app.status === "in_progress"
-                        ? "bg-blue-100 text-blue-800"
-                        : app.status === "completed"
-                          ? "bg-green-100 text-green-800"
-                          : app.status === "declined"
-                            ? "bg-red-100 text-red-800"
-                            : app.status === "pending"
-                              ? "bg-yellow-100 text-yellow-800"
-                              : "bg-gray-100 text-gray-800"
-                    }`}
-                  >
-                     <i
-                      className={`mr-1.5 ${
-                        app.status === "in_progress"
-                          ? "pi pi-clock"
-                          : app.status === "completed"
-                            ? "pi pi-check-circle"
-                            : app.status === "declined"
-                              ? "pi pi-times-circle"
-                              : app.status === "pending"
-                                ? "pi pi-hourglass"
-                                : "pi pi-question-circle"
-                      }`}
-                    ></i>
-                    {app.status}
-                  </div>
+                          className={`flex items-center px-3 py-1.5 rounded-full text-xs font-medium w-24 ${
+                            app.status === "in_progress"
+                              ? "bg-blue-100 text-blue-800"
+                              : app.status === "completed"
+                                ? "bg-green-100 text-green-800"
+                                : app.status === "declined"
+                                  ? "bg-red-100 text-red-800"
+                                  : app.status === "pending"
+                                    ? "bg-yellow-100 text-yellow-800"
+                                    : "bg-gray-100 text-gray-800"
+                          }`}
+                        >
+                          <i
+                            className={`mr-1.5 ${
+                              app.status === "in_progress"
+                                ? "pi pi-clock"
+                                : app.status === "completed"
+                                  ? "pi pi-check-circle"
+                                  : app.status === "declined"
+                                    ? "pi pi-times-circle"
+                                    : app.status === "pending"
+                                      ? "pi pi-hourglass"
+                                      : "pi pi-question-circle"
+                            }`}
+                          ></i>
+                          {app.status}
+                        </div>
                         <div className="flex gap-2 mt-1">
                           <CustomButton
                             label="Details"
