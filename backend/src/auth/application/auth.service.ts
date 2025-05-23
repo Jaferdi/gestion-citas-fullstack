@@ -80,14 +80,12 @@ export class AuthService {
       role: staff.role,
     };
 
-    this.ensureSecrets();
-
-    const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
-      expiresIn: '15m',
+    this.ensureSecrets();    const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+      expiresIn: '8h',
     });
 
     const refreshToken = jwt.sign(payload, this.JWT_REFRESH_SECRET!, {
-      expiresIn: '7d',
+      expiresIn: '30d',
     });
 
     return { accessToken, refreshToken };
@@ -111,10 +109,8 @@ export class AuthService {
         position: decoded.position,
         email: decoded.email,
         role: decoded.role,
-      };
-
-      const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
-        expiresIn: '15m',
+      };      const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+        expiresIn: '8h',
       });
 
       return { accessToken };

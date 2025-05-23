@@ -50,15 +50,17 @@ export class NotificationsGateway
     this.setupClientRooms(client, payload);
     return payload;
   }
-
   private verifyToken(token: string | string[]): JwtPayloadCustom | null {
     const secret = process.env.JWT_SECRET;
     if (!secret || !token) return null;
 
     try {
-      const payload = jwt.verify(token as string, secret) as JwtPayloadCustom;
+      const payload = jwt.verify(token as string, secret, {
+        ignoreExpiration: false 
+      }) as JwtPayloadCustom;
       return payload?.id && payload?.role ? payload : null;
-    } catch {
+    } catch (error) {
+      console.error('Error al verificar token websocket:', error);
       return null;
     }
   }

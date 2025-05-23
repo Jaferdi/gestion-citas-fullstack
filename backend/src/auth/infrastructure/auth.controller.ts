@@ -58,12 +58,11 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     const { accessToken, refreshToken } =
-      await this.authService.login(loginStaffDto);
-    response.cookie('refreshToken', refreshToken, {
+      await this.authService.login(loginStaffDto);    response.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'development',
       sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 30 * 24 * 60 * 60 * 1000, // 30 días en milisegundos
     });
 
     return { accessToken };

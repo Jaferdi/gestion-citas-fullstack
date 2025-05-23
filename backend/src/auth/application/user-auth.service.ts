@@ -57,16 +57,14 @@ export class UserAuthService {
       role: user.role,
     };
 
-    this.ensureSecrets();
-
-    const accessToken = this.jwtService.sign(payload, {
+    this.ensureSecrets();    const accessToken = this.jwtService.sign(payload, {
       secret: this.JWT_SECRET,
-      expiresIn: '1h',
+      expiresIn: '8h',
     });
 
     const refreshToken = this.jwtService.sign(payload, {
       secret: this.JWT_REFRESH_SECRET,
-      expiresIn: '7d',
+      expiresIn: '30d',
     });
 
     return { accessToken, refreshToken };
@@ -94,11 +92,9 @@ export class UserAuthService {
         phoneNumber: decoded.phoneNumber,
         dni: decoded.dni,
         role: decoded.role,
-      };
-
-      const accessToken = this.jwtService.sign(payload, {
+      };      const accessToken = this.jwtService.sign(payload, {
         secret: this.JWT_SECRET,
-        expiresIn: '1h',
+        expiresIn: '8h',
       });
 
       return { accessToken };

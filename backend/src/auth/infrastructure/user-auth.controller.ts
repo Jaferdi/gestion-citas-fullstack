@@ -36,14 +36,12 @@ export class UserAuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     const { accessToken, refreshToken } =
-      await this.userAuthService.login(loginUserDto);
-
-    // Store refresh token in an HTTP-only cookie
+      await this.userAuthService.login(loginUserDto);    // Store refresh token in an HTTP-only cookie
     response.cookie('userRefreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
     return { accessToken };

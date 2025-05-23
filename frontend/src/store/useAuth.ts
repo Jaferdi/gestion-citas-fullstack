@@ -112,9 +112,17 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const currentTime = Math.floor(Date.now() / 1000);
     return decodedToken?.exp < currentTime;
   },
-
   autoRefreshToken: async () => {
-    if (get().isTokenExpired()) {
+    const accessToken = get().accessToken;
+    if (!accessToken) return false;
+    
+    const decodedToken: any = decodeToken(accessToken);
+    if (!decodedToken?.exp) return false;
+    
+    const currentTime = Math.floor(Date.now() / 1000);
+    const refreshThreshold = 30 * 60; 
+    
+    if (decodedToken.exp - currentTime < refreshThreshold) {
       const success = await get().refreshAccessToken();
       if (!success) {
         get().clearTokens();
