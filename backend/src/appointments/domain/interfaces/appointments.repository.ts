@@ -32,7 +32,9 @@ export interface AppointmentRepository {
   getAppointmentStatusById(id: number): Promise<string | null>;
 
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]>;
-
+  getAppointmentByStaffId(
+    staffId: number,
+  ): Promise<AppointmentEntity[]>;
   getStaffWithAvailabilityByRoom(
     date: Date,
     roomId: number,

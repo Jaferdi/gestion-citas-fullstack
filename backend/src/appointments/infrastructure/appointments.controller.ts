@@ -161,6 +161,25 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentsByUserId(id);
   }
+  //Get appointment By Staff ID
+  @Get('/staff/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get appointment by Staff ID' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff',
+    type: Number,
+  })
+  getAppointmentByStaffId(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid staff ID format');
+    }
+    return this.appointmentRepository.getAppointmentByStaffId(id);
+  }
+  
 
   // Get appointment by ID with relations
   @Get('/:id/with-relations')

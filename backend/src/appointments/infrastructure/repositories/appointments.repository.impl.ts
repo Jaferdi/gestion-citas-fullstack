@@ -237,6 +237,30 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       },
     });
   }
+
+  getAppointmentByStaffId(
+    staffId: number,
+  ): Promise<AppointmentEntity[]> {
+    
+    return this.appointmentRepository.find({
+      where: {
+        staff: { id: staffId },
+      },
+      relations: [
+        'department',
+        'subdepartment',
+        'staff',
+        'user',
+        'procedure',
+        'room',
+        'room.office',
+        'room.office.location',
+      ],
+      order: {
+        date: 'DESC',
+      },
+    });
+  }
   async getStaffWithAvailabilityByRoom(
     date: Date,
     roomId: number,
