@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import axiosInstance from '@/utils/axiosInstance';
+import { useState } from "react";
+import axiosInstance from "@/utils/axiosInstance";
 
 export interface TimeSlot {
   time: string;
@@ -16,7 +16,9 @@ export interface StaffWithAvailability {
 }
 
 export const useAvailableStaffTimeSlots = () => {
-  const [staffAvailability, setStaffAvailability] = useState<StaffWithAvailability[]>([]);
+  const [staffAvailability, setStaffAvailability] = useState<
+    StaffWithAvailability[]
+  >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,23 +26,29 @@ export const useAvailableStaffTimeSlots = () => {
     try {
       setLoading(true);
       setError(null);
-      
-      const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-      
-      const response = await axiosInstance.get('/v1/appointments/available-staff', {
-        params: { date: formattedDate, roomId }
-      });
-      
+
+      const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+      const response = await axiosInstance.get(
+        "/v1/appointments/available-staff",
+        {
+          params: { date: formattedDate, roomId },
+        }
+      );
+
       if (response.data.success) {
-        // La respuesta contiene un array de staff con su disponibilidad
         setStaffAvailability(response.data.data);
         return response.data.data;
       } else {
-        throw new Error(response.data.message || 'Error obteniendo disponibilidad');
+        throw new Error(
+          response.data.message || "Error obteniendo disponibilidad"
+        );
       }
     } catch (error: any) {
-      console.error('Error fetching staff availability:', error);
-      setError(error.response?.data?.message || 'Error al obtener la disponibilidad');
+      console.error("Error fetching staff availability:", error);
+      setError(
+        error.response?.data?.message || "Error al obtener la disponibilidad"
+      );
       return [];
     } finally {
       setLoading(false);
@@ -51,6 +59,6 @@ export const useAvailableStaffTimeSlots = () => {
     staffAvailability,
     loading,
     error,
-    fetchAvailableStaff
+    fetchAvailableStaff,
   };
 };

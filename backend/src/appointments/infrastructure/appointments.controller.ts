@@ -161,6 +161,25 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentsByUserId(id);
   }
+  //Get appointment By Staff ID
+  @Get('/staff/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Get appointment by Staff ID' })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff',
+    type: Number,
+  })
+  getAppointmentByStaffId(@Param('id') idParam: string) {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException('Invalid staff ID format');
+    }
+    return this.appointmentRepository.getAppointmentByStaffId(id);
+  }
+  
 
   // Get appointment by ID with relations
   @Get('/:id/with-relations')
@@ -195,6 +214,52 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentById(id);
   }
+
+  //Get Staff Avaibilty By Month
+  @Get('/staff/:id/availability/month')
+  @Roles('staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({
+    summary: 'Get staff availability by ID and month',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Staff availability retrieved successfully',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the staff member',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'year',
+    description: 'Year for which to check availability',
+    type: Number,
+  })
+  @ApiQuery({
+    name: 'month',
+    description: 'Month for which to check availability',
+    type: Number,
+  })
+  @ApiResponse({ status: 404, description: 'No availability found' })
+  async getStaffAvailabilityByIdAndMonth(
+    @Param('id') id: number,
+    @Query('year') year: number,
+    @Query('month') month: number,
+  ) {
+    const staffAvailability =
+      await this.appointmentRepository.getAppointmentsStaffAvailabilityByMonth(
+        id,
+        year,
+        month,
+      );
+    return {
+      success: true,
+      data: staffAvailability,
+    };
+  }
+
   //Change appointment status
   @Patch('/status/:id')
   @Roles('admin', 'staff', 'ciudadano')

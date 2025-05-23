@@ -40,8 +40,13 @@ const AppointmentsConsultContainer = () => {
     { label: "All Appointments", value: "all" },
     { label: "In-person Only", value: "in-person" },
     { label: "Remote Only", value: "remote" },
+    { label: "Calendar", value: "calendar" },
   ];
+
   const filteredAppointments = useMemo(() => {
+    if (selectedFilter === "calendar") {
+      return appointments;
+    }
     return appointments
       .filter((app) =>
         searchTerm
@@ -76,8 +81,11 @@ const AppointmentsConsultContainer = () => {
   }, [appointments, searchTerm, selectedFilter]);
 
   const paginatedAppointments = useMemo(() => {
+    if (selectedFilter === "calendar") {
+      return [];
+    }
     return filteredAppointments.slice(first, first + rows);
-  }, [filteredAppointments, first, rows]);
+  }, [filteredAppointments, first, rows, selectedFilter]);
 
   const formatDate = (date: string | Date) => {
     return new Date(date).toLocaleString(undefined, {
@@ -89,7 +97,6 @@ const AppointmentsConsultContainer = () => {
     });
   };
 
-  // Manejo de cambio de página
   const handlePageChange = (event: any) => {
     setFirst(event.first);
     setRows(event.rows);

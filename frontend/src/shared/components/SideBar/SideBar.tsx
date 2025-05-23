@@ -23,7 +23,7 @@ const menuItems: MenuItem[] = [
   {
     label: "Dashboard",
     icon: "pi pi-home",
-    to: "/dashboard",
+    to: "/dashboard/admin",
   },
   {
     label: "Management",
