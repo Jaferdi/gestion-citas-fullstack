@@ -15,7 +15,8 @@ export default function StaffCalendarContainer() {
   const [staffId, setStaffId] = useState<number | null>(null);
   const [visibleYear, setVisibleYear] = useState(selectedDate.getFullYear());
   const [visibleMonth, setVisibleMonth] = useState(selectedDate.getMonth() + 1);
-  const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<Appointment | null>(null);
   const [dialogVisible, setDialogVisible] = useState(false);
 
   const lastLoadedPeriod = useRef({ year: 0, month: 0 });
@@ -40,6 +41,7 @@ export default function StaffCalendarContainer() {
     availabilityData: monthlyAvailability,
     loading: loadingMonthlyData,
     error: monthlyError,
+    refreshAvailability: refreshMonthlyAvailability,
   } = useGetAppointmentsStaffAvailabilityByMonth(
     staffId || 0,
     visibleYear,
@@ -77,14 +79,14 @@ export default function StaffCalendarContainer() {
     }
   };
 
- 
   const handleStatusChange = async (status: Appointment["status"]) => {
     if (!selectedAppointment || !status) return;
     try {
       await changeAppointmentStatus(Number(selectedAppointment.id), status);
+      refreshMonthlyAvailability();
+      fetchStaffAvailability(staffId || 0, selectedDate);
       setDialogVisible(false);
       setSelectedAppointment(null);
-      fetchStaffAvailability(staffId || 0, selectedDate);
     } catch (error) {
       console.error("Error changing appointment status:", error);
     }
@@ -93,7 +95,10 @@ export default function StaffCalendarContainer() {
   useEffect(() => {
     if (!dialogVisible) return;
     function handleClickOutside(event: MouseEvent) {
-      if (drawerRef.current && !drawerRef.current.contains(event.target as Node)) {
+      if (
+        drawerRef.current &&
+        !drawerRef.current.contains(event.target as Node)
+      ) {
         setDialogVisible(false);
         setSelectedAppointment(null);
       }
@@ -107,13 +112,20 @@ export default function StaffCalendarContainer() {
   return (
     <div className="staff-calendar-container min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg">
       {hasError && (
-        <Message severity="error" text={errorMessage} className="w-full mb-4 text-lg font-semibold" style={{ borderRadius: 8, background: '#ffeaea', color: '#b71c1c' }} />
+        <Message
+          severity="error"
+          text={errorMessage}
+          className="w-full mb-4 text-lg font-semibold"
+          style={{ borderRadius: 8, background: "#ffeaea", color: "#b71c1c" }}
+        />
       )}
 
       {loadingMonthlyData && loadingDailyData ? (
         <div className="flex flex-col justify-center items-center p-10">
           <ProgressSpinner style={{ width: 60, height: 60 }} />
-          <span className="ml-2 text-blue-700 text-lg font-medium mt-4">Loading availability...</span>
+          <span className="ml-2 text-blue-700 text-lg font-medium mt-4">
+            Loading availability...
+          </span>
         </div>
       ) : staffData ? (
         <div className="bg-white rounded-xl shadow p-6 mb-6">
@@ -136,7 +148,7 @@ export default function StaffCalendarContainer() {
       {selectedAppointment && (
         <div
           ref={drawerRef}
-          className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-50 transition-transform duration-300 ease-in-out ${dialogVisible ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-50 transition-transform duration-300 ease-in-out ${dialogVisible ? "translate-x-0" : "translate-x-full"}`}
           style={{ borderTopLeftRadius: 24, borderBottomLeftRadius: 24 }}
         >
           <div className="flex items-center justify-between px-6 py-4 border-b border-blue-100 bg-gradient-to-r from-blue-50 to-white rounded-tl-2xl">
@@ -145,7 +157,10 @@ export default function StaffCalendarContainer() {
             </span>
             <button
               className="text-blue-500 hover:text-blue-700 text-2xl font-bold focus:outline-none"
-              onClick={() => { setDialogVisible(false); setSelectedAppointment(null); }}
+              onClick={() => {
+                setDialogVisible(false);
+                setSelectedAppointment(null);
+              }}
               aria-label="Close"
             >
               &times;
@@ -155,6 +170,7 @@ export default function StaffCalendarContainer() {
             <AppointmentDetail
               appointment={selectedAppointment}
               onStatusChange={handleStatusChange}
+              reload={() => fetchStaffAvailability(staffId || 0, selectedDate)}
             />
           </div>
         </div>

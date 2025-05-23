@@ -14,11 +14,13 @@ import { Office } from "@/domain/entities/OfficesEntity";
 interface AppointmentDetailProps {
   appointment: Appointment;
   onStatusChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
+  reload?: () => void;
 }
 
 const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
   appointment,
   onStatusChange,
+  reload
 }) => {
   const formatDateTime = (dateString: Date) => {
     if (!dateString) return "";
@@ -48,6 +50,7 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
     }).then((result) => {
       if (result.isConfirmed) {
         onStatusChange(status);
+        if (reload) reload();
       }
     });
   };
@@ -57,12 +60,16 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
       <CustomButton
         label="Complete"
         className="p-button-success rounded-lg bg-green-600 hover:bg-green-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
-        onClick={() => handleStatusClick("completed")}
+        onClick={() => {
+          handleStatusClick("completed");
+        }}
       />
       <CustomButton
         label="Cancel"
         className="p-button-danger rounded-lg bg-red-600 hover:bg-red-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"
-        onClick={() => handleStatusClick("declined")}
+        onClick={() => {
+          handleStatusClick("declined");
+        }}
       />
     </div>
   );
