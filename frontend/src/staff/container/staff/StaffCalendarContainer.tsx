@@ -9,6 +9,7 @@ import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 import AppointmentDetail from "@/staff/components/AppointmentDetails";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import { Appointment } from "@/domain/entities/Appointments";
+import { useRouter } from "next/navigation";
 
 export default function StaffCalendarContainer() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -18,11 +19,9 @@ export default function StaffCalendarContainer() {
   const [selectedAppointment, setSelectedAppointment] =
     useState<Appointment | null>(null);
   const [dialogVisible, setDialogVisible] = useState(false);
-
-  const lastLoadedPeriod = useRef({ year: 0, month: 0 });
   const { changeAppointmentStatus } = useChangeAppointmentStatus();
   const drawerRef = useRef<HTMLDivElement | null>(null);
-
+  const router = useRouter();
   useEffect(() => {
     const userData = getUserDataFromToken();
     if (userData?.id) {
@@ -58,17 +57,6 @@ export default function StaffCalendarContainer() {
     setSelectedDate(date);
   };
 
-  const handleMonthYearChange = useCallback((year: number, month: number) => {
-    if (
-      year !== lastLoadedPeriod.current.year ||
-      month !== lastLoadedPeriod.current.month
-    ) {
-      lastLoadedPeriod.current = { year, month };
-      setVisibleYear(year);
-      setVisibleMonth(month);
-      setSelectedDate(new Date(year, month - 1, 1));
-    }
-  }, []);
   const hasError = dailyError || monthlyError;
   const errorMessage = dailyError || monthlyError || "";
 
@@ -78,6 +66,9 @@ export default function StaffCalendarContainer() {
       setDialogVisible(true);
     }
   };
+  const handleRouter = (path: string) => {
+    router.push(path);
+  }
 
   const handleStatusChange = async (status: Appointment["status"]) => {
     if (!selectedAppointment || !status) return;
@@ -134,10 +125,8 @@ export default function StaffCalendarContainer() {
             selectedDate={selectedDate}
             onSelectDate={handleDateChange}
             monthlyAvailability={monthlyAvailability}
-            onMonthYearChange={handleMonthYearChange}
-            loadingMonthlyData={loadingMonthlyData}
             onSelectTime={handleTimeSelect}
-            loading={loadingDailyData}
+            handleRouter={handleRouter}
           />
         </div>
       ) : (

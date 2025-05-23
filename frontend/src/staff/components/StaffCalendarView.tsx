@@ -7,15 +7,14 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import CustomButton from "@/shared/components/Button/Button";
 import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
 
+
 interface StaffCalendarViewProps {
   staffData: StaffMember;
   selectedDate: Date;
   onSelectDate: (date: Date) => void;
   onSelectTime?: (time: string) => void;
   monthlyAvailability: { date: string; hasAppointments: boolean }[];
-  onMonthYearChange: (year: number, month: number) => void;
-  loadingMonthlyData?: boolean;
-  loading?: boolean;
+  handleRouter: (route: string) => void;
 }
 
 const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
@@ -24,9 +23,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   onSelectDate,
   onSelectTime,
   monthlyAvailability,
-  onMonthYearChange,
-  loadingMonthlyData,
-  loading,
+  handleRouter
 }) => {
   const handleTimeSelect = (slot: any) => {
     if (onSelectTime) {
@@ -44,19 +41,22 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   };
   return (
     <Card className="p-0 rounded-2xl shadow-md">
-      <div className="space-y-4 bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
-        <h3 className="text-xl font-bold mb-2">
-          Schedule for {staffData.name}
-        </h3>
+      <div className="flex flex-col bg-indigo-50 p-6 rounded-t-2xl border border-indigo-100">
+        <div className="flex justify-between items-center mb-2">
+          <h3 className="text-xl font-bold">
+        Schedule for {staffData.name}
+          </h3>
+          <CustomButton 
+        className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md text-sm"
+        onClick={() => handleRouter("/staff/calendar/record")}
+      >
+        <i className="pi pi-history mr-1"></i>
+          View Appointment History
+          </CustomButton>
+        </div>
         <p className="text-sm text-gray-700">
           Select a date to view available time slots
         </p>
-
-        {loadingMonthlyData && (
-          <p className="text-sm italic text-gray-500">
-            Updating calendar data...
-          </p>
-        )}
       </div>
 
       <div className="p-4 space-y-4">
