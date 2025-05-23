@@ -46,12 +46,12 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
           <h3 className="text-xl font-bold">
         Schedule for {staffData.name}
           </h3>
-          <CustomButton 
-        className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md text-sm"
-        onClick={() => handleRouter("/staff/calendar/record")}
-      >
-        <i className="pi pi-history mr-1"></i>
-          View Appointment History
+          <CustomButton
+            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-sm"
+            onClick={() => handleRouter("/staff/calendar/record")}
+          >
+            <i className="pi pi-history mr-1"></i>
+            View Appointment History
           </CustomButton>
         </div>
         <p className="text-sm text-gray-700">
