@@ -24,16 +24,15 @@
 - [🔧 Configuración del Entorno](#-configuración-del-entorno)
 - [💻 Instalación y Ejecución](#-instalación-y-ejecución)
 - [🎯 Características](#-características)
-- [📚 API Documentation](#-api-documentation)
-- [📞 Contacto](#-contacto)
+- [📚 API Documentation](#-api-documentation)   
 
 ## 🌟 Descripción General
 
 Este proyecto es una solución completa para la gestión de departamentos, subdepartamentos, personal, procedimientos y citas. Diseñado con una arquitectura limpia y moderna, separa claramente las responsabilidades entre el frontend y el backend para facilitar el mantenimiento y la escalabilidad.
 
 <div align="center">
-  <img src="https://github.com/devicons/devicon/raw/master/icons/nestjs/nestjs-original.svg" width="60" alt="NestJS">
-  <img src="https://github.com/devicons/devicon/raw/master/icons/nextjs/nextjs-original.svg" width="60" alt="Next.js">
+  <img src="https://github.com/devicons/devicon/raw/master/icons/nestjs/nestjs-plain.svg" width="60" alt="NestJS" style="filter: invert(1);">
+  <img src="https://github.com/devicons/devicon/raw/master/icons/nextjs/nextjs-original.svg" width="60" alt="Next.js" style="filter: invert(1);">
   <img src="https://github.com/devicons/devicon/raw/master/icons/typescript/typescript-original.svg" width="60" alt="TypeScript">
   <img src="https://github.com/devicons/devicon/raw/master/icons/mysql/mysql-original.svg" width="60" alt="MySQL">
 </div>
@@ -85,11 +84,11 @@ El sistema busca optimizar los procesos administrativos mediante:
 
 ## 📂 Estructura del Proyecto
 
-El proyecto sigue una arquitectura de dominio limpia (Clean Architecture), separando claramente las capas de aplicación, dominio e infraestructura:
+El proyecto sigue una arquitectura hexagonal, separando claramente las capas de aplicación, dominio e infraestructura:
 
 <div align="center">
-  <img src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*yR4C1B-YfMh5zqpbHzTyag.png" alt="Clean Architecture" width="500px"/>
-  <p><i>Diagrama de Clean Architecture aplicado al proyecto</i></p>
+    <img src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*yR4C1B-YfMh5zqpbHzTyag.png" alt="Clean Architecture" width="500px" style="background-color: white; padding: 10px; border-radius: 8px;"/>
+    <p><i>Diagrama de Arquitectura hexagonal aplicado al proyecto</i></p>
 </div>
 
 ```
@@ -253,7 +252,7 @@ EXIT;
 ### Backend
 
 <div align="center">
-  <img src="https://nestjs.com/img/logo-small.svg" alt="NestJS" width="120px"/>
+  <img src="https://nestjs.com/img/logo-small.svg" alt="NestJS" width="120px" style="filter: brightness(1.5);"/>
 </div>
 
 1. Navega a la carpeta backend:
@@ -334,25 +333,24 @@ Para comprobar que todo está funcionando correctamente:
 
 ## 🎯 Características
 
-<div align="center">
-  <table>
+<div align="center">  <table>
     <tr>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/1791/1791961.png" width="60" alt="Auth"/>
+        <img src="https://cdn3.iconfinder.com/data/icons/web-hosting-2/128/13-512.png" width="60" alt="Auth" style="filter: invert(1);"/>
         <br/>
         <strong>Autenticación</strong>
         <br/>
         Sistema de inicio de sesión seguro con JWT
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/1570/1570887.png" width="60" alt="Departments"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/8947/8947873.png" width="60" alt="Departments" style="filter: invert(1);"/>
         <br/>
         <strong>Departamentos</strong>
         <br/>
         Gestión de departamentos y subdepartamentos
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" width="60" alt="Staff"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/3043/3043448.png" width="60" alt="Staff" style="filter: invert(1);"/>
         <br/>
         <strong>Personal</strong>
         <br/>
@@ -361,21 +359,21 @@ Para comprobar que todo está funcionando correctamente:
     </tr>
     <tr>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/5726/5726732.png" width="60" alt="Procedures"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/6295/6295417.png" width="60" alt="Procedures" style="filter: invert(1);"/>
         <br/>
         <strong>Procedimientos</strong>
         <br/>
         Configuración de procedimientos disponibles
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/2693/2693507.png" width="60" alt="Appointments"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/2390/2390129.png" width="60" alt="Appointments" style="filter: invert(1);"/>
         <br/>
         <strong>Citas</strong>
         <br/>
         Programación y gestión de citas
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/3503/3503822.png" width="60" alt="Notifications"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/2058/2058594.png" width="60" alt="Notifications" style="filter: invert(1);"/>
         <br/>
         <strong>Notificaciones</strong>
         <br/>
@@ -384,21 +382,21 @@ Para comprobar que todo está funcionando correctamente:
     </tr>
     <tr>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/3652/3652191.png" width="60" alt="Dashboard"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828765.png" width="60" alt="Dashboard" style="filter: invert(1);"/>
         <br/>
         <strong>Panel de Control</strong>
         <br/>
         Visualización de estadísticas y métricas
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/4302/4302126.png" width="60" alt="Calendar"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" width="60" alt="Calendar" style="filter: invert(1);"/>
         <br/>
         <strong>Calendario</strong>
         <br/>
         Visualización interactiva de citas
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055183.png" width="60" alt="Themes"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/5741/5741364.png" width="60" alt="Themes" style="filter: invert(1);"/>
         <br/>
         <strong>Temas</strong>
         <br/>
@@ -419,15 +417,10 @@ Para comprobar que todo está funcionando correctamente:
 ## 📚 API Documentation
 
 <div align="center">
-  <img src="https://static1.smartbear.co/swagger/media/assets/images/swagger_logo.svg" alt="Swagger" width="250px"/>
+  <img src="https://static1.smartbear.co/swagger/media/assets/images/swagger_logo.svg" alt="Swagger" width="250px" style="background-color: white; padding: 10px; border-radius: 8px;"/>
 </div>
 
 La documentación de la API está disponible en `http://localhost:3000/api` una vez que el servidor backend esté en ejecución. Esta documentación está generada con Swagger y proporciona una interfaz interactiva para probar los endpoints.
-
-<div align="center">
-  <img src="https://miro.medium.com/v2/resize:fit:1400/1*8rjRODpB7wkJ_YqIWL8XYA.png" alt="Swagger UI Example" width="600px"/>
-  <p><i>Ejemplo de la interfaz de Swagger para probar los endpoints</i></p>
-</div>
 
 ### Principales Endpoints
 
@@ -478,47 +471,6 @@ Todos los endpoints protegidos requieren un token JWT válido en el encabezado d
 ```
 Authorization: Bearer <your_jwt_token>
 ```
-
-## 📞 Contacto
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="https://github.com/github.png" width="100" alt="GitHub"/>
-        <br/>
-        <a href="https://github.com/tu-usuario/gestion-citas-fullstack">
-          <strong>GitHub</strong>
-        </a>
-        <br/>
-        Repositorio del proyecto
-      </td>
-      <td align="center">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/2560px-Gmail_icon_%282020%29.svg.png" width="100" alt="Email"/>
-        <br/>
-        <a href="mailto:tu-email@example.com">
-          <strong>Email</strong>
-        </a>
-        <br/>
-        Consultas y soporte
-      </td>
-      <td align="center">
-        <img src="https://citas.com/wp-content/uploads/2018/11/logo-citas-200x.png" width="100" alt="Gestión de Citas"/>
-        <br/>
-        <a href="https://citas.com">
-          <strong>Gestión de Citas</strong>
-        </a>
-        <br/>
-        Página oficial
-      </td>
-    </tr>
-  </table>
-</div>
-
-Para cualquier consulta o problema relacionado con este proyecto, por favor contacte al equipo de desarrollo.
-
----
-
 <div align="center">
   <p>
     <strong>Proyecto desarrollado durante mis prácticas de DAW</strong>
