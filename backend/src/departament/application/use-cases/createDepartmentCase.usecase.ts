@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
+import { CreateDepartmentDto } from 'src/departament/infrastructure/dto/create-department.dto';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import {
@@ -9,14 +9,14 @@ import {
 } from 'typeorm';
 
 @Injectable()
-export class CreateDepartmentCase {
+export class CreateDepartmentUseCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
     private readonly codeGenerationService: CodeGenerationService,
   ) {}
 
   async execute(
-    createDepartmentDto: CreateDepartamentDto,
+    createDepartmentDto: CreateDepartmentDto,
   ): Promise<DepartmentEntity> {
     try {
       const code =

@@ -9,7 +9,7 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { CreateUserUseCase } from '../application/uses-cases/createUserCase.usecases';
+import { CreateUserUseCase } from '../application/use-cases/createUser.usecase';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -18,17 +18,16 @@ import {
 } from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
-import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
-import { DeleteUserCase } from '../application/uses-cases/deleteUserCase.usecase';
+import { UpdateUserUseCase } from '../application/use-cases/updateUser.usecase';
+import { DeleteUserUseCase } from '../application/use-cases/deleteUser.usecase';
 import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 
 @Controller('users')
-export class UserController {
-  constructor(
+export class UserController {  constructor(
     private readonly createUserCase: CreateUserUseCase,
     private readonly updateUserCase: UpdateUserUseCase,
-    private readonly deleteUserCase: DeleteUserCase,
+    private readonly deleteUserCase: DeleteUserUseCase,
     private readonly userRepository: UserRepositoryImpl,
   ) {}
   //Get all users

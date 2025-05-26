@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { RoomRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
-import { UpdateRoomDto } from '../infrastructure/dto/update-room.dto';
-import { RoomEntity } from '../infrastructure/entities/room.entity';
+import { RoomRepositoryImpl } from '../../infrastructure/repositories/room.repository.impl';
+import { UpdateRoomDto } from '../../infrastructure/dto/update-room.dto';
+import { RoomEntity } from '../../infrastructure/entities/room.entity';
 import { officeRepositoryImpl } from 'src/offices/infrastructure/repositories/office.repository.impl';
 import {
   EntityNotFoundError,

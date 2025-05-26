@@ -6,7 +6,7 @@ import {
 } from 'typeorm';
 
 @Injectable()
-export class DeleteUserCase {
+export class DeleteUserUseCase {
   constructor(private readonly userRepository: UserRepositoryImpl) {}
 
   async execute(userId: number): Promise<string> {

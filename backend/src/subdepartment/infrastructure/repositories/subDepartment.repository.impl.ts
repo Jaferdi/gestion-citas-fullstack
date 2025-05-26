@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SubDepartmentRepository } from 'src/subdepartment/domian/interfaces/subDepartment.repository';
+import { SubDepartmentRepository } from 'src/subdepartment/domain/interfaces/subDepartment.repository';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { CreateSubDepartmentDto } from 'src/subdepartment/infrastructure/dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from 'src/subdepartment/infrastructure/dto/update-subdepartment.dto';

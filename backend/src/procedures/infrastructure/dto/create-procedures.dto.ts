@@ -58,5 +58,12 @@ export class CreateProcedureDto {
   @ApiProperty({ example: 1, description: 'Sub-department ID' })
   @IsOptional()
   @IsNumber()
-  subdepartment: number;
+  subDepartment: number;
+
+  @ApiProperty({ example: 1, description: 'Staff ID' })
+  @IsOptional()
+  @IsNumber()
+  staff?: number;
+
+  
 }

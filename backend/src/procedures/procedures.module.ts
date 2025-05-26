@@ -3,13 +3,13 @@ import { ProcedureController } from './infrastructure/procedures.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProceduresEntity } from './infrastructure/entities/procedures.entity';
 import { ProceduresRepositoryImpl } from './infrastructure/repositories/procedures.repository.impl';
-import { CreateProcedureCase } from './application/createProceduresCase.usecase';
+import { CreateProcedureUseCase } from './application/use-cases/createProcedure.usecase';
 import { DepartamentModule } from 'src/departament/departament.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
-import { DeleteProcedureCase } from './application/deleteProcedureCase.usecase';
-import { UpdateProcedureUseCase } from './application/updateProcedureCase.usecase';
+import { DeleteProcedureUseCase } from './application/use-cases/deleteProcedure.usecase';
+import { UpdateProcedureUseCase } from './application/use-cases/updateProcedure.usecase';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 
 @Module({
@@ -23,9 +23,9 @@ import { AppointmentsModule } from 'src/appointments/appointments.module';
   ],
   controllers: [ProcedureController],
   providers: [
-    CreateProcedureCase,
+    CreateProcedureUseCase,
     ProceduresRepositoryImpl,
-    DeleteProcedureCase,
+    DeleteProcedureUseCase,
     UpdateProcedureUseCase,
   ],
   exports: [ProceduresRepositoryImpl],

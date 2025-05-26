@@ -9,7 +9,7 @@ import {
 } from 'typeorm';
 
 @Injectable()
-export class UpdateSubDepartmentCase {
+export class UpdateSubDepartmentUseCase {
   constructor(
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,

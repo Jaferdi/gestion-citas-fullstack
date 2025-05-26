@@ -1,21 +1,21 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
-import { UpdateDepartamentDto } from 'src/departament/infrastructure/dto/update-departament.dto';
+import { UpdateDepartmentDto } from 'src/departament/infrastructure/dto/update-department.dto';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
 } from 'typeorm';
 
 @Injectable()
-export class UpdateDepartmentCase {
+export class UpdateDepartmentUseCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}
 
   async execute(
     id: number,
-    updataDepartmentDto: UpdateDepartamentDto,
+    updataDepartmentDto: UpdateDepartmentDto,
   ): Promise<DepartmentEntity | null> {
     try {
       const departament = await this.departmentRepository.getDepartmentById(id);

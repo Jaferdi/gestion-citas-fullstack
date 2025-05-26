@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { DepartamentRepository } from 'src/departament/domian/interfaces/departament.repository';
+import { DepartamentRepository } from 'src/departament/domain/interfaces/departament.repository';
 import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
 import { Repository, In } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
-import { UpdateDepartamentDto } from 'src/departament/infrastructure/dto/update-departament.dto';
+import { CreateDepartmentDto } from '../dto/create-department.dto';
+import { UpdateDepartmentDto } from 'src/departament/infrastructure/dto/update-department.dto';
 
 @Injectable()
 export class DepartamentRepositoryImpl implements DepartamentRepository {
@@ -13,12 +13,12 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
     private readonly departmentRepository: Repository<DepartmentEntity>,
   ) {}
 
-  //Create Departament
+  //Create Department
   async createDepartment(
-    department: CreateDepartamentDto,
+    department: CreateDepartmentDto,
   ): Promise<DepartmentEntity> {
-    const departament = this.departmentRepository.create(department);
-    return await this.departmentRepository.save(departament);
+    const departmentEntity = this.departmentRepository.create(department);
+    return await this.departmentRepository.save(departmentEntity);
   }
   //Get all Departments paginated
   async getAllDepartmentPaginated(
@@ -97,7 +97,7 @@ export class DepartamentRepositoryImpl implements DepartamentRepository {
   //Update department
   async updateDepartment(
     id: number,
-    DepartamentUpdateDto: UpdateDepartamentDto,
+    DepartamentUpdateDto: UpdateDepartmentDto,
   ): Promise<DepartmentEntity | null> {
     await this.departmentRepository.update(id, DepartamentUpdateDto);
     return this.getDepartmentById(id);

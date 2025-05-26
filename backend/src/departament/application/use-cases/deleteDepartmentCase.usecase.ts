@@ -6,7 +6,7 @@ import {
 } from 'typeorm';
 
 @Injectable()
-export class DeleteDepartmentCase {
+export class DeleteDepartmentUseCase {
   constructor(
     private readonly departmentRepository: DepartamentRepositoryImpl,
   ) {}

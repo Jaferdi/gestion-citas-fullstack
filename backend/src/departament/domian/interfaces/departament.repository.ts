@@ -1,10 +1,10 @@
-import { CreateDepartamentDto } from '../../infrastructure/dto/create-departament.dto';
-import { UpdateDepartamentDto } from '../../infrastructure/dto/update-departament.dto';
+import { CreateDepartmentDto } from '../../infrastructure/dto/create-department.dto';
+import { UpdateDepartmentDto } from '../../infrastructure/dto/update-department.dto';
 import { DepartmentEntity } from '../../infrastructure/entities/departament.entity';
 
 export interface DepartamentRepository {
   createDepartment(
-    Departament: CreateDepartamentDto,
+    Departament: CreateDepartmentDto,
   ): Promise<DepartmentEntity>;
   getAllDepartments(): Promise<DepartmentEntity[]>;
   getAllDepartmentPaginated(
@@ -19,7 +19,7 @@ export interface DepartamentRepository {
   getDepartmentById(id: number): Promise<DepartmentEntity | null>;
   updateDepartment(
     id: number,
-    Departament: UpdateDepartamentDto,
+    Departament: UpdateDepartmentDto,
   ): Promise<DepartmentEntity | null>;
   deleteDepartmentById(id: number): Promise<void>;
   getDepartmentBycode(code: string): Promise<DepartmentEntity | null>;

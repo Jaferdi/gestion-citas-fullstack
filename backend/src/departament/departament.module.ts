@@ -3,10 +3,10 @@ import { DepartamentController } from './infrastructure/departament.controller';
 import { DepartmentEntity } from './infrastructure/entities/departament.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DepartamentRepositoryImpl } from './infrastructure/repositories/departament.repository.impl';
-import { CreateDepartmentCase } from './application/use-cases/createDepartmentCase.usecase';
+import { CreateDepartmentUseCase } from './application/use-cases/createDepartmentCase.usecase';
 import { StaffModule } from 'src/staff/staff.module';
-import { UpdateDepartmentCase } from './application/use-cases/updateDepartmentCase.usecase';
-import { DeleteDepartmentCase } from './application/use-cases/deleteDepartmentCase.usecase';
+import { UpdateDepartmentUseCase } from './application/use-cases/updateDepartmentCase.usecase';
+import { DeleteDepartmentUseCase } from './application/use-cases/deleteDepartmentCase.usecase';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 import { GetAllDepartmentWithRelationsUseCase } from './application/use-cases/getAllDepartmentsWithRelations.usecase';
@@ -28,9 +28,9 @@ import { LocationModule } from 'src/location/location.module';
   controllers: [DepartamentController],
   providers: [
     DepartamentRepositoryImpl,
-    CreateDepartmentCase,
-    UpdateDepartmentCase,
-    DeleteDepartmentCase,
+    CreateDepartmentUseCase,
+    UpdateDepartmentUseCase,
+    DeleteDepartmentUseCase,
     CodeGenerationService,
     GetAllDepartmentWithRelationsUseCase,
     GetDepartmentByIdWithRelationsUseCase,

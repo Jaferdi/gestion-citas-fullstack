@@ -9,7 +9,7 @@ import {
   OptimisticLockVersionMismatchError,
 } from 'typeorm';
 @Injectable()
-export class CreateSubDepartmentCase {
+export class CreateSubDepartmentUseCase {
   constructor(
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly departmentRepository: DepartamentRepositoryImpl,

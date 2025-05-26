@@ -20,9 +20,9 @@ import { RoomEntity } from './entities/room.entity';
 import { CreateRoomDto } from './dto/create-room.dto';
 import { UpdateRoomDto } from './dto/update-room.dto';
 import { RoomRepositoryImpl } from './repositories/room.repository.impl';
-import { CreateRoomUseCase } from '../application/createRoomCase.usecase';
-import { UpdateRoomUseCase } from '../application/updateRoomCase.usecase';
-import { DeleteRoomUseCase } from '../application/deleteRoomCase.usecase';
+import { CreateRoomUseCase } from '../application/use-cases/createRoom.usecase';
+import { UpdateRoomUseCase } from '../application/use-cases/updateRoom.usecase';
+import { DeleteRoomUseCase } from '../application/use-cases/deleteRoom.usecase';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 

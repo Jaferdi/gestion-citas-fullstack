@@ -10,8 +10,8 @@ import {
   UseGuards,
   Query,
 } from '@nestjs/common';
-import { CreateDepartamentDto } from 'src/departament/infrastructure/dto/create-departament.dto';
-import { CreateDepartmentCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
+import { CreateDepartmentDto } from 'src/departament/infrastructure/dto/create-department.dto';
+import { CreateDepartmentUseCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
 import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
 import {
   ApiBearerAuth,
@@ -19,9 +19,9 @@ import {
   ApiParam,
   ApiResponse,
 } from '@nestjs/swagger';
-import { UpdateDepartamentDto } from './dto/update-departament.dto';
-import { UpdateDepartmentCase } from '../application/use-cases/updateDepartmentCase.usecase';
-import { DeleteDepartmentCase } from '../application/use-cases/deleteDepartmentCase.usecase';
+import { UpdateDepartmentDto } from './dto/update-department.dto';
+import { UpdateDepartmentUseCase } from '../application/use-cases/updateDepartmentCase.usecase';
+import { DeleteDepartmentUseCase } from '../application/use-cases/deleteDepartmentCase.usecase';
 import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
@@ -32,10 +32,10 @@ import { Roles } from 'src/auth/application/roles.decorator';
 @Controller('department')
 export class DepartamentController {
   constructor(
-    private readonly createDepartmentUseCase: CreateDepartmentCase,
+    private readonly createDepartmentUseCase: CreateDepartmentUseCase,
     private readonly departamentRepository: DepartamentRepositoryImpl,
-    private readonly updateDepartmentCase: UpdateDepartmentCase,
-    private readonly deleteDepartmentCase: DeleteDepartmentCase,
+    private readonly updateDepartmentCase: UpdateDepartmentUseCase,
+    private readonly deleteDepartmentCase: DeleteDepartmentUseCase,
     private readonly getDepartmentByIdCase: GetDepartmentByIdUseCase,
     private readonly getDepartmentByIdCaseWithRelations: GetDepartmentByIdWithRelationsUseCase,
     private readonly getAllDepartmentWithRelation: GetAllDepartmentWithRelationsUseCase,
@@ -49,7 +49,7 @@ export class DepartamentController {
   @ApiResponse({ status: 200, description: 'Department created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Internet several Error' })
-  create(@Body() departmentDto: CreateDepartamentDto) {
+  create(@Body() departmentDto: CreateDepartmentDto) {
     return this.createDepartmentUseCase.execute(departmentDto);
   }
 
@@ -137,7 +137,7 @@ export class DepartamentController {
   @ApiResponse({ status: 404, description: 'Department not found' })
   updateDepartment(
     @Param('id') id: number,
-    @Body() updatedepartment: UpdateDepartamentDto,
+    @Body() updatedepartment: UpdateDepartmentDto,
   ) {
     return this.updateDepartmentCase.execute(id, updatedepartment);
   }

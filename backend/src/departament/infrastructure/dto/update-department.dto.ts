@@ -1,14 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
+import { IsString, IsNotEmpty } from 'class-validator';
 
-export class CreateDepartamentDto {
+export class UpdateDepartmentDto {
   @IsNotEmpty()
   @IsString()
   @ApiProperty({
     description: 'The name of the department',
     example: 'Human Resources',
   })
-  name: string;
+  name?: string;
 
   @IsNotEmpty()
   @IsString()
@@ -16,7 +16,7 @@ export class CreateDepartamentDto {
     description: 'The description of the department',
     example: 'Handles recruitment and employee relations',
   })
-  description: string;
+  description?: string;
 
   @IsNotEmpty()
   @IsString()
@@ -24,9 +24,5 @@ export class CreateDepartamentDto {
     description: 'The phone number of the departament',
     example: '+1234567890',
   })
-  phoneNumber: string;
-
-  @IsOptional()
-  @IsString()
-  code?: string;
+  phoneNumber?: string;
 }

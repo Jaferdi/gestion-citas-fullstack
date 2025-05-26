@@ -1,5 +1,5 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { RoomRepositoryImpl } from '../infrastructure/repositories/room.repository.impl';
+import { RoomRepositoryImpl } from '../../infrastructure/repositories/room.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,

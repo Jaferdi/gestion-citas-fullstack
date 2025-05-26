@@ -10,7 +10,7 @@ import {
   UseGuards,
   Query,
 } from '@nestjs/common';
-import { CreateSubDepartmentCase } from '../application/use-cases/createSubDepartmentCase.usecase';
+import { CreateSubDepartmentUseCase } from '../application/use-cases/createSubDepartmentCase.usecase';
 import { SubDepartmentRepositoryImpl } from './repositories/subDepartment.repository.impl';
 import {
   ApiOperation,
@@ -20,18 +20,18 @@ import {
 } from '@nestjs/swagger';
 import { CreateSubDepartmentDto } from './dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from './dto/update-subdepartment.dto';
-import { UpdateSubDepartmentCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
-import { DeleteSubDepartmentCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
+import { UpdateSubDepartmentUseCase } from '../application/use-cases/updateSubDepartmentCase.usecase';
+import { DeleteSubDepartmentUseCase } from '../application/use-cases/deleteSubDepartmentCase.usecase';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
 @Controller('subDepartment')
 export class SubDepartamentController {
   constructor(
-    private readonly createSubDepartmentUseCase: CreateSubDepartmentCase,
+    private readonly createSubDepartmentUseCase: CreateSubDepartmentUseCase,
     private readonly subDepartamentRepository: SubDepartmentRepositoryImpl,
-    private readonly updateSubDepartmentCase: UpdateSubDepartmentCase,
-    private readonly deleteSubDepartmentCase: DeleteSubDepartmentCase,
+    private readonly updateSubDepartmentCase: UpdateSubDepartmentUseCase,
+    private readonly deleteSubDepartmentCase: DeleteSubDepartmentUseCase,
   ) {}
 
   //Create Subdepartment
