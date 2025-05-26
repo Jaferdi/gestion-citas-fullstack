@@ -332,24 +332,25 @@ Para comprobar que todo está funcionando correctamente:
 
 ## 🎯 Características
 
-<div align="center">  <table>
+<div align="center">  
+  <table>
     <tr>
       <td align="center">
-        <img src="https://cdn3.iconfinder.com/data/icons/web-hosting-2/128/13-512.png" width="60" alt="Auth" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/lock-2.png" width="60" alt="Auth"/>
         <br/>
         <strong>Autenticación</strong>
         <br/>
         Sistema de inicio de sesión seguro con JWT
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/8947/8947873.png" width="60" alt="Departments" style="filter: invert(1);"/>
+        <img src="./frontend/public/departamento.png" width="60" alt="Departments"/>
         <br/>
         <strong>Departamentos</strong>
         <br/>
         Gestión de departamentos y subdepartamentos
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/3043/3043448.png" width="60" alt="Staff" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/user-group-man-woman.png" width="60" alt="Staff"/>
         <br/>
         <strong>Personal</strong>
         <br/>
@@ -358,21 +359,21 @@ Para comprobar que todo está funcionando correctamente:
     </tr>
     <tr>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/6295/6295417.png" width="60" alt="Procedures" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/todo-list.png" width="60" alt="Procedures"/>
         <br/>
         <strong>Procedimientos</strong>
         <br/>
         Configuración de procedimientos disponibles
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/2390/2390129.png" width="60" alt="Appointments"/>
+        <img src="https://img.icons8.com/fluency/96/calendar-13.png" width="60" alt="Appointments"/>
         <br/>
         <strong>Citas</strong>
         <br/>
         Programación y gestión de citas
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/2058/2058594.png" width="60" alt="Notifications" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/appointment-reminders.png" width="60" alt="Notifications"/>
         <br/>
         <strong>Notificaciones</strong>
         <br/>
@@ -381,21 +382,21 @@ Para comprobar que todo está funcionando correctamente:
     </tr>
     <tr>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828765.png" width="60" alt="Dashboard" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/combo-chart.png" width="60" alt="Dashboard"/>
         <br/>
-        <strong>Panel de Control</strong>
+        <strong>Dashboard</strong>
         <br/>
-        Visualización de estadísticas y métricas
+        Gestion de las diferentes funciones
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" width="60" alt="Calendar" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/planner.png" width="60" alt="Calendar"/>
         <br/>
         <strong>Calendario</strong>
         <br/>
         Visualización interactiva de citas
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/5741/5741364.png" width="60" alt="Themes" style="filter: invert(1);"/>
+        <img src="https://img.icons8.com/fluency/96/paint-palette.png" width="60" alt="Themes"/>
         <br/>
         <strong>Temas</strong>
         <br/>
