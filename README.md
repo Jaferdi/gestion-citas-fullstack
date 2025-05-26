@@ -1,7 +1,6 @@
 # 🏢 Gestión de Citas
 
 <div align="center">
-  <img src="./frontend/public/logo.png" alt="Logo" width="200px"/>
   <br/>
   <br/>
   <p><strong>Sistema integral de gestión para la administración de departamentos, personal, procedimientos y citas</strong></p>
@@ -9,7 +8,7 @@
   
   <div>
     <img src="https://img.shields.io/badge/NestJS-11-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS 11"/>
-    <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15"/>
+    <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js&logo" alt="Next.js 15"/>
     <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
     <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
   </div>
@@ -31,8 +30,8 @@
 Este proyecto es una solución completa para la gestión de departamentos, subdepartamentos, personal, procedimientos y citas. Diseñado con una arquitectura limpia y moderna, separa claramente las responsabilidades entre el frontend y el backend para facilitar el mantenimiento y la escalabilidad.
 
 <div align="center">
-  <img src="https://github.com/devicons/devicon/raw/master/icons/nestjs/nestjs-plain.svg" width="60" alt="NestJS" style="filter: invert(1);">
-  <img src="https://github.com/devicons/devicon/raw/master/icons/nextjs/nextjs-original.svg" width="60" alt="Next.js" style="filter: invert(1);">
+  <img src="https://nestjs.com/img/logo-small.svg" alt="NestJS" width="60px" />
+  <img src="https://github.com/devicons/devicon/raw/master/icons/nextjs/nextjs-original.svg" width="60" alt="Next.js">
   <img src="https://github.com/devicons/devicon/raw/master/icons/typescript/typescript-original.svg" width="60" alt="TypeScript">
   <img src="https://github.com/devicons/devicon/raw/master/icons/mysql/mysql-original.svg" width="60" alt="MySQL">
 </div>
@@ -279,7 +278,7 @@ La documentación de la API estará disponible en `http://localhost:3000/api`.
 ### Frontend
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/vercel/next.js/canary/docs/public/images/nextjs-logo-light.svg" alt="Next.js" width="200px" style="background-color: white; padding: 10px; border-radius: 10px;"/>
+    <img src="https://github.com/devicons/devicon/raw/master/icons/nextjs/nextjs-original.svg" width="120px" alt="Next.js">
 </div>
 
 1. Navega a la carpeta frontend:
@@ -366,7 +365,7 @@ Para comprobar que todo está funcionando correctamente:
         Configuración de procedimientos disponibles
       </td>
       <td align="center">
-        <img src="https://cdn-icons-png.flaticon.com/512/2390/2390129.png" width="60" alt="Appointments" style="filter: invert(1);"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/2390/2390129.png" width="60" alt="Appointments"/>
         <br/>
         <strong>Citas</strong>
         <br/>
