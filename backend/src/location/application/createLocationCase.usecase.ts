@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateLocationDto } from '../infrastructure/dto/create-location.dto';
 import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
 import { LocationEntity } from '../infrastructure/entities/location.entity';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,

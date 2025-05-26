@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentRepositoryImpl } from 'src/appointments/infrastructure/repositories/appointments.repository.impl';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 @Injectable()
 export class CodeGenerationService {

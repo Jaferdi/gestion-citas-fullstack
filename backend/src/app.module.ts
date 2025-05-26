@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { CONFIG_DATABASE } from './commons/infrastructure/config-database';
 import { StaffModule } from './staff/staff.module';
 import { UsersModule } from './users/users.module';
-import { DepartmentModule } from './departament/department.module';
+import { DepartmentModule } from './department/department.module';
 import * as dotenv from 'dotenv';
 import { SubDeparmentModule } from './subdepartment/subDepartment.module';
 import { ProcedureModule } from './procedures/procedures.module';

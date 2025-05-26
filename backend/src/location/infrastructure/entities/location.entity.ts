@@ -1,4 +1,4 @@
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import { OfficeEntity } from 'src/offices/infrastructure/entities/office.entity';
 import {
   Entity,

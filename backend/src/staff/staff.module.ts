@@ -6,7 +6,7 @@ import { StaffRepositoryImpl } from './infrastructure/repositories/staff.reposit
 import { CreateStaffCase } from './application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
 import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
-import { DepartmentModule } from 'src/departament/department.module';
+import { DepartmentModule } from 'src/department/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { RoomModule } from 'src/room/room.module';
 import { DefaultDataService } from './application/services/default-data.service';

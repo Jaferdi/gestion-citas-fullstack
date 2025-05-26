@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
-import { CreateDepartmentDto } from 'src/departament/infrastructure/dto/create-department.dto';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
+import { CreateDepartmentDto } from 'src/department/infrastructure/dto/create-department.dto';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import {
   EntityNotFoundError,

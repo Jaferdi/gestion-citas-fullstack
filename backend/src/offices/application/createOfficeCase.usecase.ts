@@ -3,7 +3,7 @@ import { CreateOfficeDto } from '../infrastructure/dto/create-office.dto';
 import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
 import { OfficeEntity } from '../infrastructure/entities/office.entity';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,

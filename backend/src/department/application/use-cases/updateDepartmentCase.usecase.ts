@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
-import { UpdateDepartmentDto } from 'src/departament/infrastructure/dto/update-department.dto';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
+import { UpdateDepartmentDto } from 'src/department/infrastructure/dto/update-department.dto';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,

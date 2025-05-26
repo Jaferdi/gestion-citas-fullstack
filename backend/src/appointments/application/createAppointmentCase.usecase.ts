@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateAppointmentDto } from '../infrastructure/dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from '../infrastructure/repositories/appointments.repository.impl';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { AppointmentEntity } from '../infrastructure/entities/appointment.entity';

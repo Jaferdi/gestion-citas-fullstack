@@ -10,9 +10,9 @@ import {
   UseGuards,
   Query,
 } from '@nestjs/common';
-import { CreateDepartmentDto } from 'src/departament/infrastructure/dto/create-department.dto';
-import { CreateDepartmentUseCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { CreateDepartmentDto } from 'src/department/infrastructure/dto/create-department.dto';
+import { CreateDepartmentUseCase } from 'src/department/application/use-cases/createDepartmentCase.usecase';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import {
   ApiBearerAuth,
   ApiOperation,

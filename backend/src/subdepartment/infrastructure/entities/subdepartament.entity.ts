@@ -10,7 +10,7 @@ import {
   VersionColumn,
 } from 'typeorm';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 

@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
 import { UpdateOfficeDto } from '../infrastructure/dto/update-office.dto';
 import { OfficeEntity } from '../infrastructure/entities/office.entity';
-import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 import {
   EntityNotFoundError,

@@ -6,7 +6,7 @@ import { officeRepositoryImpl } from './infrastructure/repositories/office.repos
 import { CreateOfficeCase } from './application/createOfficeCase.usecase';
 import { UpdateOfficeUseCase } from './application/updateOfficeCase.usecase';
 import { DeleteOfficeCase } from './application/deleteOfficeCase.usecase';
-import { DepartmentModule } from 'src/departament/department.module';
+import { DepartmentModule } from 'src/department/department.module';
 import { LocationModule } from 'src/location/location.module';
 import { RoomModule } from 'src/room/room.module';
 

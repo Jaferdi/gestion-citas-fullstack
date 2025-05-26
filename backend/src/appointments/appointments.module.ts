@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentEntity } from './infrastructure/entities/appointment.entity';
 import { AppointmentRepositoryImpl } from './infrastructure/repositories/appointments.repository.impl';
 import { CreateAppointmentCase } from './application/createAppointmentCase.usecase';
-import { DepartmentModule } from 'src/departament/department.module';
+import { DepartmentModule } from 'src/department/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
