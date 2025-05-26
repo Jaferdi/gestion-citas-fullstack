@@ -7,6 +7,7 @@ import { InputText } from "primereact/inputtext";
 import { InputTextarea } from "primereact/inputtextarea";
 import CustomButton from "@/shared/components/Button/Button";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
+import { useRouter } from "next/navigation";
 
 interface StaffRecordAppointmentsProps {
   appointments: Appointment[];
@@ -15,6 +16,7 @@ interface StaffRecordAppointmentsProps {
   onViewDetails: (appointment: Appointment) => void;
   onCancelAppointment: (appointmentId: number | string) => void;
   formatDate: (date: string | Date) => string;
+  onBack?: () => void; // Optional callback for custom back functionality
 }
 
 const StaffRecordAppointments: React.FC<StaffRecordAppointmentsProps> = ({
@@ -23,8 +25,10 @@ const StaffRecordAppointments: React.FC<StaffRecordAppointmentsProps> = ({
   onCancelAppointment,
   formatDate,
   loading,
-  error
+  error,
+  onBack
 }) => {
+  const navigate = useRouter();
   const [selectedCalendarDate, setSelectedCalendarDate] = useState<Date | null>(
     new Date()
   );
@@ -38,6 +42,14 @@ const StaffRecordAppointments: React.FC<StaffRecordAppointmentsProps> = ({
     onViewDetails(appointment);
   };
   
+  const handleBackClick = () => {
+    if (onBack) {
+      onBack();
+    } else {
+      navigate.back();
+    }
+  };
+  
   const dialogFooter = (
     <div className="flex justify-end gap-3 px-2 py-1">
       <CustomButton
@@ -49,14 +61,22 @@ const StaffRecordAppointments: React.FC<StaffRecordAppointmentsProps> = ({
       />
     </div>
   );
-  
-  return (
+    return (
     <>
       <div className="mb-6 border-b pb-4">
-        <h2 className="text-2xl font-bold text-gray-800 mb-2">
-          Staff Appointments Calendar
-        </h2>
-        <p className="text-sm text-gray-500 flex items-center">
+        <div className="flex items-center mb-2">
+          <button 
+            onClick={handleBackClick}
+            className="mr-3 flex items-center justify-center w-8 h-8 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-200"
+            aria-label="Go back"
+          >
+            <i className="pi pi-arrow-left text-lg"></i>
+          </button>
+          <h2 className="text-2xl font-bold text-gray-800">
+            Staff Appointments Calendar
+          </h2>
+        </div>
+        <p className="text-sm text-gray-500 flex items-center ml-8">
           <i className="pi pi-calendar-plus mr-2 text-blue-500"></i>
           View and manage scheduled appointments
         </p>
