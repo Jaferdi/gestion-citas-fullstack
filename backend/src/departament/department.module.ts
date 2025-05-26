@@ -1,8 +1,8 @@
 import { forwardRef, Module } from '@nestjs/common';
-import { DepartamentController } from './infrastructure/departament.controller';
-import { DepartmentEntity } from './infrastructure/entities/departament.entity';
+import { DepartamentController } from './infrastructure/department.controller';
+import { DepartmentEntity } from './infrastructure/entities/department.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DepartamentRepositoryImpl } from './infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from './infrastructure/repositories/department.repository.impl';
 import { CreateDepartmentUseCase } from './application/use-cases/createDepartmentCase.usecase';
 import { StaffModule } from 'src/staff/staff.module';
 import { UpdateDepartmentUseCase } from './application/use-cases/updateDepartmentCase.usecase';
@@ -27,7 +27,7 @@ import { LocationModule } from 'src/location/location.module';
   ],
   controllers: [DepartamentController],
   providers: [
-    DepartamentRepositoryImpl,
+    DepartmentRepositoryImpl,
     CreateDepartmentUseCase,
     UpdateDepartmentUseCase,
     DeleteDepartmentUseCase,
@@ -36,6 +36,6 @@ import { LocationModule } from 'src/location/location.module';
     GetDepartmentByIdWithRelationsUseCase,
     GetDepartmentByIdUseCase,
   ],
-  exports: [DepartamentRepositoryImpl, CodeGenerationService],
+  exports: [DepartmentRepositoryImpl, CodeGenerationService],
 })
-export class DepartamentModule {}
+export class DepartmentModule {}

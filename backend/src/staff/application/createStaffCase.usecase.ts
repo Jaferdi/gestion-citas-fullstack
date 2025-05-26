@@ -1,7 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateStaffDto } from '../infrastructure/dto/create-staff.dto';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import * as bcrypt from 'bcrypt';
 import { StaffEntity } from '../infrastructure/entities/staff.entity';
@@ -16,7 +16,7 @@ import {
 export class CreateStaffCase {
   constructor(
     private readonly staffRepository: StaffRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly roomRepository: RoomRepositoryImpl,
   ) {}
@@ -26,10 +26,10 @@ export class CreateStaffCase {
       const staffEmailExist = await this.staffRepository.getStaffByEmail(
         staffDto.email,
       );
-      const departamentExist = staffDto.department
+      const departmentExist = staffDto.department
         ? await this.departmentRepository.getDepartmentById(staffDto.department)
         : null;
-      const subdepartamentExist = staffDto.subdepartment
+      const subdepartmentExist = staffDto.subdepartment
         ? await this.subDepartmentRepository.getSubDepartmentById(
             staffDto.subdepartment,
           )
@@ -38,11 +38,11 @@ export class CreateStaffCase {
         staffDto.rooms,
       );
 
-      if (!departamentExist) {
+      if (!departmentExist) {
         throw new HttpException('Department not found', HttpStatus.NOT_FOUND);
       }
 
-      if (!subdepartamentExist) {
+      if (!subdepartmentExist) {
         throw new HttpException(
           'SubDepartment not found',
           HttpStatus.NOT_FOUND,
@@ -61,8 +61,8 @@ export class CreateStaffCase {
       const newStaff = {
         ...staffDto,
         password: hashedPassword,
-        department: departamentExist.id,
-        subdepartment: subdepartamentExist.id,
+        department: departmentExist.id,
+        subdepartment: subdepartmentExist.id,
         room: rooms.map((room) => room.id),
       };
       return await this.staffRepository.createStaff(newStaff);

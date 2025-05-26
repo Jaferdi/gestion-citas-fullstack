@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentEntity } from './infrastructure/entities/appointment.entity';
 import { AppointmentRepositoryImpl } from './infrastructure/repositories/appointments.repository.impl';
 import { CreateAppointmentCase } from './application/createAppointmentCase.usecase';
-import { DepartamentModule } from 'src/departament/departament.module';
+import { DepartmentModule } from 'src/departament/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
@@ -19,7 +19,7 @@ import { NotificationsModule } from 'src/notifications/notifications.module';
 @Module({
   imports: [
     TypeOrmModule.forFeature([AppointmentEntity]),
-    forwardRef(() => DepartamentModule),
+    forwardRef(() => DepartmentModule),
     forwardRef(() => SubDeparmentModule),
     forwardRef(() => UsersModule),
     forwardRef(() => StaffModule),

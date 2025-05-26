@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
 import { UpdateOfficeDto } from '../infrastructure/dto/update-office.dto';
 import { OfficeEntity } from '../infrastructure/entities/office.entity';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
 import {
   EntityNotFoundError,
@@ -14,7 +14,7 @@ export class UpdateOfficeUseCase {
   constructor(
     private readonly locationRepository: LocationRepositoryImpl,
     private readonly officeRepository: officeRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(id: number, officeDto: UpdateOfficeDto): Promise<OfficeEntity> {

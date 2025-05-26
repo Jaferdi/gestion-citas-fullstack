@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProceduresEntity } from './infrastructure/entities/procedures.entity';
 import { ProceduresRepositoryImpl } from './infrastructure/repositories/procedures.repository.impl';
 import { CreateProcedureUseCase } from './application/use-cases/createProcedure.usecase';
-import { DepartamentModule } from 'src/departament/departament.module';
+import { DepartmentModule } from 'src/departament/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
 import { StaffModule } from 'src/staff/staff.module';
@@ -15,7 +15,7 @@ import { AppointmentsModule } from 'src/appointments/appointments.module';
 @Module({
   imports: [
     TypeOrmModule.forFeature([ProceduresEntity]),
-    forwardRef(() => DepartamentModule),
+    forwardRef(() => DepartmentModule),
     forwardRef(() => SubDeparmentModule),
     forwardRef(() => UsersModule),
     forwardRef(() => StaffModule),

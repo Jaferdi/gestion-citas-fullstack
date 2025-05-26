@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { DepartamentRepository } from 'src/departament/domain/interfaces/departament.repository';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentRepository } from 'src/departament/domain/interfaces/department.repository';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
 import { Repository, In } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateDepartmentDto } from '../dto/create-department.dto';
 import { UpdateDepartmentDto } from 'src/departament/infrastructure/dto/update-department.dto';
 
 @Injectable()
-export class DepartamentRepositoryImpl implements DepartamentRepository {
+export class DepartmentRepositoryImpl implements DepartmentRepository {
   constructor(
     @InjectRepository(DepartmentEntity)
     private readonly departmentRepository: Repository<DepartmentEntity>,

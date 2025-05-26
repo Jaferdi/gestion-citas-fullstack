@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
@@ -8,7 +8,7 @@ import {
 @Injectable()
 export class DeleteDepartmentUseCase {
   constructor(
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(departmentId: number): Promise<string> {

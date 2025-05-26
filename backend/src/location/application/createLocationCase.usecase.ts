@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { CreateLocationDto } from '../infrastructure/dto/create-location.dto';
 import { LocationRepositoryImpl } from '../infrastructure/repositories/location.repository.impl';
 import { LocationEntity } from '../infrastructure/entities/location.entity';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
@@ -11,7 +11,7 @@ import {
 export class CreateLocationCase {
   constructor(
     private readonly locationRepository: LocationRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(locationDto: CreateLocationDto): Promise<LocationEntity> {

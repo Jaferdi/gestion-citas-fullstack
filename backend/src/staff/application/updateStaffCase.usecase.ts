@@ -2,7 +2,7 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { StaffRepositoryImpl } from '../infrastructure/repositories/staff.repository.impl';
 import { UpdateStaffDto } from '../infrastructure/dto/update-staff.dto';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import { StaffEntity } from '../infrastructure/entities/staff.entity';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { RoomRepositoryImpl } from 'src/room/infrastructure/repositories/room.repository.impl';
@@ -16,7 +16,7 @@ import {
 export class UpdateStaffUseCase {
   constructor(
     private readonly staffRepository: StaffRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
     private readonly subdepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly roomRepository: RoomRepositoryImpl,
   ) {}

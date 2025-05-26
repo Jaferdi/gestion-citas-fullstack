@@ -1,10 +1,10 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 @Injectable()
 export class GetDepartmentByIdUseCase {
   constructor(
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(id: number): Promise<DepartmentEntity> {

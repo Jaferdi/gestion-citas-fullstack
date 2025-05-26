@@ -6,7 +6,7 @@ import { StaffRepositoryImpl } from './infrastructure/repositories/staff.reposit
 import { CreateStaffCase } from './application/createStaffCase.usecase';
 import { UpdateStaffUseCase } from './application/updateStaffCase.usecase';
 import { DeleteStaffCase } from './application/deleteStaffCase.usecase';
-import { DepartamentModule } from 'src/departament/departament.module';
+import { DepartmentModule } from 'src/departament/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { RoomModule } from 'src/room/room.module';
 import { DefaultDataService } from './application/services/default-data.service';
@@ -15,7 +15,7 @@ import { CreateDefaultStaffCase } from './application/create-default-staff.useca
 @Module({
   imports: [
     TypeOrmModule.forFeature([StaffEntity]),
-    forwardRef(() => DepartamentModule),
+    forwardRef(() => DepartmentModule),
     SubDeparmentModule,
     RoomModule,
   ],

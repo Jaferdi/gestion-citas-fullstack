@@ -1,5 +1,5 @@
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,

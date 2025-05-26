@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { CreateDepartmentDto } from 'src/departament/infrastructure/dto/create-department.dto';
 import { CreateDepartmentUseCase } from 'src/departament/application/use-cases/createDepartmentCase.usecase';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -25,7 +25,7 @@ import { DeleteDepartmentUseCase } from '../application/use-cases/deleteDepartme
 import { GetDepartmentByIdUseCase } from '../application/use-cases/getDepartmentByIdUseCase.usecase';
 import { GetDepartmentByIdWithRelationsUseCase } from '../application/use-cases/getDepartmentByIdWithRelations.usecase';
 import { GetAllDepartmentWithRelationsUseCase } from '../application/use-cases/getAllDepartmentsWithRelations.usecase';
-import { DepartmentEntity } from './entities/departament.entity';
+import { DepartmentEntity } from './entities/department.entity';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { Roles } from 'src/auth/application/roles.decorator';
 
@@ -33,7 +33,7 @@ import { Roles } from 'src/auth/application/roles.decorator';
 export class DepartamentController {
   constructor(
     private readonly createDepartmentUseCase: CreateDepartmentUseCase,
-    private readonly departamentRepository: DepartamentRepositoryImpl,
+    private readonly departamentRepository: DepartmentRepositoryImpl,
     private readonly updateDepartmentCase: UpdateDepartmentUseCase,
     private readonly deleteDepartmentCase: DeleteDepartmentUseCase,
     private readonly getDepartmentByIdCase: GetDepartmentByIdUseCase,

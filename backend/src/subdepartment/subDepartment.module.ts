@@ -6,14 +6,14 @@ import { SubDepartmentRepositoryImpl } from './infrastructure/repositories/subDe
 import { CreateSubDepartmentUseCase } from './application/use-cases/createSubDepartmentCase.usecase';
 import { UpdateSubDepartmentUseCase } from './application/use-cases/updateSubDepartmentCase.usecase';
 import { DeleteSubDepartmentUseCase } from './application/use-cases/deleteSubDepartmentCase.usecase';
-import { DepartamentModule } from 'src/departament/departament.module';
+import { DepartmentModule } from 'src/departament/department.module';
 import { CodeGenerationService } from 'src/commons/infrastructure/services/code-generation.service';
 import { AppointmentsModule } from 'src/appointments/appointments.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([SubDepartmentEntity]),
-    forwardRef(() => DepartamentModule),
+    forwardRef(() => DepartmentModule),
     forwardRef(() => AppointmentsModule),
   ],
   controllers: [SubDepartamentController],

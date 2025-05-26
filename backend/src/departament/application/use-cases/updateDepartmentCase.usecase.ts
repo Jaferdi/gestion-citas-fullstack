@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
 import { UpdateDepartmentDto } from 'src/departament/infrastructure/dto/update-department.dto';
 import {
   EntityNotFoundError,
@@ -10,17 +10,17 @@ import {
 @Injectable()
 export class UpdateDepartmentUseCase {
   constructor(
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(
     id: number,
-    updataDepartmentDto: UpdateDepartmentDto,
+    updateDepartmentDto: UpdateDepartmentDto,
   ): Promise<DepartmentEntity | null> {
     try {
-      const departament = await this.departmentRepository.getDepartmentById(id);
+      const department = await this.departmentRepository.getDepartmentById(id);
 
-      if (!departament) {
+      if (!department) {
         throw new HttpException(
           `Deparment with id ${id} not found`,
           HttpStatus.NOT_FOUND,
@@ -29,7 +29,7 @@ export class UpdateDepartmentUseCase {
 
       return await this.departmentRepository.updateDepartment(
         id,
-        updataDepartmentDto,
+        updateDepartmentDto,
       );
     } catch (error) {
       if (error instanceof OptimisticLockVersionMismatchError) {

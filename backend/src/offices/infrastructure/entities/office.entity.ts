@@ -8,7 +8,7 @@ import {
   VersionColumn,
 } from 'typeorm';
 import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
 import { Max } from 'class-validator';
 import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 

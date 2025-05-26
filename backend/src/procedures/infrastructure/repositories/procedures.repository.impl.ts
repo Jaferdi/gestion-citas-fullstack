@@ -18,7 +18,7 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
     const prodecuresEntity = this.proceduresRepository.create({
       ...procedures,
       department: { id: procedures.department },
-      subdepartment: { id: procedures.subdepartment },
+      subdepartment: { id: procedures.subDepartment },
     });
     return this.proceduresRepository.save(prodecuresEntity);
   }
@@ -88,8 +88,8 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
       department: procedureDto.department
         ? { id: procedureDto.department }
         : procedure.department,
-      subdepartment: procedureDto.subdepartment
-        ? { id: procedureDto.subdepartment }
+      subdepartment: procedureDto.subDepartment
+        ? { id: procedureDto.subDepartment }
         : procedure.subdepartment,
     };
 

@@ -3,7 +3,7 @@ import { CreateOfficeDto } from '../infrastructure/dto/create-office.dto';
 import { officeRepositoryImpl } from '../infrastructure/repositories/office.repository.impl';
 import { OfficeEntity } from '../infrastructure/entities/office.entity';
 import { LocationRepositoryImpl } from 'src/location/infrastructure/repositories/location.repository.impl';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
@@ -14,7 +14,7 @@ export class CreateOfficeCase {
   constructor(
     private readonly locationRepository: LocationRepositoryImpl,
     private readonly officeRepository: officeRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
   ) {}
 
   async execute(officeDto: CreateOfficeDto): Promise<OfficeEntity> {

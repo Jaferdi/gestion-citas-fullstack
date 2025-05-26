@@ -9,7 +9,7 @@ import {
   OneToMany,
   VersionColumn,
 } from 'typeorm';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/departament/infrastructure/entities/department.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
 

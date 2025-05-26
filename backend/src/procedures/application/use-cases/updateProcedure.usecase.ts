@@ -1,6 +1,6 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { ProceduresRepositoryImpl } from '../../infrastructure/repositories/procedures.repository.impl';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/departament/infrastructure/repositories/department.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 import { UserRepositoryImpl } from 'src/users/infrastructure/repositories/users.repository.impl';
 import { ProceduresEntity } from '../../infrastructure/entities/procedures.entity';
@@ -16,7 +16,7 @@ export class UpdateProcedureUseCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly staffRepository: StaffRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
   ) {}
 
