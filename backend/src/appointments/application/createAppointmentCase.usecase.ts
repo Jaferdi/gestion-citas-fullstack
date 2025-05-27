@@ -31,7 +31,7 @@ export class CreateAppointmentUseCase {
 
   async execute(
     appointmentDto: CreateAppointmentDto,
-    file?: Express.Multer.File,
+    files?: Express.Multer.File[],
   ): Promise<AppointmentEntity> {
     try {
       const department = await this.departmentRepository.getDepartmentById(
@@ -91,18 +91,39 @@ export class CreateAppointmentUseCase {
           HttpStatus.BAD_REQUEST,
         );
       }
-      // Upload file to MinIO if provided
-      if (file) {
-        const fileExt = file.originalname.split('.').pop();
-        const fileName = `appointment-${Date.now()}.${fileExt}`;
-        const fileUrl = await this.minioService.uploadFile(
-          fileName,
-          file.buffer,
-          file.mimetype
+      if (files && files.length > 0) {
+        if (files.length > 0) {
+          const mainFile = files[0];
+          const fileExt = mainFile.originalname.split('.').pop();
+          const fileName = `appointment-main-${Date.now()}.${fileExt}`;
+          const fileUrl = await this.minioService.uploadFile(
+            fileName,
+            mainFile.buffer,
+            mainFile.mimetype
+          );
+          
+          appointmentDto.attachmentUrl = fileUrl;
+          appointmentDto.attachmentName = mainFile.originalname;
+        }
+
+        const additionalAttachments = await Promise.all(
+          files.map(async (file) => {
+            const fileExt = file.originalname.split('.').pop();
+            const fileName = `appointment-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+            const fileUrl = await this.minioService.uploadFile(
+              fileName,
+              file.buffer,
+              file.mimetype
+            );
+            
+            return {
+              name: file.originalname,
+              url: fileUrl
+            };
+          })
         );
         
-        appointmentDto.attachmentUrl = fileUrl;
-        appointmentDto.attachmentName = file.originalname;
+        appointmentDto.additionalAttachments = additionalAttachments;
       }
 
       const code =

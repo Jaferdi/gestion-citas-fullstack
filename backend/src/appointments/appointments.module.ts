@@ -31,6 +31,7 @@ import { MinioService } from 'src/commons/infrastructure/services/minio.service'
     MulterModule.register({
       limits: {
         fileSize: 10 * 1024 * 1024,
+        files: 5,
       },
     }),
   ],

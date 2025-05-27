@@ -18,6 +18,7 @@ import {
   UsePipes,
   UseInterceptors,
   UploadedFile,
+  UploadedFiles,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
@@ -40,8 +41,8 @@ import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
 import { NotificationsService } from 'src/notifications/application/notifications.service';
-import { FileInterceptor } from '@nestjs/platform-express';
-import { CreateAppointmentWithFileDto } from './dto/create-appointmentWithFileDto';
+import { FilesInterceptor } from '@nestjs/platform-express';
+import { CreateAppointmentWithFilesDto } from './dto/create-appointmentWithFilesDto';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
@@ -59,21 +60,23 @@ export class AppointmentsController {
   @Post('/create')
   @Roles('admin', 'ciudadano')
   @UsePipes(new ValidationPipe({ transform: true }))
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FilesInterceptor('files', 5))
   @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new Appointment' })
-  @ApiBody({ type: CreateAppointmentWithFileDto })
+  @ApiBody({ type: CreateAppointmentWithFilesDto })
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Appointment already exists' })
   async create(
     @Body() createAppointmentDto: CreateAppointmentDto,
-    @UploadedFile() file?: Express.Multer.File,
+    @UploadedFiles() files?: Express.Multer.File[],
   ) {
-    const newAppointment =
-      await this.createAppointmentCase.execute(createAppointmentDto, file);
+    const newAppointment = await this.createAppointmentCase.execute(
+      createAppointmentDto,
+      files,
+    );
     const appointmentWithRelations =
       await this.appointmentRepository.getAppointmentById(newAppointment.id);
     if (!appointmentWithRelations) {
