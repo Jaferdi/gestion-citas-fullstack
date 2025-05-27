@@ -35,9 +35,6 @@ const DragDropFileUpload: React.FC<DragDropFileUploadProps> = ({
     let _totalSize = 0;
     e.files.forEach((file) => (_totalSize += file.size || 0));
     setTotalSize(_totalSize);
-    
-    // This is redundant now as we're already calling onFilesSelected in onTemplateSelect
-    // but keeping it for safety in case upload button is used
     onFilesSelected(e.files);
 
     toast.current?.show({
@@ -45,26 +42,18 @@ const DragDropFileUpload: React.FC<DragDropFileUploadProps> = ({
       summary: 'Upload Successful',
       detail: 'Your files have been selected'
     });
-    
-    console.log('Files uploaded via upload button:', e.files.length);
   };
   const onTemplateRemove = (file: File, callback: Function) => {
     setTotalSize(totalSize - file.size);
-    
-    // Get current list of files from the fileUploadRef
     const currentFiles = fileUploadRef.current?.getFiles() || [];
     const updatedFiles = currentFiles.filter((f: File) => f !== file);
-    
-    // Update parent component
     onFilesSelected(updatedFiles);
-    console.log('File removed, remaining files:', updatedFiles.length);
     
     callback();
   };
   const onTemplateClear = () => {
     setTotalSize(0);
     onFilesSelected([]);
-    console.log('Files cleared');
   };
 
   const headerTemplate = (options: FileUploadHeaderTemplateOptions) => {

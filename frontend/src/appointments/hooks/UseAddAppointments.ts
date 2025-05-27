@@ -6,7 +6,6 @@ export const useAddAppointment = () => {
   const addAppointment = async (appointment: Appointment, files?: File[]) => {
     try {
       if (files && files.length > 0) {
-        console.log('Creating appointment with files:', files.length);
         const formData = new FormData();
         
         // Add all appointment data to the FormData
@@ -22,55 +21,20 @@ export const useAddAppointment = () => {
         formData.append('subdepartment', appointment.subdepartment.toString());
         if (appointment.room) formData.append('room', appointment.room.toString());
         if (appointment.staff) formData.append('staff', appointment.staff.toString());
-        
-        console.log('Files to upload:', files.length);
-        
-        // Add each file to the FormData
         for (let i = 0; i < files.length; i++) {
           if (files[i] && files[i] instanceof File) {
-            console.log(`Adding file ${i+1}/${files.length}: ${files[i].name} (${files[i].size} bytes)`);
             formData.append('files', files[i]);
           } else {
             console.warn(`Skipping invalid file at index ${i}:`, files[i]);
           }
         }
-        
-        // Debug FormData contents
-        for (const pair of formData.entries()) {
-          console.log(`FormData contains: ${pair[0]}, ${pair[1] instanceof File ? `File: ${(pair[1] as File).name}` : pair[1]}`);
-        }
-        
         try {
-          console.log('Sending appointment request with files...');
-          console.log('API URL:', process.env.NEXT_PUBLIC_API_BASE_URL);
-          
           const res = await axiosInstance.post('/v1/appointments/create', formData, {
             headers: {
-              // No especificar 'Content-Type' - axios lo establecerá automáticamente con el boundary correcto
               'Accept': 'application/json'
             },
-            timeout: 60000, // Aumentar timeout para archivos grandes
-            onUploadProgress: (progressEvent) => {
-              if (progressEvent.total) {
-                const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-                console.log(`Upload progress: ${percentCompleted}%`);
-              } else {
-                console.log(`Upload progress: ${progressEvent.loaded} bytes uploaded`);
-              }
-            }
+            timeout: 60000,
           });
-          
-          console.log('Response from server:', res.data);
-          
-          if (res.data.attachmentUrl) {
-            console.log('Main attachment URL saved:', res.data.attachmentUrl);
-          } else {
-            console.warn('No main attachment URL in response');
-          }
-          
-          if (res.data.additionalAttachments && res.data.additionalAttachments.length > 0) {
-            console.log('Additional attachments saved:', res.data.additionalAttachments.length);
-          }
           
           Swal.fire({
             title: "Success",
@@ -81,15 +45,7 @@ export const useAddAppointment = () => {
           });
           return res.data;
         } catch (uploadError: any) {
-          console.error('Error in file upload request:', uploadError);
-          
           let errorMessage = "Failed to upload files. Please try again.";
-          
-          if (uploadError.response) {
-            console.error('Server response error:', uploadError.response.data);
-            errorMessage = uploadError.response.data.message || errorMessage;
-          }
-          
           Swal.fire({
             title: "Error",
             text: errorMessage,

@@ -639,7 +639,6 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           </p>
           <DragDropFileUpload 
             onFilesSelected={(files) => {
-              console.log('Files selected in SteppedAppointmentForm:', files.length);
               onFilesSelected(files);
             }}
             accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"
