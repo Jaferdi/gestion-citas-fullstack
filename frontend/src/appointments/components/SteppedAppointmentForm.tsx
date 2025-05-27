@@ -18,6 +18,7 @@ import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
+import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -44,6 +45,7 @@ interface SteppedAppointmentFormProps {
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
   onSelectTime: (time: string, staffId: number) => void;
+  onFilesSelected?: (files: File[]) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -71,6 +73,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   onSelectTime,
   handleChange,
   handleSave,
+  onFilesSelected = () => {},
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -622,7 +625,42 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               Loading available options...
             </span>
           </div>
-        )}
+        )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">
+          <label
+            htmlFor="documents"
+            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+          >
+            <i className="pi pi-paperclip text-indigo-600"></i>
+            <span className="text-gray-600 text-sm font-medium">
+              Supporting Documents
+            </span>
+          </label>
+          <p className="text-sm text-gray-500 mb-4">
+            Upload any supporting documents for your appointment (medical records, referrals, etc.)
+          </p>
+          <DragDropFileUpload 
+            onFilesSelected={onFilesSelected}
+            accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"
+            maxFileSize={15000000}
+          />
+          <div className="mt-3 text-xs text-gray-500">
+            <div className="flex items-center text-blue-600">
+              <i className="pi pi-info-circle mr-2"></i>
+              <span>
+                Accepted file types: Images, PDF, Word and Excel documents
+              </span>
+            </div>
+            <div className="flex items-center mt-1 text-blue-600">
+              <i className="pi pi-check-circle mr-2"></i>
+              <span>
+                Maximum file size: 15MB per file
+              </span>
+            </div>
+            <div className="mt-3 p-2 bg-blue-50 border border-blue-100 rounded text-blue-700">
+              Files will be securely stored and accessible when viewing your appointment details.
+            </div>
+          </div>
+        </div>
 
         <div className="flex justify-end pt-6">
           <CustomButton

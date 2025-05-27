@@ -90,40 +90,54 @@ export class CreateAppointmentUseCase {
           'Staff is required for in-person appointments',
           HttpStatus.BAD_REQUEST,
         );
-      }
-      if (files && files.length > 0) {
-        if (files.length > 0) {
+      }      if (files && files.length > 0) {
+        try {
           const mainFile = files[0];
           const fileExt = mainFile.originalname.split('.').pop();
           const fileName = `appointment-main-${Date.now()}.${fileExt}`;
-          const fileUrl = await this.minioService.uploadFile(
+          
+          const mainFileUrl = await this.minioService.uploadFile(
             fileName,
             mainFile.buffer,
             mainFile.mimetype
           );
           
-          appointmentDto.attachmentUrl = fileUrl;
+          console.log(`Main file uploaded: ${mainFile.originalname}, URL: ${mainFileUrl}`);
+          appointmentDto.attachmentUrl = mainFileUrl;
           appointmentDto.attachmentName = mainFile.originalname;
-        }
-
-        const additionalAttachments = await Promise.all(
-          files.map(async (file) => {
-            const fileExt = file.originalname.split('.').pop();
-            const fileName = `appointment-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
-            const fileUrl = await this.minioService.uploadFile(
-              fileName,
-              file.buffer,
-              file.mimetype
+          
+          if (files.length > 1) {
+            const additionalFiles = files.slice(1);
+            const additionalAttachments = await Promise.all(
+              additionalFiles.map(async (file, index) => {
+                const fileExt = file.originalname.split('.').pop();
+                const fileName = `appointment-additional-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+                
+                const fileUrl = await this.minioService.uploadFile(
+                  fileName,
+                  file.buffer,
+                  file.mimetype
+                );
+                
+                console.log(`Additional file uploaded: ${file.originalname}, URL: ${fileUrl}`);
+                
+                return {
+                  name: file.originalname,
+                  url: fileUrl
+                };
+              })
             );
             
-            return {
-              name: file.originalname,
-              url: fileUrl
-            };
-          })
-        );
-        
-        appointmentDto.additionalAttachments = additionalAttachments;
+            appointmentDto.additionalAttachments = additionalAttachments;
+            console.log(`Total additional attachments: ${additionalAttachments.length}`);
+          }
+        } catch (error) {
+          console.error('Error processing files:', error);
+          throw new HttpException(
+            `Error processing uploaded files: ${error.message}`,
+            HttpStatus.INTERNAL_SERVER_ERROR
+          );
+        }
       }
 
       const code =

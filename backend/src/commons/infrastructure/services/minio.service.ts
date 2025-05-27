@@ -36,19 +36,66 @@ export class MinioService implements OnModuleInit {
       await this.minioClient.makeBucket(this.bucketName, 'us-east-1');
       this.logger.log(`Bucket '${this.bucketName}' created successfully`);
     }
+  }  async uploadFile(fileName: string, fileBuffer: Buffer, contentType: string): Promise<string> {
+    try {
+      console.log(`Uploading file: ${fileName}, Size: ${fileBuffer.length} bytes, Type: ${contentType}`);
+      
+      // Set public read policy on the object
+      const metadata = {
+        'Content-Type': contentType,
+        'x-amz-acl': 'public-read',
+      };
+      
+      await this.minioClient.putObject(
+        this.bucketName,
+        fileName,
+        fileBuffer,
+        fileBuffer.length,
+        metadata
+      );
+      
+      // Get MinIO endpoint and port for URL generation
+      const endpoint = this.configService.get('MINIO_ENDPOINT', 'localhost');
+      const port = this.configService.get('MINIO_PORT', '9000');
+      
+      // Configure policy to make the bucket public
+      await this.setBucketPolicy();
+      
+      // Return the file URL
+      const fileUrl = `http://${endpoint}:${port}/${this.bucketName}/${fileName}`;
+      console.log(`File uploaded successfully. URL: ${fileUrl}`);
+      
+      return fileUrl;
+    } catch (error) {
+      this.logger.error(`Failed to upload file ${fileName}: ${error.message}`);
+      throw error;
+    }
   }
-
-  async uploadFile(fileName: string, fileBuffer: Buffer, contentType: string): Promise<string> {
-    await this.minioClient.putObject(
-      this.bucketName,
-      fileName,
-      fileBuffer,
-      fileBuffer.length,
-      { 'Content-Type': contentType }
-    );
-    
-    // Return the file URL
-    return `http://${this.configService.get('MINIO_ENDPOINT')}:${this.configService.get('MINIO_PORT')}/${this.bucketName}/${fileName}`;
+  
+  private async setBucketPolicy(): Promise<void> {
+    try {
+      // Create a policy that allows public access to all objects in the bucket
+      const policy = {
+        Version: '2012-10-17',
+        Statement: [
+          {
+            Effect: 'Allow',
+            Principal: '*',
+            Action: ['s3:GetObject'],
+            Resource: [`arn:aws:s3:::${this.bucketName}/*`],
+          },
+        ],
+      };
+      
+      await this.minioClient.setBucketPolicy(
+        this.bucketName,
+        JSON.stringify(policy)
+      );
+      
+      this.logger.log(`Set public read policy for bucket: ${this.bucketName}`);
+    } catch (error) {
+      this.logger.error(`Failed to set bucket policy: ${error.message}`);
+    }
   }
 
   async getFileUrl(fileName: string, expiryInSeconds = 3600): Promise<string> {
