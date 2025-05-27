@@ -3,7 +3,7 @@ import { AppointmentsController } from './infrastructure/appointments.controller
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppointmentEntity } from './infrastructure/entities/appointment.entity';
 import { AppointmentRepositoryImpl } from './infrastructure/repositories/appointments.repository.impl';
-import { CreateAppointmentCase } from './application/createAppointmentCase.usecase';
+import { CreateAppointmentUseCase } from './application/createAppointmentCase.usecase';
 import { DepartmentModule } from 'src/department/department.module';
 import { SubDeparmentModule } from 'src/subdepartment/subDepartment.module';
 import { UsersModule } from 'src/users/users.module';
@@ -16,6 +16,8 @@ import { RoomModule } from 'src/room/room.module';
 import { GetAppointmentByCodeUseCase } from './application/getAppointmentByCode.usecase';
 import { GetAvailableStaffUseCase } from './application/getAvailableStaffForTimeSlot';
 import { NotificationsModule } from 'src/notifications/notifications.module';
+import { MulterModule } from '@nestjs/platform-express';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 @Module({
   imports: [
     TypeOrmModule.forFeature([AppointmentEntity]),
@@ -26,17 +28,23 @@ import { NotificationsModule } from 'src/notifications/notifications.module';
     forwardRef(() => ProcedureModule),
     RoomModule,
     NotificationsModule,
+    MulterModule.register({
+      limits: {
+        fileSize: 10 * 1024 * 1024,
+      },
+    }),
   ],
   controllers: [AppointmentsController],
   providers: [
-    CreateAppointmentCase,
+    CreateAppointmentUseCase,
     AppointmentRepositoryImpl,
     DeleteAppointmentCase,
     UpdateAppointmentUseCase,
     CodeGenerationService,
     GetAppointmentByCodeUseCase,
     GetAvailableStaffUseCase,
+    MinioService
   ],
-  exports: [AppointmentRepositoryImpl],
+  exports: [AppointmentRepositoryImpl, MinioService],
 })
 export class AppointmentsModule {}

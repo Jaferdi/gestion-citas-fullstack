@@ -14,10 +14,14 @@ import {
   HttpException,
   HttpStatus,
   NotFoundException,
+  ValidationPipe,
+  UsePipes,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
-import { CreateAppointmentCase } from '../application/createAppointmentCase.usecase';
+import { CreateAppointmentUseCase } from '../application/createAppointmentCase.usecase';
 import {
   ApiResponse,
   ApiTags,
@@ -25,6 +29,8 @@ import {
   ApiParam,
   ApiBearerAuth,
   ApiQuery,
+  ApiConsumes,
+  ApiBody,
 } from '@nestjs/swagger';
 import { DeleteAppointmentCase } from '../application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from '../application/updateAppointmentCase.usecase';
@@ -34,11 +40,13 @@ import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
 import { NotificationsService } from 'src/notifications/application/notifications.service';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { CreateAppointmentWithFileDto } from './dto/create-appointmentWithFileDto';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
   constructor(
-    private readonly createAppointmentCase: CreateAppointmentCase,
+    private readonly createAppointmentCase: CreateAppointmentUseCase,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
@@ -50,15 +58,22 @@ export class AppointmentsController {
   // Create a new appointment
   @Post('/create')
   @Roles('admin', 'ciudadano')
+  @UsePipes(new ValidationPipe({ transform: true }))
+  @UseInterceptors(FileInterceptor('file'))
+  @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new Appointment' })
+  @ApiBody({ type: CreateAppointmentWithFileDto })
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Appointment already exists' })
-  async create(@Body() createAppointmentDto: CreateAppointmentDto) {
+  async create(
+    @Body() createAppointmentDto: CreateAppointmentDto,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
     const newAppointment =
-      await this.createAppointmentCase.execute(createAppointmentDto);
+      await this.createAppointmentCase.execute(createAppointmentDto, file);
     const appointmentWithRelations =
       await this.appointmentRepository.getAppointmentById(newAppointment.id);
     if (!appointmentWithRelations) {

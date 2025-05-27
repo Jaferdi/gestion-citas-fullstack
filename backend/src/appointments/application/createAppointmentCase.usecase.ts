@@ -13,9 +13,10 @@ import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
 } from 'typeorm';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 
 @Injectable()
-export class CreateAppointmentCase {
+export class CreateAppointmentUseCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly userRepository: UserRepositoryImpl,
@@ -25,10 +26,12 @@ export class CreateAppointmentCase {
     private readonly roomRepositoryImpl: RoomRepositoryImpl,
     private readonly codeGenerationService: CodeGenerationService,
     private readonly staffRepository: StaffRepositoryImpl,
+    private readonly minioService: MinioService,
   ) {}
 
   async execute(
     appointmentDto: CreateAppointmentDto,
+    file?: Express.Multer.File,
   ): Promise<AppointmentEntity> {
     try {
       const department = await this.departmentRepository.getDepartmentById(
@@ -88,6 +91,20 @@ export class CreateAppointmentCase {
           HttpStatus.BAD_REQUEST,
         );
       }
+      // Upload file to MinIO if provided
+      if (file) {
+        const fileExt = file.originalname.split('.').pop();
+        const fileName = `appointment-${Date.now()}.${fileExt}`;
+        const fileUrl = await this.minioService.uploadFile(
+          fileName,
+          file.buffer,
+          file.mimetype
+        );
+        
+        appointmentDto.attachmentUrl = fileUrl;
+        appointmentDto.attachmentName = file.originalname;
+      }
+
       const code =
         await this.codeGenerationService.generateUniqueCode('appointment');
 
