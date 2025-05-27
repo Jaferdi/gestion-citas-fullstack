@@ -27,8 +27,6 @@ const DragDropFileUpload: React.FC<DragDropFileUploadProps> = ({
       _totalSize += e.files[i].size || 0;
     }
     setTotalSize(_totalSize);
-    
-    // Pass the selected files immediately to parent component
     onFilesSelected(e.files);
   };
   const onTemplateUpload = (e: FileUploadUploadEvent) => {

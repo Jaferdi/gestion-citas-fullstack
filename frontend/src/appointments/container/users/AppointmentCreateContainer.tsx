@@ -265,8 +265,6 @@ export default function AppointmentsCreateContainer() {
   const handleStaffAndTimeSelect = (time: string, staffId: number) => {
     setSelectedStaffId(staffId);
     setSelectedTimeSlot(time);
-
-    // Actualizar la fecha con la hora seleccionada
     const [hours, minutes] = time.split(":").map(Number);
     const appointmentDate = new Date(newEntity.date);
     appointmentDate.setHours(hours, minutes, 0, 0);
@@ -282,7 +280,7 @@ export default function AppointmentsCreateContainer() {
         staff: staffId,
       });
   };
-  
+
   const handleFilesSelected = (files: File[]) => {
     setSelectedFiles(files);
   };
@@ -311,7 +309,6 @@ export default function AppointmentsCreateContainer() {
           staff: newEntity.staff ? Number(newEntity.staff) : undefined,        }),
       };
       
-      // Use the updated hook with files
       await addAppointment(cleanedEntity, selectedFiles);
       setError(null);
 
@@ -324,7 +321,6 @@ export default function AppointmentsCreateContainer() {
     }
   };
 
-  // Efectos
   useEffect(() => {
     loadUserData();
     loadDepartments();

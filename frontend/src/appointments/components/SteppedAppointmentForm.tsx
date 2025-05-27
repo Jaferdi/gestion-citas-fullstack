@@ -635,7 +635,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             </span>
           </label>
           <p className="text-sm text-gray-500 mb-4">
-            Upload any supporting documents for your appointment (medical records, referrals, etc.)
+            Upload any supporting documents for your appointment (dni, passport, etc.)
           </p>
           <DragDropFileUpload 
             onFilesSelected={(files) => {
