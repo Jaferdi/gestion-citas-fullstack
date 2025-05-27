@@ -625,8 +625,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               Loading available options...
             </span>
           </div>
-        )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">
-          <label
+        )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">          <label
             htmlFor="documents"
             className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
@@ -639,27 +638,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
             Upload any supporting documents for your appointment (medical records, referrals, etc.)
           </p>
           <DragDropFileUpload 
-            onFilesSelected={onFilesSelected}
+            onFilesSelected={(files) => {
+              console.log('Files selected in SteppedAppointmentForm:', files.length);
+              onFilesSelected(files);
+            }}
             accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"
             maxFileSize={15000000}
           />
-          <div className="mt-3 text-xs text-gray-500">
-            <div className="flex items-center text-blue-600">
-              <i className="pi pi-info-circle mr-2"></i>
-              <span>
-                Accepted file types: Images, PDF, Word and Excel documents
-              </span>
-            </div>
-            <div className="flex items-center mt-1 text-blue-600">
-              <i className="pi pi-check-circle mr-2"></i>
-              <span>
-                Maximum file size: 15MB per file
-              </span>
-            </div>
-            <div className="mt-3 p-2 bg-blue-50 border border-blue-100 rounded text-blue-700">
-              Files will be securely stored and accessible when viewing your appointment details.
-            </div>
-          </div>
         </div>
 
         <div className="flex justify-end pt-6">

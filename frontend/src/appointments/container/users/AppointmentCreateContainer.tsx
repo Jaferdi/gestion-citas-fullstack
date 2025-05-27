@@ -283,12 +283,9 @@ export default function AppointmentsCreateContainer() {
       });
   };
   
-  // Handler for file upload
   const handleFilesSelected = (files: File[]) => {
     setSelectedFiles(files);
   };
-
-  // Actualiza el handleSaveAppointment para permitir guardar citas remotas con fecha/hora
 
   const handleSaveAppointment = async () => {
     try {

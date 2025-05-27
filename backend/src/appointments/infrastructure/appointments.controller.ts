@@ -73,36 +73,16 @@ export class AppointmentsController {
     @UploadedFiles() files?: Express.Multer.File[],
   ) {
     try {
-      console.log(`Received appointment creation request with ${files?.length || 0} files`);
-      
-      if (files && files.length > 0) {
-        console.log(`Files received: ${files.map(f => f.originalname).join(', ')}`);
-      }
-      
       const newAppointment = await this.createAppointmentCase.execute(
         createAppointmentDto,
         files,
       );
-      
-      console.log(`Appointment created with ID: ${newAppointment.id}`);
-      
+            
       const appointmentWithRelations =
         await this.appointmentRepository.getAppointmentById(newAppointment.id);
         
       if (!appointmentWithRelations) {
         throw new NotFoundException('Appointment not found after creation');
-      }
-      
-      // Log attachment info
-      if (appointmentWithRelations.attachmentUrl) {
-        console.log(`Main attachment: ${appointmentWithRelations.attachmentName} - ${appointmentWithRelations.attachmentUrl}`);
-      }
-      
-      if (appointmentWithRelations.additionalAttachments?.length > 0) {
-        console.log(`Additional attachments: ${appointmentWithRelations.additionalAttachments.length}`);
-        appointmentWithRelations.additionalAttachments.forEach((att, i) => {
-          console.log(`  ${i+1}: ${att.name} - ${att.url}`);
-        });
       }
       
       this.notificationsService.notifyAppointmentCreated(

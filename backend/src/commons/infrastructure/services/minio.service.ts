@@ -36,11 +36,10 @@ export class MinioService implements OnModuleInit {
       await this.minioClient.makeBucket(this.bucketName, 'us-east-1');
       this.logger.log(`Bucket '${this.bucketName}' created successfully`);
     }
-  }  async uploadFile(fileName: string, fileBuffer: Buffer, contentType: string): Promise<string> {
+  }
+
+  async uploadFile(fileName: string, fileBuffer: Buffer, contentType: string): Promise<string> {
     try {
-      console.log(`Uploading file: ${fileName}, Size: ${fileBuffer.length} bytes, Type: ${contentType}`);
-      
-      // Set public read policy on the object
       const metadata = {
         'Content-Type': contentType,
         'x-amz-acl': 'public-read',
@@ -54,16 +53,11 @@ export class MinioService implements OnModuleInit {
         metadata
       );
       
-      // Get MinIO endpoint and port for URL generation
       const endpoint = this.configService.get('MINIO_ENDPOINT', 'localhost');
       const port = this.configService.get('MINIO_PORT', '9000');
       
-      // Configure policy to make the bucket public
       await this.setBucketPolicy();
-      
-      // Return the file URL
       const fileUrl = `http://${endpoint}:${port}/${this.bucketName}/${fileName}`;
-      console.log(`File uploaded successfully. URL: ${fileUrl}`);
       
       return fileUrl;
     } catch (error) {
@@ -74,7 +68,6 @@ export class MinioService implements OnModuleInit {
   
   private async setBucketPolicy(): Promise<void> {
     try {
-      // Create a policy that allows public access to all objects in the bucket
       const policy = {
         Version: '2012-10-17',
         Statement: [
@@ -99,7 +92,6 @@ export class MinioService implements OnModuleInit {
   }
 
   async getFileUrl(fileName: string, expiryInSeconds = 3600): Promise<string> {
-    // Generate a presigned URL that expires after specified time
     return await this.minioClient.presignedGetObject(
       this.bucketName,
       fileName,

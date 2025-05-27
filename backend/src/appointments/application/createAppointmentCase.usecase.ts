@@ -102,7 +102,6 @@ export class CreateAppointmentUseCase {
             mainFile.mimetype
           );
           
-          console.log(`Main file uploaded: ${mainFile.originalname}, URL: ${mainFileUrl}`);
           appointmentDto.attachmentUrl = mainFileUrl;
           appointmentDto.attachmentName = mainFile.originalname;
           
@@ -119,7 +118,6 @@ export class CreateAppointmentUseCase {
                   file.mimetype
                 );
                 
-                console.log(`Additional file uploaded: ${file.originalname}, URL: ${fileUrl}`);
                 
                 return {
                   name: file.originalname,
@@ -129,7 +127,6 @@ export class CreateAppointmentUseCase {
             );
             
             appointmentDto.additionalAttachments = additionalAttachments;
-            console.log(`Total additional attachments: ${additionalAttachments.length}`);
           }
         } catch (error) {
           console.error('Error processing files:', error);
