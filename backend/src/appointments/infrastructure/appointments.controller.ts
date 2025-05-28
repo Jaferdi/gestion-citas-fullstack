@@ -43,6 +43,7 @@ import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTim
 import { NotificationsService } from 'src/notifications/application/notifications.service';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { CreateAppointmentWithFilesDto } from './dto/create-appointmentWithFilesDto';
+import { UpdateAppointmentWithFilesDto } from './dto/update-appointmentWithFilesDto';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
@@ -59,7 +60,7 @@ export class AppointmentsController {
   @Post('/create')
   @Roles('admin', 'ciudadano')
   @UsePipes(new ValidationPipe({ transform: true }))
-  @UseInterceptors(FilesInterceptor('files', 5))
+  @UseInterceptors(FilesInterceptor('files', 10))
   @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
@@ -77,7 +78,6 @@ export class AppointmentsController {
         createAppointmentDto,
         files,
       );
-            
       const appointmentWithRelations =
         await this.appointmentRepository.getAppointmentById(newAppointment.id);
         
@@ -403,27 +403,27 @@ export class AppointmentsController {
 
   // Update appointment by Id
   @Put('/update/:id')
-  @Roles('admin', 'staff', 'ciudadano')
+  @Roles('admin', 'ciudadano')
+  @UsePipes(new ValidationPipe({ transform: true }))
+  @UseInterceptors(FilesInterceptor('files', 10))
+  @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
-  @ApiOperation({ summary: 'Update a appointment' })
-  @ApiParam({
-    name: 'id',
-    description: 'ID of the appointment to update',
-    type: Number,
-  })
-  @ApiResponse({ status: 200, description: 'Procedure updated' })
-  @ApiResponse({ status: 404, description: 'Procedure not found' })
+  @ApiOperation({ summary: 'Update an existing Appointment' })
+  @ApiBody({ type: UpdateAppointmentWithFilesDto })
+  @ApiResponse({ status: 200, description: 'Appointment updated' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
-  updateAppointment(
+  @ApiResponse({ status: 500, description: 'Appointment already exists' })
+  async updateAppointment(
     @Param('id') idParam: string,
     @Body() updateAppointmentDto: UpdateAppointmentDto,
+    @UploadedFiles() files?: Express.Multer.File[],
   ) {
     const id = parseInt(idParam, 10);
     if (isNaN(id)) {
       throw new BadRequestException('Invalid appointment ID format');
     }
-    return this.updateAppointmentCase.execute(id, updateAppointmentDto);
+    return this.updateAppointmentCase.execute(id, updateAppointmentDto, files);
   }
 
   //Delete appointment

@@ -24,7 +24,6 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async createAppointment(
     appointment: CreateAppointmentDto,
   ): Promise<AppointmentEntity> {
-    
     const appointmentEntity = this.appointmentRepository.create({
       description: appointment.description,
       date: appointment.date,
@@ -40,9 +39,10 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       staff: appointment.staff ? { id: appointment.staff } : undefined,
       room: appointment.room ? { id: appointment.room } : undefined,
     });
-    
-    const savedAppointment = await this.appointmentRepository.save(appointmentEntity);
-    
+
+    const savedAppointment =
+      await this.appointmentRepository.save(appointmentEntity);
+
     return savedAppointment;
   }
 
@@ -91,24 +91,24 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         'room',
       ],
     });
-  }  async getAppointmentById(id: number): Promise<AppointmentEntity | null> {
+  }
+  async getAppointmentById(id: number): Promise<AppointmentEntity | null> {
     try {
-      
       const appointment = await this.appointmentRepository.findOne({
         where: { id },
         relations: [
-          'user', 
-          'procedure', 
-          'staff', 
-          'department', 
-          'subdepartment', 
-          'room'
+          'user',
+          'procedure',
+          'staff',
+          'department',
+          'subdepartment',
+          'room',
         ],
       });
-      
+
       if (!appointment) {
         throw new NotFoundException(`Appointment with ID ${id} not found`);
-      } 
+      }
       return appointment;
     } catch (error) {
       console.error(`Error retrieving appointment with ID ${id}:`, error);
@@ -154,7 +154,14 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       room: appointmentDto.room
         ? { id: appointmentDto.room }
         : appointment?.room,
+      attachmentUrl: appointmentDto.attachmentUrl ?? appointment?.attachmentUrl,
+      attachmentName:
+        appointmentDto.attachmentName ?? appointment?.attachmentName,
+      additionalAttachments:
+        appointmentDto.additionalAttachments ??
+        appointment?.additionalAttachments,
     };
+
     await this.appointmentRepository.update(id, updatedData);
     return this.getAppointmentByIdWithAllRelations(id);
   }
@@ -238,7 +245,6 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     );
   }
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
-
     return this.appointmentRepository.find({
       where: {
         user: { id: userId },
@@ -259,10 +265,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     });
   }
 
-  getAppointmentByStaffId(
-    staffId: number,
-  ): Promise<AppointmentEntity[]> {
-    
+  getAppointmentByStaffId(staffId: number): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
       where: {
         staff: { id: staffId },
@@ -308,7 +311,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       .where('appointment.date BETWEEN :start AND :end', {
         start: startOfDay,
         end: endOfDay,
-      }).andWhere('appointment.status = :status', {
+      })
+      .andWhere('appointment.status = :status', {
         status: 'pending',
       })
       .andWhere('staff.id IN (:...staffIds)', {
@@ -375,9 +379,17 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         date: Between(startOfDay, endOfDay),
         staff: { id: staffId },
         status: 'pending',
-       
       },
-      relations: ['user', 'procedure', 'staff', 'department','subdepartment', 'room','room.office', 'room.office.location'],
+      relations: [
+        'user',
+        'procedure',
+        'staff',
+        'department',
+        'subdepartment',
+        'room',
+        'room.office',
+        'room.office.location',
+      ],
     });
 
     const slots: {

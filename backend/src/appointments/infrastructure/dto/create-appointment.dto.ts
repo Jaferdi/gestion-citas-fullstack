@@ -88,38 +88,17 @@ export class CreateAppointmentDto {
   @Type(() => Number)
   room?: number;
 
-  @ApiProperty({
-    description: 'URL of the uploaded attachment',
-    required: false,
-  })
   @IsOptional()
   @IsString()
   attachmentUrl?: string;
 
-  @ApiProperty({
-    description: 'Name of the uploaded attachment',
-    required: false,
-  })
   @IsOptional()
   @IsString()
   attachmentName?: string;
 
-  @ApiProperty({
-    description: 'Additional attachments for the appointment',
-    required: false,
-    type: 'array',
-    items: {
-      type: 'object',
-      properties: {
-        name: { type: 'string' },
-        url: { type: 'string' },
-      },
-    },
-  })
   @IsOptional()
   @IsArray()
   @Transform(({ value }) => {
-    // If it's a string (JSON), parse it
     if (typeof value === 'string') {
       try {
         return JSON.parse(value);

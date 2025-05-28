@@ -12,6 +12,7 @@ import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
 } from 'typeorm';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 
 @Injectable()
 export class UpdateAppointmentUseCase {
@@ -23,11 +24,13 @@ export class UpdateAppointmentUseCase {
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
     private readonly roomRepository: RoomRepositoryImpl,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
+    private readonly minioService: MinioService,
   ) {}
 
   async execute(
     id: number,
     appointmentDto: UpdateAppointmentDto,
+    files?: Express.Multer.File[],
   ): Promise<AppointmentEntity> {
     try {
       const appointment =
@@ -93,6 +96,49 @@ export class UpdateAppointmentUseCase {
           throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
         }
       }
+       if (files && files.length > 0) {
+        try {
+          const newAdditionalAttachments = await Promise.all(
+            files.map(async (file, index) => {
+              const fileExt = file.originalname.split('.').pop();
+              const fileName = `appointment-additional-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+
+              const fileUrl = await this.minioService.uploadFile(
+                fileName,
+                file.buffer,
+                file.mimetype,
+              );
+              return {
+                name: file.originalname,
+                url: fileUrl,
+              };
+            }),
+          );
+
+          if (!appointmentDto.attachmentUrl && files.length > 0) {
+            const mainAttachment = newAdditionalAttachments[0];
+            appointmentDto.attachmentUrl = mainAttachment.url;
+            appointmentDto.attachmentName = mainAttachment.name;
+
+            if (newAdditionalAttachments.length > 1) {
+              appointmentDto.additionalAttachments =
+                newAdditionalAttachments.slice(1);
+            }
+          } else {
+            appointmentDto.additionalAttachments = [
+              ...(appointmentDto.additionalAttachments || []),
+              ...newAdditionalAttachments,
+            ];
+          }
+        } catch (error) {
+          console.error('Error processing files:', error);
+          throw new HttpException(
+            `Error processing uploaded files: ${error.message}`,
+            HttpStatus.INTERNAL_SERVER_ERROR,
+          );
+        }
+      }
+
       const updatedData = {
         description: appointmentDto.description ?? appointment.description,
         status: appointmentDto.status ?? appointment.status,
@@ -104,6 +150,13 @@ export class UpdateAppointmentUseCase {
         user: appointmentDto.user ?? appointment.user?.id,
         staff: appointmentDto.staff ?? appointment.staff?.id,
         room: appointmentDto.room ?? appointment.room?.id,
+        attachmentUrl:
+          appointmentDto.attachmentUrl ?? appointment.attachmentUrl,
+        attachmentName:
+          appointmentDto.attachmentName ?? appointment.attachmentName,
+        additionalAttachments:
+          appointmentDto.additionalAttachments ??
+          appointment.additionalAttachments,
       };
 
       const updatedappointment =

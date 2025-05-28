@@ -90,53 +90,51 @@ export class CreateAppointmentUseCase {
           'Staff is required for in-person appointments',
           HttpStatus.BAD_REQUEST,
         );
-      }      if (files && files.length > 0) {
+      }
+
+      if (files && files.length > 0) {
         try {
-          const mainFile = files[0];
-          const fileExt = mainFile.originalname.split('.').pop();
-          const fileName = `appointment-main-${Date.now()}.${fileExt}`;
-          
-          const mainFileUrl = await this.minioService.uploadFile(
-            fileName,
-            mainFile.buffer,
-            mainFile.mimetype
+          const newAdditionalAttachments = await Promise.all(
+            files.map(async (file, index) => {
+              const fileExt = file.originalname.split('.').pop();
+              const fileName = `appointment-additional-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+
+              const fileUrl = await this.minioService.uploadFile(
+                fileName,
+                file.buffer,
+                file.mimetype,
+              );
+              return {
+                name: file.originalname,
+                url: fileUrl,
+              };
+            }),
           );
-          
-          appointmentDto.attachmentUrl = mainFileUrl;
-          appointmentDto.attachmentName = mainFile.originalname;
-          
-          if (files.length > 1) {
-            const additionalFiles = files.slice(1);
-            const additionalAttachments = await Promise.all(
-              additionalFiles.map(async (file, index) => {
-                const fileExt = file.originalname.split('.').pop();
-                const fileName = `appointment-additional-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
-                
-                const fileUrl = await this.minioService.uploadFile(
-                  fileName,
-                  file.buffer,
-                  file.mimetype
-                );
-                
-                
-                return {
-                  name: file.originalname,
-                  url: fileUrl
-                };
-              })
-            );
-            
-            appointmentDto.additionalAttachments = additionalAttachments;
+
+          if (!appointmentDto.attachmentUrl && files.length > 0) {
+            const mainAttachment = newAdditionalAttachments[0];
+            appointmentDto.attachmentUrl = mainAttachment.url;
+            appointmentDto.attachmentName = mainAttachment.name;
+
+            if (newAdditionalAttachments.length > 1) {
+              appointmentDto.additionalAttachments =
+                newAdditionalAttachments.slice(1);
+            }
+          } else {
+            appointmentDto.additionalAttachments = [
+              ...(appointmentDto.additionalAttachments || []),
+              ...newAdditionalAttachments,
+            ];
           }
         } catch (error) {
           console.error('Error processing files:', error);
           throw new HttpException(
             `Error processing uploaded files: ${error.message}`,
-            HttpStatus.INTERNAL_SERVER_ERROR
+            HttpStatus.INTERNAL_SERVER_ERROR,
           );
         }
       }
-
+      
       const code =
         await this.codeGenerationService.generateUniqueCode('appointment');
 
