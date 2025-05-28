@@ -631,12 +631,12 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           >
             <i className="pi pi-paperclip text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
-              Supporting Documents
+              Required Files
             </span>
           </label>
-          <p className="text-sm text-gray-500 mb-4">
-            Upload any supporting documents for your appointment (dni, passport, etc.)
-          </p>
+            <p className="text-lg text-gray-500 mb-4">
+            The required documents are <span className="text-red-600 font-medium">{selectedProcedure?.requiredFiles.join(", ") || "not specified"}.</span>
+            </p>
           <DragDropFileUpload 
             onFilesSelected={(files) => {
               onFilesSelected(files);
@@ -670,7 +670,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               !selectedProcedure ||
               !selectedLocation ||
               !selectedOffice ||
-              !newEntity?.description
+              !newEntity?.description 
             }
           >
             <i className="pi pi-calendar-plus mr-2"></i>

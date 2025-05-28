@@ -118,6 +118,28 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
       )}
     </div>
   );
+  const handleDeleteAttachment = (url: string | undefined) => {
+    if (!url || !onDeleteAttachment) return;
+
+    setDetailsDialogVisible(false);
+    Swal.fire({
+      title: "Are you sure?",
+      text: "This attachment will be permanently deleted.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it!",
+      cancelButtonText: "No, cancel",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const fileName = url.split("/").pop() || "";
+        if (fileName) {
+          onDeleteAttachment(fileName);
+        }
+      } else {
+        setDetailsDialogVisible(true);
+      }
+    });
+  };
 
   return (
     <div className="w-full bg-white rounded-lg shadow-lg p-6 border border-gray-100">
@@ -835,30 +857,9 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                       "declined" && (
                                       <CustomButton
                                         onClick={() => {
-                                          setDetailsDialogVisible(false);
-                                          Swal.fire({
-                                            title: "Are you sure?",
-                                            text: "This attachment will be permanently deleted.",
-                                            icon: "warning",
-                                            showCancelButton: true,
-                                            confirmButtonText:
-                                              "Yes, delete it!",
-                                            cancelButtonText: "No, cancel",
-                                          }).then((result) => {
-                                            if (result.isConfirmed) {
-                                              const fileName =
-                                                selectedAppointment.attachmentUrl
-                                                  ? selectedAppointment.attachmentUrl
-                                                      .split("/")
-                                                      .pop() || ""
-                                                  : "";
-                                              if (fileName) {
-                                                onDeleteAttachment(fileName);
-                                              }
-                                            } else {
-                                              setDetailsDialogVisible(true);
-                                            }
-                                          });
+                                          handleDeleteAttachment(
+                                            selectedAppointment.attachmentUrl
+                                          );
                                         }}
                                         className="text-red-600 hover:text-red-800 bg-white px-2 py-1 rounded-md text-xs border border-red-200 shadow-sm flex items-center"
                                       >
@@ -921,41 +922,16 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                           "completed" &&
                                         selectedAppointment.status !==
                                           "declined" && (
-                                          <CustomButton
-                                            onClick={() => {
-                                              setDetailsDialogVisible(false);
-                                              Swal.fire({
-                                                title: "Are you sure?",
-                                                text: "This attachment will be permanently deleted.",
-                                                icon: "warning",
-                                                showCancelButton: true,
-                                                confirmButtonText:
-                                                  "Yes, delete it!",
-                                                cancelButtonText: "No, cancel",
-                                              }).then((result) => {
-                                                if (result.isConfirmed) {
-                                                  if (attachment.url) {
-                                                    const fileName =
-                                                      attachment.url
-                                                        .split("/")
-                                                        .pop() || "";
-                                                    if (fileName) {
-                                                      onDeleteAttachment(
-                                                        fileName
-                                                      );
-                                                    }
-                                                  }
-                                                } else {
-                                                  setDetailsDialogVisible(true);
-                                                }
-                                              });
-                                            }}
-                                            className="text-red-600 hover:text-red-800 bg-white px-2 py-1 rounded-md text-xs border border-red-200 shadow-sm flex items-center"
-                                          >
-                                            <i className="pi pi-trash mr-1"></i>{" "}
-                                            Delete
-                                          </CustomButton>
-                                        )}
+                                        <CustomButton
+                                          onClick={() => {
+                                            handleDeleteAttachment(attachment.url);
+                                          }}
+                                          className="text-red-600 hover:text-red-800 bg-white px-2 py-1 rounded-md text-xs border border-red-200 shadow-sm flex items-center"
+                                        >
+                                          <i className="pi pi-trash mr-1"></i>{" "}
+                                          Delete
+                                        </CustomButton>
+                                      )}
                                     </div>
                                   </div>
                                 )
