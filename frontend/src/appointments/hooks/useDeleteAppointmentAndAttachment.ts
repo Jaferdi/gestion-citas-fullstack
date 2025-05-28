@@ -24,7 +24,11 @@ export const useDeleteAppointment = () => {
     }
     return res.data;
   } catch (error) {
-    console.error("Error deleting attachment:", error);
+    Swal.fire({
+      title: "Error", 
+      text: "Failed to delete attachment. Please try again.",
+      icon: "error",
+    });
     throw error;
   }
 };
