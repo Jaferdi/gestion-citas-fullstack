@@ -779,8 +779,6 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                               selectedAppointment.status === "declined"
                             }
                           />
-                          <i className="pi pi-plus mr-1"></i> Add your first
-                          attachment
                         </div>
                       ) : (
                         <div className="bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
