@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { FileUpload, FileUploadHeaderTemplateOptions, FileUploadSelectEvent, FileUploadUploadEvent, ItemTemplateOptions } from 'primereact/fileupload';
-import { Toast } from 'primereact/toast';
 import { ProgressBar } from 'primereact/progressbar';
 import { Tag } from 'primereact/tag';
 import CustomButton from '../Button/Button';
@@ -18,7 +17,6 @@ const DragDropFileUpload: React.FC<DragDropFileUploadProps> = ({
   multiple = true,
   accept = 'image/*,application/pdf'
 }) => {
-  const toast = useRef<Toast>(null);
   const fileUploadRef = useRef<FileUpload>(null);
   const [totalSize, setTotalSize] = useState(0);
   const onTemplateSelect = (e: FileUploadSelectEvent) => {
@@ -34,12 +32,6 @@ const DragDropFileUpload: React.FC<DragDropFileUploadProps> = ({
     e.files.forEach((file) => (_totalSize += file.size || 0));
     setTotalSize(_totalSize);
     onFilesSelected(e.files);
-
-    toast.current?.show({
-      severity: 'success',
-      summary: 'Upload Successful',
-      detail: 'Your files have been selected'
-    });
   };
   const onTemplateRemove = (file: File, callback: Function) => {
     setTotalSize(totalSize - file.size);
@@ -116,7 +108,6 @@ const emptyTemplate = () => (
   const cancelOptions = { icon: 'pi pi-times', iconOnly: true, className: 'p-button-danger p-button-rounded p-button-outlined' };
   return (
     <div>
-      <Toast ref={toast} />
       <FileUpload
         ref={fileUploadRef}
         name="files"

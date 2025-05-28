@@ -33,6 +33,8 @@ export class CreateAppointmentUseCase {
     appointmentDto: CreateAppointmentDto,
     files?: Express.Multer.File[],
   ): Promise<AppointmentEntity> {
+    const code =
+      await this.codeGenerationService.generateUniqueCode('appointment');
     try {
       const department = await this.departmentRepository.getDepartmentById(
         appointmentDto.department,
@@ -96,8 +98,9 @@ export class CreateAppointmentUseCase {
         try {
           const newAdditionalAttachments = await Promise.all(
             files.map(async (file, index) => {
-              const fileExt = file.originalname.split('.').pop();
-              const fileName = `appointment-additional-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+              const date = new Date();
+              const timestamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}_${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}${String(date.getSeconds()).padStart(2, '0')}`;
+              const fileName = `appointment with users dni:${user.dni}/${code}/${timestamp}`;
 
               const fileUrl = await this.minioService.uploadFile(
                 fileName,
@@ -134,9 +137,6 @@ export class CreateAppointmentUseCase {
           );
         }
       }
-      
-      const code =
-        await this.codeGenerationService.generateUniqueCode('appointment');
 
       const appointment = await this.appointmentRepository.createAppointment({
         ...appointmentDto,
