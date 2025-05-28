@@ -142,7 +142,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-user text-indigo-600"></i>
               User Name
@@ -160,7 +160,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-envelope text-indigo-600"></i>
               Email
@@ -178,7 +178,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="phoneNumber"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-phone text-indigo-600"></i>
               Phone Number
@@ -196,7 +196,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="dni"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-id-card text-indigo-600 "></i>
               DNI
@@ -237,7 +237,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="department"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-building text-indigo-600"></i>
               Department
@@ -260,7 +260,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="subdepartment"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-folder text-indigo-600"></i>
               Subdepartment
@@ -295,7 +295,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="procedures"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-file-o text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -351,7 +351,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="location"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-map-marker text-indigo-600"></i>
               Location
@@ -384,7 +384,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="office"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-folder text-indigo-600"></i>
               Office
@@ -419,7 +419,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="description"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-file-o text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -465,7 +465,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="appointmentDate"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-calendar text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -525,7 +525,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4">
           <label
             htmlFor="room"
-            className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            className="text-sm font-medium text-gray-700 flex items-center gap-2"
           >
             <i className="pi pi-folder text-indigo-600"></i>
             Room
@@ -627,7 +627,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           </div>
         )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">          <label
             htmlFor="documents"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-paperclip text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
