@@ -10,6 +10,7 @@ import { Appointment } from "@/domain/entities/Appointments";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
+import { useDeleteAppointment } from "@/appointments/hooks/useDeleteAppointmentAndAttachment";
 
 const AppointmentsConsultContainer = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -32,7 +33,7 @@ const AppointmentsConsultContainer = () => {
     useGetAppointmentsByUserId();
 
   const { updateAppointment } = useUpdateAppointment();
-
+  const { deleteAttachment } = useDeleteAppointment();
   const { staffAvailability, fetchAvailableStaff } =
     useAvailableStaffTimeSlots();
 
@@ -42,6 +43,9 @@ const AppointmentsConsultContainer = () => {
     { label: "Remote Only", value: "remote" },
     { label: "Calendar", value: "calendar" },
   ];
+
+  const [isUploadingAttachment, setIsUploadingAttachment] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
   const filteredAppointments = useMemo(() => {
     if (selectedFilter === "calendar") {
@@ -109,6 +113,17 @@ const AppointmentsConsultContainer = () => {
     setDetailsDialogVisible(true);
   };
 
+  const toggleAttachmentUpload = () => {
+    setIsUploadingAttachment(!isUploadingAttachment);
+    if (isUploadingAttachment) {
+      setSelectedFiles([]);
+    }
+  };
+
+  const handleFilesSelected = (files: File[]) => {
+    setSelectedFiles(files);
+  };
+
   const cancelAppointment = async (id: string | number) => {
     await changeAppointmentStatus(Number(id), "declined");
   };
@@ -157,6 +172,15 @@ const AppointmentsConsultContainer = () => {
       setNewDate(updatedDate);
     }
   };
+  const handleDeleteAttachment = async (fileName: string) => {
+    try {
+      await deleteAttachment(fileName, selectedAppointment.id);
+      setDetailsDialogVisible(false);
+      refreshAppointments();
+    } catch (error) {
+      console.error("Error deleting attachment:", error);
+    }
+  };
 
   const handleSaveEdit = async () => {
     if (!selectedAppointment || !newDate) return;
@@ -170,26 +194,16 @@ const AppointmentsConsultContainer = () => {
         appointmentToUpdate.staff = selectedStaffId;
       }
 
-      await updateAppointment(appointmentToUpdate as Appointment);
+      await updateAppointment(
+        appointmentToUpdate as Appointment,
+        selectedFiles
+      );
 
       setIsEditingDate(false);
       setDetailsDialogVisible(false);
       await refreshAppointments();
-
-      Swal.fire({
-        title: "Success!",
-        text: "Appointment updated successfully",
-        icon: "success",
-        timer: 2000,
-        showConfirmButton: false,
-      });
     } catch (error) {
       console.error("Error updating appointment:", error);
-      Swal.fire({
-        title: "Error!",
-        text: "Failed to update appointment",
-        icon: "error",
-      });
     }
   };
 
@@ -226,6 +240,10 @@ const AppointmentsConsultContainer = () => {
       staffAvailability={staffAvailability}
       selectedTimeSlot={selectedTimeSlot}
       onSelectTime={handleStaffAndTimeSelect}
+      isUploadingAttachment={isUploadingAttachment}
+      toggleAttachmentUpload={toggleAttachmentUpload}
+      onFilesSelected={handleFilesSelected}
+      onDeleteAttachment={handleDeleteAttachment}
     />
   );
 };

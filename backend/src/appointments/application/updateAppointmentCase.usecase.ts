@@ -96,7 +96,7 @@ export class UpdateAppointmentUseCase {
           throw new HttpException('Procedure not found', HttpStatus.NOT_FOUND);
         }
       }
-       if (files && files.length > 0) {
+      if (files && files.length > 0) {
         try {
           const newAdditionalAttachments = await Promise.all(
             files.map(async (file, index) => {
@@ -115,7 +115,11 @@ export class UpdateAppointmentUseCase {
             }),
           );
 
-          if (!appointmentDto.attachmentUrl && files.length > 0) {
+          if (
+            !appointment.attachmentUrl &&
+            !appointmentDto.attachmentUrl &&
+            files.length > 0
+          ) {
             const mainAttachment = newAdditionalAttachments[0];
             appointmentDto.attachmentUrl = mainAttachment.url;
             appointmentDto.attachmentName = mainAttachment.name;
@@ -125,8 +129,12 @@ export class UpdateAppointmentUseCase {
                 newAdditionalAttachments.slice(1);
             }
           } else {
+            const existingAttachments =
+              appointmentDto.additionalAttachments ||
+              appointment.additionalAttachments ||
+              [];
             appointmentDto.additionalAttachments = [
-              ...(appointmentDto.additionalAttachments || []),
+              ...existingAttachments,
               ...newAdditionalAttachments,
             ];
           }

@@ -99,8 +99,12 @@ export class MinioService implements OnModuleInit {
     );
   }
 
-  async deleteFile(fileName: string): Promise<void> {
+  async deleteFile(fileName: string): Promise<{ success: boolean; message: string }> {
     await this.minioClient.removeObject(this.bucketName, fileName);
+    return {
+      success: true,
+      message: `File ${fileName} deleted successfully`
+    }
   }
 
   async listFiles(prefix = ''): Promise<string[]> {

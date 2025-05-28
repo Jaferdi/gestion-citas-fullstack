@@ -16,6 +16,7 @@ import { Room } from "@/domain/entities/RoomEntity";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
 import AppointmentCalendarView from "@/shared/components/CalendarView/AppointmentCalendarView";
+import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 
 interface ShowAppointmentsProps {
   appointments: Appointment[];
@@ -44,6 +45,10 @@ interface ShowAppointmentsProps {
   staffAvailability?: any[];
   selectedTimeSlot?: string | null;
   onSelectTime: (time: string, staffId: number) => void;
+  isUploadingAttachment: boolean;
+  toggleAttachmentUpload: () => void;
+  onFilesSelected?: (files: File[]) => void;
+  onDeleteAttachment?: (fileName: string) => Promise<void>;
 }
 
 const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
@@ -73,6 +78,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
   onSelectTime,
   staffAvailability,
   selectedTimeSlot,
+  isUploadingAttachment,
+  toggleAttachmentUpload,
+  onFilesSelected = () => {},
+  onDeleteAttachment,
 }) => {
   const [selectedCalendarDate, setSelectedCalendarDate] = useState<Date | null>(
     null
@@ -643,7 +652,6 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                     "N/A"}
                                 </span>
                               </div>
-
                               {typeof (selectedAppointment.room as Room)
                                 .office === "object" &&
                                 (selectedAppointment.room as Room).office !==
@@ -688,61 +696,213 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                       </span>
                                     </div>
                                   </>
-                                )}                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    
-                    {/* File Attachments Section */}
-                    {(selectedAppointment.attachmentUrl || (selectedAppointment.additionalAttachments && selectedAppointment.additionalAttachments.length > 0)) && (
-                      <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200 mt-3">
-                        <div className="flex items-center mb-2">
-                          <i className="pi pi-paperclip text-blue-600 mr-2 text-lg"></i>
-                          <h3 className="text-sm font-semibold text-gray-700">
-                            Attachments
-                          </h3>
-                        </div>
-                        <div className="pl-6">
-                          <div className="bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
-                            <div className="flex flex-col gap-2">                              
-                              {selectedAppointment.additionalAttachments && selectedAppointment.additionalAttachments.map((attachment, index) => (
-                                <div key={index} className="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
-                                  <div className="flex items-center">
-                                    <i className="pi pi-file text-gray-500 mr-2"></i>
-                                    <span className="text-sm font-medium">
-                                      {attachment.name}
-                                    </span>
-                                  </div>
-                                  <a
-                                    href={attachment.url}
-                                    download={attachment.name}
-                                    className="text-blue-600 hover:text-blue-800 bg-white px-2 py-1 rounded-md text-xs border border-blue-200 shadow-sm flex items-center"
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      fetch(attachment.url)
-                                        .then(response => response.blob())
-                                        .then(blob => {
-                                          const url = window.URL.createObjectURL(blob);
-                                          const link = document.createElement('a');
-                                          link.href = url;
-                                          link.download = attachment.name;
-                                          document.body.appendChild(link);
-                                          link.click();
-                                          window.URL.revokeObjectURL(url);
-                                          document.body.removeChild(link);
-                                        })
-                                    }}
-                                  >
-                                    <i className="pi pi-download mr-1"></i> Download
-                                  </a>
-                                </div>
-                              ))}
+                                )}{" "}
                             </div>
                           </div>
                         </div>
                       </div>
                     )}
+                  {/* File Attachments Section - Always visible */}
+                  <div className="bg-slate-50 p-4 rounded-lg hover:shadow-md border border-slate-100 transition-all duration-200 mt-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <div className="flex items-center">
+                        <i className="pi pi-paperclip text-blue-600 mr-2 text-lg"></i>
+                        <h3 className="text-sm font-semibold text-gray-700">
+                          Attachments
+                        </h3>
+                      </div>
+                      <CustomButton
+                        icon="pi pi-plus"
+                        rounded
+                        text
+                        className="hover:bg-blue-50"
+                        onClick={toggleAttachmentUpload}
+                        tooltip="Add attachment"
+                        disabled={
+                          selectedAppointment.status === "completed" ||
+                          selectedAppointment.status === "declined"
+                        }
+                      />
+                    </div>
+                    <div className="pl-6">
+                      {isUploadingAttachment && (
+                        <div className="bg-blue-50 p-4 rounded-lg mb-3 border border-blue-200">
+                          <div className="mb-3">
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              Upload New Attachment
+                            </label>
+                            <DragDropFileUpload
+                              onFilesSelected={(files) => {
+                                onFilesSelected(files);
+                              }}
+                              accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"
+                              maxFileSize={15000000}
+                            />
+                          </div>
+                          <div className="flex justify-end gap-2 mt-2">
+                            <CustomButton
+                              label="Cancel"
+                              icon="pi pi-times"
+                              text
+                              iconClassName="pi pi-times text-gray-600"
+                              className="px-3 py-1.5 bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+                              onClick={toggleAttachmentUpload}
+                            />
+                            <CustomButton
+                              label="Upload"
+                              icon="pi pi-upload"
+                              className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                              onClick={handleSaveEdit}
+                              disabled={
+                                !onFilesSelected || onFilesSelected.length === 0
+                              }
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {(!selectedAppointment.attachmentUrl && 
+                        (!selectedAppointment.additionalAttachments || 
+                         selectedAppointment.additionalAttachments.length === 0) && 
+                         !isUploadingAttachment) ? (
+                        <div className="bg-white p-4 rounded-lg border border-gray-300 text-center">
+                          <p className="text-gray-500 mb-2">No attachments yet</p>
+                          <CustomButton 
+                            onClick={toggleAttachmentUpload}
+                            className="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center"
+                            disabled={
+                              selectedAppointment.status === "completed" ||
+                              selectedAppointment.status === "declined"
+                            }
+                          />
+                            <i className="pi pi-plus mr-1"></i> Add your first attachment
+                        </div>
+                      ) : (
+                        <div className="bg-white p-3 rounded-lg border border-gray-300 shadow-sm">
+                          <div className="flex flex-col gap-2">
+                            {/* Main attachment */}
+                            {selectedAppointment.attachmentUrl && (
+                              <div className="flex justify-between items-center py-2 px-3 bg-blue-50 rounded-lg">
+                                <div className="flex items-center">
+                                  <i className="pi pi-file-pdf text-blue-500 mr-2"></i>
+                                  <span className="text-sm font-medium">
+                                    {selectedAppointment.attachmentName ||
+                                      "Main Document"}
+                                  </span>
+                                </div>
+                                <div className="flex gap-2">
+                                  <a
+                                    href={selectedAppointment.attachmentUrl || "#"}
+                                    download={selectedAppointment.attachmentName || "document"}
+                                    className="text-blue-600 hover:text-blue-800 bg-white px-2 py-1 rounded-md text-xs border border-blue-200 shadow-sm flex items-center"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      if (selectedAppointment.attachmentUrl) {
+                                        fetch(selectedAppointment.attachmentUrl)
+                                          .then((response) => response.blob())
+                                          .then((blob) => {
+                                            const url = window.URL.createObjectURL(blob);
+                                            const link = document.createElement("a");
+                                            link.href = url;
+                                            link.download = selectedAppointment.attachmentName || "document";
+                                            document.body.appendChild(link);
+                                            link.click();
+                                            window.URL.revokeObjectURL(url);
+                                            document.body.removeChild(link);
+                                          });
+                                      }
+                                    }}
+                                  >
+                                    <i className="pi pi-download mr-1"></i> Download
+                                  </a>
+                                  {onDeleteAttachment && selectedAppointment.status !== "completed" && selectedAppointment.status !== "declined" && (
+                                    <CustomButton
+                                      onClick={() => {
+                                        if (confirm("Are you sure you want to delete this attachment?")) {
+
+                                          const fileName = selectedAppointment.attachmentUrl ? selectedAppointment.attachmentUrl.split('/').pop() || '' : '';
+                                          if (fileName) {
+                                            onDeleteAttachment(fileName).then(() => {
+                                              onRefresh();
+                                            });
+                                          }
+                                        }
+                                      }}
+                                      className="text-red-600 hover:text-red-800 bg-white px-2 py-1 rounded-md text-xs border border-red-200 shadow-sm flex items-center"
+                                    >
+                                      <i className="pi pi-trash mr-1"></i> Delete
+                                    </CustomButton>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Additional attachments */}
+                            {selectedAppointment.additionalAttachments &&
+                              selectedAppointment.additionalAttachments.map(
+                                (attachment, index) => (
+                                  <div
+                                    key={index}
+                                    className="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg"
+                                  >
+                                    <div className="flex items-center">
+                                      <i className="pi pi-file text-gray-500 mr-2"></i>
+                                      <span className="text-sm font-medium">
+                                        {attachment.name}
+                                      </span>
+                                    </div>
+                                    <div className="flex gap-2">
+                                      <a
+                                        href={attachment.url || "#"}
+                                        download={attachment.name}
+                                        className="text-blue-600 hover:text-blue-800 bg-white px-2 py-1 rounded-md text-xs border border-blue-200 shadow-sm flex items-center"
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          if (attachment.url) {
+                                            fetch(attachment.url)
+                                              .then((response) => response.blob())
+                                              .then((blob) => {
+                                                const url = window.URL.createObjectURL(blob);
+                                                const link = document.createElement("a");
+                                                link.href = url;
+                                                link.download = attachment.name;
+                                                document.body.appendChild(link);
+                                                link.click();
+                                                window.URL.revokeObjectURL(url);
+                                                document.body.removeChild(link);
+                                              });
+                                          }
+                                        }}
+                                      >
+                                        <i className="pi pi-download mr-1"></i> Download
+                                      </a>
+                                      {onDeleteAttachment && selectedAppointment.status !== "completed" && selectedAppointment.status !== "declined" && (
+                                        <CustomButton
+                                          onClick={() => {
+                                            if (confirm("Are you sure you want to delete this attachment?")) {
+                                              const fileName = attachment.url.split('/').pop() || '';
+                                              if (fileName) {
+                                                onDeleteAttachment(fileName).then(() => {
+                                                  onRefresh();
+                                                });
+                                              }
+                                            }
+                                          }}
+                                          className="text-red-600 hover:text-red-800 bg-white px-2 py-1 rounded-md text-xs border border-red-200 shadow-sm flex items-center"
+                                        >
+                                          <i className="pi pi-trash mr-1"></i> Delete
+                                        </CustomButton>
+                                      )}
+                                      
+                                    </div>
+                                  </div>
+                                )
+                              )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </>
               )}
             </div>

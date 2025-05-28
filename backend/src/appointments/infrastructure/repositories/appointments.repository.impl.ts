@@ -168,6 +168,28 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
   async deleteAppointmentById(id: number): Promise<void> {
     await this.appointmentRepository.delete(id);
   }
+  async removeAttachment(appointmentId: string, filename: string): Promise<AppointmentEntity> {
+  const appointment = await this.appointmentRepository.findOne({
+    where: { id: parseInt(appointmentId, 10) },
+  });
+
+  if (!appointment) {
+    throw new NotFoundException(`Appointment with ID ${appointmentId} not found`);
+  }
+  if (appointment.attachmentUrl && appointment.attachmentUrl.includes(filename)) {
+    appointment.attachmentUrl = '';
+    appointment.attachmentName = '';
+  }
+  
+  if (appointment.additionalAttachments && appointment.additionalAttachments.length > 0) {
+    appointment.additionalAttachments = appointment.additionalAttachments.filter(
+      (attachment) => !attachment.url.includes(filename)
+    );
+  }
+  return this.appointmentRepository.save(appointment);
+}
+
+
   getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });
   }

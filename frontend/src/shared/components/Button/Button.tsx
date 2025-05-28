@@ -25,6 +25,7 @@ interface ButtonProps {
   raised?: boolean;
   rounded?: boolean;
   tooltipOptions?: any;
+  
   onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }
 

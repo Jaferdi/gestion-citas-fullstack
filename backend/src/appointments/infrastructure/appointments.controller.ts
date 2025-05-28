@@ -19,6 +19,7 @@ import {
   UseInterceptors,
   UploadedFile,
   UploadedFiles,
+  HttpCode,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
@@ -44,6 +45,7 @@ import { NotificationsService } from 'src/notifications/application/notification
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { CreateAppointmentWithFilesDto } from './dto/create-appointmentWithFilesDto';
 import { UpdateAppointmentWithFilesDto } from './dto/update-appointmentWithFilesDto';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
@@ -55,6 +57,7 @@ export class AppointmentsController {
     private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
     private readonly getAvailableStaffUseCase: GetAvailableStaffUseCase,
     private readonly notificationsService: NotificationsService,
+    private readonly minioService: MinioService,
   ) {}
   // Create a new appointment
   @Post('/create')
@@ -80,15 +83,15 @@ export class AppointmentsController {
       );
       const appointmentWithRelations =
         await this.appointmentRepository.getAppointmentById(newAppointment.id);
-        
+
       if (!appointmentWithRelations) {
         throw new NotFoundException('Appointment not found after creation');
       }
-      
+
       this.notificationsService.notifyAppointmentCreated(
         appointmentWithRelations,
       );
-      
+
       return appointmentWithRelations;
     } catch (error) {
       console.error('Error creating appointment:', error);
@@ -205,7 +208,6 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentByStaffId(id);
   }
-  
 
   // Get appointment by ID with relations
   @Get('/:id/with-relations')
@@ -462,5 +464,40 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentByCode(@Param('code') code: string) {
     return this.getAppointmentByCodeCase.execute(code);
+  }
+
+  @Delete(':id/attachments/:filename')
+  @Roles('admin', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Delete an appointment attachment' })
+  @ApiResponse({ status: 200, description: 'Attachment deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Appointment or attachment not found' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @HttpCode(HttpStatus.OK)
+  async deleteAppointmentAttachment(
+    @Param('id') appointmentId: string,
+    @Param('filename') filename: string,
+  ) {
+    try {
+      const updatedAppointment = await this.appointmentRepository.removeAttachment(
+        appointmentId,
+        filename,
+      );
+      
+      await this.minioService.deleteFile(filename);
+      
+      return {
+        success: true,
+        message: `Attachment ${filename} deleted successfully`,
+        data: updatedAppointment,
+      };
+    } catch (error) {
+      console.error(`Error deleting attachment: ${error.message}`, error.stack);
+      throw new HttpException(
+        `Failed to delete attachment: ${error.message}`,
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 }
