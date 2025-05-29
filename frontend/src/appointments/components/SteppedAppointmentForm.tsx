@@ -16,13 +16,13 @@ import { Calendar } from "primereact/calendar";
 import { Room } from "@/domain/entities/RoomEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
+import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
 import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 
 interface SteppedAppointmentFormProps {
-  newEntity?: Appointment;
-  users?: UsersEntity | any;
+  newEntity?: Appointment;  users?: UsersEntity;
   errors?: Record<string, string[]>;
   departments?: Department[];
   subdepartments?: SubDepartment[];
@@ -40,18 +40,16 @@ interface SteppedAppointmentFormProps {
   selectedStaff?: Staff | null;
   staffLoading?: boolean;
   staffError?: string | null;
-  staffAvailability?: any[];
+  staffAvailability?: StaffMember[];
   selectedTimeSlot?: string | null;
   handleSave?: () => void;
-  handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
+  handleChange: (e: React.ChangeEvent<HTMLInputElement> | unknown) => void;
   onSelectTime: (time: string, staffId: number) => void;
   onFilesSelected?: (files: File[]) => void;
 }
 
-const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
-  newEntity,
+const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEntity,
   users,
-  errors = {},
   departments = [],
   subdepartments = [],
   procedure = [],
@@ -75,7 +73,15 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   handleSave,
   onFilesSelected = () => {},
 }) => {
-  const user = users || (newEntity && newEntity.user) || {};
+  const user: UsersEntity = users || (newEntity?.user as UsersEntity) || {
+    id: '',
+    firstname: '',
+    lastname: '',
+    email: '',
+    phoneNumber: '',
+    dni: '',
+    password: ''
+  };
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
     []
   );
@@ -544,8 +550,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               disabled={!checked || !selectedOffice || offices.length === 0}
             />
             {(!checked || offices.length === 0) && (
-              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
-                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                   <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
                   <span className="text-gray-600 text-sm font-medium">
                     Check &apos;Is this an in-person appointment?&apos; and select an

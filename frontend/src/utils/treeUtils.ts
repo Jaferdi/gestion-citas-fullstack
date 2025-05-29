@@ -1,10 +1,12 @@
+import { TreeNode } from "@/domain/interfaces/TreeNode";
+
 export const filterTreeNodes = (
-    nodes: any[],
+    nodes: TreeNode[],
     query: string,
     expanded: Record<string, boolean> = {},
     parentMatched: boolean = false
-  ): any[] => {
-    const result: any[] = [];
+  ): TreeNode[] => {
+    const result: TreeNode[] = [];
   
     nodes.forEach((node) => {
       const { data, children = [] } = node;
@@ -30,10 +32,10 @@ export const filterTreeNodes = (
     return result;
   };
   
-  export const expandAllNodes = (nodes: any[]): Record<string, boolean> => {
+  export const expandAllNodes = (nodes: TreeNode[]): Record<string, boolean> => {
     const expanded: Record<string, boolean> = {};
   
-    const traverse = (nodes: any[]) => {
+    const traverse = (nodes: TreeNode[]) => {
       nodes.forEach((node) => {
         expanded[node.key] = true;
         if (node.children) {
