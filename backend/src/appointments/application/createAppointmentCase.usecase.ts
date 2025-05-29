@@ -96,12 +96,16 @@ export class CreateAppointmentUseCase {
 
       if (files && files.length > 0) {
         try {
+          const getFileExtension = (originalName: string): string => {
+            const parts = originalName.split('.');
+            return parts.length > 1 ? `.${parts[parts.length - 1]}` : '';
+          };
           const newAdditionalAttachments = await Promise.all(
             files.map(async (file, index) => {
               const date = new Date();
               const timestamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}_${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}${String(date.getSeconds()).padStart(2, '0')}`;
-              const fileName = `appointment with users dni:${user.dni}/${code}/${timestamp}`;
-
+              const extension = getFileExtension(file.originalname);
+              const fileName = `appointments/${user.dni}/${code}/${timestamp}_${index}${extension}`;
               const fileUrl = await this.minioService.uploadFile(
                 fileName,
                 file.buffer,

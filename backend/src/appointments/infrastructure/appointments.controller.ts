@@ -480,12 +480,28 @@ export class AppointmentsController {
     @Param('filename') filename: string,
   ) {
     try {
+      const appointment = await this.appointmentRepository.getAppointmentById(parseInt(appointmentId));
+      
+      if (!appointment) {
+        throw new HttpException('Appointment not found', HttpStatus.NOT_FOUND);
+      }
       const updatedAppointment = await this.appointmentRepository.removeAttachment(
         appointmentId,
         filename,
       );
       
-      await this.minioService.deleteFile(filename);
+      const prefix = `appointments/${appointment.user.dni}/${appointment.code}/`;
+      const files = await this.minioService.listFiles(prefix);
+
+      const matchingFiles = files.filter(file => file.includes(filename));
+      
+      if (matchingFiles.length === 0) {
+        console.warn(`No files found matching ${filename} in MinIO`);
+      } else {
+        for (const file of matchingFiles) {
+          await this.minioService.deleteFile(file);
+        }
+      }
       
       return {
         success: true,
