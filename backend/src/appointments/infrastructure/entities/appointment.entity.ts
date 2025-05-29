@@ -38,6 +38,15 @@ export class AppointmentEntity {
   @Column({ type: 'boolean', default: false })
   isCita: boolean;
 
+  @Column({ nullable: true })
+  attachmentUrl: string;
+
+  @Column({ nullable: true })
+  attachmentName: string;
+  
+  @Column({ type: 'json', nullable: true })
+  additionalAttachments?: Array<{name: string, url: string}>;
+
   @ManyToOne(() => UsersEntity)
   @JoinColumn({ name: 'user_id' })
   user: UsersEntity;

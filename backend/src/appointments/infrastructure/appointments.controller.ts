@@ -14,10 +14,16 @@ import {
   HttpException,
   HttpStatus,
   NotFoundException,
+  ValidationPipe,
+  UsePipes,
+  UseInterceptors,
+  UploadedFile,
+  UploadedFiles,
+  HttpCode,
 } from '@nestjs/common';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentRepositoryImpl } from './repositories/appointments.repository.impl';
-import { CreateAppointmentCase } from '../application/createAppointmentCase.usecase';
+import { CreateAppointmentUseCase } from '../application/createAppointmentCase.usecase';
 import {
   ApiResponse,
   ApiTags,
@@ -25,6 +31,8 @@ import {
   ApiParam,
   ApiBearerAuth,
   ApiQuery,
+  ApiConsumes,
+  ApiBody,
 } from '@nestjs/swagger';
 import { DeleteAppointmentCase } from '../application/deleteAppointmentCase.usecase';
 import { UpdateAppointmentUseCase } from '../application/updateAppointmentCase.usecase';
@@ -34,40 +42,61 @@ import { Roles } from 'src/auth/application/roles.decorator';
 import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 import { GetAvailableStaffUseCase } from '../application/getAvailableStaffForTimeSlot';
 import { NotificationsService } from 'src/notifications/application/notifications.service';
+import { FilesInterceptor } from '@nestjs/platform-express';
+import { CreateAppointmentWithFilesDto } from './dto/create-appointmentWithFilesDto';
+import { UpdateAppointmentWithFilesDto } from './dto/update-appointmentWithFilesDto';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 @ApiTags('Appointments')
 @Controller('appointments')
 export class AppointmentsController {
   constructor(
-    private readonly createAppointmentCase: CreateAppointmentCase,
+    private readonly createAppointmentCase: CreateAppointmentUseCase,
     private readonly appointmentRepository: AppointmentRepositoryImpl,
     private readonly deleteAppointmentCase: DeleteAppointmentCase,
     private readonly updateAppointmentCase: UpdateAppointmentUseCase,
     private readonly getAppointmentByCodeCase: GetAppointmentByCodeUseCase,
     private readonly getAvailableStaffUseCase: GetAvailableStaffUseCase,
     private readonly notificationsService: NotificationsService,
+    private readonly minioService: MinioService,
   ) {}
-
   // Create a new appointment
   @Post('/create')
   @Roles('admin', 'ciudadano')
+  @UsePipes(new ValidationPipe({ transform: true }))
+  @UseInterceptors(FilesInterceptor('files', 10))
+  @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
   @ApiOperation({ summary: 'Create a new Appointment' })
+  @ApiBody({ type: CreateAppointmentWithFilesDto })
   @ApiResponse({ status: 200, description: 'Appointment created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Appointment already exists' })
-  async create(@Body() createAppointmentDto: CreateAppointmentDto) {
-    const newAppointment =
-      await this.createAppointmentCase.execute(createAppointmentDto);
-    const appointmentWithRelations =
-      await this.appointmentRepository.getAppointmentById(newAppointment.id);
-    if (!appointmentWithRelations) {
-      throw new NotFoundException('Appointment not found');
+  async create(
+    @Body() createAppointmentDto: CreateAppointmentDto,
+    @UploadedFiles() files?: Express.Multer.File[],
+  ) {
+    try {
+      const newAppointment = await this.createAppointmentCase.execute(
+        createAppointmentDto,
+        files,
+      );
+      const appointmentWithRelations =
+        await this.appointmentRepository.getAppointmentById(newAppointment.id);
+
+      if (!appointmentWithRelations) {
+        throw new NotFoundException('Appointment not found after creation');
+      }
+
+      this.notificationsService.notifyAppointmentCreated(
+        appointmentWithRelations,
+      );
+
+      return appointmentWithRelations;
+    } catch (error) {
+      console.error('Error creating appointment:', error);
+      throw error;
     }
-    this.notificationsService.notifyAppointmentCreated(
-      appointmentWithRelations,
-    );
-    return appointmentWithRelations;
   }
 
   // Get all appointments
@@ -179,7 +208,6 @@ export class AppointmentsController {
     }
     return this.appointmentRepository.getAppointmentByStaffId(id);
   }
-  
 
   // Get appointment by ID with relations
   @Get('/:id/with-relations')
@@ -377,27 +405,27 @@ export class AppointmentsController {
 
   // Update appointment by Id
   @Put('/update/:id')
-  @Roles('admin', 'staff', 'ciudadano')
+  @Roles('admin', 'ciudadano')
+  @UsePipes(new ValidationPipe({ transform: true }))
+  @UseInterceptors(FilesInterceptor('files', 10))
+  @ApiConsumes('multipart/form-data')
   @ApiBearerAuth()
   @UseGuards(UnifiedAuthGuard)
-  @ApiOperation({ summary: 'Update a appointment' })
-  @ApiParam({
-    name: 'id',
-    description: 'ID of the appointment to update',
-    type: Number,
-  })
-  @ApiResponse({ status: 200, description: 'Procedure updated' })
-  @ApiResponse({ status: 404, description: 'Procedure not found' })
+  @ApiOperation({ summary: 'Update an existing Appointment' })
+  @ApiBody({ type: UpdateAppointmentWithFilesDto })
+  @ApiResponse({ status: 200, description: 'Appointment updated' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
-  updateAppointment(
+  @ApiResponse({ status: 500, description: 'Appointment already exists' })
+  async updateAppointment(
     @Param('id') idParam: string,
     @Body() updateAppointmentDto: UpdateAppointmentDto,
+    @UploadedFiles() files?: Express.Multer.File[],
   ) {
     const id = parseInt(idParam, 10);
     if (isNaN(id)) {
       throw new BadRequestException('Invalid appointment ID format');
     }
-    return this.updateAppointmentCase.execute(id, updateAppointmentDto);
+    return this.updateAppointmentCase.execute(id, updateAppointmentDto, files);
   }
 
   //Delete appointment
@@ -436,5 +464,56 @@ export class AppointmentsController {
   @ApiResponse({ status: 404, description: 'Appointment not found' })
   getAppointmentByCode(@Param('code') code: string) {
     return this.getAppointmentByCodeCase.execute(code);
+  }
+
+  @Delete(':id/attachments/:filename')
+  @Roles('admin', 'ciudadano')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
+  @ApiOperation({ summary: 'Delete an appointment attachment' })
+  @ApiResponse({ status: 200, description: 'Attachment deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Appointment or attachment not found' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @HttpCode(HttpStatus.OK)
+  async deleteAppointmentAttachment(
+    @Param('id') appointmentId: string,
+    @Param('filename') filename: string,
+  ) {
+    try {
+      const appointment = await this.appointmentRepository.getAppointmentById(parseInt(appointmentId));
+      
+      if (!appointment) {
+        throw new HttpException('Appointment not found', HttpStatus.NOT_FOUND);
+      }
+      const updatedAppointment = await this.appointmentRepository.removeAttachment(
+        appointmentId,
+        filename,
+      );
+      
+      const prefix = `appointments/${appointment.user.dni}/${appointment.code}/`;
+      const files = await this.minioService.listFiles(prefix);
+
+      const matchingFiles = files.filter(file => file.includes(filename));
+      
+      if (matchingFiles.length === 0) {
+        console.warn(`No files found matching ${filename} in MinIO`);
+      } else {
+        for (const file of matchingFiles) {
+          await this.minioService.deleteFile(file);
+        }
+      }
+      
+      return {
+        success: true,
+        message: `Attachment ${filename} deleted successfully`,
+        data: updatedAppointment,
+      };
+    } catch (error) {
+      console.error(`Error deleting attachment: ${error.message}`, error.stack);
+      throw new HttpException(
+        `Failed to delete attachment: ${error.message}`,
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 }

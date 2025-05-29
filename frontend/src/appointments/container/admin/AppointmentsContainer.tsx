@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useGetPaginatedAppointments } from "@/appointments/hooks/UseGetPaginatedAppointments";
-import { useDeleteAppointment } from "@/appointments/hooks/UseDeleteAppointment";
+import { useDeleteAppointment } from "@/appointments/hooks/useDeleteAppointmentAndAttachment";
 import { useAddAppointment } from "@/appointments/hooks/UseAddAppointments";
 import { useUpdateAppointment } from "@/appointments/hooks/UseUpdateAppointment";
 import CustomButton from "@/shared/components/Button/Button";

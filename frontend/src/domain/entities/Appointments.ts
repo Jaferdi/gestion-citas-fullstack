@@ -13,4 +13,7 @@ export interface Appointment {
   department: number;
   subdepartment: number;
   room?: number;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  additionalAttachments?: Array<{name: string, url: string}>;
 }

@@ -37,8 +37,8 @@ export default function AppointmentsCreateContainer() {
     null
   );
   const [selectedOffice, setSelectedOffice] = useState<Office | null>(null);
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [selectedStaff, setSelectedStaff] = useState<any>(null);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);  const [selectedStaff, setSelectedStaff] = useState<any>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
   // Estados para las listas de opciones
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -265,8 +265,6 @@ export default function AppointmentsCreateContainer() {
   const handleStaffAndTimeSelect = (time: string, staffId: number) => {
     setSelectedStaffId(staffId);
     setSelectedTimeSlot(time);
-
-    // Actualizar la fecha con la hora seleccionada
     const [hours, minutes] = time.split(":").map(Number);
     const appointmentDate = new Date(newEntity.date);
     appointmentDate.setHours(hours, minutes, 0, 0);
@@ -276,15 +274,16 @@ export default function AppointmentsCreateContainer() {
     );
     if (selectedStaffMember) {
       setSelectedStaff(selectedStaffMember);
-    }
-    setNewEntity({
-      ...newEntity,
-      date: appointmentDate,
-      staff: staffId,
-    });
+    }      setNewEntity({
+        ...newEntity,
+        date: appointmentDate,
+        staff: staffId,
+      });
   };
 
-  // Actualiza el handleSaveAppointment para permitir guardar citas remotas con fecha/hora
+  const handleFilesSelected = (files: File[]) => {
+    setSelectedFiles(files);
+  };
 
   const handleSaveAppointment = async () => {
     try {
@@ -307,11 +306,10 @@ export default function AppointmentsCreateContainer() {
         isCita: newEntity.isCita,
         ...(newEntity.isCita && {
           room: newEntity.room ? Number(newEntity.room) : undefined,
-          staff: newEntity.staff ? Number(newEntity.staff) : undefined,
-        }),
+          staff: newEntity.staff ? Number(newEntity.staff) : undefined,        }),
       };
       
-      await addAppointment(cleanedEntity);
+      await addAppointment(cleanedEntity, selectedFiles);
       setError(null);
 
       setTimeout(() => {
@@ -323,7 +321,6 @@ export default function AppointmentsCreateContainer() {
     }
   };
 
-  // Efectos
   useEffect(() => {
     loadUserData();
     loadDepartments();
@@ -367,10 +364,10 @@ export default function AppointmentsCreateContainer() {
       newEntity={newEntity}
       selectedStaff={selectedStaff}
       staffLoading={loadingStaffAvailability}
-      staffError={staffAvailabilityError}
-      staffAvailability={staffAvailability}
+      staffError={staffAvailabilityError}      staffAvailability={staffAvailability}
       selectedTimeSlot={selectedTimeSlot}
       onSelectTime={handleStaffAndTimeSelect}
+      onFilesSelected={handleFilesSelected}
       errors={{}}
     />
   );

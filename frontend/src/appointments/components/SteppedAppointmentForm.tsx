@@ -18,6 +18,7 @@ import { Staff } from "@/domain/entities/StaffEntity";
 import { Message } from "primereact/message";
 import CombinedAvailabilityGrid from "./StaffAvailibiltySelector";
 import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelectorRemote";
+import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 
 interface SteppedAppointmentFormProps {
   newEntity?: Appointment;
@@ -44,6 +45,7 @@ interface SteppedAppointmentFormProps {
   handleSave?: () => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement> | any) => void;
   onSelectTime: (time: string, staffId: number) => void;
+  onFilesSelected?: (files: File[]) => void;
 }
 
 const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
@@ -71,6 +73,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
   onSelectTime,
   handleChange,
   handleSave,
+  onFilesSelected = () => {},
 }) => {
   const user = users || (newEntity && newEntity.user) || {};
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
@@ -139,7 +142,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-user text-indigo-600"></i>
               User Name
@@ -157,7 +160,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-envelope text-indigo-600"></i>
               Email
@@ -175,7 +178,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="phoneNumber"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-phone text-indigo-600"></i>
               Phone Number
@@ -193,7 +196,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-3">
             <label
               htmlFor="dni"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-id-card text-indigo-600 "></i>
               DNI
@@ -234,7 +237,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="department"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-building text-indigo-600"></i>
               Department
@@ -257,7 +260,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="subdepartment"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-folder text-indigo-600"></i>
               Subdepartment
@@ -292,7 +295,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="procedures"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-file-o text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -348,7 +351,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="location"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-map-marker text-indigo-600"></i>
               Location
@@ -381,7 +384,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
           <div className="space-y-4">
             <label
               htmlFor="office"
-              className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+              className="text-sm font-medium text-gray-700 flex items-center gap-2"
             >
               <i className="pi pi-folder text-indigo-600"></i>
               Office
@@ -416,7 +419,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="description"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-file-o text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -462,7 +465,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
           <label
             htmlFor="appointmentDate"
-            className="block text-sm font-medium text-indigo-700 flex items-center gap-2"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
             <i className="pi pi-calendar text-indigo-600"></i>
             <span className="text-gray-600 text-sm font-medium">
@@ -522,7 +525,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
         <div className="space-y-4">
           <label
             htmlFor="room"
-            className="block text-sm font-medium text-gray-700 flex items-center gap-2"
+            className="text-sm font-medium text-gray-700 flex items-center gap-2"
           >
             <i className="pi pi-folder text-indigo-600"></i>
             Room
@@ -622,7 +625,26 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               Loading available options...
             </span>
           </div>
-        )}
+        )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">          <label
+            htmlFor="documents"
+            className="text-sm font-medium text-indigo-700 flex items-center gap-2"
+          >
+            <i className="pi pi-paperclip text-indigo-600"></i>
+            <span className="text-gray-600 text-sm font-medium">
+              Required Files
+            </span>
+          </label>
+            <p className="text-lg text-gray-500 mb-4">
+            The required documents are <span className="text-red-600 font-medium">{selectedProcedure?.requiredFiles.join(", ") || "not specified"}.</span>
+            </p>
+          <DragDropFileUpload 
+            onFilesSelected={(files) => {
+              onFilesSelected(files);
+            }}
+            accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"
+            maxFileSize={15000000}
+          />
+        </div>
 
         <div className="flex justify-end pt-6">
           <CustomButton
@@ -648,7 +670,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
               !selectedProcedure ||
               !selectedLocation ||
               !selectedOffice ||
-              !newEntity?.description
+              !newEntity?.description 
             }
           >
             <i className="pi pi-calendar-plus mr-2"></i>

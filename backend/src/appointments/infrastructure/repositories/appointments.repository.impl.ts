@@ -21,12 +21,17 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     private readonly appointmentRepository: Repository<AppointmentEntity>,
     private readonly entityManager: EntityManager,
   ) {}
-
   async createAppointment(
     appointment: CreateAppointmentDto,
   ): Promise<AppointmentEntity> {
     const appointmentEntity = this.appointmentRepository.create({
-      ...appointment,
+      description: appointment.description,
+      date: appointment.date,
+      code: appointment.code,
+      isCita: appointment.isCita,
+      attachmentUrl: appointment.attachmentUrl,
+      attachmentName: appointment.attachmentName,
+      additionalAttachments: appointment.additionalAttachments,
       department: { id: appointment.department },
       subdepartment: { id: appointment.subdepartment },
       user: { id: appointment.user },
@@ -35,7 +40,10 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       room: appointment.room ? { id: appointment.room } : undefined,
     });
 
-    return this.appointmentRepository.save(appointmentEntity);
+    const savedAppointment =
+      await this.appointmentRepository.save(appointmentEntity);
+
+    return savedAppointment;
   }
 
   getAllAppointments(): Promise<AppointmentEntity[]> {
@@ -85,14 +93,27 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     });
   }
   async getAppointmentById(id: number): Promise<AppointmentEntity | null> {
-    const appointment = await this.appointmentRepository.findOne({
-      where: { id },
-      relations: ['user', 'procedure', 'staff', 'department'],
-    });
-    if (!appointment) {
-      throw new NotFoundException(`Appointment with ID ${id} not found`);
+    try {
+      const appointment = await this.appointmentRepository.findOne({
+        where: { id },
+        relations: [
+          'user',
+          'procedure',
+          'staff',
+          'department',
+          'subdepartment',
+          'room',
+        ],
+      });
+
+      if (!appointment) {
+        throw new NotFoundException(`Appointment with ID ${id} not found`);
+      }
+      return appointment;
+    } catch (error) {
+      console.error(`Error retrieving appointment with ID ${id}:`, error);
+      throw error;
     }
-    return appointment;
   }
   getAppointmentByIdWithAllRelations(
     id: number,
@@ -133,13 +154,42 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       room: appointmentDto.room
         ? { id: appointmentDto.room }
         : appointment?.room,
+      attachmentUrl: appointmentDto.attachmentUrl ?? appointment?.attachmentUrl,
+      attachmentName:
+        appointmentDto.attachmentName ?? appointment?.attachmentName,
+      additionalAttachments:
+        appointmentDto.additionalAttachments ??
+        appointment?.additionalAttachments,
     };
+
     await this.appointmentRepository.update(id, updatedData);
     return this.getAppointmentByIdWithAllRelations(id);
   }
   async deleteAppointmentById(id: number): Promise<void> {
     await this.appointmentRepository.delete(id);
   }
+  async removeAttachment(appointmentId: string, filename: string): Promise<AppointmentEntity> {
+  const appointment = await this.appointmentRepository.findOne({
+    where: { id: parseInt(appointmentId, 10) },
+  });
+
+  if (!appointment) {
+    throw new NotFoundException(`Appointment with ID ${appointmentId} not found`);
+  }
+  if (appointment.attachmentUrl && appointment.attachmentUrl.includes(filename)) {
+    appointment.attachmentUrl = '';
+    appointment.attachmentName = '';
+  }
+  
+  if (appointment.additionalAttachments && appointment.additionalAttachments.length > 0) {
+    appointment.additionalAttachments = appointment.additionalAttachments.filter(
+      (attachment) => !attachment.url.includes(filename)
+    );
+  }
+  return this.appointmentRepository.save(appointment);
+}
+
+
   getAppointmentByCode(code: string): Promise<AppointmentEntity | null> {
     return this.appointmentRepository.findOne({ where: { code } });
   }
@@ -217,7 +267,6 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     );
   }
   getAppointmentsByUserId(userId: number): Promise<AppointmentEntity[]> {
-
     return this.appointmentRepository.find({
       where: {
         user: { id: userId },
@@ -238,10 +287,7 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
     });
   }
 
-  getAppointmentByStaffId(
-    staffId: number,
-  ): Promise<AppointmentEntity[]> {
-    
+  getAppointmentByStaffId(staffId: number): Promise<AppointmentEntity[]> {
     return this.appointmentRepository.find({
       where: {
         staff: { id: staffId },
@@ -287,7 +333,8 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       .where('appointment.date BETWEEN :start AND :end', {
         start: startOfDay,
         end: endOfDay,
-      }).andWhere('appointment.status = :status', {
+      })
+      .andWhere('appointment.status = :status', {
         status: 'pending',
       })
       .andWhere('staff.id IN (:...staffIds)', {
@@ -354,9 +401,17 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
         date: Between(startOfDay, endOfDay),
         staff: { id: staffId },
         status: 'pending',
-       
       },
-      relations: ['user', 'procedure', 'staff', 'department','subdepartment', 'room','room.office', 'room.office.location'],
+      relations: [
+        'user',
+        'procedure',
+        'staff',
+        'department',
+        'subdepartment',
+        'room',
+        'room.office',
+        'room.office.location',
+      ],
     });
 
     const slots: {

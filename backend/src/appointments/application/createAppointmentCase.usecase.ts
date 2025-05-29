@@ -13,9 +13,10 @@ import {
   EntityNotFoundError,
   OptimisticLockVersionMismatchError,
 } from 'typeorm';
+import { MinioService } from 'src/commons/infrastructure/services/minio.service';
 
 @Injectable()
-export class CreateAppointmentCase {
+export class CreateAppointmentUseCase {
   constructor(
     private readonly procedureRepository: ProceduresRepositoryImpl,
     private readonly userRepository: UserRepositoryImpl,
@@ -25,11 +26,15 @@ export class CreateAppointmentCase {
     private readonly roomRepositoryImpl: RoomRepositoryImpl,
     private readonly codeGenerationService: CodeGenerationService,
     private readonly staffRepository: StaffRepositoryImpl,
+    private readonly minioService: MinioService,
   ) {}
 
   async execute(
     appointmentDto: CreateAppointmentDto,
+    files?: Express.Multer.File[],
   ): Promise<AppointmentEntity> {
+    const code =
+      await this.codeGenerationService.generateUniqueCode('appointment');
     try {
       const department = await this.departmentRepository.getDepartmentById(
         appointmentDto.department,
@@ -88,8 +93,54 @@ export class CreateAppointmentCase {
           HttpStatus.BAD_REQUEST,
         );
       }
-      const code =
-        await this.codeGenerationService.generateUniqueCode('appointment');
+
+      if (files && files.length > 0) {
+        try {
+          const getFileExtension = (originalName: string): string => {
+            const parts = originalName.split('.');
+            return parts.length > 1 ? `.${parts[parts.length - 1]}` : '';
+          };
+          const newAdditionalAttachments = await Promise.all(
+            files.map(async (file, index) => {
+              const date = new Date();
+              const timestamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}_${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}${String(date.getSeconds()).padStart(2, '0')}`;
+              const extension = getFileExtension(file.originalname);
+              const fileName = `appointments/${user.dni}/${code}/${timestamp}_${index}${extension}`;
+              const fileUrl = await this.minioService.uploadFile(
+                fileName,
+                file.buffer,
+                file.mimetype,
+              );
+              return {
+                name: file.originalname,
+                url: fileUrl,
+              };
+            }),
+          );
+
+          if (!appointmentDto.attachmentUrl && files.length > 0) {
+            const mainAttachment = newAdditionalAttachments[0];
+            appointmentDto.attachmentUrl = mainAttachment.url;
+            appointmentDto.attachmentName = mainAttachment.name;
+
+            if (newAdditionalAttachments.length > 1) {
+              appointmentDto.additionalAttachments =
+                newAdditionalAttachments.slice(1);
+            }
+          } else {
+            appointmentDto.additionalAttachments = [
+              ...(appointmentDto.additionalAttachments || []),
+              ...newAdditionalAttachments,
+            ];
+          }
+        } catch (error) {
+          console.error('Error processing files:', error);
+          throw new HttpException(
+            `Error processing uploaded files: ${error.message}`,
+            HttpStatus.INTERNAL_SERVER_ERROR,
+          );
+        }
+      }
 
       const appointment = await this.appointmentRepository.createAppointment({
         ...appointmentDto,
