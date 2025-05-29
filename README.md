@@ -54,8 +54,7 @@ El sistema busca optimizar los procesos administrativos mediante:
   </tr>
   <tr>
     <td>
-      <ul>
-        <li><strong>Framework</strong>: NestJS 11</li>
+      <ul>        <li><strong>Framework</strong>: NestJS 11</li>
         <li><strong>Lenguaje</strong>: TypeScript</li>
         <li><strong>Base de Datos</strong>: MySQL</li>
         <li><strong>Autenticación</strong>: JWT (JSON Web Token)</li>
@@ -63,6 +62,7 @@ El sistema busca optimizar los procesos administrativos mediante:
         <li><strong>Websockets</strong>: Socket.io para notificaciones en tiempo real</li>
         <li><strong>ORM</strong>: TypeORM para manejo de datos</li>
         <li><strong>Validación</strong>: Class-validator y class-transformer</li>
+        <li><strong>Almacenamiento</strong>: MinIO (compatible con S3)</li>
       </ul>
     </td>
     <td>
@@ -125,14 +125,6 @@ gestion-citas-fullstack/
     │   └── ...
     └── ...
 ```
-
-### Beneficios de esta estructura:
-
-- **Independencia de frameworks**: El código central no depende de librerías o frameworks específicos
-- **Testabilidad**: Facilita la creación de pruebas unitarias e integración
-- **Mantenibilidad**: Cada componente tiene una responsabilidad única y clara
-- **Escalabilidad**: Permite añadir nuevas funcionalidades sin afectar las existentes
-
 ## 📋 Requisitos Previos
 
 <table>
@@ -155,11 +147,15 @@ gestion-citas-fullstack/
     <td>MySQL</td>
     <td>v8.x o superior</td>
     <td><a href="https://dev.mysql.com/downloads/installer/">Descargar MySQL</a></td>
-  </tr>
-  <tr>
+  </tr>  <tr>
     <td>Git</td>
     <td>Cualquier versión reciente</td>
     <td><a href="https://git-scm.com/downloads">Descargar Git</a></td>
+  </tr>
+  <tr>
+    <td>Docker</td>
+    <td>v20.x o superior (opcional, para MinIO)</td>
+    <td><a href="https://docs.docker.com/get-docker/">Descargar Docker</a></td>
   </tr>
 </table>
 
@@ -321,6 +317,46 @@ npm run lint
 </details>
 
 La aplicación estará disponible en `http://localhost:3001`.
+
+### Configuración de MinIO (Almacenamiento de Objetos)
+
+<div align="center">
+  <img src="https://min.io/resources/img/logo/MINIO_wordmark.png" alt="MinIO" width="200px" style="background-color: white; padding: 10px; border-radius: 8px;"/>
+</div>
+
+El proyecto utiliza [MinIO](https://github.com/minio/minio) como solución para el almacenamiento de objetos compatible con S3. Es ideal para almacenar archivos como documentos, imágenes y otros tipos de recursos.
+
+#### Implementación con Docker
+
+Para implementar MinIO en tu entorno local con Docker, ejecuta el siguiente comando:
+
+```bash
+docker run -p 9000:9000 -p 9001:9001 --name citas-minio -v ./minio-data:/data -e "MINIO_ROOT_USER=changeme" -e "MINIO_ROOT_PASSWORD=changeme" quay.io/minio/minio server /data --console-address ":9001"
+```
+#### Configuración en Variables de Entorno
+
+Añade las siguientes variables a tu archivo `.env` del backend:
+
+```ini
+# MinIO Configuration
+MINIO_ENDPOINT=localhost
+MINIO_PORT=9000
+MINIO_ACCESS_KEY=changeme
+MINIO_SECRET_KEY=changeme
+MINIO_USE_SSL=false
+MINIO_BUCKET=citas-files
+```
+
+> **Nota**: Para entornos de producción, asegúrate de cambiar las credenciales predeterminadas por valores seguros.
+
+#### Acceso a la Consola Web
+
+Una vez que MinIO esté en funcionamiento, podrás acceder a la consola de administración en:
+- URL: `http://localhost:9001`
+- Usuario: `changeme`
+- Contraseña: `changeme`
+
+Desde allí, puedes crear el bucket `citas-files` que utilizará la aplicación.
 
 ### Verificación de Funcionamiento
 
