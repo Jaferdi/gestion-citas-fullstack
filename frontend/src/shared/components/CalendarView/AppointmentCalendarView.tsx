@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { Calendar } from "primereact/calendar";
 import CustomButton from "@/shared/components/Button/Button";
 import { Appointment } from "@/domain/entities/Appointments";
+import { Procedures } from "@/domain/entities/ProceduresEntity";
 
 interface AppointmentCalendarViewProps {
   appointments: Appointment[];
@@ -20,8 +21,18 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
   formatDate,
   title = "Appointments for selected day",
   selectedCalendarDate,
-  setSelectedCalendarDate
+  setSelectedCalendarDate,
 }) => {
+  const appointmentDates = useMemo(() => {
+    const dates: Record<string, boolean> = {};
+    appointments.forEach((app) => {
+      const appDate = new Date(app.date);
+      const dateKey = `${appDate.getFullYear()}-${appDate.getMonth()}-${appDate.getDate()}`;
+      dates[dateKey] = true;
+    });
+    return dates;
+  }, [appointments]);
+
   const appointmentsForSelectedDate = useMemo(() => {
     if (!selectedCalendarDate) return [];
     return appointments.filter((app) => {
@@ -33,6 +44,37 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
       );
     });
   }, [appointments, selectedCalendarDate]);
+  const dateTemplate = (date: any) => {
+    const currentDate = new Date();
+    const calendarDate = new Date(date.year, date.month, date.day);
+    const isToday =
+      currentDate.getDate() === date.day &&
+      currentDate.getMonth() === date.month &&
+      currentDate.getFullYear() === date.year;
+
+    const dateKey = `${date.year}-${date.month}-${date.day}`;
+    const hasAppointment = appointmentDates[dateKey];
+
+    let bgClass = "bg-white text-gray-700";
+
+    if (isToday) {
+      bgClass = "text-gray-700 border-2 border-gray-500 scale-105";
+    } else if (hasAppointment) {
+      bgClass =
+        calendarDate > currentDate
+          ? "bg-yellow-100 text-yellow-700 scale-105"
+          : "bg-gray-100 text-gray-700 scale-105";
+    }
+
+    return (
+      <div
+        className={`relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center font-semibold
+        ${bgClass} rounded-full hover:bg-blue-200 cursor-pointer`}
+      >
+        {date.day}
+      </div>
+    );
+  };
 
   return (
     <div className="flex flex-col md:flex-row gap-8 mb-8">
@@ -51,60 +93,7 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
             onChange={(e) => setSelectedCalendarDate(e.value as Date)}
             inline
             className="w-full max-w-full custom-calendar"
-            dateTemplate={(date) => {
-              const [dateState, setDateState] = useState({
-                background: "bg-white text-gray-700",
-                isClient: false,
-              });
-
-              useEffect(() => {
-                const currentDate = new Date();
-                const calendarDate = new Date(
-                  date.year,
-                  date.month,
-                  date.day
-                );
-                const isToday =
-                  currentDate.getDate() === date.day &&
-                  currentDate.getMonth() === date.month &&
-                  currentDate.getFullYear() === date.year;
-
-                const hasAppointment = appointments.some((app) => {
-                  const appDate = new Date(app.date);
-                  return (
-                    appDate.getFullYear() === date.year &&
-                    appDate.getMonth() === date.month &&
-                    appDate.getDate() === date.day
-                  );
-                });
-
-                let bgClass = "bg-white text-gray-700";
-
-                if (isToday) {
-                  bgClass =
-                    "text-gray-700 border-2 border-gray-500 scale-105";
-                } else if (hasAppointment) {
-                  bgClass =
-                    calendarDate > currentDate
-                      ? "bg-yellow-100 text-yellow-700 scale-105"
-                      : "bg-gray-100 text-gray-700 scale-105";
-                }
-
-                setDateState({
-                  background: bgClass,
-                  isClient: true,
-                });
-              }, [date.day, date.month, date.year, appointments]);
-
-              return (
-                <div
-                  className={`relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center font-semibold
-                  ${dateState.background} rounded-full hover:bg-blue-200 cursor-pointer`}
-                >
-                  {date.day}
-                </div>
-              );
-            }}
+            dateTemplate={dateTemplate}
           />
         </div>
       </div>
@@ -125,7 +114,7 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
                       <i className="pi pi-calendar"></i>
                       {typeof app.procedure === "object" &&
                       app.procedure !== null
-                        ? (app.procedure as any).title
+                        ? (app.procedure as Procedures).title
                         : "Untitled Procedure"}
                     </span>
                     <span className="text-lg text-black">

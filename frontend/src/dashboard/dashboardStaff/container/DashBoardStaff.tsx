@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { UserData } from "@/domain/entities/UserData";
-import { io } from "socket.io-client";
 
 const DashboardStaff = () => {
   const router = useRouter();
@@ -96,7 +95,7 @@ const DashboardStaff = () => {
               </div>
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-sm text-gray-500">Today's Date</p>
+              <p className="text-sm text-gray-500">Today&apos;s Date</p>
               <p className="text-lg font-medium text-gray-700">
                 {new Date().toLocaleDateString()}
               </p>

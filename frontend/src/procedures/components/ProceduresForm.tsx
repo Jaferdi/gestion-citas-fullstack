@@ -156,7 +156,7 @@ const ProcedureForm: React.FC<ProcedureFormProps> = ({
           />
         </div>
         <small className="text-gray-500 mt-1 block">
-          Example: "ID Card", "Passport", "Birth Certificate" (press
+          Example: &quot;ID Card&quot;, &quot;Passport&quot;, &quot;Birth Certificate&quot; (press
           Enter or comma after each)
         </small>
       </div>

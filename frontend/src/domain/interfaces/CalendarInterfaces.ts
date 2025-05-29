@@ -12,4 +12,4 @@ export interface CalendarDateClickInfo {
   };
 }
 
-export interface CalendarEventClickInfo extends EventClickArg {}
+export type CalendarEventClickInfo = EventClickArg;
