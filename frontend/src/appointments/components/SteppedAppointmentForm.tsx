@@ -548,7 +548,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
                 <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                   <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
                   <span className="text-gray-600 text-sm font-medium">
-                    Check 'Is this an in-person appointment?' and select an
+                    Check &apos;Is this an in-person appointment?&apos; and select an
                     office to enable room selection
                   </span>
                 </div>

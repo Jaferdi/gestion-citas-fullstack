@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { Card } from "primereact/card";
 import CustomButton from "@/shared/components/Button/Button";
 import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
@@ -16,7 +16,6 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
   onSelectTime,
   selectedDate,
 }) => {
-  // Check if the selected date is today
   const isToday = useMemo(() => {
     if (!selectedDate) return false;
     const today = new Date();
@@ -35,21 +34,23 @@ const CombinedAvailabilityGrid: React.FC<CombinedAvailabilityGridProps> = ({
     };
   }, []);
 
-  const isPastTime = (timeString: string) => {
-    if (!isToday) return false;
+  const isPastTime = useCallback(
+    (timeString: string) => {
+      if (!isToday) return false;
 
-    const [hours, minutes] = timeString.split(":").map(Number);
-    return (
-      hours < currentTime.hours ||
-      (hours === currentTime.hours && minutes < currentTime.minutes)
-    );
-  };
+      const [hours, minutes] = timeString.split(":").map(Number);
+      return (
+        hours < currentTime.hours ||
+        (hours === currentTime.hours && minutes < currentTime.minutes)
+      );
+    },
+    [isToday, currentTime]
+  );
 
   const combinedSlots = useMemo(() => {
     if (!staffList || staffList.length === 0) return [];
     const firstStaff = staffList[0];
     const allTimeSlots = firstStaff.availableSlots.map((slot) => slot.time);
-
     return allTimeSlots.map((time) => {
       const availableStaff = staffList.filter((staff) => {
         const slot = staff.availableSlots.find((s) => s.time === time);

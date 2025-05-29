@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import CustomButton from "@/shared/components/Button/Button";
 import InputText from "@/shared/components/InputText/InputText";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
@@ -18,6 +18,7 @@ import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelec
 import AppointmentCalendarView from "@/shared/components/CalendarView/AppointmentCalendarView";
 import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 import Swal from "sweetalert2";
+import { Office } from "@/domain/entities/OfficesEntity";
 
 interface ShowAppointmentsProps {
   appointments: Appointment[];
@@ -34,7 +35,7 @@ interface ShowAppointmentsProps {
   formatDate: (date: string | Date) => string;
   first: number;
   rows: number;
-  onPageChange: (event: any) => void;
+  onPageChange: (event: { first: number; rows: number }) => void;
   detailsDialogVisible: boolean;
   setDetailsDialogVisible: (visible: boolean) => void;
   selectedAppointment: Appointment | null;
@@ -253,8 +254,8 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
             No appointments found
           </h3>
           <p className="text-sm mb-4 text-gray-500">
-            You don't have any scheduled appointments yet.
-          </p>{" "}
+            You don&apos;t have any scheduled appointments yet.
+          </p>
           <CustomButton
             label="Schedule New Appointment"
             icon="pi pi-plus"
@@ -661,7 +662,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                     null
                                     ? (
                                         (selectedAppointment.room as Room)
-                                          .office as any
+                                          .office as Office
                                       ).floor || "N/A"
                                     : "N/A"}
                                 </span>
@@ -681,7 +682,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                                   null &&
                                 (
                                   (selectedAppointment.room as Room)
-                                    .office as any
+                                    .office as Office
                                 ).location && (
                                   <>
                                     <div className="flex items-center">
