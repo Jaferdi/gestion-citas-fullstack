@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { UserData } from "@/domain/entities/UserData";
+import StaffDashboardTour from "../components/StaffDashboardTour";
 
 const DashboardStaff = () => {
   const router = useRouter();
@@ -67,8 +68,7 @@ const DashboardStaff = () => {
         </div>
       </div>
     );
-  }
-  return (
+  }  return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-3 sm:p-6 overflow-hidden">
       <motion.div
         className="w-full max-w-7xl z-10"
@@ -78,6 +78,7 @@ const DashboardStaff = () => {
       >
         {/* Welcome Section */}
         <motion.div
+          id="welcome-section"
           className="bg-white p-5 sm:p-6 rounded-xl shadow-lg mb-8 border border-gray-100"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,6 +106,7 @@ const DashboardStaff = () => {
 
         {/* Title Section */}
         <motion.div
+          id="staff-portal-title"
           className="mb-8 sm:mb-16 mt-6 sm:mt-12 text-center"
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -116,7 +118,7 @@ const DashboardStaff = () => {
             </span>
           </h1>
           <motion.p
-            className="text-gray-600 text-lg sm:text-xl max-w-2xl mx-auto"
+            className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
@@ -124,8 +126,9 @@ const DashboardStaff = () => {
             Manage your procedures and check your appointments easily
           </motion.p>
         </motion.div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <motion.div
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">  
+            <motion.div
+            id="appointments-card"
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 1.1, type: "spring", stiffness: 50 }}
@@ -155,6 +158,7 @@ const DashboardStaff = () => {
           </motion.div>
 
           <motion.div
+            id="calendar-card"
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 1.2, type: "spring", stiffness: 50 }}

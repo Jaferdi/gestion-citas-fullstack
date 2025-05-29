@@ -3,7 +3,8 @@ import MenuBar from "@/shared/components/MenuBar/MenuBar";
 import DashboardStaff from "@/dashboard/dashboardStaff/container/DashBoardStaff";
 import Footer from "@/shared/components/Footer/Footer";
 import RoleGuard from "@/shared/components/Auth/RoleGuard";
-const DepartmentsPage = () => {
+import StaffDashboardTour from "@/dashboard/dashboardStaff/components/StaffDashboardTour";
+const DashboardStaffPPage = () => {
   return (
     <RoleGuard allowedRoles="staff">
       <div className="flex flex-col min-h-screen">
@@ -12,6 +13,7 @@ const DepartmentsPage = () => {
           <main className="flex-1 p-8">
             <div className="bg-white shadow-md rounded-lg p-6">
               <DashboardStaff />
+              <StaffDashboardTour />
             </div>
           </main>
         </div>
@@ -21,4 +23,4 @@ const DepartmentsPage = () => {
   );
 };
 
-export default DepartmentsPage;
+export default DashboardStaffPPage;
