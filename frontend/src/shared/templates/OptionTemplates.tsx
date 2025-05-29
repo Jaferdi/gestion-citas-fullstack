@@ -6,6 +6,7 @@ import { TreeNode } from "primereact/treenode";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Staff } from "@/domain/entities/StaffEntity";
+import { Room } from "@/domain/entities/RoomEntity";
 
 
 export const departmentOptionTemplate = (option: Department) => (
@@ -32,7 +33,7 @@ export const procedureOptionTemplate = (option: Procedures) => (
   </div>
 );
 
-export const roomOptionTemplate = (option: any) => (
+export const roomOptionTemplate = (option: Room) => (
   <div className="flex align-items-center">
     <span>{option.name || `Room ${option.id}`}</span>
   </div>
@@ -85,11 +86,10 @@ export const staffOptionTemplate = (option: Staff) => (
           </div>
           {node.data.nodeType === "office" && node.data.location && (
             <div className="ml-6 mt-1 text-xs text-gray-500">
-              <b>Location:</b> {node.data.location}
-              {node.data.rooms && node.data.rooms.length > 0 && (
+              <b>Location:</b> {node.data.location}              {node.data.rooms && node.data.rooms.length > 0 && (
                 <div className="mt-1">
                   <b>Rooms:</b>{" "}
-                  {node.data.rooms.map((room: any, idx: number) => (
+                  {node.data.rooms.map((room: Room, idx: number) => (
                     <span key={room.id}>
                       {room.name || `Room ${room.id}`}
                       {idx < node.data.rooms.length - 1 ? ", " : ""}

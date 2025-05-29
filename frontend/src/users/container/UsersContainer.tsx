@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect , useRef } from "react";
+import React, { useState, useEffect , useRef, useCallback } from "react";
 import { useGetUsers } from "../hooks/UseGetUsers";
 import { useDeleteUsers } from "../hooks/UseDeleteUsers";
 import { useAddusers } from "../hooks/UseAddUsers";
@@ -58,19 +58,18 @@ export default function UsersContainer() {
   const [isEditing, setIsEditing] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const loadUsers = async (pageToLoad: number = 1) => {
-    try {
-      await fetchUsers(pageToLoad, 10);
-      setCurrentPage(pageToLoad);
-    } catch (error) {
-      console.error("Error fetching users:", error);
-      toast.current?.show({severity: 'error', summary: 'Error', detail: "Failed to load users. Please try again."});
-    }
-  };
+ const loadUsers = useCallback(async (pageToLoad: number = 1) => {
+  try {
+    await fetchUsers(pageToLoad, 10);
+    setCurrentPage(pageToLoad);
+  } catch (error) {
+    console.error("Error fetching users:", error);
+  }
+}, [fetchUsers, toast]);
 
   useEffect(() => {
     loadUsers(1);
-  }, []);
+  }, [loadUsers]);
 
   const { filteredItems, handleSearch } = useSearch<UsersEntity>(users, [
     "firstname",

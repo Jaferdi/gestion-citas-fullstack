@@ -1,4 +1,3 @@
-// src/shared/components/DataTable/GenericDataTable.tsx
 import React, { useState } from "react";
 import { DataTable, DataTableValue } from "primereact/datatable";
 import { Column } from "primereact/column";

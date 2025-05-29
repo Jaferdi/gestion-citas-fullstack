@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axiosInstance from '@/utils/axiosInstance';
 import { UsersEntity } from '@/domain/entities/UsersEntity';
+import { formatApiError } from '@/domain/interfaces/ApiError';
 
 export const useGetUsers = () => {
   const [users, setUsers] = useState<UsersEntity[]>([]);
@@ -19,15 +20,12 @@ export const useGetUsers = () => {
       const res = await axiosInstance.get('/v1/users', {
         params: { page, limit }
       });
-      setUsers(res.data.data);
-      setTotalUsers(res.data.total);
+      setUsers(res.data.data);      setTotalUsers(res.data.total);
       
       return res.data.data;
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message ?? 
-                          error.message ?? 
-                          'Unknown error occurred';
-      console.error("Error fetching users:", errorMessage, error);
+    } catch (error: unknown) {
+      const errorMessage = formatApiError(error);
+      console.error("Error fetching users:", errorMessage);
       setError(errorMessage);
       setUsers([]);
       setTotalUsers(0);

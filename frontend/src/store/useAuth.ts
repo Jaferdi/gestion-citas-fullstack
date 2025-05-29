@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
+import { DecodedJwtToken } from '@/domain/interfaces/JwtToken';
 
-const decodeToken = (token: string) => {
+const decodeToken = (token: string): DecodedJwtToken | null => {
   try {
-    return jwtDecode(token);
+    return jwtDecode<DecodedJwtToken>(token);
   } catch (error) {
     console.error('Error decoding token:', error);
     return null;
@@ -95,12 +96,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       get().clearTokens();
     }
   },
-
   getUserRole: () => {
     const accessToken = get().accessToken;
     if (!accessToken) return null;
 
-    const decodedToken: any = decodeToken(accessToken);
+    const decodedToken = decodeToken(accessToken);
     return decodedToken?.role ?? null;
   },
 
@@ -108,15 +108,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const accessToken = get().accessToken;
     if (!accessToken) return true;
 
-    const decodedToken: any = decodeToken(accessToken);
+    const decodedToken = decodeToken(accessToken);
     const currentTime = Math.floor(Date.now() / 1000);
-    return decodedToken?.exp < currentTime;
+    return decodedToken?.exp ? decodedToken.exp < currentTime : true;
   },
   autoRefreshToken: async () => {
     const accessToken = get().accessToken;
     if (!accessToken) return false;
     
-    const decodedToken: any = decodeToken(accessToken);
+    const decodedToken = decodeToken(accessToken);
     if (!decodedToken?.exp) return false;
     
     const currentTime = Math.floor(Date.now() / 1000);

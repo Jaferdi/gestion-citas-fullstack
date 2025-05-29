@@ -76,7 +76,7 @@ export const useUpdateAppointment = () => {
           });
           return res.data;
         } catch (uploadError: any) {
-          let errorMessage = "Failed to upload files. Please try again.";
+          const errorMessage = "Failed to upload files. Please try again.";
           Swal.fire({
             title: "Error",
             text: errorMessage,

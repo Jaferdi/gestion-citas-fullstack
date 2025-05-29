@@ -15,20 +15,21 @@ export const useGetSubDepartment = () => {
   const fetchSubDepartments = async (page: number = 1, limit: number = 10): Promise<SubDepartment[]> => {
     try {
       setLoading(true);
-      setError(null);
       const res = await axiosInstance.get('/v1/subdepartment', {
         params: { page, limit }
       });
       setSubDepartmentList(res.data.data);
       setTotal(res.data.total);
-    
+      
       return res.data.data;
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message ??
-        error.message ??
-        'Unknown error occurred';
+    } catch (error) {
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : typeof error === 'object' && error !== null && 'response' in error && error.response 
+          ? (error.response as any)?.data?.message 
+          : 'Unknown error occurred';
       console.error("Error fetching subdepartments:", errorMessage, error);
-      setError(errorMessage);
+      setError(typeof errorMessage === 'string' ? errorMessage : 'Unknown error occurred');
       setSubDepartmentList([]);
       setTotal(0);
       return [];
@@ -42,5 +43,6 @@ export const useGetSubDepartment = () => {
     subDepartmentList,
     loading,
     total,
+    error
   };
 };

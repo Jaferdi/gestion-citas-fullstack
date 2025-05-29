@@ -4,6 +4,7 @@ import { useGetAppointmentsByStaffId } from "@/appointments/hooks/UseGetAppointm
 import { useConfirmCancelAppointment } from "@/shared/hooks/useConfirmCancelAppointment";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import StaffRecordAppointments from "@/staff/components/StaffRecordAppointments";
+import { Appointment } from "@/domain/entities/Appointments";
 
 const StaffRecordContainer = () => {
   const [detailsDialogVisible, setDetailsDialogVisible] = useState(false);
@@ -23,7 +24,7 @@ const StaffRecordContainer = () => {
     });
   };
 
-  const handleViewDetails = (appointment: any) => {
+  const handleViewDetails = (appointment: Appointment) => {
     setSelectedAppointment(appointment);
     setDetailsDialogVisible(true);
   };

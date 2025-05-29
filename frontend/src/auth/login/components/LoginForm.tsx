@@ -5,6 +5,7 @@ import CustomButton from "@/shared/components/Button/Button";
 import Card from "@/shared/components/Card/Card";
 import FloatLabel from "@/shared/components/Label/Label";
 import InputText from "@/shared/components/InputText/InputText";
+import Image from "next/image";
 
 type LoginFormProps = {
   email: string;
@@ -57,7 +58,13 @@ const LoginForm = ({
               </p>
             </div>
             <div className="h-16 w-16 flex items-center justify-center">
-              <img src="../logo.png" alt="Logo" />
+             <Image 
+                src="/logo.png" 
+                alt="Logo" 
+                width={64} 
+                height={64}
+                priority
+              />
             </div>
           </div>
         }
