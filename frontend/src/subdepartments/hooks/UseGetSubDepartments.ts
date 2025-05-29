@@ -12,17 +12,17 @@ export const useGetSubDepartment = () => {
     fetchSubDepartments(1);
   }, []);
 
-  const fetchSubDepartments = async (page: number = 1, limit: number = 10): Promise<SubDepartment[]> => {    try {
+  const fetchSubDepartments = async (page: number = 1, limit: number = 10): Promise<SubDepartment[]> => {
+    try {
       setLoading(true);
-      setError(null);
       const res = await axiosInstance.get('/v1/subdepartment', {
         params: { page, limit }
       });
       setSubDepartmentList(res.data.data);
       setTotal(res.data.total);
-    
+      
       return res.data.data;
-    } catch (error: unknown) {
+    } catch (error) {
       const errorMessage = error instanceof Error 
         ? error.message 
         : typeof error === 'object' && error !== null && 'response' in error && error.response 
@@ -43,5 +43,6 @@ export const useGetSubDepartment = () => {
     subDepartmentList,
     loading,
     total,
+    error
   };
 };

@@ -45,7 +45,7 @@ export const useAddAppointment = () => {
           });
           return res.data;
         } catch (uploadError: any) {
-          let errorMessage = "Failed to upload files. Please try again.";
+          const errorMessage = "Failed to upload files. Please try again.";
           Swal.fire({
             title: "Error",
             text: errorMessage,
@@ -55,7 +55,6 @@ export const useAddAppointment = () => {
           throw uploadError;
         }
       } else {
-        // If no files, send regular JSON data
         const appointmentData = {
           description: appointment.description,
           date: appointment.date,
