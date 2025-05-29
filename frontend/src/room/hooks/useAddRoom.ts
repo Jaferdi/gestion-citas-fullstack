@@ -1,7 +1,10 @@
 import axiosInstance from '@/utils/axiosInstance';
 import { Room } from '@/domain/entities/RoomEntity';
+import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 
 export const useAddRoom = () => {
+  const { handleError } = useErrorHandler();
+  
   const addRoom = async (room: Room) => {
     try {
       const roomData = {
@@ -17,14 +20,8 @@ export const useAddRoom = () => {
       });
       
       return res.data;
-    } catch (error: any) {
-      if (error.response) {
-        console.error("Error adding department:", error.response.status, error.response.data);
-      } else if (error.request) {
-        console.error("No response received from server:", error.request);
-      } else {
-        console.error("Error during request setup:", error.message);
-      }
+    } catch (error: unknown) {
+      handleError(error, 'adding room');
       throw error;
     }
   };

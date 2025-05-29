@@ -6,6 +6,8 @@ import interactionPlugin from "@fullcalendar/interaction";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import CustomButton from "@/shared/components/Button/Button";
 import { StaffMember } from "@/domain/entities/StaffAvaibiltyMember";
+import { TimeSlot } from "@/domain/entities/TimeSlot";
+import { CalendarDateClickInfo } from "@/domain/interfaces/CalendarInterfaces";
 
 
 interface StaffCalendarViewProps {
@@ -22,20 +24,18 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
   selectedDate,
   onSelectDate,
   onSelectTime,
-  monthlyAvailability,
-  handleRouter
+  monthlyAvailability,  handleRouter
 }) => {
-  const handleTimeSelect = (slot: any) => {
+  const handleTimeSelect = (slot: TimeSlot) => {
     if (onSelectTime) {
-      onSelectTime(slot);
+      onSelectTime(slot.time);
     }
   };
 
   const sortedSlots = [...staffData.availableSlots].sort((a, b) => {
-    return a.time.localeCompare(b.time);
-  });
+    return a.time.localeCompare(b.time);  });
 
-  const handleDateClick = (info: any) => {
+  const handleDateClick = (info: CalendarDateClickInfo) => {
     const clickedDate = new Date(info.date);
     onSelectDate(clickedDate);
   };
