@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useGetAppointmentsByStaffId } from "@/appointments/hooks/UseGetAppointmentsByStaffId";
 import { useConfirmCancelAppointment } from "@/shared/hooks/useConfirmCancelAppointment";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
-import StaffRecordAppointments from "@/staff/components/StaffRecordAppointments";
+import StaffRecordAppointments from "@/staff/components/staff/StaffRecordAppointments";
 import { Appointment } from "@/domain/entities/Appointments";
 
 const StaffRecordContainer = () => {

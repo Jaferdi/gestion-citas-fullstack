@@ -41,6 +41,7 @@ const DashboardUsers = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <motion.div
+            id="request-procedure-card"
             initial={{ x: -100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 1, type: "spring", stiffness: 50 }}
@@ -69,6 +70,7 @@ const DashboardUsers = () => {
           </motion.div>
 
           <motion.div
+            id="check-appointments-card"
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 1.2, type: "spring", stiffness: 50 }}

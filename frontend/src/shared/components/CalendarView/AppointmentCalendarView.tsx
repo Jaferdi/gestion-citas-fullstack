@@ -87,7 +87,7 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
             Select a day to see your appointments
           </p>
         </div>
-        <div className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">
+        <div id="appointment-calendar-history-view" className="rounded-2xl shadow-lg bg-white p-2 sm:p-4 w-full sm:w-auto items-center max-w-full overflow-auto">
           <Calendar
             value={selectedCalendarDate}
             onChange={(e) => setSelectedCalendarDate(e.value as Date)}
@@ -97,7 +97,7 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
           />
         </div>
       </div>
-      <div className="flex-1 flex-grow">
+      <div id="appointment-details-view" className="flex-1 flex-grow">
         <h3 className="text-lg font-semibold mb-2 text-gray-700 flex items-center gap-2">
           <i className="pi pi-list text-blue-500"></i> {title}
         </h3>
@@ -151,7 +151,7 @@ const AppointmentCalendarView: React.FC<AppointmentCalendarViewProps> = ({
                       ></i>
                       {app.status}
                     </div>
-                    <div className="flex gap-2 mt-1">
+                    <div className="button-record-staff flex gap-2 mt-1">
                       <CustomButton
                         label="Details"
                         size="small"

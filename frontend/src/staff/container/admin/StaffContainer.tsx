@@ -4,7 +4,7 @@ import { useGetStaff } from "@/staff/hooks/UseGetStaff";
 import { useDeleteStaff } from "@/staff/hooks/UseDeleteStaff";
 import { useAddStaff } from "@/staff/hooks/UseAddStaff";
 import { useUpdateStaff } from "@/staff/hooks/UseUpdateStaff";
-import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetAllDepartments } from "@/departments/hooks/useGetAllDepartments";
 import { useGetAllRooms } from "@/room/hooks/useGetRooms";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
@@ -21,7 +21,7 @@ import { useSearch } from "@/shared/hooks/UseSearch";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";
 import FormActions from "@/shared/components/FormActions/FormActions";
 import GenericDataTable from "@/shared/components/DataTable/GenericDataTable";
-import StaffForm from "@/staff/components/StaffForm";
+import StaffForm from "@/staff/components/admin/StaffForm";
 
 export default function StaffContainer() {
   const { fetchStaff, staffList, loading, total } = useGetStaff();

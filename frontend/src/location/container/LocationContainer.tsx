@@ -18,7 +18,7 @@ import GenericDataTable, {
 } from "@/shared/components/DataTable/GenericDataTable";
 import LocationForm from "../components/LocationForm";
 import { Department } from "@/domain/entities/DepartmentEntity";
-import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetAllDepartments } from "@/departments/hooks/useGetAllDepartments";
 
 export default function LocationsContainer() {
   const {

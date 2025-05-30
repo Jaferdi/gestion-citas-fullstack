@@ -12,7 +12,7 @@ import { Appointment } from "@/domain/entities/Appointments";
 import { useGetUsers } from "@/users/hooks/UseGetUsers";
 import { useGetStaff } from "@/staff/hooks/UseGetStaff";
 import { useGetAllProcedures } from "@/procedures/hooks/UseGetAllProcedures";
-import { useGetDepartment } from "@/deparments/hooks/UseGetDepartments";
+import { useGetDepartment } from "@/departments/hooks/UseGetDepartments";
 import { useGetSubDepartment } from "@/subdepartments/hooks/UseGetSubDepartments";
 import { useGetAllRooms } from "@/room/hooks/useGetRooms";
 import Card from "@/shared/components/Card/Card";

@@ -161,7 +161,7 @@ const NotificationBell = () => {
       <div className="relative">
         <CustomButton
           type="button"
-          className="p-2 rounded-full hover:bg-gray-100"
+          className="notifications-bell p-2 rounded-full hover:bg-gray-100"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Notifications"
         >

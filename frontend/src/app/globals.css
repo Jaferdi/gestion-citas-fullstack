@@ -29,7 +29,10 @@ body {
   padding: 8px 12px;
   border-radius: 6px;
 }
-
+.driver-popover.driverjs-theme button:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
 .driver-popover.driverjs-theme .driver-popover-navigation-btns {
   justify-content: space-between;
   gap: 3px;

@@ -3,6 +3,7 @@ import MenuBar from "@/shared/components/MenuBar/MenuBar";
 import Footer from "@/shared/components/Footer/Footer";
 import RoleGuard from "@/shared/components/Auth/RoleGuard";
 import StaffRecordContainer from "@/staff/container/staff/StaffRecordContainer";
+import StaffRecordTour from "@/staff/components/staff/tours/StaffRecordTour";
 const StaffAppointmentsPage = () => {
   return (
     <RoleGuard allowedRoles="staff">
@@ -12,6 +13,7 @@ const StaffAppointmentsPage = () => {
           <main className="flex-1 p-8">
             <div className="bg-white shadow-md rounded-lg p-6">
               <StaffRecordContainer />
+              <StaffRecordTour />
             </div>
           </main>
         </div>

@@ -47,7 +47,6 @@ const ThemeSwitcher = () => {
       icon={darkMode ? THEMES.dark.icon : THEMES.light.icon}
       onClick={toggleTheme}
       className="p-button-text p-button-rounded"
-      tooltip={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
       aria-label={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
     />
   );

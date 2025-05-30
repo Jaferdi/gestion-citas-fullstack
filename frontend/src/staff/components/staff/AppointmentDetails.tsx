@@ -56,7 +56,7 @@ const AppointmentDetail: React.FC<AppointmentDetailProps> = ({
   };
 
   const actionButtons = (
-    <div className="flex flex-col sm:flex-row gap-3 justify-center sm:justify-between items-center p-2 w-full">
+    <div id="change-status-button" className="flex flex-col sm:flex-row gap-3 justify-center sm:justify-between items-center p-2 w-full">
       <CustomButton
         label="Complete"
         className="p-button-success rounded-lg bg-green-600 hover:bg-green-700 text-white border-none shadow-md py-2 text-md h-10 w-full sm:w-32"

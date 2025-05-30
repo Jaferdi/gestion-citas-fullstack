@@ -2,11 +2,11 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useGetStaffAvailabilityByIdAndDate } from "@/appointments/hooks/useGetStaffAvailabilityByIdAndDate";
 import { useGetAppointmentsStaffAvailabilityByMonth } from "@/appointments/hooks/useGetAppointmentsStaffAvaibilityByMonth";
-import StaffCalendarView from "@/staff/components/StaffCalendarView";
+import StaffCalendarView from "@/staff/components/staff/StaffCalendarView";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Message } from "primereact/message";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
-import AppointmentDetail from "@/staff/components/AppointmentDetails";
+import AppointmentDetail from "@/staff/components/staff/AppointmentDetails";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import { Appointment } from "@/domain/entities/Appointments";
 import { useRouter } from "next/navigation";
@@ -68,7 +68,7 @@ export default function StaffCalendarContainer() {
   };
   const handleRouter = (path: string) => {
     router.push(path);
-  }
+  };
 
   const handleStatusChange = async (status: Appointment["status"]) => {
     if (!selectedAppointment || !status) return;
@@ -119,7 +119,10 @@ export default function StaffCalendarContainer() {
           </span>
         </div>
       ) : staffData ? (
-        <div className="bg-white rounded-xl shadow p-6 mb-6">
+        <div
+          id="calendar-appointments"
+          className="bg-white rounded-xl shadow p-6 mb-6"
+        >
           <StaffCalendarView
             staffData={staffData}
             selectedDate={selectedDate}
@@ -136,6 +139,7 @@ export default function StaffCalendarContainer() {
       )}
       {selectedAppointment && (
         <div
+          id="appointment-details-calendar"
           ref={drawerRef}
           className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-50 transition-transform duration-300 ease-in-out ${dialogVisible ? "translate-x-0" : "translate-x-full"}`}
           style={{ borderTopLeftRadius: 24, borderBottomLeftRadius: 24 }}
