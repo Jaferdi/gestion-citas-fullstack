@@ -66,8 +66,7 @@ El sistema busca optimizar los procesos administrativos mediante:
       </ul>
     </td>
     <td>
-      <ul>
-        <li><strong>Framework</strong>: Next.js 15</li>
+      <ul>        <li><strong>Framework</strong>: Next.js 15</li>
         <li><strong>Lenguaje</strong>: TypeScript</li>
         <li><strong>UI Components</strong>: PrimeReact</li>
         <li><strong>Estilos</strong>: TailwindCSS</li>
@@ -76,6 +75,7 @@ El sistema busca optimizar los procesos administrativos mediante:
         <li><strong>Gráficos</strong>: Chart.js</li>
         <li><strong>HTTP Client</strong>: Axios</li>
         <li><strong>Notificaciones</strong>: React-Toastify y SweetAlert2</li>
+        <li><strong>Tours Guiados</strong>: Driver.js</li>
       </ul>
     </td>
   </tr>
@@ -430,13 +430,35 @@ Para comprobar que todo está funcionando correctamente:
         <strong>Calendario</strong>
         <br/>
         Visualización interactiva de citas
-      </td>
-      <td align="center">
+      </td>      <td align="center">
         <img src="https://img.icons8.com/fluency/96/paint-palette.png" width="60" alt="Themes"/>
         <br/>
         <strong>Temas</strong>
         <br/>
         Personalización de la apariencia
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.icons8.com/fluency/96/guided-tour.png" width="60" alt="Tours"/>
+        <br/>
+        <strong>Tours Guiados</strong>
+        <br/>
+        Experiencia de usuario interactiva
+      </td>
+      <td align="center">
+        <img src="https://img.icons8.com/fluency/96/dashboard-layout.png" width="60" alt="Responsive"/>
+        <br/>
+        <strong>Responsive</strong>
+        <br/>
+        Adaptable a diferentes dispositivos
+      </td>
+      <td align="center">
+        <img src="https://img.icons8.com/fluency/96/cloud-storage.png" width="60" alt="Storage"/>
+        <br/>
+        <strong>Almacenamiento</strong>
+        <br/>
+        Gestión de archivos con MinIO
       </td>
     </tr>
   </table>
@@ -449,6 +471,25 @@ Para comprobar que todo está funcionando correctamente:
 - **Sistema de Localización**: Gestión de ubicaciones para departamentos y oficinas
 - **Notificaciones Push**: Alertas automáticas para cambios en citas y procedimientos
 - **Reportes y Estadísticas**: Generación de informes sobre la actividad del sistema
+
+### Tours Guiados con Driver.js
+
+<div align="center">
+  <img src="https://driverjs.com/driver.svg" alt="Driver.js" width="200px" style="background-color: white; padding: 10px; border-radius: 8px;"/>
+</div>
+
+El proyecto implementa tours guiados interactivos utilizando [Driver.js](https://driverjs.com/), una biblioteca ligera y potente para crear experiencias de onboarding y destacar elementos de la interfaz. Estos tours ayudan a los usuarios a familiarizarse con las diferentes secciones y funcionalidades de la aplicación.
+
+#### Ejemplos de Tours Implementados
+
+- **Tour de Bienvenida**: Introducción general a la aplicación para nuevos usuarios
+- **Tour de Creación de Citas**: Guía paso a paso en el formulario de creación de citas
+- **Tour de Dashboard**: Explicación de los principales elementos y métricas del panel de control
+- **Tour de Perfil de Staff**: Recorrido por las funcionalidades disponibles para el personal
+
+#### Personalización
+
+Los tours están implementados de manera modular y pueden ser fácilmente personalizados o ampliados según las necesidades del proyecto. Los estilos visuales se definen en el archivo `globals.css` para mantener una apariencia consistente.
 
 ## 📚 API Documentation
 

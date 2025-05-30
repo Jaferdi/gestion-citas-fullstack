@@ -128,7 +128,6 @@ const DashboardStaff = () => {
         </motion.div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">  
             <motion.div
-            id="appointments-card"
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 1.1, type: "spring", stiffness: 50 }}
@@ -149,7 +148,7 @@ const DashboardStaff = () => {
                 </div>
               }
               onClick={() => handleCardClick("/staff/appointments")}
-              className="group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
+              className="appointments-card group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
               style={{
                 backgroundImage:
                   "radial-gradient(circle at top right, rgba(147, 51, 234, 0.1), transparent 250px)",
@@ -158,7 +157,6 @@ const DashboardStaff = () => {
           </motion.div>
 
           <motion.div
-            id="calendar-card"
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 1.2, type: "spring", stiffness: 50 }}
@@ -178,7 +176,7 @@ const DashboardStaff = () => {
                 </div>
               }
               onClick={() => handleCardClick("/staff/calendar")}
-              className="group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
+              className="calendar-card group h-72 shadow-xl hover:shadow-2xl hover:-translate-y-2 hover:scale-105 transition-all duration-500 ease-in-out rounded-xl border border-gray-100 bg-white/90 backdrop-blur cursor-pointer relative overflow-hidden"
               style={{
                 backgroundImage:
                   "radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 250px)",

@@ -45,7 +45,7 @@ export const StaffDashboardTour = () => {
           },
         },
         {
-          element: "#appointments-card",
+          element: ".appointments-card",
           popover: {
             title: "📅 Appointment Management",
             description:
@@ -55,7 +55,7 @@ export const StaffDashboardTour = () => {
           },
         },
         {
-          element: "#calendar-card",
+          element: ".calendar-card",
           popover: {
             title: "🗓️ Staff Calendar",
             description:
