@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import Swal from "sweetalert2";
@@ -7,9 +7,13 @@ import CustomButton from "@/shared/components/Button/Button";
 
 export const StaffCalendarTour = () => {
   const [isTourActive, setIsTourActive] = useState(false);
+  const driverRef = useRef<any>(null);
+  const slotListenerRef = useRef<((event: MouseEvent) => void) | null>(null);
+
   const startTour = () => {
     if (isTourActive) return;
     setIsTourActive(true);
+    
     const driverObj = driver({
       showProgress: true,
       animate: true,
@@ -92,11 +96,36 @@ export const StaffCalendarTour = () => {
       onDestroyed: () => {
         localStorage.setItem("staffCalendarTourCompleted", "true");
         setIsTourActive(false);
+        if (slotListenerRef.current) {
+          document.removeEventListener("click", slotListenerRef.current);
+          slotListenerRef.current = null;
+        }
       },
     });
 
+    driverRef.current = driverObj;
     driverObj.drive();
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      if (!driverObj.isActive()) return;
+      if (driverObj.getActiveIndex() === 3) {
+        const target = event.target as HTMLElement;
+        const isTimeSlot = target.closest("#available-slots .bg-red-500");
+
+        if (isTimeSlot) {
+          setTimeout(() => {
+            if (driverObj.isActive()) {
+              driverObj.moveNext();
+            }
+          }, 400); 
+        }
+      }
+    };
+
+    slotListenerRef.current = handleDocumentClick;
+    document.addEventListener("click", handleDocumentClick);
   };
+
   const showTourConfirmation = () => {
     Swal.fire({
       title: "Would you like to see a guided tour?",
@@ -132,7 +161,7 @@ export const StaffCalendarTour = () => {
       onClick={startTour}
       className="guide-button fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 shadow-lg z-50 flex items-center justify-center transition-all duration-300 hover:scale-110"
       style={{ width: "50px", height: "50px" }}
-      disabled={isTourActive}
+      disabled={isTourActive && !driverRef.current}
     >
       <i className="pi pi-question-circle text-2xl"></i>
     </CustomButton>
