@@ -3,7 +3,7 @@ import MenuBar from "@/shared/components/MenuBar/MenuBar";
 import Footer from "@/shared/components/Footer/Footer";
 import RoleGuard from "@/shared/components/Auth/RoleGuard";
 import StaffAppointmentsContainer from "@/staff/container/staff/StaffAppointmentsContainer";
-import StaffAppointmentsTour from "@/staff/components/staff/StaffAppointmentsTour";
+import StaffAppointmentsTour from "@/staff/components/staff/tours/StaffAppointmentsTour";
 const StaffAppointmentsPage = () => {
   return (
     <RoleGuard allowedRoles="staff">

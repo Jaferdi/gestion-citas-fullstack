@@ -119,7 +119,7 @@ export default function StaffCalendarContainer() {
           </span>
         </div>
       ) : staffData ? (
-        <div className="bg-white rounded-xl shadow p-6 mb-6">
+        <div id="calendar-appointments" className="bg-white rounded-xl shadow p-6 mb-6">
           <StaffCalendarView
             staffData={staffData}
             selectedDate={selectedDate}
@@ -155,7 +155,7 @@ export default function StaffCalendarContainer() {
               &times;
             </button>
           </div>
-          <div className="p-6 overflow-y-auto h-[calc(100%-72px)] flex flex-col gap-6">
+          <div id="appointment-details-calendar" className="p-6 overflow-y-auto h-[calc(100%-72px)] flex flex-col gap-6">
             <AppointmentDetail
               appointment={selectedAppointment}
               onStatusChange={handleStatusChange}

@@ -47,7 +47,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
         Schedule for {staffData.name}
           </h3>
           <CustomButton
-            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-sm"
+            className="view-appointment-history bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-sm"
             onClick={() => handleRouter("/staff/calendar/record")}
           >
             <i className="pi pi-history mr-1"></i>
@@ -135,7 +135,7 @@ const StaffCalendarView: React.FC<StaffCalendarViewProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2">
+          <div id="available-slots" className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2">
             {sortedSlots.map((slot) => (
               <div key={slot.time} className="relative">
                 <CustomButton

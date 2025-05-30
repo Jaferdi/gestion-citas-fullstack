@@ -1,11 +1,15 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import Swal from "sweetalert2";
+import CustomButton from "@/shared/components/Button/Button";
 
 export const StaffAppointmentsTour = () => {
+  const [isTourActive, setIsTourActive] = useState(false);
   const startTour = () => {
+    if (isTourActive) return;
+    setIsTourActive(true);
     const driverObj = driver({
       showProgress: true,
       animate: true,
@@ -16,7 +20,7 @@ export const StaffAppointmentsTour = () => {
           popover: {
             title: " 📝 List of Appointments",
             description:
-              "Here you'll find a list of all your scheduled appointments.",
+              "Here you'll find a calendar view of all your scheduled appointments.",
             side: "bottom",
             align: "start",
           },
@@ -31,12 +35,23 @@ export const StaffAppointmentsTour = () => {
             align: "center",
           },
         },
+        {
+          element: ".guide-button",
+          popover: {
+            title: "📚 Tour Guide Button",
+            description:
+              "You can click this button anytime to restart the tour if you need help.",
+            side: "left",
+            align: "center",
+          },
+        },
       ],
       nextBtnText: "Next",
       prevBtnText: "Previous",
       doneBtnText: "Finish",
       onDestroyed: () => {
         localStorage.setItem("staffAppointmentsTourCompleted", "true");
+        setIsTourActive(false);
       },
     });
 
@@ -62,7 +77,9 @@ export const StaffAppointmentsTour = () => {
   };
 
   useEffect(() => {
-    const tourCompleted = localStorage.getItem("staffAppointmentsTourCompleted");
+    const tourCompleted = localStorage.getItem(
+      "staffAppointmentsTourCompleted"
+    );
     if (!tourCompleted) {
       const timer = setTimeout(() => {
         showTourConfirmation();
@@ -72,7 +89,16 @@ export const StaffAppointmentsTour = () => {
     }
   }, []);
 
-  return null;
+  return (
+    <CustomButton
+      onClick={startTour}
+      className="guide-button fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 shadow-lg z-50 flex items-center justify-center transition-all duration-300 hover:scale-110"
+      style={{ width: "50px", height: "50px" }}
+      disabled={isTourActive}
+    >
+      <i className="pi pi-question-circle text-2xl"></i>
+    </CustomButton>
+  );
 };
 
 export default StaffAppointmentsTour;
