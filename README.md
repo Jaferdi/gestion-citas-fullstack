@@ -478,7 +478,7 @@ Para comprobar que todo está funcionando correctamente:
   <img src="https://driverjs.com/driver.svg" alt="Driver.js" width="200px" style="background-color: white; padding: 10px; border-radius: 8px;"/>
 </div>
 
-El proyecto implementa tours guiados interactivos utilizando [Driver.js](https://driverjs.com/), una biblioteca ligera y potente para crear experiencias de onboarding y destacar elementos de la interfaz. Estos tours ayudan a los usuarios a familiarizarse con las diferentes secciones y funcionalidades de la aplicación.
+El proyecto implementa tours guiados interactivos utilizando [Driver.js](https://driverjs.com/). Estos tours ayudan a los usuarios a familiarizarse con las diferentes secciones y funcionalidades de la aplicación.
 
 #### Ejemplos de Tours Implementados
 
