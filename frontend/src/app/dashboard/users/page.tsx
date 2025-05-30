@@ -4,6 +4,7 @@ import MenuBar from '@/shared/components/MenuBar/MenuBar';
 import DashboardUsers from '@/dashboard/dashboardUsers/container/DashBoardUsers';
 import Footer from '@/shared/components/Footer/Footer';
 import RoleGuard from '@/shared/components/Auth/RoleGuard';
+import UserDashboardTour from '@/dashboard/dashboardUsers/components/UserDashboardTour';
 const DepartmentsPage = () => {
   return (
    <RoleGuard allowedRoles="ciudadano">
@@ -14,6 +15,7 @@ const DepartmentsPage = () => {
               <div className="bg-white shadow-md rounded-lg p-6">
                 <DashboardUsers />
               </div>
+              <UserDashboardTour />
             </main>
           </div>
         <Footer />

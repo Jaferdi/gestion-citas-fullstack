@@ -41,7 +41,7 @@ export default function MenuBar() {
       <div className="flex justify-between items-center flex-wrap">
         <div className="mr-6 flex-shrink-0 z-20">
           <CustomButton
-            className="text-black hover:text-gray-300 flex items-center text-lg px-4"
+            className="home-button text-black hover:text-gray-300 flex items-center text-lg px-4"
             onClick={handleHomeClick}
           >
             <i className="pi pi-home mr-2"></i>
@@ -61,7 +61,7 @@ export default function MenuBar() {
             <>
               <NotificationBell />
               <CustomButton
-                className="text-white flex items-center gap-2 rounded-lg px-4 py-2 bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 ease-in-out shadow-md hover:shadow-blue-200/40"
+                className="logout-button text-white flex items-center gap-2 rounded-lg px-4 py-2 bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 ease-in-out shadow-md hover:shadow-blue-200/40"
                 onClick={handleLogout}
               >
                 <i className="pi pi-sign-out"></i>

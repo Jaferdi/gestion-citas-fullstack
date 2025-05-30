@@ -22,7 +22,8 @@ import TimeSlotSelector from "@/shared/components/TimeSlotSelector/TimeSlotSelec
 import DragDropFileUpload from "@/shared/components/UploadFiles/UploadFIles";
 
 interface SteppedAppointmentFormProps {
-  newEntity?: Appointment;  users?: UsersEntity;
+  newEntity?: Appointment;
+  users?: UsersEntity;
   errors?: Record<string, string[]>;
   departments?: Department[];
   subdepartments?: SubDepartment[];
@@ -48,7 +49,8 @@ interface SteppedAppointmentFormProps {
   onFilesSelected?: (files: File[]) => void;
 }
 
-const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEntity,
+const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({
+  newEntity,
   users,
   departments = [],
   subdepartments = [],
@@ -73,15 +75,16 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
   handleSave,
   onFilesSelected = () => {},
 }) => {
-  const user: UsersEntity = users || (newEntity?.user as UsersEntity) || {
-    id: '',
-    firstname: '',
-    lastname: '',
-    email: '',
-    phoneNumber: '',
-    dni: '',
-    password: ''
-  };
+  const user: UsersEntity = users ||
+    (newEntity?.user as UsersEntity) || {
+      id: "",
+      firstname: "",
+      lastname: "",
+      email: "",
+      phoneNumber: "",
+      dni: "",
+      password: "",
+    };
   const [filteredDepartments, setFilteredDepartments] = useState<Department[]>(
     []
   );
@@ -142,7 +145,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
   };
 
   const userInformationStep = (
-    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
+    <div className="userInformation-step w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-3">
@@ -237,7 +240,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
   );
 
   const ProcedureInformationStep = (
-    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
+    <div className="procedure-step w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
@@ -351,7 +354,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
   );
 
   const locationInformationStep = (
-    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
+    <div className="location-step w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mx-8">
       <div className="p-8 space-y-6 bg-gradient-to-b from-gray-50 to-white">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-4">
@@ -479,7 +482,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
             </span>
           </label>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="available-slots-staff grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="relative group">
               <Calendar
                 id="date"
@@ -550,11 +553,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
               disabled={!checked || !selectedOffice || offices.length === 0}
             />
             {(!checked || offices.length === 0) && (
-              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
+              <div className="absolute inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-sm flex items-center justify-center rounded-xl pointer-events-none">
+                {" "}
+                <div className="bg-white px-4 py-2 rounded-lg shadow-sm flex items-center">
                   <i className="pi pi-info-circle text-indigo-500 mr-2 text-lg"></i>
                   <span className="text-gray-600 text-sm font-medium">
-                    Check &apos;Is this an in-person appointment?&apos; and select an
-                    office to enable room selection
+                    Check &apos;Is this an in-person appointment?&apos; and
+                    select an office to enable room selection
                   </span>
                 </div>
               </div>
@@ -630,7 +635,9 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
               Loading available options...
             </span>
           </div>
-        )}        <div className="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">          <label
+        )}
+        <div className="upload-images space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mt-6">
+          <label
             htmlFor="documents"
             className="text-sm font-medium text-indigo-700 flex items-center gap-2"
           >
@@ -639,10 +646,13 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
               Required Files
             </span>
           </label>
-            <p className="text-lg text-gray-500 mb-4">
-            The required documents are <span className="text-red-600 font-medium">{selectedProcedure?.requiredFiles.join(", ") || "not specified"}.</span>
-            </p>
-          <DragDropFileUpload 
+          <p className="text-lg text-gray-500 mb-4">
+            The required documents are{" "}
+            <span className="text-red-600 font-medium">
+              {selectedProcedure?.requiredFiles.join(", ") || "not specified"}.
+            </span>
+          </p>
+          <DragDropFileUpload
             onFilesSelected={(files) => {
               onFilesSelected(files);
             }}
@@ -656,6 +666,7 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
             type="button"
             onClick={handleSave}
             className={`
+            create-appointments
       inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm
       transition-all duration-200
       ${
@@ -675,7 +686,8 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
               !selectedProcedure ||
               !selectedLocation ||
               !selectedOffice ||
-              !newEntity?.description 
+              !newEntity?.description ||
+              !newEntity?.date
             }
           >
             <i className="pi pi-calendar-plus mr-2"></i>
@@ -695,8 +707,6 @@ const SteppedAppointmentForm: React.FC<SteppedAppointmentFormProps> = ({  newEnt
     {
       header: "Procedure Selection",
       content: ProcedureInformationStep,
-      nextButtonDisabled:
-        !selectedDepartment || !selectedSubDepartment || !selectedProcedure,
     },
     {
       header: "Location",

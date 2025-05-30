@@ -16,23 +16,32 @@ export const StaffDashboardTour = () => {
       popoverClass: "driver-popover driverjs-theme",
       steps: [
         {
-          element: "#welcome-section",
+          element: ".home-button",
           popover: {
-            title: "👋 Welcome",
+            title: "🏠 Home",
             description:
-              "Here you'll find a personalized welcome message with your name and the current date.",
+              "This button takes you back to the main dashboard.",
             side: "bottom",
             align: "start",
           },
         },
         {
-          element: "#staff-portal-title",
+          element: ".notifications-bell",
           popover: {
-            title: "🏢 Staff Portal",
-            description:
-              "This is the main page for managing your tasks as a staff member.",
+            title: "🔔 Notifications",
+            description: "Here you'll find all your notifications.",
             side: "bottom",
-            align: "center",
+            align: "start",
+          },
+        },
+        {
+          element: ".logout-button",
+          popover: {
+            title: "🔒 Logout",
+            description:
+              "Here you'll find the option to log out of your account.",
+            side: "bottom",
+            align: "start",
           },
         },
         {
