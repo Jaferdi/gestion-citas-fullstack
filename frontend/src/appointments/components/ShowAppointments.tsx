@@ -223,7 +223,6 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           text
           rounded
           className="p-button-secondary hover:bg-blue-50 transition-colors"
-          tooltip="Refresh appointments"
           onClick={onRefresh}
         />
       </div>{" "}
@@ -494,7 +493,6 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         text
                         className="hover:bg-blue-50"
                         onClick={toggleEditDate}
-                        tooltip="Edit date and time"
                         disabled={
                           selectedAppointment.status === "completed" ||
                           selectedAppointment.status === "declined"
@@ -741,7 +739,6 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                         text
                         className="hover:bg-blue-50"
                         onClick={toggleAttachmentUpload}
-                        tooltip="Add attachment"
                         disabled={
                           selectedAppointment.status === "completed" ||
                           selectedAppointment.status === "declined"

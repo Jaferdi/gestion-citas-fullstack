@@ -143,12 +143,6 @@ const LoginForm = ({
               }`}
               loading={false}
               disabled={!email || !password}
-              tooltip={
-                currentMode
-                  ? "Log in to your account"
-                  : "Log in to your staff account"
-              }
-              tooltipOptions={{ position: "bottom", offset: [0, 8] }}
             >
               <span className="flex items-center">
                 {currentMode ? "Log in" : "Log in as Staff"}
