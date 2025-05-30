@@ -5,7 +5,7 @@ import { useDeleteOffice } from "../hooks/UseDeleteOffice";
 import { useAddOffice } from "../hooks/UseAddOffices";
 import { useUpdateOffice } from "../hooks/UseUpdateOffices";
 import { useGetAllLocation } from "@/location/hooks/UseGetAllLocation";
-import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetAllDepartments } from "@/departments/hooks/useGetAllDepartments";
 import CustomButton from "@/shared/components/Button/Button";
 import SearchComponent from "@/shared/components/Search/SearchComponent";
 import { Dialog } from "primereact/dialog";

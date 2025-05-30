@@ -2,11 +2,11 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useGetStaffAvailabilityByIdAndDate } from "@/appointments/hooks/useGetStaffAvailabilityByIdAndDate";
 import { useGetAppointmentsStaffAvailabilityByMonth } from "@/appointments/hooks/useGetAppointmentsStaffAvaibilityByMonth";
-import StaffCalendarView from "@/staff/components/StaffCalendarView";
+import StaffCalendarView from "@/staff/components/staff/StaffCalendarView";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Message } from "primereact/message";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
-import AppointmentDetail from "@/staff/components/AppointmentDetails";
+import AppointmentDetail from "@/staff/components/staff/AppointmentDetails";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
 import { Appointment } from "@/domain/entities/Appointments";
 import { useRouter } from "next/navigation";

@@ -1,8 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import SteppedAppointmentForm from "@/appointments/components/SteppedAppointmentForm";
-import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
-import { useGetLocationsById } from "@/deparments/hooks/useGetLocationsById";
+import { useGetAllDepartments } from "@/departments/hooks/useGetAllDepartments";
+import { useGetLocationsById } from "@/departments/hooks/useGetLocationsById";
 import { Department } from "@/domain/entities/DepartmentEntity";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Location } from "@/domain/entities/LocationEntity";

@@ -10,7 +10,7 @@ import { Dialog } from "primereact/dialog";
 import { useEntityActions } from "@/utils/useEntityActions";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
-import { useGetDepartment } from "@/deparments/hooks/UseGetDepartments";
+import { useGetDepartment } from "@/departments/hooks/UseGetDepartments";
 import Card from "@/shared/components/Card/Card";
 import GenericDataTable from "@/shared/components/DataTable/GenericDataTable";
 import { DropdownChangeEvent } from "primereact/dropdown";

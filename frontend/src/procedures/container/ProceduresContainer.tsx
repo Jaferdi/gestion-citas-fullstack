@@ -11,7 +11,7 @@ import { useEntityActions } from "@/utils/useEntityActions";
 import { SubDepartment } from "@/domain/entities/SubdepartmentEntity";
 import { Procedures } from "@/domain/entities/ProceduresEntity";
 import { Department } from "@/domain/entities/DepartmentEntity";
-import { useGetAllDepartments } from "@/deparments/hooks/useGetAllDepartments";
+import { useGetAllDepartments } from "@/departments/hooks/useGetAllDepartments";
 import Card from "@/shared/components/Card/Card";
 import { DropdownChangeEvent } from "primereact/dropdown";
 import { useConfirmDelete } from "@/shared/hooks/useConfirmDelete";

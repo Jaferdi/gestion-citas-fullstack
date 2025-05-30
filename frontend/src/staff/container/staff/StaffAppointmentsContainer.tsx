@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { useGetStaffAppointmentsPending } from "@/appointments/hooks/useGetStaffAppointmentsPending";
-import ListAppointmentPending from "@/staff/components/ListAppointmentPending";
-import AppointmentDetail from "@/staff/components/AppointmentDetails";
+import ListAppointmentPending from "@/staff/components/staff/ListAppointmentPending";
+import AppointmentDetail from "@/staff/components/staff/AppointmentDetails";
 import { Appointment } from "@/domain/entities/Appointments";
 import Card from "@/shared/components/Card/Card";
 import { useChangeAppointmentStatus } from "@/appointments/hooks/useChangeStatus";
@@ -47,7 +47,10 @@ export default function StaffAppointmentsContainer() {
   return (
     <div className="flex flex-col md:flex-row h-[90vh] bg-gray-50">
       <div className="w-full md:w-1/4 lg:w-1/5 h-[35vh] md:h-[90vh] border-b md:border-r border-gray-200 overflow-y-auto">
-        <div className="p-0 h-full flex flex-col items-center">
+        <div
+          id="list-appointment"
+          className="p-0 h-full flex flex-col items-center"
+        >
           <ListAppointmentPending
             appointments={appointments}
             loading={loading}
@@ -64,6 +67,7 @@ export default function StaffAppointmentsContainer() {
             />
           ) : (
             <Card
+              id="detail-appointment"
               title="Gestión de Citas"
               subTitle="Selecciona una cita de la lista para ver sus detalles"
               className="text-center shadow-md"
@@ -71,8 +75,8 @@ export default function StaffAppointmentsContainer() {
               <div className="py-4">
                 <i className="pi pi-calendar text-4xl text-blue-500 mb-2 block"></i>
                 <p className="text-gray-600 text-sm">
-                  Haz clic en una cita pendiente de la lista para ver sus
-                  detalles y gestionarla
+                  Click on a pending appointment from the list to view its
+                  details and manage it
                 </p>
               </div>
             </Card>
