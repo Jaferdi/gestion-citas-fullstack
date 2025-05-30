@@ -143,7 +143,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
   };
 
   return (
-    <div className="w-full bg-white rounded-lg shadow-lg p-6 border border-gray-100">
+    <div className="my-appointments w-full bg-white rounded-lg shadow-lg p-6 border border-gray-100">
       <div className="mb-6 border-b pb-4">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">
           My Appointments
@@ -154,16 +154,16 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
         </p>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-4 mb-6 bg-gray-50 p-4 rounded-lg">
-        <div className="flex-1">
+        <div className=" search-appointments flex-1">
           <SearchComponent onSearch={onSearch} />
         </div>
-
+        
         <Dropdown
           options={statusFilterOptions}
           value={selectedFilter}
           onChange={(e) => onFilterByStatus(e.value)}
           placeholder="Filter by status"
-          className="w-full border-none md:w-48"
+          className=" filter-appointments w-full border-none md:w-48"
           itemTemplate={(option) => (
             <div className="flex items-center gap-2 py-1">
               <i
@@ -222,10 +222,10 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           icon="pi pi-refresh"
           text
           rounded
-          className="p-button-secondary hover:bg-blue-50 transition-colors"
+          className="refresh-appointments p-button-secondary hover:bg-blue-50 transition-colors"
           onClick={onRefresh}
         />
-      </div>{" "}
+      </div>
       {selectedFilter === "calendar" ? (
         <AppointmentCalendarView
           appointments={appointments}
@@ -270,7 +270,7 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
           {paginatedAppointments.map((appointment) => (
             <Card
               key={appointment.id}
-              className="border border-gray-100 hover:shadow-xl transition-all duration-300 rounded-xl overflow-hidden transform hover:-translate-y-1"
+              className="card-appointments border border-gray-100 hover:shadow-xl transition-all duration-300 rounded-xl overflow-hidden transform hover:-translate-y-1"
             >
               <div
                 className={`h-2.5 w-full ${
@@ -352,13 +352,13 @@ const ShowAppointments: React.FC<ShowAppointmentsProps> = ({
                   <CustomButton
                     label="Details"
                     severity="secondary"
-                    className="flex-1 p-button-sm rounded-lg bg-gray-800 hover:bg-gray-900 text-white border-none shadow-sm transition-all duration-200"
+                    className="button-details flex-1 p-button-sm rounded-lg bg-gray-800 hover:bg-gray-900 text-white border-none shadow-sm transition-all duration-200"
                     onClick={() => onViewDetails(appointment)}
                   />
                   <CustomButton
                     label="Cancel"
                     severity="danger"
-                    className={`flex-1 p-button-sm rounded-lg shadow-sm transition-all duration-200 ${
+                    className={`button-cancel flex-1 p-button-sm rounded-lg shadow-sm transition-all duration-200 ${
                       appointment.status === "completed" ||
                       appointment.status === "declined"
                         ? "opacity-70 bg-gray-600 text-white border-none"
