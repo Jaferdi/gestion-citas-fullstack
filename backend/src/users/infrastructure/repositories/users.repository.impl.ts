@@ -19,10 +19,27 @@ export class UserRepositoryImpl implements UserRepository {
     return this.usersRepository.save(createClienteDto);
   }
 
-  getAllUsers(): Promise<UsersEntity[]> {
-    return this.usersRepository.find();
-  }
+  async getAllUsers(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: UsersEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.usersRepository.findAndCount({
+      skip: (page - 1) * limit,
+      take: limit,
+    });
 
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
   async getUserById(id: number): Promise<UsersEntity | null> {
     return this.usersRepository
       .createQueryBuilder('users')
@@ -47,10 +64,5 @@ export class UserRepositoryImpl implements UserRepository {
 
   getUserByDni(dni: string): Promise<UsersEntity | null> {
     return this.usersRepository.findOne({ where: { dni } });
-  }
-  getAllUsersByRole(
-    role: 'ciudadano' | 'administrador',
-  ): Promise<UsersEntity[] | null> {
-    return this.usersRepository.find({ where: { role } });
   }
 }

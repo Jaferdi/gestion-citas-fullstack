@@ -55,7 +55,9 @@ export class AuthService {
     return this.staffRepository.save(staff);
   }
 
-  async login(loginStaffDto: LoginStaffDto): Promise<{ accessToken: string, refreshToken: string }> {
+  async login(
+    loginStaffDto: LoginStaffDto,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const { email, password } = loginStaffDto;
 
     const staff = await this.staffRepository.findOne({ where: { email } });
@@ -71,26 +73,27 @@ export class AuthService {
     }
 
     const payload: JwtPayload = {
+      id: staff.id,
       name: staff.name,
       position: staff.position,
       email: staff.email,
       role: staff.role,
     };
 
-    this.ensureSecrets();
-
-    const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
-      expiresIn: '15m',
+    this.ensureSecrets();    const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+      expiresIn: '8h',
     });
 
     const refreshToken = jwt.sign(payload, this.JWT_REFRESH_SECRET!, {
-      expiresIn: '7d',
+      expiresIn: '30d',
     });
 
     return { accessToken, refreshToken };
   }
 
-  async refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
+  async refreshAccessToken(
+    refreshToken: string,
+  ): Promise<{ accessToken: string }> {
     try {
       this.ensureSecrets();
 
@@ -101,14 +104,13 @@ export class AuthService {
       const decoded: any = jwt.verify(refreshToken, this.JWT_REFRESH_SECRET!);
 
       const payload: JwtPayload = {
+        id: decoded.id,
         name: decoded.name,
         position: decoded.position,
         email: decoded.email,
         role: decoded.role,
-      };
-
-      const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
-        expiresIn: '15m',
+      };      const accessToken = jwt.sign(payload, this.JWT_SECRET!, {
+        expiresIn: '8h',
       });
 
       return { accessToken };

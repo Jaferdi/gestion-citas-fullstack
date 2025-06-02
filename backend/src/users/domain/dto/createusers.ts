@@ -55,12 +55,4 @@ export class CreateUserDto {
     example: '+34123456789',
   })
   phoneNumber?: string;
-
-  @IsIn(['ciudadano', 'administrador'])
-  @ApiProperty({
-    description: 'The role of the user',
-    example: 'ciudadano',
-    enum: ['ciudadano', 'administrador'],
-  })
-  role?: 'ciudadano' | 'administrador';
 }

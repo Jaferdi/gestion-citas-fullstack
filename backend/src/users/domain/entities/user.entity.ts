@@ -7,6 +7,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  VersionColumn,
 } from 'typeorm';
 
 @Entity('users')
@@ -33,7 +34,7 @@ export class UsersEntity {
   phoneNumber?: string;
 
   @Column({ default: 'ciudadano' })
-  role: 'ciudadano' | 'administrador';
+  role: 'ciudadano';
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;
@@ -41,9 +42,9 @@ export class UsersEntity {
   @UpdateDateColumn({ type: 'timestamp' })
   updatedAt: Date;
 
-  @OneToMany(() => ProceduresEntity, (procedures) => procedures.user)
-  procedures: ProceduresEntity[];
-
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.user)
   appointments: AppointmentEntity[];
+
+  @VersionColumn()
+  version: number;
 }

@@ -5,10 +5,12 @@ import {
   Column,
   ManyToOne,
   OneToMany,
+  VersionColumn,
 } from 'typeorm';
 import { LocationEntity } from 'src/location/infrastructure/entities/location.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import { Max } from 'class-validator';
+import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 
 @Entity('offices')
 export class OfficeEntity {
@@ -33,4 +35,10 @@ export class OfficeEntity {
 
   @ManyToOne(() => DepartmentEntity, (department) => department.offices)
   department: DepartmentEntity;
+
+  @OneToMany(() => RoomEntity, (room) => room.office)
+  room: RoomEntity[];
+
+  @VersionColumn()
+  version: number;
 }

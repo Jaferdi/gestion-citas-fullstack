@@ -1,16 +1,7 @@
-import Link from 'next/link'
-function Homepage() {
-  return (
+import LoginFormContainer from "@/auth/login/container/LoginContainer";
 
-    <div className='flex justify-between'>Homepage
-      
-      <h1>Products</h1>
+const LoginPage = () => {
+  return <LoginFormContainer />;
+};
 
-      <Link href="/login" >
-        Create
-      </Link>
-    </div>
-  )
-}
-
-export default Homepage
+export default LoginPage;

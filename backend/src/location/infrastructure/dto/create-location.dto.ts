@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty } from 'class-validator';
+import { IsString, IsNotEmpty, IsNumber, IsArray } from 'class-validator';
 
 export class CreateLocationDto {
   @IsNotEmpty()
@@ -25,4 +25,13 @@ export class CreateLocationDto {
     example: 'Andalucía',
   })
   autonomous_community: string;
+
+  @IsArray()
+  @IsNumber({}, { each: true })
+  @ApiProperty({
+    description: 'Array of department IDs this location belongs to',
+    example: [1, 2],
+    type: [Number],
+  })
+  departments: number[];
 }

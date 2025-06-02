@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform, Type } from 'class-transformer';
 import {
   IsOptional,
   IsString,
@@ -6,6 +7,7 @@ import {
   IsBoolean,
   IsDate,
   IsNumber,
+  IsArray,
 } from 'class-validator';
 
 export class UpdateAppointmentDto {
@@ -23,6 +25,7 @@ export class UpdateAppointmentDto {
   })
   @IsOptional()
   @IsDate()
+  @Type(() => Date)
   date?: Date;
 
   @ApiProperty({
@@ -44,34 +47,69 @@ export class UpdateAppointmentDto {
   })
   @IsOptional()
   @IsBoolean()
+  @Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  })
   isCita?: boolean;
 
   @ApiProperty({ description: 'User ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   user?: number;
 
   @ApiProperty({ description: 'Staff ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   staff?: number;
 
   @ApiProperty({ description: 'Procedure ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   procedure?: number;
 
   @ApiProperty({ description: 'Department ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   department?: number;
 
   @ApiProperty({ description: 'Subdepartment ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   subdepartment?: number;
+
   @ApiProperty({ description: 'Room ID', example: 1 })
   @IsOptional()
   @IsNumber()
+  @Type(() => Number)
   room?: number;
+  
+  @IsOptional()
+  @IsString()
+  attachmentUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  attachmentName?: string;
+
+
+  @IsOptional()
+  @IsArray()
+  @Transform(({ value }) => {
+    if (typeof value === 'string') {
+      try {
+        return JSON.parse(value);
+      } catch (e) {
+        return [];
+      }
+    }
+    return value;
+  })
+  additionalAttachments?: Array<{ name: string; url: string }>;
 }

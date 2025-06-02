@@ -4,11 +4,12 @@ import {
   Column,
   ManyToOne,
   JoinColumn,
+  VersionColumn,
 } from 'typeorm';
 import { UsersEntity } from 'src/users/domain/entities/user.entity';
 import { StaffEntity } from 'src/staff/infrastructure/entities/staff.entity';
 import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { RoomEntity } from 'src/room/infrastructure/entities/room.entity';
 
@@ -37,6 +38,15 @@ export class AppointmentEntity {
   @Column({ type: 'boolean', default: false })
   isCita: boolean;
 
+  @Column({ nullable: true })
+  attachmentUrl: string;
+
+  @Column({ nullable: true })
+  attachmentName: string;
+  
+  @Column({ type: 'json', nullable: true })
+  additionalAttachments?: Array<{name: string, url: string}>;
+
   @ManyToOne(() => UsersEntity)
   @JoinColumn({ name: 'user_id' })
   user: UsersEntity;
@@ -62,4 +72,7 @@ export class AppointmentEntity {
   })
   @JoinColumn({ name: 'room_id' })
   room: RoomEntity;
+
+  @VersionColumn()
+  version: number;
 }

@@ -31,10 +31,33 @@ export class StaffRepositoryImpl implements StaffRepository {
         ? { id: createStaffDto.subdepartment }
         : undefined,
       rooms: rooms,
-      role: createStaffDto.role as 'staff' | 'admin', 
+      role: createStaffDto.role as 'staff' | 'admin',
     });
 
     return this.staffRepository.save(staffEntity);
+  }
+
+  async getAllStaffPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: StaffEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.staffRepository.findAndCount({
+      relations: ['department', 'subdepartment', 'rooms'],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
   }
 
   getAllStaff(): Promise<StaffEntity[]> {
@@ -86,8 +109,6 @@ export class StaffRepositoryImpl implements StaffRepository {
       );
     }
   }
-  
-  
 
   getStaffByEmail(email: string): Promise<StaffEntity | null> {
     return this.staffRepository.findOne({ where: { email } });
@@ -110,7 +131,6 @@ export class StaffRepositoryImpl implements StaffRepository {
     });
 
     if (exists) {
-     
     }
 
     const hashedPassword = await bcrypt.hash('changeme', 10);

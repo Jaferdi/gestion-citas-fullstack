@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { AppointmentRepositoryImpl } from 'src/appointments/infrastructure/repositories/appointments.repository.impl';
-import { DepartamentRepositoryImpl } from 'src/departament/infrastructure/repositories/departament.repository.impl';
+import { DepartmentRepositoryImpl } from 'src/department/infrastructure/repositories/department.repository.impl';
 import { SubDepartmentRepositoryImpl } from 'src/subdepartment/infrastructure/repositories/subDepartment.repository.impl';
 @Injectable()
 export class CodeGenerationService {
   constructor(
     private readonly appointmentRepository: AppointmentRepositoryImpl,
-    private readonly departmentRepository: DepartamentRepositoryImpl,
+    private readonly departmentRepository: DepartmentRepositoryImpl,
     private readonly subDepartmentRepository: SubDepartmentRepositoryImpl,
   ) {}
 
@@ -26,7 +26,7 @@ export class CodeGenerationService {
   }
 
   async generateUniqueCode(
-    typeRepository: 'appointment' | 'department' | 'subdepartment'
+    typeRepository: 'appointment' | 'department' | 'subdepartment',
   ): Promise<string> {
     let code: string;
     let repository: any;

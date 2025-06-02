@@ -6,7 +6,6 @@ interface ButtonProps {
   icon?: string;
   iconPos?: "left" | "right" | "top" | "bottom";
   iconClassName?: string;
-  tooltip?: string;
   disabled?: boolean;
   loading?: boolean;
   loadingIcon?: string;
@@ -24,7 +23,7 @@ interface ButtonProps {
   outlined?: boolean;
   raised?: boolean;
   rounded?: boolean;
-  tooltipOptions?: any;
+  
   onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }
 
@@ -39,11 +38,9 @@ const CustomButton: React.FC<ButtonProps> = ({
   outlined = false,
   rounded = false,
   raised = false,
-  tooltip,
   className = "",
   onClick,
   iconClassName,
-  tooltipOptions,
   type = "button",
   ...rest
 }) => {
@@ -59,9 +56,7 @@ const CustomButton: React.FC<ButtonProps> = ({
       outlined={outlined}
       rounded={rounded}
       raised={raised}
-      tooltip={tooltip}
       type={type}
-      tooltipOptions={tooltipOptions}
       className={className}
       onClick={onClick}
       {...rest}

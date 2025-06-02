@@ -7,7 +7,7 @@ export const useUpdateRoom = () => {
       const roomData = {
         name: room.name,
         address: room.address,
-        location: room.location,
+        office: room.office,
       };
 
       const res = await axiosInstance.put(`/v1/rooms/update/${room.id}`, roomData, {

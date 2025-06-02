@@ -8,10 +8,11 @@ import {
   IsNumberString,
   IsNumber,
   IsInt,
+  IsOptional,
 } from 'class-validator';
 
 export class UpdateStaffDto {
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: 'The name of the staff member',
@@ -19,7 +20,7 @@ export class UpdateStaffDto {
   })
   name?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: 'The position or role of the staff member',
@@ -28,14 +29,14 @@ export class UpdateStaffDto {
   position?: string;
 
   @IsEmail()
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({
     description: 'The email of the staff member',
     example: 'joseferrer@gmail.com',
   })
   email?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: 'The password of the staff member',
@@ -43,7 +44,7 @@ export class UpdateStaffDto {
   })
   password?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: 'The phone number of the staff member',
@@ -51,7 +52,7 @@ export class UpdateStaffDto {
   })
   phoneNumber?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: 'The photo  of the staff member',
@@ -68,7 +69,7 @@ export class UpdateStaffDto {
   })
   status?: 'active' | 'inactive' | 'suspended' | 'retired';
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: "The start time of the staff member's workday",
@@ -76,7 +77,7 @@ export class UpdateStaffDto {
   })
   startTime?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     description: "The end time of the staff member's workday",
@@ -85,7 +86,7 @@ export class UpdateStaffDto {
   endTime?: string;
 
   @IsArray()
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({
     description: 'The workdays of the staff member',
     example: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -93,7 +94,7 @@ export class UpdateStaffDto {
   workDays?: string[];
 
   @IsNumber()
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({
     description:
       'The ID of the subdepartment to which the staff member belongs',
@@ -101,7 +102,7 @@ export class UpdateStaffDto {
   })
   department?: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
   @ApiProperty({
     description:
@@ -111,6 +112,7 @@ export class UpdateStaffDto {
   subdepartment?: number;
 
   @IsArray()
+  @IsOptional()
   @IsInt({ each: true })
   @ApiProperty({
     description: 'List of room IDs the staff is assigned to',

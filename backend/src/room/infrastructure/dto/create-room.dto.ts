@@ -1,7 +1,6 @@
 // domain/dto/create-room.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsInt, IsNotEmpty, IsString } from 'class-validator';
-import { CreateStaffDto } from 'src/staff/infrastructure/dto/create-staff.dto';
 
 export class CreateRoomDto {
   @IsString()
@@ -23,8 +22,8 @@ export class CreateRoomDto {
   @IsInt()
   @IsNotEmpty()
   @ApiProperty({
-    description: 'The location ID of the room',
+    description: 'The office ID of the room',
     example: 1,
   })
-  location: number;
+  office: number;
 }

@@ -18,18 +18,40 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
     const prodecuresEntity = this.proceduresRepository.create({
       ...procedures,
       department: { id: procedures.department },
-      subdepartment: { id: procedures.subdepartment },
-      user: { id: procedures.user },
-      staff: { id: procedures.staff },
+      subdepartment: { id: procedures.subDepartment },
     });
     return this.proceduresRepository.save(prodecuresEntity);
   }
   getAllProcedures(): Promise<ProceduresEntity[]> {
     return this.proceduresRepository.find();
   }
+
+  async getAllProceduresPaginated(
+    page: number = 1,
+    limit: number = 10,
+  ): Promise<{
+    data: ProceduresEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
+    const [data, total] = await this.proceduresRepository.findAndCount({
+      relations: ['department', 'subdepartment'],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
+    return {
+      data,
+      total,
+      page,
+      lastPage: Math.ceil(total / limit),
+    };
+  }
+
   getAllProceduresWithAllRelations(): Promise<ProceduresEntity[]> {
     return this.proceduresRepository.find({
-      relations: ['department', 'subdepartment', 'user', 'staff'],
+      relations: ['department', 'subdepartment'],
     });
   }
   getProcedureById(id: number): Promise<ProceduresEntity | null> {
@@ -42,7 +64,7 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
   ): Promise<ProceduresEntity | null> {
     return this.proceduresRepository.findOne({
       where: { id },
-      relations: ['department', 'subdepartment', 'user', 'staff'],
+      relations: ['department', 'subdepartment'],
     });
   }
   async updateProcedures(
@@ -59,17 +81,16 @@ export class ProceduresRepositoryImpl implements ProceduresRepository {
     const updatedData = {
       title: procedureDto.title ?? procedure.title,
       description: procedureDto.description ?? procedure.description,
-      status: procedureDto.status ?? procedure.status,
+      priority: procedureDto.priority ?? procedure.priority,
+      availability: procedureDto.availability ?? procedure.availability,
+      cost: procedureDto.cost ?? procedure.cost,
       requiredFiles: procedureDto.requiredFiles ?? procedure?.requiredFiles,
-      uploadedFiles: procedureDto.uploadedFiles ?? procedure?.uploadedFiles,
       department: procedureDto.department
         ? { id: procedureDto.department }
         : procedure.department,
-      subdepartment: procedureDto.subdepartment
-        ? { id: procedureDto.subdepartment }
+      subdepartment: procedureDto.subDepartment
+        ? { id: procedureDto.subDepartment }
         : procedure.subdepartment,
-      user: procedureDto.user ? { id: procedureDto.user } : procedure.user,
-      staff: procedureDto.staff ? { id: procedureDto.staff } : procedure.staff,
     };
 
     await this.proceduresRepository.update(id, updatedData);

@@ -13,6 +13,11 @@ export interface OfficeRepository {
   deleteOfficeById(id: number): Promise<void>;
   getAllOfficeWithRelations(
     page,
-    limit
-  ): Promise<{ data: OfficeEntity[]; total: number; page: number; lastPage: number }>
+    limit,
+  ): Promise<{
+    data: OfficeEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }>;
 }

@@ -7,11 +7,13 @@ import { CreateLocationCase } from './application/createLocationCase.usecase';
 import { UpdateLocationUseCase } from './application/updateLocationCase.usecase';
 import { DeleteLocationCase } from './application/deleteLocationCase.usecase';
 import { RoomModule } from 'src/room/room.module';
+import { DepartmentModule } from 'src/department/department.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([LocationEntity]),
     forwardRef(() => RoomModule),
+    forwardRef(() => DepartmentModule),
   ],
   controllers: [LocationController],
   providers: [

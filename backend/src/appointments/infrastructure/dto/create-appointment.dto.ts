@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsNotEmpty,
   IsString,
@@ -8,6 +8,7 @@ import {
   IsDate,
   IsNumber,
   IsOptional,
+  IsArray,
 } from 'class-validator';
 
 export class CreateAppointmentDto {
@@ -30,15 +31,6 @@ export class CreateAppointmentDto {
   @Type(() => Date)
   date: Date;
 
-  @ApiProperty({
-    description: 'Appointment status',
-    example: 'pending',
-    enum: ['pending', 'in_progress', 'completed', 'declined'],
-  })
-  @IsNotEmpty()
-  @IsEnum(['pending', 'in_progress', 'completed', 'declined'])
-  status: 'pending' | 'in_progress' | 'completed' | 'declined';
-
   @IsOptional()
   @IsString()
   code?: string;
@@ -49,35 +41,72 @@ export class CreateAppointmentDto {
   })
   @IsNotEmpty()
   @IsBoolean()
+  @Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  })
   isCita: boolean;
 
   @ApiProperty({ description: 'User ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()
+  @Type(() => Number)
   user: number;
-
-  @ApiProperty({ description: 'Staff ID', example: 1 })
-  @IsNotEmpty()
-  @IsNumber()
-  staff: number;
 
   @ApiProperty({ description: 'Procedure ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()
+  @Type(() => Number)
   procedure: number;
 
   @ApiProperty({ description: 'Department ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()
+  @Type(() => Number)
   department: number;
 
   @ApiProperty({ description: 'Subdepartment ID', example: 1 })
   @IsNotEmpty()
   @IsNumber()
+  @Type(() => Number)
   subdepartment: number;
 
-  @ApiProperty({ description: 'Subdepartment ID', example: 1 })
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
-  room: number;
+  @Type(() => Number)
+  @ApiProperty({
+    description: 'The ID of the staff member',
+    example: 1,
+    required: false,
+  })
+  staff?: number;
+
+  @ApiProperty({ description: 'Room/Office ID', example: 1 })
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  room?: number;
+
+  @IsOptional()
+  @IsString()
+  attachmentUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  attachmentName?: string;
+
+  @IsOptional()
+  @IsArray()
+  @Transform(({ value }) => {
+    if (typeof value === 'string') {
+      try {
+        return JSON.parse(value);
+      } catch (e) {
+        return [];
+      }
+    }
+    return value;
+  })
+  additionalAttachments?: Array<{ name: string; url: string }>;
 }

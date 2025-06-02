@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SubDepartmentRepository } from 'src/subdepartment/domian/interfaces/subDepartment.repository';
+import { SubDepartmentRepository } from 'src/subdepartment/domain/interfaces/subDepartment.repository';
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
 import { CreateSubDepartmentDto } from 'src/subdepartment/infrastructure/dto/create-subdepartment.dto';
 import { UpdateSubDepartmentDto } from 'src/subdepartment/infrastructure/dto/update-subdepartment.dto';
@@ -23,10 +23,15 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     return await this.subDepartmentRepository.save(subdepartament);
   }
   //Get all subDepartament
-  async getAllSubDepartment(
+  async getAllSubDepartmentPaginated(
     page: number = 1,
     limit: number = 10,
-  ): Promise<{ data: SubDepartmentEntity[]; total: number; page: number; lastPage: number }> {
+  ): Promise<{
+    data: SubDepartmentEntity[];
+    total: number;
+    page: number;
+    lastPage: number;
+  }> {
     const [data, total] = await this.subDepartmentRepository.findAndCount({
       relations: ['department', 'staff'],
       skip: (page - 1) * limit,
@@ -39,6 +44,9 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
       page,
       lastPage: Math.ceil(total / limit),
     };
+  }
+  getAllSubDepartment(): Promise<SubDepartmentEntity[]> {
+    return this.subDepartmentRepository.find({});
   }
   //Get subDepartament by Id
   getSubDepartmentById(id: number): Promise<SubDepartmentEntity | null> {
@@ -66,6 +74,6 @@ export class SubDepartmentRepositoryImpl implements SubDepartmentRepository {
     await this.subDepartmentRepository.delete(id);
   }
   async findOne(options: object): Promise<SubDepartmentEntity | null> {
-      return this.subDepartmentRepository.findOne(options);
-    }
+    return this.subDepartmentRepository.findOne(options);
+  }
 }

@@ -6,32 +6,49 @@ import {
   Param,
   Post,
   Put,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
-import { CreateUserUseCase } from '../application/uses-cases/createUserCase.usecases';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CreateUserUseCase } from '../application/use-cases/createUser.usecase';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CreateUserDto } from '../domain/dto/createusers';
 import { UserRepositoryImpl } from './repositories/users.repository.impl';
-import { UpdateUserUseCase } from '../application/uses-cases/updateUserCase.usescases';
-import { DeleteUserCase } from '../application/uses-cases/deleteUserCase.usecase';
+import { UpdateUserUseCase } from '../application/use-cases/updateUser.usecase';
+import { DeleteUserUseCase } from '../application/use-cases/deleteUser.usecase';
+import { Roles } from 'src/auth/application/roles.decorator';
+import { UnifiedAuthGuard } from 'src/auth/application/guards/unified-auth.guard';
 
 @Controller('users')
-export class UserController {
-  constructor(
+export class UserController {  constructor(
     private readonly createUserCase: CreateUserUseCase,
     private readonly updateUserCase: UpdateUserUseCase,
-    private readonly deleteUserCase: DeleteUserCase,
+    private readonly deleteUserCase: DeleteUserUseCase,
     private readonly userRepository: UserRepositoryImpl,
   ) {}
   //Get all users
   @Get()
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiResponse({ status: 200, description: 'Users found' })
   @ApiResponse({ status: 404, description: 'Users not found' })
   @ApiOperation({ summary: 'Get all users' })
-  async getAllUsers() {
-    return this.userRepository.getAllUsers();
+  getAllUsers(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 10,
+  ) {
+    return this.userRepository.getAllUsers(page, limit);
   }
   //Get User by Id
   @Get('/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiResponse({ status: 200, description: 'User found' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Get user by ID' })
@@ -40,6 +57,9 @@ export class UserController {
   }
   //Create User
   @Post('/create')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiResponse({ status: 200, description: 'User created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   @ApiResponse({ status: 500, description: 'Email exists' })
@@ -49,6 +69,9 @@ export class UserController {
   }
   //Update User
   @Put('/update/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiResponse({ status: 200, description: 'User updated' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
@@ -58,19 +81,13 @@ export class UserController {
   }
   //Delete User
   @Delete('/delete/:id')
+  @Roles('admin', 'staff')
+  @ApiBearerAuth()
+  @UseGuards(UnifiedAuthGuard)
   @ApiResponse({ status: 200, description: 'User deleted' })
   @ApiResponse({ status: 404, description: 'User not found' })
   @ApiOperation({ summary: 'Delete user by ID' })
   async deleteUser(@Param('id') id: number) {
     return this.deleteUserCase.execute(id);
-  }
-  //Get user by role
-  @Get('/role/:role')
-  @ApiResponse({ status: 200, description: 'Users found by role' })
-  @ApiResponse({ status: 404, description: 'Users not found' })
-  @ApiOperation({ summary: 'Get all users by role' })
-  @ApiResponse({ status: 400, description: 'Invalid role' })
-  async getAllUsersByRole(@Param('role') role: 'ciudadano' | 'administrador') {
-    return this.userRepository.getAllUsersByRole(role);
   }
 }

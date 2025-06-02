@@ -1,0 +1,108 @@
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: citas-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: changeme
+      MYSQL_DATABASE: backend
+      MYSQL_USER: root
+      MYSQL_PASSWORD: changeme
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - citas-network
+
+  # MinIO Object Storage
+  minio:
+    image: minio/minio:latest
+    container_name: citas-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ACCESS_KEY: changeme
+      MINIO_SECRET_KEY: changeme
+    ports:
+      - "9002:9000"
+      - "9003:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - citas-network
+
+  # Backend Application
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: citas-backend
+    restart: unless-stopped
+    environment:
+      # Database - Conectar a tu MySQL existente
+      DB_TYPE: mysql
+      DB_HOST: host.docker.internal  # Cambio: conecta a tu máquina local
+      DB_PORT: 3306                  # Tu MySQL original
+      DB_USERNAME: root              # Tu usuario existente
+      DB_PASSWORD: changeme              # Tu contraseña existente
+      DB_DATABASE: backend           # Tu base de datos existente
+      
+      # TypeORM
+      TYPEORM_SYNCHRONIZE: "true"
+      TYPEORM_ENTITIES: "dist/**/*.entity.js"
+      
+      # App
+      APP_PORT: 3000
+      NODE_ENV: development 
+      APP_CORS: http://localhost:3001 
+      FRONTEND_URL: http://localhost:3001  
+      
+      # JWT
+      JWT_SECRET: changeme
+      JWT_REFRESH_SECRET: your-secret-key-for-refresh-token
+      JWT_EXPIRATION_TIME: 3600
+      JWT_REFRESH_EXPIRATION_TIME: 604800
+      
+      # MinIO
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_ACCESS_KEY: changeme
+      MINIO_SECRET_KEY: changeme
+      MINIO_USE_SSL: "false"
+      MINIO_BUCKET_NAME: citas
+    ports:
+      - "3000:3000"
+    networks:
+      - citas-network
+
+  # Frontend Application - Modo Desarrollo
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: citas-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: "http://localhost:3000/api"
+      NEXT_PUBLIC_NODE_ENV: "development"  
+      NEXT_PUBLIC_COOKIE_DOMAIN: "localhost"
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./frontend:/app:delegated   
+      - node_modules_cache:/app/node_modules  
+    depends_on:
+      - backend
+    networks:
+      - citas-network
+
+volumes:
+  mysql_data:
+  minio_data:
+  node_modules_cache: 
+
+networks:
+  citas-network:
+    driver: bridge

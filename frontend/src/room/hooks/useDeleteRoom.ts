@@ -1,12 +1,15 @@
 import axiosInstance from '@/utils/axiosInstance';
+import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 
 export const useDeleteRoom = () => {
+  const { handleError } = useErrorHandler();
+  
   const deleteRoom = async (id: string) => {
     try {
       const res = await axiosInstance.delete(`/v1/rooms/delete/${id}`);
       return res.data;
-    } catch (error: any) {
-      console.error("Error deleting room:", error.response?.data ?? error.message);
+    } catch (error: unknown) {
+      handleError(error, 'deleting room');
       throw error;
     }
   };

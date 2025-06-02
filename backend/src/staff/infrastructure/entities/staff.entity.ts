@@ -1,5 +1,5 @@
 import { SubDepartmentEntity } from 'src/subdepartment/infrastructure/entities/subdepartament.entity';
-import { DepartmentEntity } from 'src/departament/infrastructure/entities/departament.entity';
+import { DepartmentEntity } from 'src/department/infrastructure/entities/department.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -11,6 +11,7 @@ import {
   OneToMany,
   ManyToMany,
   JoinTable,
+  VersionColumn,
 } from 'typeorm';
 import { ProceduresEntity } from 'src/procedures/infrastructure/entities/procedures.entity';
 import { AppointmentEntity } from 'src/appointments/infrastructure/entities/appointment.entity';
@@ -85,13 +86,13 @@ export class StaffEntity {
   @JoinColumn({ name: 'subdepartmentId' })
   subdepartment: SubDepartmentEntity;
 
-  @OneToMany(() => ProceduresEntity, (procedures) => procedures.staff,{ onDelete: 'CASCADE' })
-  procedures: ProceduresEntity[];
-
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.staff)
   appointments: AppointmentEntity[];
 
   @ManyToMany(() => RoomEntity, (room) => room.staff, { onDelete: 'CASCADE' })
   @JoinTable({ name: 'staff_rooms' })
   rooms: RoomEntity[];
+
+  @VersionColumn()
+  version: number;
 }

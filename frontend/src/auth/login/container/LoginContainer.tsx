@@ -3,14 +3,17 @@
 import { useState } from "react";
 import LoginForm from "../components/LoginForm";
 import { useAuthStore } from "@/store/useAuth";
-import useLoginAuth from "../hooks/UseLogin";
-import { useRouter } from 'next/navigation';
+import useLoginAuthStaff from "../hooks/UseLoginStaff";
+import useLoginAuthUsers from "../hooks/UseLoginUsers";
+import { useRouter } from "next/navigation";
 
 const LoginFormContainer = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const { setAccessToken, setRefreshToken } = useAuthStore();
-  const { login } = useLoginAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isStaffLogin, setIsStaffLogin] = useState(true);
+  const { setAccessToken, setRefreshToken, getUserRole } = useAuthStore();
+  const { login: loginStaff } = useLoginAuthStaff();
+  const { login: loginUser } = useLoginAuthUsers();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
@@ -18,29 +21,37 @@ const LoginFormContainer = () => {
     e.preventDefault();
 
     if (!email || !password) {
-      setError("Email y contraseña son obligatorios");
+      setError(
+        isStaffLogin
+          ? "DNI and password are required"
+          : "Email and password are required"
+      );
       return;
     }
 
     try {
+      const login = isStaffLogin ? loginUser : loginStaff;
       const response = await login(email, password);
-      console.log("Response:", response);
-      
+
       if (response?.token?.accessToken) {
         setAccessToken(response.token.accessToken);
-        
+
         if (response.token.refreshToken) {
           setRefreshToken(response.token.refreshToken);
         }
-        
-        router.push('/departments');
-      }
-      else {
-        setError("No se pudo iniciar sesión. Por favor, intente nuevamente.");
+
+        const role = getUserRole();
+        const routes: Record<string, string> = {
+          admin: "/dashboard/admin",
+          staff: "/dashboard/staff",
+          ciudadano: "/dashboard/users",
+        };
+        router.push(role && routes[role] ? routes[role] : "/login");
+      } else {
+        setError("Login failed. Please try again.");
       }
     } catch (err: any) {
-      setError("Credenciales incorrectas. Por favor, intente nuevamente.");
-      console.log("Error:", err);
+      setError("Invalid credentials. Please try again.");
     }
   };
 
@@ -52,6 +63,9 @@ const LoginFormContainer = () => {
       setPassword={setPassword}
       onSubmit={handleSubmit}
       error={error}
+      setError={setError}
+      isStaffLogin={isStaffLogin}
+      setIsStaffLogin={setIsStaffLogin}
     />
   );
 };
