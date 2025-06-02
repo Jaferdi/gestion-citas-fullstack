@@ -17,10 +17,9 @@ import GenericDataTable, {
 import { useSearch } from "@/shared/hooks/UseSearch";
 import UserForm from "../components/UseForm";
 import FormActions from "@/shared/components/FormActions/FormActions";
-import { Toast } from "primereact/toast";
+
 
 export default function UsersContainer() {
-  const toast = useRef<Toast>(null);
   const {
     fetchUsers,
     users,
@@ -58,18 +57,18 @@ export default function UsersContainer() {
   const [isEditing, setIsEditing] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
- const loadUsers = useCallback(async (pageToLoad: number = 1) => {
-  try {
-    await fetchUsers(pageToLoad, 10);
-    setCurrentPage(pageToLoad);
-  } catch (error) {
-    console.error("Error fetching users:", error);
-  }
-}, [fetchUsers, toast]);
+  const loadUsers = useCallback(async (pageToLoad: number = 1) => {
+    try {
+      await fetchUsers(pageToLoad, 10);
+      setCurrentPage(pageToLoad);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  }, []);
 
   useEffect(() => {
     loadUsers(1);
-  }, [loadUsers]);
+  }, []); 
 
   const { filteredItems, handleSearch } = useSearch<UsersEntity>(users, [
     "firstname",

@@ -17,11 +17,12 @@ import { Room } from "@/domain/entities/RoomEntity";
 import { useAvailableStaffTimeSlots } from "@/appointments/hooks/useAvailableStaffTimeSlots";
 import { useRouter } from "next/navigation";
 import { getUserDataFromToken } from "@/utils/getUserDataFromToken";
+import { UsersEntity } from "@/domain/entities/UsersEntity";
 
 export default function AppointmentsCreateContainer() {
   const router = useRouter();
   // Estado de usuario y autenticación
-  const [userData, setUserData] = useState<UserData | null>(null);
+  const [userData, setUserData] = useState<UsersEntity | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -287,7 +288,7 @@ export default function AppointmentsCreateContainer() {
 
   const handleSaveAppointment = async () => {
     try {
-      const userId = userData?.id ?? userData?.sub;
+      const userId = userData?.id;
 
       if (!newEntity.description) {
         setError("Por favor, añada una descripción");
@@ -345,7 +346,7 @@ export default function AppointmentsCreateContainer() {
   // Renderizar el formulario
   return (
     <SteppedAppointmentForm
-      users={userData}
+      users={userData as UsersEntity}
       departments={departments}
       subdepartments={subDepartments}
       procedure={procedures}

@@ -9,7 +9,8 @@ export interface Staff {
   email: string;
   password: string;
   phoneNumber: string;
-  photo: string;
+  photo?: string;
+  status?: string;
   startTime: string;
   endTime: string;
   workDays: string[];

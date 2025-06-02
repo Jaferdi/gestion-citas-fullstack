@@ -1,4 +1,3 @@
-// src/users/components/UserForm.tsx
 import React from "react";
 import { UsersEntity } from "@/domain/entities/UsersEntity";
 import InputText from "@/shared/components/InputText/InputText";
@@ -31,7 +30,7 @@ const UserForm: React.FC<UserFormProps> = ({
           onChange={handleChange}
         />
         {errors.firstname && errors.firstname.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          <small key={index} className="text-red-500 block mt-1">{error}</small>
         ))}
       </div>
 
@@ -50,7 +49,7 @@ const UserForm: React.FC<UserFormProps> = ({
           onChange={handleChange}
         />
          {errors.lastname && errors.lastname.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          <small key={index} className="text-red-500 block mt-1">{error}</small>
         ))}
       </div>
 
@@ -69,7 +68,7 @@ const UserForm: React.FC<UserFormProps> = ({
           onChange={handleChange}
         />
         {errors.email && errors.email.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          <small key={index} className="text-red-500 block mt-1">{error}</small>
         ))}
       </div>
 
@@ -88,7 +87,7 @@ const UserForm: React.FC<UserFormProps> = ({
           onChange={handleChange}
         />
         {errors.phoneNumber && errors.phoneNumber.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          <small key={index} className="text-red-500 block mt-1">{error}</small>
         ))}
       </div>
 
@@ -107,7 +106,7 @@ const UserForm: React.FC<UserFormProps> = ({
           onChange={handleChange}
         />
         {errors.dni && errors.dni.map((error, index) => (
-          <small key={index} className="text-red-500 block mt-1">{error}</small> //hacer foreach para mostrar todos los errores
+          <small key={index} className="text-red-500 block mt-1">{error}</small>  
         ))}
       </div>
 

@@ -14,8 +14,8 @@ export const useUpdateStaff = () => {
         startTime: staff.startTime,
         endTime: staff.endTime,
         workDays: staff.workDays,
-        departmentId: staff.departmentId,
-        subdepartmentId: staff.subdepartmentId,
+        departmentId: staff.department,
+        subdepartmentId: staff.subdepartment,
       };
 
       const res = await axiosInstance.put(`/v1/staff/update/${staff.id}`, staffData, {
