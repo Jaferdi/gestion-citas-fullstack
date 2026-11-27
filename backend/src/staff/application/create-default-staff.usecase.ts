@@ -16,7 +16,7 @@ export class CreateDefaultStaffCase {
         HttpStatus.BAD_REQUEST,
       );
     }
-    const hashedPassword = await bcrypt.hash('changeme', 10);
+    const hashedPassword = await bcrypt.hash(process.env.DEFAULT_ADMIN_PASSWORD ?? 'changeme', 10);
 
     await this.staffRepository.createStaff({
       name: 'Admin',
@@ -24,7 +24,7 @@ export class CreateDefaultStaffCase {
       password: hashedPassword,
       position: 'Admin',
       role: 'admin',
-      phoneNumber: '+changeme56789',
+      phoneNumber: '+34600000000',
       photo: '',
       rooms: [],
     });

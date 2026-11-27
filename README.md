@@ -163,6 +163,8 @@ gestion-citas-fullstack/
 
 ### Variables de Entorno
 
+> Con Docker Compose: copia `.env.example` a `.env` en la raíz y pon tus propios valores. El `.env` no se sube al repositorio.
+
 <details>
 <summary><strong>Backend (.env)</strong> - Click para expandir</summary>
 

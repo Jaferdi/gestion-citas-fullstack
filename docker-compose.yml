@@ -5,10 +5,10 @@ services:
     container_name: citas-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: changeme
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: backend
       MYSQL_USER: root
-      MYSQL_PASSWORD: changeme
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "3307:3306"
     volumes:
@@ -22,8 +22,8 @@ services:
     container_name: citas-minio
     restart: unless-stopped
     environment:
-      MINIO_ACCESS_KEY: changeme
-      MINIO_SECRET_KEY: changeme
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
     ports:
       - "9002:9000"
       - "9003:9001"
@@ -46,7 +46,7 @@ services:
       DB_HOST: host.docker.internal  # Cambio: conecta a tu máquina local
       DB_PORT: 3306                  # Tu MySQL original
       DB_USERNAME: root              # Tu usuario existente
-      DB_PASSWORD: changeme              # Tu contraseña existente
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_DATABASE: backend           # Tu base de datos existente
       
       # TypeORM
@@ -60,17 +60,18 @@ services:
       FRONTEND_URL: http://localhost:3001  
       
       # JWT
-      JWT_SECRET: changeme
-      JWT_REFRESH_SECRET: your-secret-key-for-refresh-token
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
       JWT_EXPIRATION_TIME: 3600
       JWT_REFRESH_EXPIRATION_TIME: 604800
       
       # MinIO
       MINIO_ENDPOINT: minio
       MINIO_PORT: 9000
-      MINIO_ACCESS_KEY: changeme
-      MINIO_SECRET_KEY: changeme
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
       MINIO_USE_SSL: "false"
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD}
       MINIO_BUCKET_NAME: citas
     ports:
       - "3000:3000"

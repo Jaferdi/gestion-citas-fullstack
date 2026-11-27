@@ -133,14 +133,14 @@ export class StaffRepositoryImpl implements StaffRepository {
     if (exists) {
     }
 
-    const hashedPassword = await bcrypt.hash('changeme', 10);
+    const hashedPassword = await bcrypt.hash(process.env.DEFAULT_ADMIN_PASSWORD ?? 'changeme', 10);
     const defaultStaff = this.staffRepository.create({
       name: 'Admin',
       email: defaultEmail,
       password: hashedPassword,
       position: 'Administrador',
       role: 'admin',
-      phoneNumber: '+changeme56789',
+      phoneNumber: '+34600000000',
       status: 'active',
       startTime: '09:00:00',
       endTime: '17:00:00',
